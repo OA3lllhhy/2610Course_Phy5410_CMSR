@@ -1,0 +1,35 @@
+PASS: Lorentz invariant by direct substitution
+PASS: Lorentz matrix preserves metric
+PASS: Double pendulum equation 1
+PASS: Double pendulum equation 2
+PASS: Double pendulum kinetic energy from Cartesian velocities
+PASS: Double pendulum mass matrix determinant
+PASS: Double pendulum off-shell energy identity
+PASS: Kinetic identity with explicit time dependence, coordinate 1
+PASS: Kinetic identity with explicit time dependence, coordinate 2
+PASS: Moving pivot equation including driving sign
+PASS: Fixed target invariant mass expansion
+PASS: CM energies sum to W
+PASS: CM momentum factorization
+PASS: Both CM particles have equal momentum magnitude
+PASS: CM boost removes total momentum
+PASS: Recipe inverse boosts conserve total energy
+PASS: Recipe inverse boosts conserve longitudinal momentum
+PASS: Recipe inverse boosts cancel transverse momentum
+PASS: Recipe inverse boost preserves mass shell particle 3
+PASS: Recipe inverse boost preserves mass shell particle 4
+PASS: W equals total energy after the CM boost
+PASS: W example lab kinetic energy decomposes into bulk and CM kinetic energy
+PASS: Collision example total energy
+PASS: Collision example longitudinal momentum
+PASS: Collision example transverse momentum
+PASS: Collision example mass shell particle 3
+PASS: Collision example mass shell particle 4
+PASS: Angular momentum tensor antisymmetry
+PASS: Boost mixing of Lz and Ny
+PASS: Boost mixing of Ny and Lz
+PASS: Lowering a time-space pair
+PASS: Lowering a space-space pair
+PASS: Single-particle orbital tensor additional identity L dot N = 0
+PASS: Stationary action counterexample second-order coefficient
+RESULT: 34 checks passed. No failed assertions.

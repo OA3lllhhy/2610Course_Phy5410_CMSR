@@ -1,0 +1,101 @@
+\chapter{Source coverage map}
+\label{app:coverage}
+All 58 source pages were inspected as rendered images. The table maps each page to the reconstruction. A title page carries no further technical content. Repeated material is retained through a consolidated derivation and cross-reference rather than verbatim repetition. Section numbers below refer to this document.
+\small
+\begin{longtable}{@{}p{0.12\textwidth}p{0.50\textwidth}p{0.30\textwidth}@{}}
+\toprule
+Source page & Content in the original & Location here\\\midrule\endfirsthead
+\toprule Source page & Content in the original & Location here\\\midrule\endhead
+\bottomrule\endfoot
+L9: 1 & COM-to-lab title & Lecture 9 title\\
+L9: 2 & COM boost; total momentum and total energy & 9.1\\
+L9: 3 & Stationary target and COM velocity & 9.1, examples in 9.4\\
+L9: 4 & COM scattering geometry; boost of particles 3 and 4 & 9.2\\
+L9: 5 & Laboratory angle from momentum components & 9.3\\
+L9: 6 & Outgoing COM speed; speed ratio greater than one & 9.3.1\\
+L9: 7 & Speed ratio below one; backward scattering; symmetric collision & 9.3.2--9.3.3, 9.4\\\midrule
+L10: 1 & Introduction to Lagrangian formalism & Lecture 10 title\\
+L10: 2 & Newton's law, work, kinetic energy, conservative force & 10.1\\
+L10: 3 & Potential and total-energy conservation & 10.1\\
+L10: 4 & Why constraints motivate Lagrange's method; linked triangle & 10.2\\
+L10: 5 & Generalized coordinates and position maps & 10.3\\
+L10: 6 & Generalized-coordinate velocity and acceleration & 10.3\\
+L10: 7 & Multiparticle equations, $L=T-V$, state/phase space & 10.3\\
+L10: 8 & Holonomic definition and dimension formula & 10.4\\
+L10: 9 & Particle on a curve; $x$ or arc length as coordinate & Example in 10.4\\
+L10: 10 & Two free particles in 3D and 2D & 10.4.1 and count table\\
+L10: 11 & Two planar particles joined by a rod; coordinate choices & 10.4.1\\
+L10: 12 & One and two planar rigid bodies & 10.4.1 and count table\\
+L10: 13 & Pin-connected bodies; double rigid-body pendulum & 10.4.1 and count table\\
+L10: 14 & Spatial rigid body; ball-and-socket pair & 10.4.2 and count table\\
+L10: 15 & Two connected cars & 10.4.2 and count table\\
+L10: 16 & Nonholonomic-constraints title & 10.5\\
+L10: 17 & Linear generalized-velocity constraints & 10.5\\
+L10: 18 & Knife-edge velocity normal; coefficient functions & 10.5.1\\
+L10: 19 & Shopping-cart illustration and instability remark & 10.5.1\\
+L10: 20 & Straight and variable-heading rolling & 10.5.2\\
+L10: 21 & Holonomic plus nonholonomic counting & 10.5.3\\
+L10: 22 & Rod/wheels example; coordinate and DOF distinction & Example in 10.5.3, 10.6\\\midrule
+L11: 1 & D'Alembert/virtual-work title & Lecture 11 title\\
+L11: 2 & Applied, constraint, and inertial forces & 11.1\\
+L11: 3 & Admissible displacements; vanishing constraint work & 11.1\\
+L11: 4 & Surface, circle, rope/pulley, and rigidity examples & 11.1.1 and Atwood check\\
+L11: 5 & D'Alembert principle consolidated & 11.1\\
+L11: 6 & Pendulum virtual displacement and polar velocity & 11.2\\
+L11: 7 & Polar acceleration; pendulum from virtual work & 11.2\\
+L11: 8 & Euler--Lagrange derivation title & 11.3\\
+L11: 9 & Projection vectors and velocity coefficients & 11.3\\
+L11: 10 & Independent versus redundant variations & 11.3 and 11.3.1\\
+L11: 11 & Generalized force and kinetic-energy identity & 11.3.1\\
+L11: 12 & Conservative-force potential; Lagrange equation & 11.4\\
+L11: 13 & Pendulum with lowest-point potential zero & Example in 11.4\\
+L11: 14 & Conservative/nonconservative force split & 11.5\\
+L11: 15 & Spring--mass--damper generalized force and ODE & Example in 11.5\\\midrule
+L12: 1 & Variational-formalism title & Lecture 12 title\\
+L12: 2 & Action functional, variations, endpoint conditions & 12.1--12.2\\
+L12: 3 & Parameterized variation of a one-function functional & 12.1\\
+L12: 4 & Multiple functions; stationary-path condition & 12.1--12.2\\
+L12: 5 & Ordinary extrema analogy and path-space intuition & 12.3 and variation figure\\
+L12: 6 & Newton's second law from action variation & 12.2.1\\
+L12: 7 & Least action / Hamilton principle title & 12.2--12.3\\
+L12: 8 & Global action versus local motion & 12.2 and 12.5\\
+L12: 9 & Integration by parts and fixed-endpoint conditions & 12.2\\
+L12: 10 & Fundamental-lemma step and independent coordinates & 12.2\\
+L12: 11 & Pendulum with pivot-height potential zero & 11.4 example, 12.4\\
+L12: 12 & Modified pendulum Lagrangian; explicit cancellation & 12.4.1\\
+L12: 13 & Invariance of Euler--Lagrange operator under $\dd F/\dd t$ & 12.4.2\\
+L12: 14 & Boundary-term proof of action invariance & 12.4.3\\
+\end{longtable}
+\normalsize
+
+\chapter{Corrections, assumptions, and verification record}
+\label{app:corrections}
+\section{Editorial corrections and qualifications}
+The following changes prevent ambiguous or overly general statements in the source from becoming errors in the reconstructed notes.
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L9, p. 2: COM interpretation and signs.} The boost direction and its inverse are stated explicitly. A COM frame exists when the total four-momentum is timelike. The lab-to-COM boost has a minus sign; the inverse used for the outgoing momenta has a plus sign.
+\item \textbf{L9, pp. 6--7: scattering angle.} A negative tangent for the upper scattering half-plane means a second-quadrant, backward polar angle. The branch-safe expression is $\operatorname{atan2}$. The missing $\eta=1$ boundary case and its zero-momentum endpoint are included. The outgoing mass in $u_3^*$ is $m_3$; $m_1$ applies to elastic scattering.
+\item \textbf{L9, p. 7: mass comparison.} $m_1\ll m_2$ is sufficient, but for a stationary-target elastic collision the exact boundary for possible projectile backward scattering is $m_1<m_2$. This is proved in Eq.~\eqref{eq:eta-mass} rather than asserted for arbitrary reactions.
+\item \textbf{L10, pp. 7--9: local coordinates and rank.} Counts subtract independent constraint ranks. Coordinate existence is local and assumes regular constraints. The lecture's $(q,\dot q)$ ``phase space'' is distinguished from canonical $(q,p)$ space; solving for accelerations requires a regular Lagrangian.
+\item \textbf{L10, p. 18: knife-edge angle convention.} The normal must be perpendicular to the allowed edge direction. The source's plus-plus component formula can be used with a different signed-angle convention. A single explicit heading convention is used here, and the rod-axis normal in the last example is defined separately.
+\item \textbf{L10, p. 19: cart instability.} The motivating remark is retained, without claiming that a kinematic no-slip equation establishes dynamical instability.
+\item \textbf{L10, p. 20: rolling classification.} Straight-track rolling integrates to $x-R\theta=C$ and is holonomic. The variable-heading equations are generally nonholonomic; the original labels are qualified accordingly. The plane-rolling equations assume an upright, nonleaning wheel.
+\item \textbf{L10, pp. 21--22: two notions of freedom.} $3N-K$ counts configuration coordinates; $3N-K-S$ counts instantaneous allowed velocity components. Nonintegrable constraints do not automatically remove configuration coordinates. The final rod/wheels example is given the geometric convention consistent with its written velocity equation.
+\item \textbf{L11, pp. 2--5: force balance and ideality.} Newton's equation holds particle by particle, not merely as a vanishing vector sum over all particles. Vanishing total virtual work of constraint forces is an ideality assumption. ``Applied'' includes nonconstraint internal forces if present.
+\item \textbf{L11, pp. 9--12: independence and potential.} The kinetic identity is derived with constant masses and smooth maps. Independent variations justify coefficient-wise equations only after holonomic reduction. A velocity-independent potential may depend explicitly on time; time independence is an energy-conservation issue.
+\item \textbf{L12, pp. 2--6: first variation.} A directional derivative defines the first variation; it is not a finite functional difference. The link $\delta\dot q_i=\dd(\delta q_i)/\dd t$, the integral in the final Newton-law variation, and the fundamental-lemma argument are explicit.
+\item \textbf{L12, pp. 5--10: stationary versus least.} A vanishing first variation need not imply a minimum. A checked oscillator second-variation example demonstrates a saddle on sufficiently long intervals.
+\item \textbf{L12, pp. 11--12: pendulum signs and dimensions.} For $L_0=T+mg\ell\cos\theta$, its coordinate derivative is $-mg\ell\sin\theta$. The resulting equation has the restoring sign. The added $\sin\theta\dot\theta$ term is given a coefficient with action units.
+\item \textbf{L12, pp. 13--14: total derivatives.} Invariance is proved for smooth $F(q,t)$ with fixed endpoint positions and times. The boundary difference is constant across that path family, not independent of endpoint data in every problem.
+\end{enumerate}
+
+\section{Independent checks supplied with the source}
+The script \texttt{verification/verify.py} checks exact algebra where possible and reports tolerances for numerical checks. It covers:
+\begin{itemize}
+\item total COM energy, the two-body mass-shell formulas, inverse-boost invariance, the mass criterion, the angular derivative, and both numerical scattering examples;
+\item constraint ranks, the curve-coordinate equation, the rod kinetic energy and endpoint no-slip conditions;
+\item the polar acceleration formula, pendulum equation, tension force balance, energy conservation, the Atwood acceleration/tension, and a time-dependent coordinate-map instance of the kinetic-energy identity;
+\item the damped-oscillator equation, its initial data, all three damping regimes, and the energy-loss identity;
+\item stationary free-particle motion, oscillator second variation, and total-derivative invariance, including an explicit function of two coordinates and time.
+\end{itemize}
+All example conclusions are also justified in the text, so the lecture notes can be read independently of the script. The script is a reproducible algebraic and numerical audit of selected important identities, not a claim of machine verification of every sentence. The full handwritten-page coverage was checked separately by direct inspection.

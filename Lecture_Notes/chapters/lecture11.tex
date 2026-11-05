@@ -1,0 +1,282 @@
+\chapter{D'Alembert's principle and Lagrange's equations}
+\label{ch:11}
+\source{Lecture11, pp. 1--15}
+Lecture~10 described the allowed configurations and velocities. We now use Newton's law and the zero virtual work of ideal reactions to derive equations for independent coordinates. All masses in this chapter are constant and the dynamics are Newtonian; the relativistic momentum of Lecture~6 is not replaced by $m\vect v$ outside this regime.
+\section{Virtual displacement and ideal constraints}
+\source{Lecture11, pp. 2--5, 9--10}
+Split the total force on particle $j$ into applied force and constraint reaction:
+\begin{equation}\label{eq:newton-split}
+ m_j\vect a_j=\vect F_j^{\rm app}+\vect R_j.
+\end{equation}
+Applied forces here include gravity, springs, and any nonconstraint interparticle forces. They need not all be external to the entire system. The source labels this group $\vect F_j^{\rm ext}$; the present notation avoids confusing that label with a sum over external forces only.
+
+A \emph{virtual displacement} is an infinitesimal change of configuration at one fixed time that is compatible with the constraints. In independent holonomic coordinates,
+\begin{equation}\label{eq:virtual-displacement}
+ \delta t=0,\qquad \delta\vect r_j=\sum_i\pd{\vect r_j}{q_i}\delta q_i.
+\end{equation}
+By contrast an actual displacement over a time increment is
+\begin{equation}
+ \dd\vect r_j=\sum_i\pd{\vect r_j}{q_i}\dd q_i+\pd{\vect r_j}{t}\dd t.
+\end{equation}
+For a moving constraint these differ even when they have similar components. In particular, zero virtual work does not imply zero actual power for a moving constraint.
+
+A constraint is \emph{ideal} if its reactions do zero \emph{total} work on every admissible virtual displacement:
+\begin{equation}\label{eq:ideal}
+ \sum_j\vect R_j\cdot\delta\vect r_j=0.
+\end{equation}
+This is an assumption about the reaction forces and their compatible displacements. It does not follow merely from calling a constraint holonomic. Frictionless normal contact, ideal rigid links, and massless inextensible strings with ideal pulleys satisfy the relevant conditions; sliding friction generally does not.
+
+Taking the scalar product of Eq.~\eqref{eq:newton-split} with each admissible $\delta\vect r_j$ and summing gives
+\begin{keyresult}{D'Alembert's principle}
+\begin{equation}\label{eq:dalembert}
+ \boxed{\sum_{j=1}^N(\vect F_j^{\rm app}-m_j\vect a_j)\cdot\delta\vect r_j=0.}
+\end{equation}
+The formal inertial force $-m_j\vect a_j$ lets a dynamical problem be written as a virtual-work equilibrium. This does not mean the actual particle accelerations vanish.
+\end{keyresult}
+The equation holds for \emph{all} admissible virtual displacements, not just the displacement of one particular motion. For a system of rigid links the reaction work generally vanishes only after the contributions of all particles have been summed.
+
+\subsection{The four ideal-constraint examples in the lecture}
+\source{Lecture11, p. 4}
+\textbf{A mass on a smooth surface.} If the surface is $f(\vect r)=0$, then $\nabla f\cdot\delta\vect r=0$. A normal reaction $\vect R=\lambda\nabla f$ therefore satisfies $\vect R\cdot\delta\vect r=0$.
+
+\textbf{A mass on a circle.} For $r=\ell$, $\delta\vect r=\ell\,\delta\theta\,\vect e_\theta$ is tangential. The normal reaction is radial, so its virtual work is zero. The pendulum calculation below implements this explicitly.
+
+\textbf{A rope-and-pulley system.} For a massless inextensible rope over a fixed frictionless massless pulley, let both hanging coordinates $y_1,y_2$ increase downward. The length condition gives $\delta y_1+\delta y_2=0$. Equal tensions $\tau$ do virtual work
+\begin{equation}
+ \delta \mathcal W_{\rm tension}=-\tau\delta y_1-\tau\delta y_2=0.
+\end{equation}
+A pulley with rotational inertia needs an expanded model; equal tensions cannot be assumed in that model.
+
+\textbf{Rigidity.} If a link between particles $a,b$ preserves distance, then
+$(\vect r_a-\vect r_b)\cdot(\delta\vect r_a-\delta\vect r_b)=0$.
+Equal-and-opposite central link forces $\vect R_{ab}=-\vect R_{ba}$ have total work
+\begin{equation}
+ \vect R_{ab}\cdot\delta\vect r_a+
+ \vect R_{ba}\cdot\delta\vect r_b
+ =\vect R_{ab}\cdot(\delta\vect r_a-\delta\vect r_b)=0.
+\end{equation}
+Summing over ideal links establishes Eq.~\eqref{eq:ideal} for the assembly.
+
+\begin{example}{Checking the rope example with an Atwood machine (supplement)}
+Let $q$ increase when mass $m_2$ moves downward and mass $m_1$ moves upward. Then $y_2=q+\text{constant}$ and $y_1=-q+\text{constant}$. Thus
+\[
+ T=\tfrac12(m_1+m_2)\dot q^2,\qquad
+ V=(m_1-m_2)gq+\text{constant}.
+\]
+Lagrange's equation, or D'Alembert's principle, gives
+\[
+ (m_1+m_2)\ddot q=(m_2-m_1)g,
+ \qquad \tau=\frac{2m_1m_2}{m_1+m_2}g.
+\]
+\checked Substitution into $m_2g-\tau=m_2\ddot q$ and $\tau-m_1g=m_1\ddot q$ verifies both Newton equations. Equal masses give zero acceleration; the tension is positive for positive masses. This confirms the sign and cancellation of the virtual tension work.
+\end{example}
+
+\Needspace{8\baselineskip}
+\section{Pendulum from virtual work}
+\source{Lecture11, pp. 6--7}
+Consider a point mass $m$ suspended from a fixed pivot by a massless rod of length $\ell$. In the vertical plane let $x$ be horizontal, $z$ upward, and $\theta$ measured from vertically downward:
+\begin{equation}
+ \vect e_r=(\sin\theta,-\cos\theta),\qquad
+ \vect e_\theta=(\cos\theta,\sin\theta),\qquad
+ \vect r=\ell\vect e_r.
+\end{equation}
+These definitions fix all signs. The rotating basis obeys
+\begin{equation}
+ \dot{\vect e}_r=\dot\theta\vect e_\theta,\qquad
+ \dot{\vect e}_\theta=-\dot\theta\vect e_r.
+\end{equation}
+For a general polar radius $r(t)$, differentiating $\vect r=r\vect e_r$ twice gives
+\begin{align}
+ \vect v&=\dot r\vect e_r+r\dot\theta\vect e_\theta,\\
+ \vect a&=(\ddot r-r\dot\theta^2)\vect e_r
+ +(r\ddot\theta+2\dot r\dot\theta)\vect e_\theta.\label{eq:polar-acc}
+\end{align}
+For the pendulum, $r=\ell$ is fixed, so
+\begin{equation}
+ \delta\vect r=\ell\delta\theta\vect e_\theta,\qquad
+ \vect a=-\ell\dot\theta^2\vect e_r+\ell\ddot\theta\vect e_\theta.
+\end{equation}
+The tension/reaction is radial and does no virtual work. Gravity is $-mg\hat{\vect z}$, with tangential component $-mg\sin\theta$. Therefore
+\begin{align}
+ 0&=(-mg\hat{\vect z}-m\vect a)\cdot\ell\delta\theta\vect e_\theta\\
+ &=(-mg\ell\sin\theta-m\ell^2\ddot\theta)\delta\theta.
+\end{align}
+Since $\delta\theta$ is arbitrary,
+\begin{equation}\label{eq:pendulum-eom}
+ \boxed{\ddot\theta+\frac g\ell\sin\theta=0.}
+\end{equation}
+\checked The radial Newton equation gives tension $\tau=m\ell\dot\theta^2+mg\cos\theta$; using this and Eq.~\eqref{eq:pendulum-eom} satisfies the full vector equation. For a string rather than a rod the taut-string assumption also requires $\tau\ge0$. At small angles $\ddot\theta+(g/\ell)\theta=0$, giving the stable frequency $\sqrt{g/\ell}$ and confirming the restoring sign.
+
+\section{Projection into generalized coordinates}
+\source{Lecture11, pp. 8--12}
+Define the configuration tangent vectors (called projection vectors or velocity coefficients in the lecture)
+\begin{equation}\label{eq:projection}
+ \vect J_{ji}=\pd{\vect r_j}{q_i}=\pd{\vect v_j}{\dot q_i}.
+\end{equation}
+The second equality follows from Eq.~\eqref{eq:general-v}; it remains true for explicit time dependence. Inserting Eq.~\eqref{eq:virtual-displacement} into D'Alembert's principle gives
+\begin{equation}
+ \sum_i\left[\sum_j(\vect F_j^{\rm app}-m_j\vect a_j)
+ \cdot\vect J_{ji}\right]\delta q_i=0.
+\end{equation}
+For independent holonomic coordinates, each $\delta q_i$ can be varied independently at a fixed time, so
+\begin{equation}\label{eq:projected}
+ \sum_jm_j\vect a_j\cdot\vect J_{ji}=Q_i,\qquad
+ Q_i=\sum_j\vect F_j^{\rm app}\cdot\vect J_{ji}.
+\end{equation}
+$Q_i$ is a generalized force, defined by $\delta \mathcal W_{\rm app}=\sum_iQ_i\delta q_i$. It has units of force if $q_i$ is a length and of energy (torque) if $q_i$ is an angle in radians. It is not generally a Cartesian force component.
+
+\subsection{The kinetic-energy identity, step by step}
+With constant masses,
+\begin{equation}
+ \pd{T}{\dot q_i}=\sum_jm_j\vect v_j\cdot\pd{\vect v_j}{\dot q_i}
+ =\sum_jm_j\vect v_j\cdot\pd{\vect r_j}{q_i}.
+\end{equation}
+Differentiating along the motion,
+\begin{equation}\label{eq:kinetic-identity-step}
+ \td{}{t}\pd{T}{\dot q_i}
+ =\sum_jm_j\vect a_j\cdot\pd{\vect r_j}{q_i}
+ +\sum_jm_j\vect v_j\cdot\td{}{t}\pd{\vect r_j}{q_i}.
+\end{equation}
+Smoothness of the coordinate map allows mixed partial derivatives to commute:
+\begin{align}
+ \td{}{t}\pd{\vect r_j}{q_i}
+ &=\sum_k\frac{\partial^2\vect r_j}{\partial q_k\partial q_i}\dot q_k
+ +\frac{\partial^2\vect r_j}{\partial t\partial q_i}
+ =\pd{\vect v_j}{q_i},
+\end{align}
+where $\partial\vect v_j/\partial q_i$ holds $\dot q$ and $t$ fixed. Thus the second sum in Eq.~\eqref{eq:kinetic-identity-step} is $\partial T/\partial q_i$, and
+\begin{equation}\label{eq:kinetic-identity}
+ \sum_jm_j\vect a_j\cdot\vect J_{ji}
+ =\td{}{t}\pd{T}{\dot q_i}-\pd{T}{q_i}.
+\end{equation}
+Combining with Eq.~\eqref{eq:projected} proves
+\begin{keyresult}{Lagrange's equations with generalized applied forces}
+\begin{equation}\label{eq:lagrange-T}
+ \td{}{t}\pd{T}{\dot q_i}-\pd{T}{q_i}=Q_i,\qquad i=1,\ldots,n.
+\end{equation}
+The derivation requires independent admissible virtual displacements and ideal eliminated reactions. With redundant coordinates or nonholonomic restrictions, the coefficients cannot simply be set to zero independently.
+\end{keyresult}
+
+\section{Conservative forces and the Euler--Lagrange form}
+\source{Lecture11, pp. 12--13}
+If the applied forces derive from a potential $V(\vect r_1,\ldots,\vect r_N,t)$ without velocity dependence, the chain rule at fixed time gives
+\begin{equation}
+ Q_i=\sum_j\left(-\nabla_{\vect r_j}V\right)\cdot\pd{\vect r_j}{q_i}
+ =-\pd{V}{q_i}.
+\end{equation}
+Since $\partial V/\partial\dot q_i=0$, Eq.~\eqref{eq:lagrange-T} becomes
+\begin{keyresult}{Euler--Lagrange equations}
+\begin{equation}\label{eq:EL}
+ \boxed{\td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=0},\qquad L=T-V.
+\end{equation}
+Explicit time dependence of $V$ does not prevent this equation; it affects energy conservation. Velocity-dependent interactions need a suitably generalized Lagrangian and are not covered by the simple potential-force step above.
+\end{keyresult}
+
+\begin{example}{Pendulum from its Lagrangian}
+With the lowest point chosen as zero potential,
+\[
+ T=\tfrac12m\ell^2\dot\theta^2,\qquad V=mg\ell(1-\cos\theta),\qquad
+ L=\tfrac12m\ell^2\dot\theta^2-mg\ell(1-\cos\theta).
+\]
+Then
+\[
+ \pd{L}{\dot\theta}=m\ell^2\dot\theta,\qquad
+ \pd{L}{\theta}=-mg\ell\sin\theta,
+\]
+and $m\ell^2\ddot\theta+mg\ell\sin\theta=0$, exactly as in Eq.~\eqref{eq:pendulum-eom}.
+\checked Along a solution,
+\[
+ \td{}{t}(T+V)=\dot\theta(m\ell^2\ddot\theta+mg\ell\sin\theta)=0.
+\]
+In Lecture12, p. 11, the reference is instead the pivot height: $V=-mg\ell\cos\theta$. This changes $L$ by the constant $mg\ell$ and leaves the equation unchanged. The two source examples are thus the same physical system with different potential zeros.
+\end{example}
+
+\section{Nonconservative forces and damping}
+\source{Lecture11, pp. 14--15}
+Split generalized applied forces into a potential part and a remaining nonconservative part:
+\begin{equation}
+ Q_i=-\pd{V}{q_i}+Q_i^\nc.
+\end{equation}
+Moving only the potential part into $L=T-V$ gives
+\begin{equation}\label{eq:EL-forced}
+ \boxed{\td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=Q_i^\nc.}
+\end{equation}
+A force must not be included in $V$ and then counted a second time on the right side. Nonconservative forces can depend on $q,\dot q,t$.
+
+\begin{example}{The spring--mass--damper in the lecture}
+Let $x$ measure horizontal displacement from the spring's natural-length equilibrium. Let $M>0$, $k>0$, and $b\ge0$ denote mass, stiffness, and viscous damping coefficient (the source writes $C_0$). Then
+\[
+ T=\tfrac12M\dot x^2,\quad V=\tfrac12kx^2,\quad
+ L=\tfrac12M\dot x^2-\tfrac12kx^2,\quad
+ \vect F^\nc=-b\dot x\,\hat{\vect x}.
+\]
+As $\partial\vect r/\partial x=\hat{\vect x}$,
+\[
+ Q_x^\nc=\vect F^\nc\cdot\pd{\vect r}{x}=-b\dot x.
+\]
+Equation~\eqref{eq:EL-forced} therefore yields
+\begin{equation}\label{eq:damped-ode}
+ \boxed{M\ddot x+b\dot x+kx=0.}
+\end{equation}
+\checked Newton's law gives $M\ddot x=-kx-b\dot x$, the same equation. The mechanical energy obeys
+\[
+ \td{}{t}\left(\tfrac12M\dot x^2+\tfrac12kx^2\right)
+ =\dot x(M\ddot x+kx)=-b\dot x^2\le0.
+\]
+The sign is dissipative, and $b=0$ recovers an undamped oscillator. All terms in Eq.~\eqref{eq:damped-ode} have force units.
+\end{example}
+
+\supplement To check solutions as well as the equation, define $\omega_0=\sqrt{k/M}$ and $\alpha=b/(2M)$. If $\alpha<\omega_0$ and $x(0)=x_0$, $\dot x(0)=v_0$,
+\begin{equation}\label{eq:damped-solution}
+ x(t)=e^{-\alpha t}\left[x_0\cos(\omega_dt)
+ +\frac{v_0+\alpha x_0}{\omega_d}\sin(\omega_dt)\right],\qquad
+ \omega_d=\sqrt{\omega_0^2-\alpha^2}.
+\end{equation}
+Direct differentiation verifies Eq.~\eqref{eq:damped-ode} and both initial conditions. At critical damping, $\alpha=\omega_0$, the solution is
+$e^{-\alpha t}[x_0+(v_0+\alpha x_0)t]$.
+For $\alpha>\omega_0$, the two characteristic exponents are
+$r_\pm=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$ and the solution is $A e^{r_+t}+B e^{r_-t}$, with $A,B$ fixed by the initial data. Both exponents are negative for positive $k,b$.
+
+For linear viscous damping one can encode the generalized force using the Rayleigh dissipation function
+\begin{equation}
+ \mathcal R=\tfrac12b\dot x^2,\qquad Q_x^\nc=-\pd{\mathcal R}{\dot x}.
+\end{equation}
+This is a convenient supplement; $\mathcal R$ is not a potential energy, and adding it to $V$ would give the wrong equation.
+
+\clearpage
+\subsection{A general energy check}
+\supplement Define the energy function $H_L=\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$. Differentiate and use Eq.~\eqref{eq:EL-forced}:
+\begin{align}
+ \td{H_L}{t}
+ &=\sum_i\dot q_i\left(\td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}\right)-\pd{L}{t}\\
+ &=\sum_i Q_i^\nc\dot q_i-\pd{L}{t}.\label{eq:energy-general}
+\end{align}
+For a time-independent natural system with homogeneous quadratic $T$, $H_L=T+V$. Equation~\eqref{eq:energy-general} then recovers pendulum energy conservation and oscillator energy dissipation. For time-dependent coordinate maps, $H_L$ need not equal the laboratory mechanical energy $T+V$.
+
+\begin{example}{A numerical underdamped response (supplement)}
+Take $M=1\,\mathrm{kg}$, $k=4\,\mathrm{N\,m^{-1}}$, $b=2\,\mathrm{N\,s\,m^{-1}}$, $x(0)=0.1\,\mathrm m$, and $\dot x(0)=0$. Then $\alpha=1\,\mathrm{s^{-1}}$ and $\omega_d=\sqrt3\,\mathrm{s^{-1}}$. Writing $\tau=t/(1\,\mathrm s)$, the exact response is
+\[
+ x=(0.1\,\mathrm m)e^{-\tau}\left[\cos(\sqrt3\tau)+\frac{\sin(\sqrt3\tau)}{\sqrt3}\right].
+\]
+At $t=1\,\mathrm s$, $x=0.01505744\,\mathrm m$ and $\dot x=-0.08385593\,\mathrm{m\,s^{-1}}$. The mechanical energy is $0.00396936\,\mathrm J$, down from $0.02000000\,\mathrm J$ initially.
+\checked Substitution into Eq.~\eqref{eq:damped-solution} gives both initial data. The exact expression satisfies $\ddot x+2\dot x+4x=0$ when time is expressed in seconds; the energy decrease agrees with $\dot E=-b\dot x^2$. The quoted values are independently evaluated in the verification script.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=5cm,xmin=0,xmax=5,ymin=-0.12,ymax=0.12,
+ xlabel={$t\;[\mathrm s]$},ylabel={$x\;[\mathrm m]$},axis lines=left,
+ grid=major,grid style={navy!10},tick label style={font=\small},
+ label style={font=\small},domain=0:5,samples=180]
+\addplot[teal,very thick] {0.1*exp(-x)*(cos(deg(sqrt(3)*x))+sin(deg(sqrt(3)*x))/sqrt(3))};
+\addplot[navy!45,dashed] {0.2/sqrt(3)*exp(-x)};
+\addplot[navy!45,dashed] {-0.2/sqrt(3)*exp(-x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Exact damped response in Example~11.4. The dashed envelope is $\pm(0.2/\sqrt3\,\mathrm m)e^{-t/(1\,\mathrm s)}$.}
+\end{figure}
+
+\begin{connection}
+D'Alembert's principle uses admissible directions at a single time; the kinetic-energy identity converts this projection into Lagrange's equations. Lecture~12 compares entire paths with fixed endpoints instead. The two approaches agree for the independent holonomic ideal systems treated here, while nonholonomic constraints and nonconservative forces require the qualifications already stated.
+\end{connection}

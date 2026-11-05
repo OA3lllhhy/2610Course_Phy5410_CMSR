@@ -1,0 +1,155 @@
+\chapter{Invariance and the Jacobi integral}
+\label{ch:13}
+\source{Lecture13--14, pp. 1--4}
+Lecture~12 established that the Euler--Lagrange equations do not change when a total time derivative is added to the Lagrangian. The present lecture turns that invariance statement into a tool. First the same result is reproved in the lecture's operator form; then the action is shown to change only by a boundary term; finally, invariance under a shift of the time origin is converted into a conserved quantity, the Jacobi integral.
+\section{The Euler--Lagrange operator is unchanged by a total derivative}
+\source{Lecture13--14, pp. 1--2}
+Suppose
+\begin{equation}\label{eq:deriv-Lprime}
+ L'(q,\dot q,t)=L(q,\dot q,t)+\td{F(q,t)}{t},
+\end{equation}
+where $F$ depends on the coordinates and time but not on the velocities. The source calls $\dd F/\dd t$ a ``total derivative''. Write the chain rule once:
+\begin{equation}\label{eq:dFdt}
+ \td{F}{t}=\sum_k\pd{F}{q_k}\dot q_k+\pd{F}{t}.
+\end{equation}
+Differentiating Eq.~\eqref{eq:dFdt} with respect to one velocity at fixed $q,\dot q,t$ gives
+\begin{equation}\label{eq:dF-dqdot}
+ \pd{}{\dot q_i}\td{F}{t}=\pd{F}{q_i},
+\end{equation}
+because only the $\dot q_i$ term of the sum contributes. Hence
+\begin{equation}
+ \pd{L'}{\dot q_i}=\pd{L}{\dot q_i}+\pd{F}{q_i},
+ \qquad
+ \td{}{t}\pd{L'}{\dot q_i}=\td{}{t}\pd{L}{\dot q_i}+\td{}{t}\pd{F}{q_i}.
+\end{equation}
+For the coordinate derivative, differentiate Eq.~\eqref{eq:dFdt} at fixed $\dot q,t$:
+\begin{equation}\label{eq:dF-dq}
+ \pd{}{q_i}\td{F}{t}
+ =\sum_k\frac{\partial^2F}{\partial q_i\partial q_k}\dot q_k
+ +\frac{\partial^2F}{\partial q_i\partial t}
+ =\td{}{t}\pd{F}{q_i}.
+\end{equation}
+The last equality uses equality of mixed partial derivatives. Therefore
+\begin{equation}
+ \pd{L'}{q_i}=\pd{L}{q_i}+\td{}{t}\pd{F}{q_i},
+\end{equation}
+and subtracting the two results,
+\begin{equation}\label{eq:EL-operator-identity}
+ \td{}{t}\pd{L'}{\dot q_i}-\pd{L'}{q_i}
+ =\td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}.
+\end{equation}
+This is an identity between functions on the space of paths, not merely an equality at solutions. Every path that satisfies the equations of $L$ satisfies those of $L'$, and conversely.
+
+\begin{clarification}{Why $F$ may not depend on velocities}
+Equations~\eqref{eq:dF-dqdot} and~\eqref{eq:dF-dq} use $F=F(q,t)$. If $F$ also depended on $\dot q$, then $\dd F/\dd t$ would contain accelerations, $L'$ would no longer be a function of $(q,\dot q,t)$ alone, and the ordinary Euler--Lagrange operator would not be the correct one. The source states the result for $F(q,t)$; Eq.~\eqref{eq:EL-operator-identity} is to be read under that hypothesis.
+\end{clarification}
+
+\section{The action changes by a boundary term}
+\source{Lecture13--14, p. 2}
+For a path between fixed times $t_1<t_2$, the actions of the two Lagrangians are
+\begin{equation}\label{eq:action-shift}
+ S'=\int_{t_1}^{t_2}L'\,\dd t
+ =S+\int_{t_1}^{t_2}\td{F}{t}\,\dd t
+ =S+F(q(t_2),t_2)-F(q(t_1),t_1).
+\end{equation}
+The added term depends only on the endpoint positions and times, so within one variational problem, where these data are held fixed, it is a single number common to every admissible path. Consequently $\delta S'=\delta S$, and the paths that make either action stationary are the same set. This is the source's statement that it does not matter what $F$ is.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,x=1.05cm,y=0.75cm]
+\draw[->,navy] (0,0)--(10.6,0) node[right]{$t$};
+\draw[->,navy] (0,0)--(0,4.7) node[above]{$q$};
+\draw[teal,very thick] (1,1) .. controls (3.2,1.1) and (6.6,3.8) .. (9,3.4);
+\draw[navy!40,thick] (1,1) .. controls (3.4,3.5) and (6.4,1.6) .. (9,3.4);
+\fill[navy] (1,1) circle (2pt) (9,3.4) circle (2pt);
+\draw[dashed] (1,0)--(1,1) (9,0)--(9,3.4);
+\node[below] at (1,0) {$t_1$};\node[below] at (9,0) {$t_2$};
+\node[navy!70,below] at (5.0,1.15) {$q_\epsilon(t)=q(t)+\epsilon\eta(t)$};
+\node[teal,above] at (6.4,3.1) {$q(t)$};
+\node[teal,align=center,anchor=south,font=\small] at (5.0,4.25) {$\eta(t_1)=\eta(t_2)=0$: the boundary term is equal for all paths};
+\end{tikzpicture}
+\caption{The two actions differ by $F$ evaluated at the fixed endpoints. The difference is therefore the same number for every path in the family; it shifts the action but not its stationary points.}
+\end{figure}
+
+\begin{clarification}{``Constant'' means constant across the path family}
+The difference $F(q(t_2),t_2)-F(q(t_1),t_1)$ is not a universal constant: it depends on the chosen endpoint positions and times and on the function $F$. It is constant only with respect to the paths being compared. If the endpoints are left free, the boundary term changes the natural boundary conditions and Eq.~\eqref{eq:action-shift} alone does not establish equivalence. Equation~\eqref{eq:EL-operator-identity}, which is local, remains valid for arbitrary paths.
+\end{clarification}
+
+\supplement The addition of $F$ changes the conjugate momenta even though it leaves the coordinate equations alone:
+\begin{equation}
+ p_i'=\pd{L'}{\dot q_i}=p_i+\pd{F}{q_i},
+ \qquad
+ H_{L'}=H_L-\pd{F}{t}.
+\end{equation}
+Thus two Lagrangians with the same solution set need not have the same momentum map. This is why a conserved $p_i'$ in a gauge-shifted description need not equal the physical momentum; the identification of canonical and mechanical momentum has to be made after the Lagrangian is fixed.
+
+\section{The Jacobi integral}
+\source{Lecture13--14, pp. 3--4}
+The derivative of the Lagrangian along a path is
+\begin{equation}\label{eq:full-dLdt}
+ \td{L}{t}=\sum_i\pd{L}{q_i}\dot q_i+\sum_i\pd{L}{\dot q_i}\ddot q_i+\pd{L}{t},
+\end{equation}
+where the last term collects the explicit time dependence and allows for time-dependent constraints. On a solution, replace $\partial L/\partial q_i$ by $\dd(\partial L/\partial\dot q_i)/\dd t$:
+\begin{equation}
+ \td{L}{t}
+ =\sum_i\td{}{t}\!\left(\pd{L}{\dot q_i}\right)\dot q_i
+ +\sum_i\pd{L}{\dot q_i}\ddot q_i+\pd{L}{t}
+ =\sum_i\td{}{t}\!\left(\pd{L}{\dot q_i}\dot q_i\right)+\pd{L}{t}.
+\end{equation}
+Rearranging gives the source's result
+\begin{equation}\label{eq:jacobi-derivative}
+ \td{}{t}\left(\sum_i\pd{L}{\dot q_i}\dot q_i-L\right)=-\pd{L}{t}.
+\end{equation}
+The bracket is called the \emph{Jacobi integral}:
+\begin{equation}\label{eq:jacobi}
+ h(q,\dot q,t)\equiv\sum_i\pd{L}{\dot q_i}\dot q_i-L.
+\end{equation}
+
+\begin{keyresult}{Energy function and its conservation}
+\begin{equation}
+ \pd{L}{t}=0\quad\Longrightarrow\quad \td{h}{t}=0,\qquad
+ h=\sum_i\pd{L}{\dot q_i}\dot q_i-L=\text{constant with time}.
+\end{equation}
+If, in addition, $L=T-V$ with $T$ homogeneous of degree two in the velocities and $V$ independent of the velocities, then Euler's theorem gives $\sum_i\dot q_i\,\partial L/\partial\dot q_i=2T$ and hence $h=2T-(T-V)=T+V$. Under these conditions the Jacobi integral is the total mechanical energy.
+\end{keyresult}
+
+\begin{clarification}{When $h$ is not the total energy}
+The identification $h=T+V$ uses two hypotheses that are easy to overlook. First, $L$ must have the standard form $T-V$; velocity-dependent potentials such as the electromagnetic term $q\vect v\cdot\vect A$ enter $L$ with the same sign as the kinetic term. Second, $T$ must be a homogeneous quadratic function of the velocities; this fails for the relativistic Lagrangian $-mc^2\sqrt{1-v^2/c^2}$ and for Lagrangians whose kinetic term is written in coordinates with explicit time dependence. In those cases $h$ is still conserved whenever $\partial L/\partial t=0$, but it is a distinct function, and calling it ``the energy'' requires a separate argument. The source's blanket statement that $h$ coincides with the total energy is therefore true for the standard Newtonian systems of these lectures, not for every Lagrangian.
+\end{clarification}
+
+\begin{example}{Jacobi integral of the pendulum, and a gauge check}
+Take the pendulum Lagrangian of Eq.~\eqref{eq:pend-L}, $L_0=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$, whose potential is $V=-mg\ell\cos\theta$. Then
+\[
+ h=\dot\theta\,\pd{L_0}{\dot\theta}-L_0
+ =\tfrac12m\ell^2\dot\theta^2-mg\ell\cos\theta
+ =T+V=E.
+\]
+\checked Using the equation of motion $m\ell^2\ddot\theta+mg\ell\sin\theta=0$,
+\[
+ \td{h}{t}=m\ell^2\dot\theta\ddot\theta+mg\ell\sin\theta\,\dot\theta
+ =\dot\theta\big(m\ell^2\ddot\theta+mg\ell\sin\theta\big)=0.
+\]
+For the gauge-shifted Lagrangian $L_1=L_0+\kappa\sin\theta\,\dot\theta$ of Eq.~\eqref{eq:modified-pend}, the momentum is $p_\theta'=m\ell^2\dot\theta+\kappa\sin\theta$ and
+\[
+ p_\theta'\dot\theta-L_1
+ =m\ell^2\dot\theta^2+\kappa\sin\theta\,\dot\theta-L_0-\kappa\sin\theta\,\dot\theta
+ =h.
+\]
+The Jacobi integral is unchanged, as it must be for $F=-\kappa\cos\theta$ with $\partial F/\partial t=0$.
+\end{example}
+
+\supplement The same formula reproduces the two relativistic energy functions met earlier. For a free particle, $L=-mc^2\sqrt{1-v^2/c^2}$ and $\vect p=\gamma_vm\vect v$, so
+\begin{equation}
+ h=\vect v\cdot\vect p-L=\gamma_vmv^2+\frac{mc^2}{\gamma_v}=\gamma_vmc^2=E.
+\end{equation}
+For a charge in prescribed potentials, Eq.~\eqref{eq:charged-Lagrangian} gives $h=\gamma_vmc^2+q\Phi$, the canonical energy. In neither case does $h$ equal $T+V$ in the Newtonian sense, yet in both it is conserved when the potentials have no explicit time dependence. The Jacobi integral is thus the correct general notion; ``total energy'' is the specialization to $L=T-V$ with quadratic $T$.
+
+\begin{connection}
+Equation~\eqref{eq:jacobi-derivative} is a first instance of Noether's theorem: a continuous transformation that leaves the action unchanged up to a boundary term yields a quantity constant along solutions. Here the transformation is a shift of the time origin, and the conserved quantity is $h$; invariance under a constant shift $q_j\to q_j+\text{constant}$ will give the conjugate momentum of Section~\ref{sec:cyclic}, and rotational invariance will give angular momentum. The hypothesis $\partial L/\partial t=0$ is exactly the statement that no external clock enters the Lagrangian.
+\end{connection}
+
+\section{A summary of the invariance results}
+\label{sec:ch13-summary}
+Three statements are now available, and they should not be conflated. (i) Adding $\dd F(q,t)/\dd t$ to $L$ changes no Euler--Lagrange equation, identically in the path. (ii) The corresponding action changes by endpoint data alone, so for fixed endpoints the stationary paths agree. (iii) If $L$ has no explicit time dependence, $h=\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$ is constant on solutions; it equals the total energy for standard $L=T-V$ systems with quadratic kinetic energy.
+
+Statement (i) is a statement about equations, not about conserved quantities. Statement (ii) explains why the equations agree and why canonical momenta may nevertheless differ. Statement (iii) converts the absence of an explicit time dependence into a first integral. The next chapter applies the remaining case, the absence of a coordinate from $L$, to central-force motion.

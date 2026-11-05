@@ -1,0 +1,1491 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,longtable}
+\usepackage{xcolor,enumitem,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=teal!70!black,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{F0F5F8}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em,topsep=5pt}
+\ctexset{section={format=\Large\bfseries\color{navy}},subsection={format=\large\bfseries\color{navy}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PHY5110\quad 考试复习笔记}
+\fancyhead[R]{\small 详细推导版}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\EL}[2]{\frac{\dd}{\dd t}\frac{\partial #1}{\partial \dot #2}-\frac{\partial #1}{\partial #2}}
+\tcbset{enhanced,breakable,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=9pt,after skip=9pt,fonttitle=\bfseries}
+\newtcolorbox{result}[1]{colback=pale,colframe=navy,title={#1}}
+\newtcolorbox{caution}[1]{colback=orange!4,colframe=orange!55!black,title={#1}}
+\newtcolorbox{exam}[1]{colback=teal!3,colframe=teal,title={#1}}
+\newcommand{\checkpoint}[1]{\par\noindent\textbf{检查：}#1\par}
+\hypersetup{pdftitle={PHY5110 考试复习笔记：详细推导版},pdfauthor={PHY5110 Study Notes},pdfsubject={四矢量、碰撞、约束、欧拉-拉格朗日方程}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{17mm}
+{\noindent\Large\sffamily\color{teal}PHY5110\par}
+\vspace{9mm}
+{\noindent\Huge\bfseries\color{navy}经典力学与狭义相对论\par}
+\vspace{6mm}
+{\noindent\LARGE 考试复习笔记\par}
+\vspace{4mm}
+{\noindent\Large 详细推导版\par}
+\vspace{13mm}
+\begin{result}{复习目标}
+能说明假设，能从起点独立推导，能建立模型并完成守恒计算。所有关键公式均保留中间步骤；对约束、端点、参考系和符号的适用条件作明确说明。
+\end{result}
+\vspace{7mm}
+\noindent 四矢量与洛伦兹不变量\quad$\bullet$\quad 两条路线推导 E--L 方程\par
+\noindent 约束与广义坐标\quad$\bullet$\quad 单摆与双摆\par
+\noindent 相对论碰撞\quad$\bullet$\quad 角动量张量\par
+\vfill
+\noindent\textbf{建议练习顺序}\par
+\noindent 不变量证明 $\to$ 两种 E--L 推导 $\to$ 单摆完整题\par
+\noindent $\to$ 约束与双摆 $\to$ 动量中心系碰撞 $\to$ 角动量张量\par
+\vspace{7mm}
+\noindent 2026 年 10 月 26 日\par
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\section*{使用说明与符号约定}
+\addcontentsline{toc}{section}{使用说明与符号约定}
+本笔记的范围依据对话中给出的考试重点，并参考当前课程目录已有的 Lecture 3、5、7--12 整理稿。当前对话没有附上所说的两张原始课堂图片，故不把图片中的措辞、标记或分值判断当作已核实事实。下文的练习与扩展是帮助完成推导和做题的补充，不是新的考试范围预测。
+
+\begin{longtable}{@{}p{.20\textwidth}p{.72\textwidth}@{}}
+\toprule
+符号 & 约定与用途\\\midrule
+$\mu,\nu,\rho,\sigma$ & 四维时空指标，取 $0,1,2,3$；同一项中重复的一上一下指标求和。\\
+$a,b$ & 四维公式中的空间指标，取 $1,2,3$；三维分量尽量写 $x,y,z$，避免与四维降指标混淆。\\
+$i,j,k$ & 分析力学中 $i=1,\ldots,N$ 标记质点，$j,k=1,\ldots,n$ 标记广义坐标；其下标不是时空指标。\\
+$g_{\mu\nu}$ & $\operatorname{diag}(1,-1,-1,-1)$；$g^{\mu\nu}$ 是逆矩阵，数值与它相同。\\
+$x^\mu,p^\mu$ & $(ct,x,y,z)$、$(E/c,p_x,p_y,p_z)$；$p_x$ 等在这里是普通三维分量。\\
+$m,M$ & $m$ 为粒子不变质量，$M$ 为整个系统的不变质量。全文不使用“相对论质量”。\\
+$V,\vct V_{\rm CM}$ & $V$ 单独用于势能；$\vct V_{\rm CM}$ 是参考系速度。一般 boost 速度写 $v_B$。\\
+$\beta,\gamma$ & $\beta=v_B/c$，$\gamma=(1-\beta^2)^{-1/2}$；与粒子速度对应的因子另写 $\gamma_u$。\\
+$*$ & 动量中心系中的量，例如 $E^*,p^*$；不是复共轭。\\
+$W,s$ & $W$ 为动量中心系总能量；$s=W^2=E_{\rm tot}^2-c^2|\vct P|^2$，量纲为能量平方。\\
+\bottomrule
+\end{longtable}
+\noindent\textbf{推导的层次：}第 1、6、7 节为狭义相对论；第 2--5 节中的达朗贝尔推导和摆模型采用牛顿力学、恒定质点质量与理想约束。变分法本身更一般，但不能把牛顿动能直接用于相对论粒子。
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{四矢量、升降指标与洛伦兹不变量}
+\subsection{从变换规律定义四矢量}
+取惯性系 $S'$ 相对 $S$ 沿 $+x$ 方向以速度 $v_B$ 运动，且原点在 $t=t'=0$ 重合。采用被动坐标变换：同一物理事件在两系中的坐标满足
+\begin{align}
+ct'&=\gamma(ct-\beta x),&x'&=\gamma(x-\beta ct),\\
+y'&=y,&z'&=z.
+\end{align}
+四矢量 $A^\mu$ 是按同一线性规则变换的四个分量：
+\begin{equation}
+A'^\mu=\Lambda^\mu{}_{\nu}A^\nu,\qquad
+\Lambda=\begin{pmatrix}
+\gamma&-\gamma\beta&0&0\\
+-\gamma\beta&\gamma&0&0\\
+0&0&1&0\\0&0&0&1
+\end{pmatrix}.
+\end{equation}
+因此 $A'^0=\gamma(A^0-\beta A^1)$，$A'^1=\gamma(A^1-\beta A^0)$，横向分量不变。任意四个数的排列不自动构成四矢量，必须满足该变换律。逆变换将 $\beta$ 改为 $-\beta$。
+
+\subsection{升降指标：为什么空间分量变号}
+定义协变分量
+\begin{equation}
+A_\mu=g_{\mu\nu}A^\nu.
+\end{equation}
+逐项写出：$A_0=A^0$，$A_1=-A^1$，$A_2=-A^2$，$A_3=-A^3$。反过来 $A^\mu=g^{\mu\nu}A_\nu$。两次降、升指标恢复原分量，因为 $g^{\mu\rho}g_{\rho\nu}=\delta^\mu{}_{\nu}$。
+
+对两个四矢量，定义闵可夫斯基内积
+\begin{equation}\label{eq:inner}
+A_\mu B^\mu=g_{\mu\nu}A^\mu B^\nu
+=A^0B^0-A^1B^1-A^2B^2-A^3B^3.
+\end{equation}
+特别地，$A_\mu A^\mu=(A^0)^2-|\vct A|^2$。这里上、下标是变换性质的一部分；不能把 $A^\mu A^\mu$ 当作约定下的缩并。
+
+\subsection{完整证明一：直接代入证明时空间隔不变}
+\begin{exam}{必练证明：保留展开、交叉项抵消和 $\gamma$ 恒等式}
+\textbf{第一步：}将 boost 代入时间与纵向空间部分：
+\begin{align}
+(ct')^2-(x')^2
+&=\gamma^2\big[(ct-\beta x)^2-(x-\beta ct)^2\big]\\
+&=\gamma^2\big[c^2t^2-2\beta ctx+\beta^2x^2
+-x^2+2\beta ctx-\beta^2c^2t^2\big]\\
+&=\gamma^2\big[(1-\beta^2)c^2t^2-(1-\beta^2)x^2\big]\\
+&=\gamma^2(1-\beta^2)(c^2t^2-x^2)\\
+&=c^2t^2-x^2.
+\end{align}
+最后一步用 $\gamma^2(1-\beta^2)=1$。
+
+\textbf{第二步：}横向坐标不变，故
+\begin{equation}
+\boxed{x'_\mu x'^\mu=c^2t'^2-x'^2-y'^2-z'^2
+=c^2t^2-x^2-y^2-z^2=x_\mu x^\mu.}
+\end{equation}
+同样的展开适用于任意四矢量 $A^\mu$ 的自内积。
+\end{exam}
+
+\begin{caution}{不变量与坐标原点}
+纯洛伦兹变换以共同原点为前提。若还包含平移 $x'^\mu=\Lambda^\mu{}_{\nu}x^\nu+a^\mu$，单个位置坐标的 $x_\mu x^\mu$ 一般改变；两个事件之差 $\Delta x^\mu$ 中平移抵消，因此
+$\Delta x_\mu\Delta x^\mu$ 才是也适用于原点平移的时空间隔。这是考试中表述“不变量”时应注明的条件。
+\end{caution}
+
+\subsection{完整证明二：矩阵恒等式与任意缩并}
+洛伦兹变换满足
+\begin{equation}\label{eq:metric}
+\Lambda^{\mathsf T}g\Lambda=g,
+\qquad
+g_{\mu\nu}\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}=g_{\rho\sigma}.
+\end{equation}
+对本节 boost，其 $0,1$ 子块可直接检验：
+\begin{align}
+\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}^{\!\mathsf T}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\begin{pmatrix}\gamma&-\gamma\beta\\-\gamma\beta&\gamma\end{pmatrix}
+&=\begin{pmatrix}\gamma^2(1-\beta^2)&0\\0&-\gamma^2(1-\beta^2)\end{pmatrix}
+=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{align}
+于是
+\begin{align}
+A'_\mu B'^\mu
+&=g_{\mu\nu}A'^\mu B'^\nu\\
+&=g_{\mu\nu}\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}A^\rho B^\sigma\\
+&=g_{\rho\sigma}A^\rho B^\sigma=A_\sigma B^\sigma.
+\end{align}
+这说明\textbf{分量可以变，但用度规正确缩并得到的标量不变}。
+
+协变分量的变换不能照抄逆变公式。由式 \eqref{eq:metric} 得
+\begin{equation}
+A'_\mu=(\Lambda^{-1})^\nu{}_{\mu}A_\nu.
+\end{equation}
+例如 $A'_0=\gamma(A_0+\beta A_1)$，$A'_1=\gamma(A_1+\beta A_0)$。其正号与逆变公式中的负号一致于 $A_1=-A^1$。
+
+\subsection{固有时与四速度：\texorpdfstring{$U_\mu U^\mu=c^2$}{四速度归一化}的推导}
+对有质量粒子的类时世界线，$|\vct u|<c$，其中 $\vct u=\dd\vct r/\dd t$。定义正向固有时
+\begin{align}
+c^2\dd\tau^2&=c^2\dd t^2-\dd\vct r^{,2}
+=c^2\dd t^2\left(1-\frac{u^2}{c^2}\right),\\
+\dd\tau&=\dd t\sqrt{1-u^2/c^2}=\frac{\dd t}{\gamma_u}.
+\end{align}
+由于 $\tau$ 是标量，$\dd x^\mu/\dd\tau$ 按四矢量变换。定义
+\begin{equation}
+U^\mu=\td{x^\mu}{\tau}=\gamma_u(c,\vct u),
+\qquad U_\mu=\gamma_u(c,-\vct u).
+\end{equation}
+故
+\begin{equation}
+\boxed{U_\mu U^\mu=\gamma_u^2(c^2-u^2)
+=\frac{c^2-u^2}{1-u^2/c^2}=c^2.}
+\end{equation}
+光子的世界线为零间隔，$\dd\tau=0$，不能通过上述定义赋予光子归一化四速度。
+
+\subsection{四动量与能量关系}
+对不变质量 $m>0$ 的质点，定义
+\begin{equation}
+p^\mu=mU^\mu=\left(\frac Ec,\vct p\right),\qquad
+E=\gamma_u mc^2,\quad\vct p=\gamma_u m\vct u.
+\end{equation}
+缩并得到
+\begin{equation}
+p_\mu p^\mu=\frac{E^2}{c^2}-p^2=m^2c^2
+\quad\Longrightarrow\quad
+\boxed{E^2=p^2c^2+m^2c^4.}
+\end{equation}
+在正能量支上，$E=\sqrt{p^2c^2+m^2c^4}$，且
+\begin{equation}\label{eq:pvE}
+\boxed{\vct u=\frac{c^2\vct p}{E}.}
+\end{equation}
+质量为零的粒子仍可有四动量，满足 $E=c|\vct p|$；它不来自 $mU^\mu$ 的直接代入。
+
+低速极限由 $(1-z)^{-1/2}=1+\frac12z+\frac38z^2+\cdots$ 给出：
+\begin{equation}
+E=mc^2+\frac12mu^2+O(mu^4/c^2),\qquad
+\vct p=m\vct u+O(mu^3/c^2).
+\end{equation}
+相对论总能量 $E$ 包含静能；动能是 $K=E-mc^2$。
+\checkpoint{$x^0=ct$ 的量纲是长度，$p^0=E/c$ 的量纲是动量。不能将 $x^0=t$ 或 $p^0=E$ 与显含 $c$ 的公式混用。}
+
+\clearpage
+\section{自由度、约束与广义坐标}
+\subsection{约束的定义与自由度：计数需要独立性}
+先用 $dN$ 个笛卡尔坐标描述 $N$ 个在 $d$ 维空间运动的质点，记为 $X^A$。下列定义中的坐标是尚未消去约束的坐标；判断是否显含时间时，应固定所使用的参考系与坐标约定。
+
+\begin{result}{三类约束的定义：holonomic、non-holonomic、scleronomic}
+\textbf{1. 完整约束（holonomic constraint）}\par
+若约束能够在局部等价地表示为一组\textbf{只含坐标与时间的等式}
+\begin{equation}
+f_\alpha(X^1,\ldots,X^{dN},t)=0,
+\end{equation}
+则称为完整约束。是否出现速度不是判断标准：从此类等式微分得到的速度关系仍是可积的完整约束关系。\textbf{例：}定长杆 $|\vct r_2-\vct r_1|^2-\ell^2=0$；固定直轨滚动的 $\dot x-R\dot\phi=0$ 可积分为 $x-R\phi=C$，其中 $C$ 由初始位置确定。
+
+\textbf{2. 非完整约束（non-holonomic constraint）}\par
+若约束\textbf{不能在局部等价地化为一组只含坐标与时间的等式}，则称为非完整约束。本笔记重点讨论不可积的速度或微分约束，例如
+\begin{equation}
+\sum_A a_{\alpha A}(X,t)\dot X^A+a_{\alpha0}(X,t)=0
+\end{equation}
+中确实不可积的情形。\textbf{例：}平面刀刃的无侧滑条件 $-\sin\phi\,\dot x+\cos\phi\,\dot y=0$。仅见到 $\dot X^A$ 不能判定为非完整；需要检验可积性。其不可积性的证明见第 2.4 小节。
+
+\textbf{3. 定常约束（scleronomic constraint，也称 scleronomous constraint）}\par
+若约束在选定的固定坐标表示中\textbf{不显含时间}，则称为定常约束。对于完整约束，这表示可写为
+\begin{equation}
+f_\alpha(X^1,\ldots,X^{dN})=0.
+\end{equation}
+\textbf{例：}固定圆 $x^2+y^2-\ell^2=0$。不显含时间不意味着坐标不随时间变化；粒子仍可沿固定圆运动。与定常对应的是\textbf{随时约束（rheonomic constraint）}，其关系显含时间，例如移动圆 $(x-a(t))^2+y^2-\ell^2=0$，其中 $a(t)$ 非常数。
+\end{result}
+
+\noindent\textbf{两条分类轴：}holonomic / non-holonomic 问的是\emph{可否化为坐标与时间之间的等式}；scleronomic / rheonomic 问的是\emph{是否显含时间}。因此 holonomic 不等于 scleronomic，两者可以同时成立，也可以不同时成立。例如：
+\begin{center}
+\begin{tabular}{@{}p{.45\textwidth}p{.39\textwidth}@{}}
+\toprule
+约束 & 分类\\\midrule
+固定圆 $x^2+y^2=\ell^2$ & 完整且定常\\
+移动圆 $(x-a(t))^2+y^2=\ell^2$ & 完整且随时，$a(t)$ 非常数\\
+刀刃无侧滑 $-\sin\phi\,\dot x+\cos\phi\,\dot y=0$ & 非完整；在此固定坐标表示下不显含时间，属定常速度约束\\
+\bottomrule
+\end{tabular}
+\end{center}
+有些教材把 scleronomic / rheonomic 的术语限定用于完整约束；按这种用法，最后一例应表述为“非完整且不显含时间”，其数学关系不变。本文后续自由度公式适用于光滑的等式完整约束；不等式或接触状态切换另需分情况处理。
+
+\noindent\textbf{自由度的计数：}设系统有 $k$ 个完整约束，写成
+\begin{equation}
+f_\alpha(X^1,\ldots,X^{dN},t)=0,\qquad \alpha=1,\ldots,k.
+\end{equation}
+在考虑的构型附近，若约束雅可比矩阵
+$J_{\alpha A}=\partial f_\alpha/\partial X^A$ 的秩恒为 $k$，由隐函数定理，固定时刻的允许构型局部形成一个 $dN-k$ 维流形。因此
+\begin{equation}
+\boxed{n=dN-k,\qquad\text{三维时 }n=3N-k.}
+\end{equation}
+这里 $k$ 是\textbf{独立约束数}，而非纸面方程条数。比如 $f=0$ 与 $2f=0$ 只算一个。奇异构型处秩可能改变，不能不加检查地套用该计数。
+
+广义坐标是流形上的一组独立局部坐标：
+\begin{equation}\label{eq:rmap}
+\vct r_i=\vct r_i(q_1,\ldots,q_n,t).
+\end{equation}
+“独立”不是说系统各部分没有相互作用，而是坐标间没有尚未消去的构型约束；它们的运动方程完全可以耦合。
+
+\subsection{定常与随时约束；虚位移与实际位移}
+完整约束没有显式时间依赖时称定常约束（scleronomous），有显式时间依赖时称随时约束（rheonomous）。例如固定圆 $x^2+y^2=\ell^2$ 是前者，移动圆 $(x-a(t))^2+y^2=\ell^2$ 一般是后者。
+
+由式 \eqref{eq:rmap}，实际微小位移为
+\begin{equation}\label{eq:actual}
+\dd\vct r_i=\sum_j\pd{\vct r_i}{q_j}\dd q_j+\pd{\vct r_i}{t}\dd t,
+\end{equation}
+而虚位移是在\textbf{同一固定时刻}比较相邻允许构型：
+\begin{equation}\label{eq:virtual}
+\boxed{\delta t=0,\qquad
+\delta\vct r_i=\sum_j\pd{\vct r_i}{q_j}\delta q_j.}
+\end{equation}
+约束的相应微分分别是
+\begin{equation}
+\sum_A\pd{f_\alpha}{X^A}\dd X^A+\pd{f_\alpha}{t}\dd t=0,
+\qquad
+\sum_A\pd{f_\alpha}{X^A}\delta X^A=0.
+\end{equation}
+因此对移动约束，实际位移不一定沿瞬时约束面的切向；虚位移总属于该时刻的允许切空间。
+
+\subsection{理想约束：用于消去约束反力的物理假设}
+将力分成主动力 $\vct F_i$ 和约束反力 $\vct R_i$。主动力可包括重力、弹簧力以及非约束相互作用力，并不限于系统外力。理想约束满足
+\begin{equation}\label{eq:ideal}
+\boxed{\sum_i\vct R_i\cdot\delta\vct r_i=0
+\quad\text{对所有允许虚位移成立。}}
+\end{equation}
+\textbf{例一：}光滑曲面 $f(\vct r,t)=0$ 的法向反力 $\vct R=\lambda\nabla f$，与满足 $\nabla f\cdot\delta\vct r=0$ 的虚位移正交。
+
+\textbf{例二：}连接两质点的理想刚性杆给出
+$(\vct r_1-\vct r_2)\cdot(\delta\vct r_1-\delta\vct r_2)=0$。杆的内力大小相等、方向相反且沿杆，故两端反力虚功之\emph{和}为零；不必各自为零。
+
+\begin{caution}{两个不能混淆的命题}
+完整约束是几何可积性条件，理想约束是约束反力的虚功条件；前者本身不保证后者。零虚功也不保证实际做功为零：若光滑水平托板高度是 $y=a(t)$，则允许 $\delta y=0$，法向力虚功为零，但瞬时功率为 $R_y\dot a(t)$，可以非零。
+\end{caution}
+
+\subsection{不能只凭“含速度”判断非完整约束}
+一般线性速度约束写为
+\begin{equation}
+\sum_j a_{\alpha j}(q,t)\dot q_j+a_{\alpha0}(q,t)=0.
+\end{equation}
+若可在局部等价地还原为坐标和时间之间的关系，则仍具有完整约束的性质。例如
+\begin{equation}
+\dot x-R\dot\phi=0
+\quad\Longrightarrow\quad
+x-R\phi=C.
+\end{equation}
+固定直轨上的纯滚动是这一可积例子；积分常数 $C$ 由初始条件确定。
+
+\textbf{非完整例子：}平面刀刃或理想车轮的无侧滑条件，设方向角为 $\phi$，则
+\begin{equation}\label{eq:knife}
+-\sin\phi\,\dot x+\cos\phi\,\dot y=0.
+\end{equation}
+它允许如下速度：
+\begin{equation}
+(\dot x,\dot y,\dot\phi)=(v\cos\phi,v\sin\phi,\omega),
+\end{equation}
+其中 $v,\omega$ 可独立选取。若能用一个非平凡构型方程 $f(x,y,\phi)=C$ 取代它，则对每个允许速度必须有
+\begin{equation}
+\dot f=v(f_x\cos\phi+f_y\sin\phi)+\omega f_\phi=0.
+\end{equation}
+任意 $\omega$ 给出 $f_\phi=0$；在开邻域内对不同 $\phi$ 都要有 $f_x\cos\phi+f_y\sin\phi=0$。由于 $f_x,f_y$ 不依赖 $\phi$，必有 $f_x=f_y=0$。所以只能得到常数函数，不能得到具有非零梯度的完整约束。这说明式 \eqref{eq:knife} 不是可直接积分消去一个构型坐标的约束。
+
+该例描述位置需要三个坐标 $(x,y,\phi)$，允许瞬时速度只有两个独立分量。\textbf{构型维数与允许速度维数必须区分。}不能对非完整速度约束机械使用 $3N-k$ 并认为得到的就是所需构型坐标数。
+
+\subsection{单摆与双摆的自由度}
+\textbf{平面单摆：}一个质点有两个平面坐标，杆长约束 $x^2+y^2=\ell^2$ 独立，故 $n=2-1=1$。选 $\theta$ 即可。若从三维计数，还要计入运动平面约束 $z=0$，所以 $3-2=1$。
+
+\textbf{平面双摆：}两个质点有四个平面坐标，约束
+\begin{equation}
+|\vct r_1|^2=\ell_1^2,\qquad
+|\vct r_2-\vct r_1|^2=\ell_2^2.
+\end{equation}
+在 $\ell_1,\ell_2>0$ 时这两个约束独立，故 $n=4-2=2$。可选两杆分别相对竖直向下的绝对角度 $(\theta_1,\theta_2)$。第二角若改为两杆相对角，位置公式和拉格朗日量必须相应重写。
+
+\clearpage
+\section{路线一：达朗贝尔原理推导欧拉--拉格朗日方程}
+\subsection{明确本路线的假设}
+\begin{enumerate}
+\item 牛顿力学下的 $N$ 个质点，质量 $m_i$ 为常数。
+\item 已用 $n$ 个独立的局部广义坐标消去光滑完整约束；$\vct r_i(q,t)$ 至少二阶连续可微，允许显式依赖时间。
+\item 被消去的约束反力满足理想约束虚功条件 \eqref{eq:ideal}。
+\item 为得到 $L=T-V$ 的齐次 E--L 形式，主动力来自不依赖速度的势能。若不满足此项，先得到含广义力的拉格朗日方程。
+\end{enumerate}
+
+\subsection{从牛顿方程到达朗贝尔原理}
+每个质点满足
+\begin{equation}
+m_i\ddot{\vct r}_i=\vct F_i+\vct R_i.
+\end{equation}
+移项、与允许虚位移点乘，再对质点求和：
+\begin{equation}
+\sum_i(\vct F_i-m_i\ddot{\vct r}_i)\cdot\delta\vct r_i
+=-\sum_i\vct R_i\cdot\delta\vct r_i=0.
+\end{equation}
+因此
+\begin{equation}\label{eq:dal}
+\boxed{\sum_i(\vct F_i-m_i\ddot{\vct r}_i)\cdot\delta\vct r_i=0.}
+\end{equation}
+形式上的惯性力 $-m_i\ddot{\vct r}_i$ 使动力学方程写成虚功平衡，但不表示实际加速度为零。
+
+\subsection{投影到广义坐标；为何可逐个令系数为零}
+代入式 \eqref{eq:virtual} 并交换有限求和顺序：
+\begin{equation}
+\sum_{j=1}^n\left[
+\sum_{i=1}^N\vct F_i\cdot\pd{\vct r_i}{q_j}
+-\sum_{i=1}^Nm_i\ddot{\vct r}_i\cdot\pd{\vct r_i}{q_j}
+\right]\delta q_j=0.
+\end{equation}
+定义广义力
+\begin{equation}\label{eq:genforce}
+Q_j=\sum_i\vct F_i\cdot\pd{\vct r_i}{q_j},\qquad
+\delta\mathcal W=\sum_jQ_j\delta q_j.
+\end{equation}
+由于 $q_j$ 是独立坐标，在固定时刻可只改变一个 $\delta q_j$ 而令其他为零。又等式对所有允许虚位移成立，所以
+\begin{equation}\label{eq:projection}
+\boxed{\sum_i m_i\ddot{\vct r}_i\cdot\pd{\vct r_i}{q_j}=Q_j,
+\qquad j=1,\ldots,n.}
+\end{equation}
+若使用冗余坐标，$\delta q_j$ 受约束，不能这样逐项消去；须先约化坐标或使用约束乘子。
+
+\subsection{核心恒等式：将惯性项写成动能导数}
+定义
+\begin{equation}
+T(q,\dot q,t)=\frac12\sum_i m_i\vct v_i\cdot\vct v_i,
+\qquad
+\vct v_i=\sum_k\pd{\vct r_i}{q_k}\dot q_k+\pd{\vct r_i}{t}.
+\end{equation}
+\textbf{第一步：对速度变量求偏导。}把 $(q_1,\ldots,q_n,\dot q_1,\ldots,\dot q_n,t)$ 当作 $T$ 的独立自变量。固定 $q,t$ 时，
+\begin{equation}\label{eq:vpartial}
+\pd{\vct v_i}{\dot q_j}=\pd{\vct r_i}{q_j}.
+\end{equation}
+对二次型求导，有
+\begin{equation}\label{eq:Tdotpartial}
+\pd{T}{\dot q_j}=\sum_i m_i\vct v_i\cdot\pd{\vct v_i}{\dot q_j}
+=\sum_i m_i\vct v_i\cdot\pd{\vct r_i}{q_j}.
+\end{equation}
+
+\textbf{第二步：沿实际轨道对时间求全导数。}
+\begin{equation}\label{eq:Ttime}
+\td{}{t}\pd{T}{\dot q_j}
+=\sum_i m_i\vct a_i\cdot\pd{\vct r_i}{q_j}
++\sum_i m_i\vct v_i\cdot\td{}{t}\pd{\vct r_i}{q_j}.
+\end{equation}
+需要处理第二项，不能凭直觉将它丢掉。
+
+\textbf{第三步：证明导数恒等式。}由链式法则
+\begin{align}
+\td{}{t}\pd{\vct r_i}{q_j}
+&=\sum_k\frac{\partial^2\vct r_i}{\partial q_k\partial q_j}\dot q_k
++\frac{\partial^2\vct r_i}{\partial t\partial q_j},\\
+\pd{\vct v_i}{q_j}
+&=\sum_k\frac{\partial^2\vct r_i}{\partial q_j\partial q_k}\dot q_k
++\frac{\partial^2\vct r_i}{\partial q_j\partial t}.
+\end{align}
+利用二阶偏导连续可交换次序，得到
+\begin{equation}\label{eq:commute}
+\boxed{\td{}{t}\pd{\vct r_i}{q_j}=\pd{\vct v_i}{q_j}.}
+\end{equation}
+这里右侧偏导固定 $\dot q,t$。这不是任意函数上 $\dd/\dd t$ 与 $\partial/\partial q_j$ 的普遍交换律，而是由位置函数不依赖 $\dot q$ 导出的特定恒等式。
+
+\textbf{第四步：识别为 $\partial T/\partial q_j$。}
+\begin{equation}
+\pd{T}{q_j}=\sum_i m_i\vct v_i\cdot\pd{\vct v_i}{q_j}
+=\sum_i m_i\vct v_i\cdot\td{}{t}\pd{\vct r_i}{q_j}.
+\end{equation}
+与式 \eqref{eq:Ttime} 相减，得到
+\begin{result}{惯性项恒等式：路线一中最重要的中间结果}
+\begin{equation}\label{eq:Tidentity}
+\boxed{\sum_i m_i\vct a_i\cdot\pd{\vct r_i}{q_j}
+=\td{}{t}\pd{T}{\dot q_j}-\pd{T}{q_j}.}
+\end{equation}
+显式含时的坐标变换中也成立；无需假设 $\partial\vct r_i/\partial t=0$。
+\end{result}
+
+\subsection{由广义力到\texorpdfstring{$L=T-V$}{L=T-V}}
+将式 \eqref{eq:Tidentity} 代入 \eqref{eq:projection}，先得到
+\begin{equation}\label{eq:LT}
+\td{}{t}\pd{T}{\dot q_j}-\pd{T}{q_j}=Q_j.
+\end{equation}
+若主动力存在不依赖速度的势能 $V(\vct r_1,\ldots,\vct r_N,t)$，则
+\begin{equation}
+\vct F_i=-\nabla_{\vct r_i}V.
+\end{equation}
+把势能复合为 $V(q,t)$，在固定时间下用链式法则：
+\begin{equation}
+\pd{V}{q_j}=\sum_i\nabla_{\vct r_i}V\cdot\pd{\vct r_i}{q_j},
+\qquad Q_j=-\pd{V}{q_j}.
+\end{equation}
+因此
+\begin{equation}
+\td{}{t}\pd{T}{\dot q_j}-\pd{T}{q_j}+\pd{V}{q_j}=0.
+\end{equation}
+定义 $L=T-V$。由于 $\partial V/\partial\dot q_j=0$，有
+$\partial L/\partial\dot q_j=\partial T/\partial\dot q_j$，于是
+\begin{equation}\label{eq:EL}
+\boxed{\td{}{t}\pd{L}{\dot q_j}-\pd{L}{q_j}=0,
+\qquad j=1,\ldots,n.}
+\end{equation}
+显式时间依赖 $V(q,t)$ 不妨碍此方程；但此时不能仅据此断言机械能守恒。
+
+\subsection{非保守力与本路线的边界}
+若 $Q_j=-\partial V/\partial q_j+Q_j^{\rm nc}$，则
+\begin{equation}\label{eq:ELforced}
+\boxed{\td{}{t}\pd{L}{\dot q_j}-\pd{L}{q_j}=Q_j^{\rm nc}.}
+\end{equation}
+已放入势能的力不能在右端重复计算。例如 $Q_x^{\rm nc}=-b\dot x$，$L=\frac12m\dot x^2-\frac12kx^2$，方程为 $m\ddot x+b\dot x+kx=0$。
+
+速度相关相互作用可能存在更一般的拉格朗日量，但不属于上面“$Q_j=-\partial V/\partial q_j$”的推导条件。非完整约束也不能通过令所有 $\delta q_j$ 任意独立而直接使用本节的无约束形式。
+
+\begin{exam}{考试书写顺序}
+写假设 $\to$ 牛顿方程与理想反力虚功 $\to$ 达朗贝尔原理 $\to$
+$\delta\vct r_i=\sum_j(\partial\vct r_i/\partial q_j)\delta q_j$ $\to$
+独立性与广义力 $\to$ 完整证明动能恒等式 $\to$ 引入 $V$ 与 $L$。
+\end{exam}
+
+\clearpage
+\section{路线二：作用量驻值推导欧拉--拉格朗日方程}
+\subsection{变分问题的精确定义}
+给定足够光滑的拉格朗日量 $L(q,\dot q,t)$，作用量是整条轨道的泛函：
+\begin{equation}
+S[q]=\int_{t_1}^{t_2}L(q(t),\dot q(t),t)\,\dd t.
+\end{equation}
+为使用经典形式，可假设 $L$ 二阶连续可微，候选轨道 $q$ 二阶连续可微，变分方向 $\eta$ 为光滑函数。固定两个时间 $t_1<t_2$，并固定端点位置 $q(t_1),q(t_2)$。取一参数路径族
+\begin{equation}
+q_{j,\varepsilon}(t)=q_j(t)+\varepsilon\eta_j(t),\qquad
+\eta_j(t_1)=\eta_j(t_2)=0.
+\end{equation}
+各 $\eta_j$ 在区间内部可以独立选择；选足够小的 $\varepsilon$ 使路径留在同一局部坐标图中。试探轨道无需满足运动方程，但须符合构型约束和端点条件。
+
+本文统一定义第一变分为方向导数
+\begin{equation}
+\delta S[q;\eta]=\left.\td{}{\varepsilon}S[q+\varepsilon\eta]\right|_{\varepsilon=0},
+\qquad \delta q_j=\eta_j.
+\end{equation}
+因此实际作用量差是 $S[q+\varepsilon\eta]-S[q]=\varepsilon\delta S+O(\varepsilon^2)$；$\delta S$ 不包含额外的 $\varepsilon$。
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.70cm,>=Latex]
+\draw[->,navy] (0,0)--(11,0) node[right]{$t$};
+\draw[->,navy] (0,0)--(0,4.7) node[above]{$q_j$};
+\draw[teal,very thick] (1,1)..controls (4,.8) and (6,3.9)..(10,3.6);
+\draw[navy!45] (1,1)..controls (4,3.6) and (6,2)..(10,3.6);
+\draw[navy!45] (1,1)..controls (4,-.4) and (6,4.7)..(10,3.6);
+\fill[navy] (1,1) circle(2pt) (10,3.6) circle(2pt);
+\draw[dashed] (1,0)--(1,1) (10,0)--(10,3.6);
+\node[below] at (1,0){$t_1$};\node[below] at (10,0){$t_2$};
+\node[teal,above] at (6.5,3.4){$q_j(t)$};
+\node[navy] at (5,1){$q_{j,\varepsilon}(t)=q_j(t)+\varepsilon\eta_j(t)$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{变分与时间导数的交换关系}
+固定时间参数 $t$，直接求导：
+\begin{equation}
+\dot q_{j,\varepsilon}=\dot q_j+\varepsilon\dot\eta_j
+\quad\Longrightarrow\quad
+\delta\dot q_j=\left.\pd{\dot q_{j,\varepsilon}}{\varepsilon}\right|_0
+=\dot\eta_j=\td{}{t}\delta q_j.
+\end{equation}
+这是相同时间参数下的路径变分。\textbf{不能}把 $\delta q_j(t)$ 与 $\delta\dot q_j(t)$ 视作两组可任意独立选择的函数。端点只固定 $\eta_j=0$，不要求 $\dot\eta_j=0$。
+
+\subsection{第一变分与分部积分：完整过程}
+在有限时间区间上，在上述光滑性条件下可将参数微分移入积分，用链式法则得到
+\begin{align}
+\delta S
+&=\left.\td{}{\varepsilon}\int_{t_1}^{t_2}
+L(q+\varepsilon\eta,\dot q+\varepsilon\dot\eta,t)\,\dd t\right|_0\\
+&=\int_{t_1}^{t_2}\sum_{j=1}^n
+\left(\pd{L}{q_j}\eta_j+\pd{L}{\dot q_j}\dot\eta_j\right)\dd t.
+\end{align}
+对第二项逐个分部积分，选 $u=\partial L/\partial\dot q_j$，$\dd v=\dot\eta_j\dd t$，所以 $v=\eta_j$：
+\begin{equation}
+\int_{t_1}^{t_2}\pd{L}{\dot q_j}\dot\eta_j\,\dd t
+=\left[\pd{L}{\dot q_j}\eta_j\right]_{t_1}^{t_2}
+-\int_{t_1}^{t_2}\td{}{t}\pd{L}{\dot q_j}\eta_j\,\dd t.
+\end{equation}
+故
+\begin{align}\label{eq:varboundary}
+\delta S
+&=\left[\sum_j\pd{L}{\dot q_j}\eta_j\right]_{t_1}^{t_2}
++\int_{t_1}^{t_2}\sum_j\left(
+\pd{L}{q_j}-\td{}{t}\pd{L}{\dot q_j}\right)\eta_j\,\dd t.
+\end{align}
+由固定端点条件，边界项恰为零，剩下
+\begin{equation}\label{eq:varreduced}
+\boxed{\delta S=\int_{t_1}^{t_2}\sum_j h_j(t)\eta_j(t)\,\dd t,
+\qquad h_j=\pd{L}{q_j}-\td{}{t}\pd{L}{\dot q_j}.}
+\end{equation}
+
+\subsection{为何积分为零能推出每个时刻的系数为零}
+只有\textbf{一个}积分为零当然不能推出被积函数为零。关键是驻值要求式 \eqref{eq:varreduced} 对\textbf{每一个允许变分方向}都为零。
+
+先只选一个 $\eta_j$ 非零，得到 $\int h_j\eta_j\dd t=0$ 对所有端点为零的光滑 $\eta_j$ 成立。若某个内部时刻 $t_0$ 有 $h_j(t_0)>0$，连续性保证存在小区间 $I$ 使其在 $I$ 上严格为正。取一个非负、不恒为零且支撑在 $I$ 内的光滑鼓包函数 $\eta_j$，则
+\begin{equation}
+\int_{t_1}^{t_2}h_j\eta_j\,\dd t>0,
+\end{equation}
+与假设矛盾。若 $h_j(t_0)<0$ 同理。故 $h_j(t)=0$ 对每个内部时刻成立。对每个坐标重复此论证，这就是此处需要的变分法基本引理。
+
+\begin{result}{作用量驻值与 E--L 方程的等价性}
+在固定端点时间与位置、独立坐标及上述光滑性条件下，
+\begin{equation}
+\boxed{\delta S[q;\eta]=0\ \text{对所有允许 }\eta
+\quad\Longleftrightarrow\quad
+\td{}{t}\pd{L}{\dot q_j}-\pd{L}{q_j}=0\quad(\forall j).}
+\end{equation}
+反方向也由式 \eqref{eq:varboundary} 立即可见：若 E--L 方程成立，积分部分为零，而固定端点使边界部分为零。
+\end{result}
+
+\subsection{驻值不一定是最小值：一个可计算的反例}
+考虑谐振子 $L=\frac12m\dot q^2-\frac12m\omega^2q^2$，时间区间 $[0,\mathcal T]$，端点 $q(0)=q(\mathcal T)=0$。轨道 $q=0$ 满足 E--L 方程，所以是驻值轨道。取
+\begin{equation}
+\eta(t)=A\sin\frac{\pi t}{\mathcal T},\qquad A\ne0.
+\end{equation}
+利用 $\int_0^{\mathcal T}\sin^2(\pi t/\mathcal T)\dd t
+=\int_0^{\mathcal T}\cos^2(\pi t/\mathcal T)\dd t=\mathcal T/2$，有
+\begin{align}
+S[\varepsilon\eta]-S[0]
+&=\frac{m\varepsilon^2}{2}\int_0^{\mathcal T}
+(\dot\eta^2-\omega^2\eta^2)\,\dd t\\
+&=\frac{m\varepsilon^2A^2\mathcal T}{4}
+\left(\frac{\pi^2}{\mathcal T^2}-\omega^2\right).
+\end{align}
+若 $\mathcal T>\pi/\omega$，它为负；任意小的此类扰动都使作用量降低，故 $q=0$ 不是局部最小值。再取足够高频的 $A\sin(n\pi t/\mathcal T)$ 则可使作用量增加，因此这是鞍点。第一变分为零只说明一阶变化消失，不能决定二阶变化的符号。
+
+\subsection{两条路线的关系与适用范围}
+\begin{longtable}{@{}p{.18\textwidth}p{.35\textwidth}p{.35\textwidth}@{}}
+\toprule
+比较项 & 达朗贝尔路线 & 作用量路线\\\midrule
+起点 & 牛顿方程与理想约束虚功 & $\delta S=0$ 的路径驻值原理\\
+任意性 & 固定时刻的独立虚位移 & 固定端点的独立光滑变分函数\\
+关键数学步骤 & 动能恒等式 \eqref{eq:Tidentity} & 分部积分与变分法基本引理\\
+齐次标准形式 & 恒定质量、完整理想约束、速度无关势能给出 $L=T-V$ & 对给定一般 $L(q,\dot q,t)$ 的无额外限制变分给出 E--L\\
+需要额外处理 & 冗余坐标、非完整约束、非保守力 & 非完整变分限制、耗散、自由端点\\
+\bottomrule
+\end{longtable}
+对本笔记的保守完整系统，两条路线得到相同方程。\textbf{对真正的非完整系统，直接把速度约束加入普通驻值问题，一般不能替代物理的达朗贝尔建模。}
+
+\subsection{补充：全时间导数不改变运动方程}
+若 $F(q,t)$ 足够光滑，令 $L'=L+\dd F/\dd t$，则
+\begin{equation}
+S'[q]=S[q]+F(q(t_2),t_2)-F(q(t_1),t_1).
+\end{equation}
+固定两端时间与位置时，第二项在所有试探路径间相同，故 $\delta S'=\delta S$，两者给出相同 E--L 方程。势能零点的常数改变是这一结论的简单特例。若端点自由变化，则还须重新分析边界条件。
+
+\clearpage
+\section{必练应用：单摆完整推导与双摆建模}
+\subsection{单摆的模型、坐标与运动学}
+固定支点、质量为 $m>0$ 的质点、长度 $\ell>0$ 的无质量杆，无摩擦，在均匀重力场中的竖直平面内运动。取 $x$ 向右，$y$ 向上，角度 $\theta$ 从竖直向下方向量起：
+\begin{equation}\label{eq:pendcoords}
+x=\ell\sin\theta,\qquad y=-\ell\cos\theta.
+\end{equation}
+定义单位向量
+\begin{equation}
+\vct e_r=(\sin\theta,-\cos\theta),\qquad
+\vct e_\theta=(\cos\theta,\sin\theta).
+\end{equation}
+它们正交，且
+\begin{equation}
+\dot{\vct e}_r=\dot\theta\vct e_\theta,\qquad
+\dot{\vct e}_\theta=-\dot\theta\vct e_r.
+\end{equation}
+于是
+\begin{align}
+\vct r&=\ell\vct e_r,&
+\vct v&=\ell\dot\theta\vct e_\theta,\\
+\vct a&=-\ell\dot\theta^2\vct e_r+\ell\ddot\theta\vct e_\theta,&
+\delta\vct r&=\ell\vct e_\theta\delta\theta.
+\end{align}
+重力为 $\vct F=(0,-mg)$，其切向投影为 $\vct F\cdot\vct e_\theta=-mg\sin\theta$。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=.85]
+\draw[thick] (-1,.2)--(1,.2);\fill (0,0) circle(2pt);
+\draw[dashed] (0,0)--(0,-3.9);
+\draw[very thick,navy] (0,0)--(2.2,-3.0) node[midway,right]{$\ell$};
+\fill[teal] (2.2,-3.0) circle(.15) node[right=5pt]{$m$};
+\draw[->] (0,-1) arc[start angle=-90,end angle=-53.75,radius=1];
+\node at (.42,-1.25){$\theta$};
+\draw[->,thick] (2.2,-3.0)--(2.2,-4.1) node[right]{$mg$};
+\draw[->,thick] (2.2,-3.0)--(1.45,-1.98) node[left]{$\tau$};
+\draw[->,teal] (2.2,-3.0)--(3.25,-2.23) node[right]{$\vct e_\theta$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{方法 A：直接使用达朗贝尔原理}
+杆的径向约束力与虚位移正交，虚功为零。代入
+\begin{align}
+0&=(\vct F-m\vct a)\cdot\delta\vct r\\
+&=\left[-mg\sin\theta-m\ell\ddot\theta\right]\ell\delta\theta.
+\end{align}
+径向向心加速度项 $-\ell\dot\theta^2\vct e_r$ 因与 $\vct e_\theta$ 正交而消失。由于 $\delta\theta$ 任意，
+\begin{equation}\label{eq:pendEOM}
+\boxed{m\ell^2\ddot\theta+mg\ell\sin\theta=0
+\quad\Longleftrightarrow\quad
+\ddot\theta+\frac g\ell\sin\theta=0.}
+\end{equation}
+若需要约束力，令 $\vct R=-\tau\vct e_r$，径向牛顿方程给出
+\begin{equation}
+mg\cos\theta-\tau=-m\ell\dot\theta^2
+\quad\Longrightarrow\quad
+\tau=m\ell\dot\theta^2+mg\cos\theta.
+\end{equation}
+杆可拉可压；若改用柔绳，须额外保证 $\tau\ge0$，否则绳会松弛，定长约束模型失效。
+
+\subsection{方法 B：构造拉格朗日量，并显式完成作用量变分}
+由速度平方得到
+\begin{align}
+\dot x&=\ell\cos\theta\,\dot\theta,&
+\dot y&=\ell\sin\theta\,\dot\theta,\\
+T&=\frac12m(\dot x^2+\dot y^2)
+=\frac12m\ell^2\dot\theta^2.
+\end{align}
+以最低点为势能零点，$V=mg(y+\ell)=mg\ell(1-\cos\theta)$。因此
+\begin{equation}
+L=\frac12m\ell^2\dot\theta^2-mg\ell(1-\cos\theta).
+\end{equation}
+直接求偏导：
+\begin{equation}
+\pd{L}{\dot\theta}=m\ell^2\dot\theta,\qquad
+\td{}{t}\pd{L}{\dot\theta}=m\ell^2\ddot\theta,\qquad
+\pd{L}{\theta}=-mg\ell\sin\theta.
+\end{equation}
+代入 E--L 方程立即得到式 \eqref{eq:pendEOM}。若题目要求从作用量出发，而不是引用 E--L，可继续写
+\begin{align}
+S[\theta]&=\int_{t_1}^{t_2}
+\left[\frac12m\ell^2\dot\theta^2-mg\ell(1-\cos\theta)\right]\dd t,\\
+\delta S&=\int_{t_1}^{t_2}
+\left[m\ell^2\dot\theta\dot\eta-mg\ell\sin\theta\,\eta\right]\dd t\\
+&=\left[m\ell^2\dot\theta\eta\right]_{t_1}^{t_2}
+-\int_{t_1}^{t_2}
+\left[m\ell^2\ddot\theta+mg\ell\sin\theta\right]\eta\,\dd t.
+\end{align}
+端点 $\eta(t_1)=\eta(t_2)=0$ 使边界项为零；由变分法基本引理，括号内系数为零，再次得到非线性单摆方程。
+
+\subsection{小角近似、稳定性与能量检查}
+小角近似是推导完成后，在 $|\theta|\ll1$（弧度）时用 $\sin\theta=\theta+O(\theta^3)$，得到
+\begin{equation}
+\ddot\theta+\omega_0^2\theta=0,\qquad
+\omega_0=\sqrt{g/\ell},\qquad
+\theta=A\cos\omega_0t+B\sin\omega_0t.
+\end{equation}
+小振动周期为 $T_0=2\pi\sqrt{\ell/g}$，与质量无关。这不是任意振幅下的精确周期。
+
+精确方程乘以 $m\ell^2\dot\theta$：
+\begin{equation}
+\td{}{t}\left[\frac12m\ell^2\dot\theta^2+mg\ell(1-\cos\theta)\right]=0.
+\end{equation}
+所以机械能守恒。下垂平衡 $\theta=0$ 附近有恢复项；倒立平衡令 $\theta=\pi+\varphi$，得 $\ddot\varphi-(g/\ell)\varphi\simeq0$，小扰动指数增长，故不稳定。
+\checkpoint{$g/\ell$ 的量纲为时间的负二次方；$\theta>0$ 的小正偏角应产生负角加速度。若得到相反符号，先检查势能与角度方向。}
+
+\subsection{双摆：从位置逐步得到动能、势能与拉格朗日量}
+固定支点、无质量杆、质点质量 $m_1,m_2>0$、杆长 $\ell_1,\ell_2>0$。两角均从竖直向下量起，采用绝对角，设 $\Delta=\theta_1-\theta_2$。
+\begin{align}
+x_1&=\ell_1\sin\theta_1,&y_1&=-\ell_1\cos\theta_1,\\
+x_2&=\ell_1\sin\theta_1+\ell_2\sin\theta_2,&
+y_2&=-\ell_1\cos\theta_1-\ell_2\cos\theta_2.
+\end{align}
+求导得到
+\begin{align}
+\dot x_1&=\ell_1\dot\theta_1\cos\theta_1,&
+\dot y_1&=\ell_1\dot\theta_1\sin\theta_1,\\
+\dot x_2&=\ell_1\dot\theta_1\cos\theta_1+\ell_2\dot\theta_2\cos\theta_2,&
+\dot y_2&=\ell_1\dot\theta_1\sin\theta_1+\ell_2\dot\theta_2\sin\theta_2.
+\end{align}
+因此
+\begin{align}
+v_1^2&=\ell_1^2\dot\theta_1^2,\\
+v_2^2&=\ell_1^2\dot\theta_1^2+\ell_2^2\dot\theta_2^2
++2\ell_1\ell_2\dot\theta_1\dot\theta_2
+(\cos\theta_1\cos\theta_2+\sin\theta_1\sin\theta_2)\\
+&=\ell_1^2\dot\theta_1^2+\ell_2^2\dot\theta_2^2
++2\ell_1\ell_2\dot\theta_1\dot\theta_2\cos\Delta.
+\end{align}
+这里交叉项必须保留，它来自第二个质点的两个杆段运动相叠加。
+\begin{result}{平面双摆的拉格朗日量}
+\begin{align}
+T&=\frac12(m_1+m_2)\ell_1^2\dot\theta_1^2
++\frac12m_2\ell_2^2\dot\theta_2^2
++m_2\ell_1\ell_2\dot\theta_1\dot\theta_2\cos\Delta,\\
+V&=m_1gy_1+m_2gy_2
+=-(m_1+m_2)g\ell_1\cos\theta_1-m_2g\ell_2\cos\theta_2,\\
+L&=T-V.
+\end{align}
+势能零点取在支点高度；任意加常数不影响运动方程。
+\end{result}
+
+\subsection{双摆进阶：逐项求导得到耦合运动方程}
+为减少长式，定义常量 $A=(m_1+m_2)\ell_1^2$、$B=m_2\ell_1\ell_2$、$C=m_2\ell_2^2$。第一角的导数为
+\begin{align}
+\pd{L}{\dot\theta_1}&=A\dot\theta_1+B\dot\theta_2\cos\Delta,\\
+\td{}{t}\pd{L}{\dot\theta_1}
+&=A\ddot\theta_1+B\ddot\theta_2\cos\Delta
+-B\dot\theta_2\sin\Delta(\dot\theta_1-\dot\theta_2),\\
+\pd{L}{\theta_1}&=-B\dot\theta_1\dot\theta_2\sin\Delta
+-(m_1+m_2)g\ell_1\sin\theta_1.
+\end{align}
+相减后，含 $\dot\theta_1\dot\theta_2$ 的两项抵消，得
+\begin{equation}\label{eq:double1}
+\boxed{A\ddot\theta_1+B\cos\Delta\,\ddot\theta_2
++B\sin\Delta\,\dot\theta_2^2
++(m_1+m_2)g\ell_1\sin\theta_1=0.}
+\end{equation}
+第二角中 $\partial\Delta/\partial\theta_2=-1$，所以
+\begin{align}
+\pd{L}{\dot\theta_2}&=C\dot\theta_2+B\dot\theta_1\cos\Delta,\\
+\td{}{t}\pd{L}{\dot\theta_2}
+&=C\ddot\theta_2+B\ddot\theta_1\cos\Delta
+-B\dot\theta_1\sin\Delta(\dot\theta_1-\dot\theta_2),\\
+\pd{L}{\theta_2}&=+B\dot\theta_1\dot\theta_2\sin\Delta
+-m_2g\ell_2\sin\theta_2.
+\end{align}
+故
+\begin{equation}\label{eq:double2}
+\boxed{C\ddot\theta_2+B\cos\Delta\,\ddot\theta_1
+-B\sin\Delta\,\dot\theta_1^2+m_2g\ell_2\sin\theta_2=0.}
+\end{equation}
+质量矩阵是
+\begin{equation}
+\mathsf M=\begin{pmatrix}A&B\cos\Delta\\B\cos\Delta&C\end{pmatrix},
+\qquad
+\det\mathsf M=m_2\ell_1^2\ell_2^2(m_1+m_2\sin^2\Delta)>0.
+\end{equation}
+正质量、正杆长下矩阵可逆，因此这两个方程可求解两角加速度。若只要求建模，到 $T,V,L$ 即完成；若要求运动方程，则须继续到式 \eqref{eq:double1}--\eqref{eq:double2}。
+
+\subsection{补充例子：移动支点说明为什么要保留显式时间项}
+若单摆支点水平位置为给定函数 $a(t)$，则
+\begin{align}
+x&=a(t)+\ell\sin\theta,&y&=-\ell\cos\theta,\\
+T&=\frac12m\left(\dot a^2+2\ell\dot a\dot\theta\cos\theta
++\ell^2\dot\theta^2\right),&V&=-mg\ell\cos\theta.
+\end{align}
+由此
+\begin{align}
+\td{}{t}\pd{L}{\dot\theta}
+&=m\ell^2\ddot\theta+m\ell\ddot a\cos\theta
+-m\ell\dot a\dot\theta\sin\theta,\\
+\pd{L}{\theta}&=-m\ell\dot a\dot\theta\sin\theta-mg\ell\sin\theta.
+\end{align}
+抵消交叉项后
+\begin{equation}
+\boxed{\ddot\theta+\frac g\ell\sin\theta
+=-\frac{\ddot a(t)}{\ell}\cos\theta.}
+\end{equation}
+当 $\ddot a=0$ 时恢复固定支点方程；当 $\ddot a>0$ 且 $\theta=0$ 时，$\ddot\theta<0$，摆相对支点向左偏，符号符合物理预期。
+
+\clearpage
+\section{相对论碰撞与动量中心系}
+\subsection{守恒定律与参考系选择}
+对孤立碰撞系统，比较碰撞前后远离相互作用区的自由粒子态，总四动量守恒：
+\begin{equation}\label{eq:collisionconserve}
+\sum_{\rm in}p_i^\mu=\sum_{\rm out}p_i^\mu.
+\end{equation}
+这包含总能量守恒与三分量动量守恒。每个粒子还满足自己的质量壳条件 $E_i^2-c^2p_i^2=m_i^2c^4$。相互作用若还有辐射等产物，必须计入总四动量。
+
+\textbf{弹性散射}要求散射前后粒子种类和不变质量不变，且无新增内部激发等能量通道；在这样的两体过程中，静能之和相同，故总动能也守恒。但实验室系中单个粒子的能量可以改变。
+
+定义总四动量与系统不变量：
+\begin{equation}
+P^\mu=\left(\frac{E_{\rm tot}}c,\vct P\right),\qquad
+s=c^2P_\mu P^\mu=E_{\rm tot}^2-c^2|\vct P|^2.
+\end{equation}
+若总四动量为未来类时（$E_{\rm tot}>0,s>0$），定义
+\begin{equation}\label{eq:W}
+W=\sqrt{s}=Mc^2.
+\end{equation}
+$M$ 包含系统内部相对运动的能量贡献，一般不等于粒子质量之和。
+
+\subsection{完整推导动量中心系速度}
+动量中心系（CM）的定义是 $\vct P^*=0$。先将 $x$ 轴沿实验室系总动量 $\vct P$，于是横向总动量已经为零。向 $+x$ 以 $v_B$ boost 后，
+\begin{equation}
+P_x^*=\gamma\left(P_x-\frac{v_B E_{\rm tot}}{c^2}\right).
+\end{equation}
+令它为零，得到
+\begin{equation}\label{eq:CMvelocity}
+\boxed{\vct V_{\rm CM}=\frac{c^2\vct P}{E_{\rm tot}},\qquad
+\beta_{\rm CM}=\frac{c|\vct P|}{E_{\rm tot}}.}
+\end{equation}
+由 $s>0$ 得 $\beta_{\rm CM}<1$，保证这是惯性系间允许的 boost。进一步
+\begin{equation}
+\gamma_{\rm CM}=
+\frac{1}{\sqrt{1-c^2P^2/E_{\rm tot}^2}}
+=\frac{E_{\rm tot}}{W}.
+\end{equation}
+能量变换给出
+\begin{align}
+E_{\rm tot}^*
+&=\gamma_{\rm CM}(E_{\rm tot}-V_{\rm CM}|\vct P|)\\
+&=\frac{E_{\rm tot}}W
+\left(E_{\rm tot}-\frac{c^2P^2}{E_{\rm tot}}\right)
+=\frac{E_{\rm tot}^2-c^2P^2}{W}=W.
+\end{align}
+于是 CM 中 $P^{*\mu}=(W/c,\vct0)$。速度由总四动量唯一确定，但坐标轴仍可整体旋转、原点仍可平移。
+
+\begin{caution}{动量中心系并非总是存在}
+若非零总四动量是未来零矢量，$s=0$，上述速度的模为 $c$，不能作为惯性系 boost。例如一束严格同向光子的总动量为零型，没有静止系；两束不同方向的光子则可以组成类时系统并拥有 CM 系。含正能量有质量粒子的通常碰撞满足 $s>0$。
+\end{caution}
+
+\subsection{静止靶碰撞：先求系统不变量，再求 CM}
+实验室系中入射粒子质量 $m_1$，沿 $+x$ 运动，总能量 $E_1$、动量 $p>0$；靶粒子质量 $m_2>0$ 且静止。于是
+\begin{equation}
+p_1^\mu=(E_1/c,p,0,0),\quad p_2^\mu=(m_2c,0,0,0),
+\qquad p^2c^2=E_1^2-m_1^2c^4.
+\end{equation}
+总能量是 $E_1+m_2c^2$，总三动量是 $(p,0,0)$，所以
+\begin{equation}\label{eq:fixedtarget}
+\boxed{V_{\rm CM}=\frac{c^2p}{E_1+m_2c^2}.}
+\end{equation}
+注意 $E_1$ 是入射粒子总能量；若给的是动能 $K_1$，须先用 $E_1=m_1c^2+K_1$。
+
+展开系统不变量：
+\begin{align}
+W^2&=(E_1+m_2c^2)^2-p^2c^2\\
+&=E_1^2+2m_2c^2E_1+m_2^2c^4-(E_1^2-m_1^2c^4)\\
+&=\boxed{(m_1^2+m_2^2)c^4+2m_2c^2E_1.}
+\end{align}
+因此也有 $W^2=(m_1+m_2)^2c^4+2m_2c^2K_1$。
+
+若 $m_1>0$，$p=\gamma_u m_1u$、$E_1=\gamma_u m_1c^2$，则
+\begin{equation}
+V_{\rm CM}=\frac{\gamma_u m_1u}{\gamma_u m_1+m_2}
+\xrightarrow{u\ll c}\frac{m_1u}{m_1+m_2}.
+\end{equation}
+这显示牛顿质心速度只是在低速极限恢复。
+
+\subsection{CM 中两体弹性散射：能量与动量完整解}
+考虑 $1+2\to1+2$。CM 中动量守恒要求
+\begin{equation}
+\vct p_1^*=-\vct p_2^*,\qquad
+\vct p_3^*=-\vct p_4^*.
+\end{equation}
+令入射共同动量大小为 $p_{\rm in}^*$，出射共同大小为 $p_{\rm out}^*$。总能量可写成
+\begin{equation}
+F(p)=\sqrt{p^2c^2+m_1^2c^4}
++\sqrt{p^2c^2+m_2^2c^4}.
+\end{equation}
+对 $p>0$，
+\begin{equation}
+F'(p)=pc^2\left(\frac1{E_1^*}+\frac1{E_2^*}\right)>0.
+\end{equation}
+该函数在非负动量上严格递增。因此 $F(p_{\rm in}^*)=F(p_{\rm out}^*)$ 必然推出两者相等，记为 $p^*$。弹性散射在 CM 中只改变方向，各粒子的能量与动量大小分别保持不变。
+
+现在求 $p^*$。由
+\begin{equation}
+E_1^*+E_2^*=W,\quad
+(E_1^*)^2-p^{*2}c^2=m_1^2c^4,\quad
+(E_2^*)^2-p^{*2}c^2=m_2^2c^4,
+\end{equation}
+后两式相减并因式分解：
+\begin{equation}
+(E_1^*-E_2^*)(E_1^*+E_2^*)=(m_1^2-m_2^2)c^4.
+\end{equation}
+利用和等于 $W$，解得
+\begin{equation}\label{eq:Estar}
+\boxed{E_1^*=\frac{W^2+(m_1^2-m_2^2)c^4}{2W},\qquad
+E_2^*=\frac{W^2+(m_2^2-m_1^2)c^4}{2W}.}
+\end{equation}
+再用 $p^{*2}c^2=(E_1^*)^2-m_1^2c^4$：
+\begin{align}
+4W^2p^{*2}c^2
+&=\left[W^2+(m_1^2-m_2^2)c^4\right]^2-4W^2m_1^2c^4\\
+&=W^4-2W^2(m_1^2+m_2^2)c^4+(m_1^2-m_2^2)^2c^8\\
+&=\left[W^2-(m_1+m_2)^2c^4\right]
+\left[W^2-(m_1-m_2)^2c^4\right].
+\end{align}
+于是
+\begin{equation}\label{eq:pstar}
+\boxed{p^*=\frac{\sqrt{[W^2-(m_1+m_2)^2c^4]
+[W^2-(m_1-m_2)^2c^4]}}{2Wc}.}
+\end{equation}
+必须取正能量物理分支 $W\ge(m_1+m_2)c^2$。等号时 $p^*=0$，不存在非零出射动量的散射方向。一般两体反应的末态可用同样推导，将式 \eqref{eq:Estar}--\eqref{eq:pstar} 中的质量换成两末态质量，但 $W$ 仍由初态确定。
+
+\subsection{从 CM 返回实验室系：逆变换的正号}
+选择散射平面为 $xy$，在 CM 中令出射粒子 3 的动量为
+\begin{equation}
+\vct p_3^*=p^*(\cos\theta^*,\sin\theta^*,0),\qquad
+\vct p_4^*=-\vct p_3^*.
+\end{equation}
+实验室 $\to$ CM 用 $-\beta_{\rm CM}$ 的非对角元，故 CM $\to$ 实验室使用逆变换，给出
+\begin{align}\label{eq:backboost}
+E_3&=\gamma_{\rm CM}(E_3^*+V_{\rm CM}p^*\cos\theta^*),\\
+p_{3x}&=\gamma_{\rm CM}\left(p^*\cos\theta^*
++\frac{V_{\rm CM}E_3^*}{c^2}\right),\\
+p_{3y}&=p^*\sin\theta^*,\qquad p_{3z}=0.
+\end{align}
+粒子 4 使用 $\cos\theta^*\to-\cos\theta^*$、$\sin\theta^*\to-\sin\theta^*$，同时将 $E_3^*$ 换成 $E_4^*$。
+
+两粒子的横向动量抵消，而能量和、纵向动量和分别为
+\begin{equation}
+E_3+E_4=\gamma_{\rm CM}(E_3^*+E_4^*)=\gamma_{\rm CM}W=E_{\rm tot},
+\end{equation}
+\begin{equation}
+p_{3x}+p_{4x}=\frac{\gamma_{\rm CM}V_{\rm CM}W}{c^2}=P_x,
+\end{equation}
+与初态一致。
+
+实验室散射角应按
+\begin{equation}
+\theta_{\rm lab}=\operatorname{atan2}(p_{3y},p_{3x})
+\end{equation}
+选正确象限。若仅写
+\begin{equation}
+\tan\theta_{\rm lab}=
+\frac{p^*\sin\theta^*}{\gamma_{\rm CM}
+(p^*\cos\theta^*+V_{\rm CM}E_3^*/c^2)},
+\end{equation}
+还必须检查 $p_{3x}$ 的符号。若最终动量为零，方向和散射角都无定义。
+
+\subsection{完整例题：等质量粒子撞击静止靶}
+\begin{exam}{已知条件}
+两粒子质量均为 $m$。入射粒子在实验室系的总能量为 $E_1=3mc^2$，靶粒子静止。发生两体弹性散射，入射粒子对应的出射粒子在 CM 中以 $\theta^*=60^\circ$ 散射。求 CM 速度、CM 中动量、实验室末态能量与动量。
+\end{exam}
+\textbf{第一步：初态动量。}
+\begin{equation}
+p=\frac1c\sqrt{E_1^2-m^2c^4}=2\sqrt2\,mc,
+\quad E_{\rm tot}=4mc^2.
+\end{equation}
+\textbf{第二步：CM 速度与系统不变量。}
+\begin{equation}
+\beta_{\rm CM}=\frac{pc}{4mc^2}=\frac1{\sqrt2},\quad
+\gamma_{\rm CM}=\sqrt2,\quad
+W=\sqrt{(4mc^2)^2-(2\sqrt2mc^2)^2}=2\sqrt2\,mc^2.
+\end{equation}
+\textbf{第三步：CM 两粒子能量相等。}
+\begin{equation}
+E_3^*=E_4^*=\frac W2=\sqrt2mc^2,\qquad
+p^*=\frac1c\sqrt{2m^2c^4-m^2c^4}=mc.
+\end{equation}
+以 $\cos60^\circ=1/2$、$\sin60^\circ=\sqrt3/2$ 代入逆变换：
+\begin{align}
+E_3&=\sqrt2\left(\sqrt2mc^2+\frac c{\sqrt2}\frac{mc}{2}\right)
+=\frac52mc^2,\\
+p_{3x}&=\sqrt2\left(\frac{mc}{2}+\frac{(c/\sqrt2)(\sqrt2mc^2)}{c^2}\right)
+=\frac3{\sqrt2}mc,\\
+p_{3y}&=\frac{\sqrt3}{2}mc.
+\end{align}
+另一粒子为
+\begin{equation}
+E_4=\frac32mc^2,\qquad
+p_{4x}=\frac1{\sqrt2}mc,\qquad
+p_{4y}=-\frac{\sqrt3}{2}mc.
+\end{equation}
+\textbf{第四步：逐项核验。}能量和为 $4mc^2$，纵向动量和为 $2\sqrt2mc$，横向和为零。质量壳检查为
+\begin{align}
+\frac{E_3^2}{m^2c^4}-\frac{p_{3x}^2+p_{3y}^2}{m^2c^2}
+&=\frac{25}4-\frac92-\frac34=1,\\
+\frac{E_4^2}{m^2c^4}-\frac{p_{4x}^2+p_{4y}^2}{m^2c^2}
+&=\frac94-\frac12-\frac34=1.
+\end{align}
+粒子 3 在第一象限，$\tan\theta_{\rm lab}=1/\sqrt6$，故 $\theta_{\rm lab}\simeq22.21^\circ$，小于 CM 散射角。
+
+\Needspace{13\baselineskip}
+\subsection{与非相对论弹性散射的具体区别}
+\begin{longtable}{@{}p{.20\textwidth}p{.33\textwidth}p{.35\textwidth}@{}}
+\toprule
+项目 & 牛顿力学 & 狭义相对论\\\midrule
+动量 & $m\vct u$ & $\gamma_u m\vct u$\\
+总能量 & 机械建模中常用动能与势能 & 自由粒子 $E^2=p^2c^2+m^2c^4$，含静能\\
+参考系速度变换 & 伽利略速度相加 & 洛伦兹速度合成\\
+静止靶的 CM 速度 & $m_1\vct u/(m_1+m_2)$ & $c^2\vct p/(E_1+m_2c^2)$\\
+守恒计算的关键 & 动量与总动能守恒 & 四动量守恒及各粒子质量壳\\
+\bottomrule
+\end{longtable}
+为看清速度变换的差别，对实验室 $\to$ CM 的 boost 求微分：
+\begin{equation}
+\dd t^*=\gamma_{\rm CM}\left(1-\frac{V_{\rm CM}u_x}{c^2}\right)\dd t,
+\quad\dd x^*=\gamma_{\rm CM}(u_x-V_{\rm CM})\dd t,
+\quad\dd y^*=u_y\dd t.
+\end{equation}
+两两相除得到
+\begin{equation}
+u_x^*=\frac{u_x-V_{\rm CM}}{1-V_{\rm CM}u_x/c^2},\qquad
+u_y^*=\frac{u_y}{\gamma_{\rm CM}(1-V_{\rm CM}u_x/c^2)}.
+\end{equation}
+低速时分母趋于 $1$、$\gamma_{\rm CM}\to1$，才恢复伽利略速度变换。
+
+\clearpage
+\subsection{相对论弹性散射的关键做题步骤}\label{sec:scattering-recipe}
+以下流程以\textbf{入射粒子撞击静止靶的两体弹性散射}为标准题型：实验室中粒子 1 沿 $+x$ 入射，粒子 2 静止，出射粒子记为 3、4，且 $m_3=m_1$、$m_4=m_2$。假设系统孤立、初末态粒子可视为自由粒子，总四动量为未来类时。每一步均说明应先求什么，以及该结果在下一步如何使用。
+
+\subsubsection*{第一步：计算初态动量、总能量与总动量}
+先统一题目给出的能量：如果给动能 $K_1$，必须换成总能量 $E_1=m_1c^2+K_1$；如果给速度 $u$，则用 $E_1=\gamma_u m_1c^2$。再用质量壳关系求动量大小：
+\begin{equation}
+p=\frac{\sqrt{E_1^2-m_1^2c^4}}c
+=\frac{\sqrt{K_1(K_1+2m_1c^2)}}c.
+\end{equation}
+靶粒子虽静止，却仍有静能 $m_2c^2$。所以
+\begin{equation}
+\boxed{E_{\rm tot}=E_1+m_2c^2,\qquad
+\vct P=(p,0,0).}
+\end{equation}
+\textbf{这一阶段先确定总四动量，而不是直接猜末态速度。}若题目中靶并不静止，应改为 $E_{\rm tot}=E_1+E_2$、$\vct P=\vct p_1+\vct p_2$，并沿总动量选择 boost 方向。
+
+\subsubsection*{第二步：计算 CM 的 $\beta$、$\gamma$ 和不变量 $W$}
+由总动量为零的要求得到
+\begin{align}
+\beta_{\rm CM}&=\frac{c|\vct P|}{E_{\rm tot}}
+=\frac{pc}{E_1+m_2c^2},&
+V_{\rm CM}&=c\beta_{\rm CM},\\
+\gamma_{\rm CM}&=\frac1{\sqrt{1-\beta_{\rm CM}^2}},&
+W&=\sqrt{E_{\rm tot}^2-c^2|\vct P|^2}.
+\end{align}
+算完后可互相核对：
+\begin{equation}
+\boxed{W=\frac{E_{\rm tot}}{\gamma_{\rm CM}},\qquad
+W^2=(m_1^2+m_2^2)c^4+2m_2c^2E_1.}
+\end{equation}
+$\beta_{\rm CM}$ 决定参考系如何转换，$W$ 决定 CM 中有多少总能量；二者功能不同。下一小节详细推导 $W$ 的来源。若算出 $\beta_{\rm CM}\ge1$，先检查输入与总能量是否正确；本题型含有质量靶，物理初态应有 $\beta_{\rm CM}<1$。
+
+\subsubsection*{第三步：在 CM 中求各粒子的能量与共同动量大小}
+总动量为零使末态两动量反向，因而有相同大小 $p^*$。由能量守恒和各自质量壳，使用第 6.4 小节的结果：
+\begin{align}
+E_3^*&=\frac{W^2+(m_1^2-m_2^2)c^4}{2W},&
+E_4^*&=\frac{W^2+(m_2^2-m_1^2)c^4}{2W},\\
+p^*&=\frac{\sqrt{(E_3^*)^2-m_1^2c^4}}c
+=\frac{\sqrt{(E_4^*)^2-m_2^2c^4}}c.
+\end{align}
+\textbf{只有 $m_1=m_2$ 时才可直接写 $E_3^*=E_4^*=W/2$。}一般情况必须用上式分配能量。弹性散射的入射与出射 $p^*$ 相等，但方向可变。
+
+\subsubsection*{第四步：用散射角参数化 CM 末态}
+若已知出射粒子 3 的 CM 散射角 $\theta^*$，选散射平面为 $xy$：
+\begin{equation}
+\vct p_3^*=p^*(\cos\theta^*,\sin\theta^*,0),\qquad
+\vct p_4^*=-\vct p_3^*.
+\end{equation}
+总四动量守恒本身\textbf{不能决定} $\theta^*$；它由题目额外条件或散射动力学给出。若题目给实验室角而非 CM 角，应结合下一步的变换关系反求，并检查可能的物理解分支。若 $p^*=0$，则不再定义这个散射角。
+
+\subsubsection*{第五步：逆洛伦兹变换回实验室系}
+CM $\to$ 实验室的逆 boost 使用正号。为便于直接代入，将两粒子一起列出：
+\begin{align}
+E_3&=\gamma_{\rm CM}(E_3^*+\beta_{\rm CM}cp^*\cos\theta^*),\\
+p_{3x}&=\gamma_{\rm CM}\left(p^*\cos\theta^*
++\beta_{\rm CM}\frac{E_3^*}c\right),&
+p_{3y}&=p^*\sin\theta^*,\\
+E_4&=\gamma_{\rm CM}(E_4^*-\beta_{\rm CM}cp^*\cos\theta^*),\\
+p_{4x}&=\gamma_{\rm CM}\left(-p^*\cos\theta^*
++\beta_{\rm CM}\frac{E_4^*}c\right),&
+p_{4y}&=-p^*\sin\theta^*.
+\end{align}
+两者的 $z$ 分量均为零。注意 $E_4$ 中的角度项为负，但 $p_{4x}$ 中与 boost 速度相乘的能量项仍为正。
+
+\subsubsection*{第六步：根据题目需要换成角度、动能或速度}
+例如对粒子 3，
+\begin{equation}
+\theta_{3,\rm lab}=\operatorname{atan2}(p_{3y},p_{3x}),\qquad
+K_3=E_3-m_1c^2,\qquad
+\vct u_3=\frac{c^2\vct p_3}{E_3}.
+\end{equation}
+求角度时先判象限，不能仅取 $\arctan(p_{3y}/p_{3x})$ 的主值；粒子若在实验室系静止，则方向无定义。求末态速度时也不能把 $\vct p/m$ 当作相对论速度。
+
+\subsubsection*{第七步：用守恒与质量壳核对结果}
+至少核对以下三类关系：
+\begin{align}
+E_3+E_4&=E_{\rm tot},\\
+\vct p_3+\vct p_4&=\vct P,\\
+E_3^2-c^2|\vct p_3|^2&=m_1^2c^4,\qquad
+E_4^2-c^2|\vct p_4|^2=m_2^2c^4.
+\end{align}
+也应检查能量正值、量纲及 $W\ge(m_1+m_2)c^2$。若题目只要求 $V_{\rm CM}$ 或 $p^*$，做到对应步骤即可。
+
+\begin{exam}{可用于闭卷重现的流程}
+\textbf{初态} $(p,E_{\rm tot},\vct P)$ $\to$ \textbf{换系} $(\beta_{\rm CM},\gamma_{\rm CM},W)$
+$\to$ \textbf{CM 末态} $(E_3^*,E_4^*,p^*,\theta^*)$。
+
+\textbf{实验室末态：}逆 boost $\to$ 提取所需物理量 $\to$ 检查守恒与质量壳。
+\end{exam}
+
+\clearpage
+\subsection{\texorpdfstring{$W$}{W} 是怎么来的：从总四动量到 CM 总能量}\label{sec:W-origin}
+\subsubsection*{1. 从单粒子的质量壳，转到整个系统的四动量}
+单个粒子有 $p_i^\mu=(E_i/c,\vct p_i)$。对初态或末态的全部自由粒子求和，得到系统的总四动量：
+\begin{equation}
+P^\mu=\sum_i p_i^\mu
+=\left(\frac{\sum_i E_i}c,\sum_i\vct p_i\right)
+=\left(\frac{E_{\rm tot}}c,\vct P\right).
+\end{equation}
+四矢量之和仍是四矢量，所以它的闵可夫斯基范数不随惯性系改变：
+\begin{equation}\label{eq:W-invariant-origin}
+\boxed{c^2P_\mu P^\mu=E_{\rm tot}^2-c^2|\vct P|^2.}
+\end{equation}
+对未来类时总四动量，右侧为正。将其正平方根记为 $W$，也就是定义
+\begin{equation}
+\boxed{W\equiv\sqrt{E_{\rm tot}^2-c^2|\vct P|^2}>0.}
+\end{equation}
+因此 $W$ 不是额外引入的守恒假设，也不是额外的一份能量：它是\textbf{由同一个总四动量算出的洛伦兹不变量}。总四动量守恒保证碰撞前后算出的 $W$ 相同。
+
+\subsubsection*{2. 为什么它恰好等于动量中心系的总能量}
+在 CM 中，定义要求 $\vct P^*=0$。将同一不变量改在 CM 中计算：
+\begin{align}
+W^2
+&=E_{\rm tot}^2-c^2|\vct P|^2\\
+&=(E_{\rm tot}^*)^2-c^2|\vct P^*|^2\\
+&=(E_{\rm tot}^*)^2.
+\end{align}
+由于总能量取正值，便有
+\begin{equation}
+\boxed{W=E_{\rm tot}^*=\sum_iE_i^*.}
+\end{equation}
+这是它被称为\textbf{动量中心系能量}或\textbf{系统不变能量}的原因。
+
+若将系统整体的不变质量记为 $M$，则
+\begin{equation}
+P_\mu P^\mu=M^2c^2\quad\Longrightarrow\quad W=Mc^2.
+\end{equation}
+这里是\textbf{系统整体}静止系中的总能量；CM 中各组成粒子未必静止，通常仍以反向动量相对运动。
+
+\subsubsection*{3. 为什么实验室总能量通常大于 $W$}
+从 CM 将整个总四动量 $(W/c,\vct0)$ boost 到实验室系：
+\begin{equation}
+E_{\rm tot}=\gamma_{\rm CM}W,\qquad
+\vct P=\gamma_{\rm CM}\frac{W}{c^2}\vct V_{\rm CM}.
+\end{equation}
+因此
+\begin{equation}
+W=\frac{E_{\rm tot}}{\gamma_{\rm CM}}\le E_{\rm tot}.
+\end{equation}
+实验室系中系统整体带有动量，而 CM 去除了这一整体运动。作为质量为 $M=W/c^2$ 的整个系统，其整体平动动能为
+\begin{equation}
+K_{\rm bulk}=E_{\rm tot}-W=(\gamma_{\rm CM}-1)W.
+\end{equation}
+这里的“去除整体运动”是通过洛伦兹变换定义的，不能把牛顿公式 $P^2/(2\sum_i m_i)$ 当作相对论中的精确扣除量。
+
+\subsubsection*{4. 为什么 $W$ 也不等于组成粒子静能之和}
+对于 CM 中两个自由粒子，动量大小同为 $p^*$，因此
+\begin{align}
+W&=E_1^*+E_2^*\\
+&=\sqrt{p^{*2}c^2+m_1^2c^4}
++\sqrt{p^{*2}c^2+m_2^2c^4}\\
+&=(m_1+m_2)c^2+K_1^*+K_2^*.
+\end{align}
+故 $W$\textbf{包含静能和 CM 中的相对运动动能}。一般有 $M\ge m_1+m_2$；当两粒子在 CM 中都静止、即 $p^*=0$ 时才取等号。这里讨论的是初末态的两个自由粒子；若系统含有束缚和相互作用能，还须把那些贡献完整计入。
+
+\begin{caution}{分清三个量}
+\textbf{实验室总能量：}$E_{\rm tot}$，依赖参考系，包含系统整体运动的贡献。
+
+\textbf{CM 总能量：}$W=\sqrt{E_{\rm tot}^2-c^2P^2}$，是洛伦兹不变量，且等于 $Mc^2$。
+
+\textbf{CM 总动能：}$K_1^*+K_2^*=W-(m_1+m_2)c^2$，适用于这里初末态的两自由粒子。它才是扣除这两个粒子静能后的相对运动能量。
+\end{caution}
+
+\subsubsection*{5. 静止靶公式为什么会出现 $2m_2c^2E_1$}
+对两个粒子，先对\textbf{总四动量求平方}，而不是只把各自的质量壳相加：
+\begin{align}
+W^2&=c^2(p_1+p_2)_\mu(p_1+p_2)^\mu\\
+&=m_1^2c^4+m_2^2c^4+2c^2p_{1\mu}p_2^\mu\\
+&=m_1^2c^4+m_2^2c^4
++2(E_1E_2-c^2\vct p_1\cdot\vct p_2).
+\end{align}
+靶静止时 $E_2=m_2c^2$、$\vct p_2=0$，所以交叉项恰好变成 $2m_2c^2E_1$：
+\begin{equation}
+\boxed{W^2=(m_1^2+m_2^2)c^4+2m_2c^2E_1
+=(m_1+m_2)^2c^4+2m_2c^2K_1.}
+\end{equation}
+这个交叉项也说明系统质量为什么不能由 $m_1,m_2$ 简单相加得到：它还反映两粒子的相对运动。
+
+\subsubsection*{6. 用前面的例题把三个能量对上}
+第 6.6 小节中 $m_1=m_2=m$、$E_1=3mc^2$，所以
+\begin{equation}
+E_{\rm tot}=4mc^2,\qquad |\vct P|=2\sqrt2mc.
+\end{equation}
+由此
+\begin{equation}
+W=\sqrt{16m^2c^4-8m^2c^4}=2\sqrt2mc^2,
+\qquad \gamma_{\rm CM}=\frac{E_{\rm tot}}W=\sqrt2.
+\end{equation}
+CM 中两粒子各有能量 $\sqrt2mc^2$，总和确实为 $W$。进一步
+\begin{equation}
+K_1^*+K_2^*=(2\sqrt2-2)mc^2,\qquad
+K_{\rm bulk}=(4-2\sqrt2)mc^2.
+\end{equation}
+两者相加为 $2mc^2$，正好等于实验室中初始总动能。这样可以看出，$W$ 对应去除系统整体运动后的总能量，其中仍保留粒子静能和相对运动动能。
+
+\subsection{质量中心、能量中心与动量中心系}
+牛顿质量中心使用
+\begin{equation}
+\vct R_m=\frac{\sum_i m_i\vct r_i}{\sum_i m_i},
+\end{equation}
+不要求物体刚性。相对论中，给定参考系的同一时刻上可定义能量中心；对于自由粒子集合，
+\begin{equation}
+\vct R_E(t)=\frac{\sum_i E_i\vct r_i(t)}{\sum_i E_i}.
+\end{equation}
+它依赖参考系的同时性切片；存在场和相互作用时须计入完整能量密度，不能只加粒子静能。CM 是总三动量为零的惯性系，其定义不需要先指定一个空间中心。对满足总能量、动量及 boost 守恒的孤立系统，能量中心速度满足
+\begin{equation}
+\dot{\vct R}_E=\frac{c^2\vct P}{E_{\rm tot}}.
+\end{equation}
+这一式将在第 \ref{sec:energycenter} 小节由角动量张量的时间--空间分量推出。
+
+\subsection{为什么不能有瞬时传力的绝对刚体}
+若一端受力后，整根有限长杆的所有点在同一时刻按刚性要求改变运动，就意味着作用信息在有限距离上瞬时传播。相对论要求物理影响的传播速度不超过 $c$；真实杆中的应力扰动传播速度有限，因此必须允许形变与传播延迟。
+
+牛顿摆模型中的刚性杆是适用条件下的近似。相对论还可讨论预先安排的、满足特定世界线条件的 Born 刚性运动，但该运动学概念并不提供瞬时传力机制，也不允许任意施力下维持绝对刚性。
+
+\clearpage
+\section{相对论轨道角动量张量}
+\subsection{定义、反对称性与六个独立分量}
+对无自旋结构的点粒子，关于所选时空原点定义轨道角动量张量
+\begin{equation}\label{eq:Mdef}
+\boxed{M^{\mu\nu}=x^\mu p^\nu-x^\nu p^\mu.}
+\end{equation}
+交换指标可直接得到
+\begin{equation}
+M^{\nu\mu}=x^\nu p^\mu-x^\mu p^\nu=-M^{\mu\nu}.
+\end{equation}
+对角分量全为零，非对角分量成反号配对，所以独立分量数为 $\binom42=6$。这是轨道部分；有内禀自旋的系统须另加相应自旋角动量。
+
+\subsection{逐项对应三维角动量与 boost 分量}
+记 $\vct L=\vct r\times\vct p$，则
+\begin{align}
+M^{12}&=xp_y-yp_x=L_z,\\
+M^{23}&=yp_z-zp_y=L_x,\\
+M^{31}&=zp_x-xp_z=L_y.
+\end{align}
+其余空间分量由反对称性确定，例如 $M^{13}=-L_y$。
+
+由 $x^0=ct$、$p^0=E/c$，定义普通三维向量 $\vct N$：
+\begin{equation}\label{eq:Ndef}
+N_x=M^{01}=ct\,p_x-\frac Ec x,\quad
+N_y=M^{02}=ct\,p_y-\frac Ec y,\quad
+N_z=M^{03}=ct\,p_z-\frac Ec z.
+\end{equation}
+这里 $x,p_x$ 等是\textbf{三维欧氏分量}。若真的写四维降指标 $p_1$，则 $p_1=-p^1=-p_x$，不能混用。
+
+\textbf{计数的细节：}“六个独立分量”是仅按反对称性计数。单质点的特殊形式还满足
+\begin{equation}
+\vct L\cdot\vct N=(\vct r\times\vct p)\cdot
+\left(ct\vct p-\frac Ec\vct r\right)=0,
+\end{equation}
+因为叉积同时垂直于 $\vct r$ 和 $\vct p$。因此不能把任意六个数都解释为某个单质点的轨道角动量；多粒子总张量仍为反对称张量，但一般没有这项单质点限制。
+
+按行指标 $\mu$、列指标 $\nu$，完整矩阵为
+\begin{equation}\label{eq:Mmatrix}
+\boxed{M^{\mu\nu}=
+\begin{pmatrix}
+0&N_x&N_y&N_z\\
+-N_x&0&L_z&-L_y\\
+-N_y&-L_z&0&L_x\\
+-N_z&L_y&-L_x&0
+\end{pmatrix}.}
+\end{equation}
+\checkpoint{先检查 $(0,1)$ 元确为定义的 $N_x$，再检查 $(1,2)$ 元为 $L_z$，最后检查转置等于负自身。若第一行用了 $-N_x$，就对应另一个定义 $N_x=-M^{01}$，不能与式 \eqref{eq:Ndef} 同时使用。}
+
+\subsection{两个指标如何一起降下}
+由 $M_{\mu\nu}=g_{\mu\rho}g_{\nu\sigma}M^{\rho\sigma}$，
+\begin{equation}
+M_{0a}=-M^{0a}=-N_a,\qquad
+M_{ab}=M^{ab},\qquad a,b\in\{1,2,3\}.
+\end{equation}
+时间--空间分量带一个空间度规负号，纯空间分量带两个负号，因此后者不变号。混合指标矩阵 $M^\mu{}_{\nu}$ 还会有另一套排列，不能仅凭“反对称”照抄全上标矩阵。
+
+\subsection{证明它是张量；三维角动量为何会混合}
+对相同原点的纯洛伦兹变换，
+\begin{align}
+M'^{\mu\nu}
+&=x'^\mu p'^\nu-x'^\nu p'^\mu\\
+&=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}x^\rho p^\sigma
+-\Lambda^\nu{}_{\rho}\Lambda^\mu{}_{\sigma}x^\rho p^\sigma\\
+&=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}
+(x^\rho p^\sigma-x^\sigma p^\rho)\\
+&=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}M^{\rho\sigma}.
+\end{align}
+第三行只是第二项交换哑指标 $\rho\leftrightarrow\sigma$。例如沿 $x$ boost 时，
+\begin{align}
+L_z'=M'^{12}&=\gamma M^{12}-\gamma\beta M^{02}
+=\gamma(L_z-\beta N_y),\\
+N_y'=M'^{02}&=\gamma M^{02}-\gamma\beta M^{12}
+=\gamma(N_y-\beta L_z).
+\end{align}
+空间角动量与时间--空间分量会混合，所以仅有 $\vct L$ 不能形成一个独立的四矢量。
+
+\subsection{由定义推导守恒条件}
+对有质量质点以固有时求导，定义四力 $f^\mu=\dd p^\mu/\dd\tau$：
+\begin{align}
+\td{M^{\mu\nu}}{\tau}
+&=U^\mu p^\nu+x^\mu f^\nu-U^\nu p^\mu-x^\nu f^\mu\\
+&=x^\mu f^\nu-x^\nu f^\mu.
+\end{align}
+最后一步用 $p^\mu=mU^\mu$，所以 $U^\mu p^\nu-U^\nu p^\mu=0$。自由粒子 $f^\mu=0$ 时全部分量守恒。对多体孤立系统，需包含全部粒子及场的角动量贡献；有外力矩时不能断言总角动量守恒，即使外力矢量和为零。
+
+\subsection{由 boost 分量守恒推出能量中心匀速运动}\label{sec:energycenter}
+自由粒子的 $E,\vct p$ 为常数，式 \eqref{eq:Ndef} 重排得
+\begin{equation}
+\vct r(t)=\frac{c^2\vct p}{E}t-\frac{c\vct N}{E}.
+\end{equation}
+其速度正是 $c^2\vct p/E$。对自由粒子集合，在同一参考系时刻求和：
+\begin{align}
+\vct N_{\rm tot}
+&=\sum_i\left(ct\vct p_i-\frac{E_i}{c}\vct r_i\right)\\
+&=ct\vct P-\frac{E_{\rm tot}}{c}\vct R_E.
+\end{align}
+若总 $E_{\rm tot},\vct P,\vct N_{\rm tot}$ 都守恒，则
+\begin{equation}
+\boxed{\vct R_E(t)=\frac{c^2\vct P}{E_{\rm tot}}t
+-\frac{c\vct N_{\rm tot}}{E_{\rm tot}},\qquad
+\dot{\vct R}_E=\frac{c^2\vct P}{E_{\rm tot}}.}
+\end{equation}
+对相互作用系统，上式的推广需要使用完整总能量、总动量及相应 boost 量；遗漏场和相互作用的贡献会破坏推导前提。
+
+\subsection{一个用于检查符号的短例题}
+取 $c=1$，自由粒子 $E=5$、$p_x=3$、$p_y=p_z=0$，初始位置 $(2,1,0)$，则
+\begin{equation}
+x(t)=2+\frac35t,\quad y(t)=1,\quad
+L_z=xp_y-yp_x=-3.
+\end{equation}
+时间--空间分量为
+\begin{equation}
+N_x=3t-5\left(2+\frac35t\right)=-10,\qquad
+N_y=-5,\qquad N_z=0.
+\end{equation}
+因此
+\begin{equation}
+M^{\mu\nu}=\begin{pmatrix}
+0&-10&-5&0\\10&0&-3&0\\5&3&0&0\\0&0&0&0
+\end{pmatrix}.
+\end{equation}
+每个分量恒定，且 $m=\sqrt{E^2-p_x^2}=4$。这可同时核对矩阵位置、反对称性与 boost 分量的正负号。
+
+\clearpage
+\section{闭卷练习、解题模板与核对答案}
+\subsection{第一轮：三道必须能独立写完的证明与应用}
+\begin{enumerate}
+\item 从 $ct'=\gamma(ct-\beta x)$、$x'=\gamma(x-\beta ct)$ 出发，逐项展开证明 $\Delta x'_\mu\Delta x'^\mu=\Delta x_\mu\Delta x^\mu$；说明为何要讨论坐标差或共同原点。
+\item 从固定端点的 $\delta S=0$ 出发，先定义 $q_\varepsilon=q+\varepsilon\eta$，写出边界项，再解释基本引理与独立性，推出 E--L 方程。
+\item 对固定支点单摆，分别用达朗贝尔原理与作用量变分推导精确运动方程，再说明小角近似的使用位置。
+\end{enumerate}
+\noindent\textbf{核对：}相应完整解见第 1.3、4.1--4.4、5.1--5.4 小节。能写出结论但解释不了交叉项抵消、端点项消失或任意性，仍视为未完成。
+
+\subsection{第二轮：检验中间推导而非只背最终公式}
+\begin{enumerate}[resume]
+\item 在 $\vct r_i(q,t)$ 显式含时的条件下，从 $T=\frac12\sum m_iv_i^2$ 推导式 \eqref{eq:Tidentity}。指出两次偏导固定了哪些变量。
+\item 判断 $\dot x-R\dot\phi=0$ 与 $-\sin\phi\dot x+\cos\phi\dot y=0$ 的完整性，说明二者为什么不能仅靠“有速度”归类。
+\item 为平面双摆数自由度，并从位置逐步写出 $T,V,L$；不要漏掉 $\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)$ 交叉项。
+\item 为什么“完整约束”“理想约束”“约束力实际不做功”是不同的判断？各举一个例子或解释条件。
+\end{enumerate}
+\noindent\textbf{核对：}第 3.4 小节给出惯性恒等式；第 2.4 小节给出可积与不可积例子；双摆有两个自由度，$T,V,L$ 见第 5.5 小节；移动托板说明零虚功不意味着零实际功率。
+
+\subsection{第三轮：碰撞计算与张量分量}
+\begin{enumerate}[resume]
+\item 质量 $m_1$ 的粒子以动能 $K_1$ 沿 $+x$ 撞击静止的质量 $m_2$ 粒子。求 $V_{\rm CM}$、$W$，并写出两体弹性末态在 CM 中的能量与动量大小。
+\item 两个质量均为 $m$ 的粒子发生静止靶弹性散射，入射总能量 $E_1=3mc^2$。若出射 CM 角为 $90^\circ$，求实验室末态两粒子的能量、动量和夹角。
+\item 某多粒子系统的总角动量张量给定 $\vct L=(1,2,3)J_0$、$\vct N=(4,5,6)J_0$，其中 $J_0$ 是角动量单位，写出 $M^{\mu\nu}$，并求 $M_{02}$ 和 $M_{13}$。
+\item 两个同向光子是否有 CM 系？两个反向、能量相等的光子总质量是否为零？
+\end{enumerate}
+
+\noindent\textbf{第 8 题核对：}
+\begin{equation}
+E_1=m_1c^2+K_1,\quad
+pc=\sqrt{K_1(K_1+2m_1c^2)},\quad
+V_{\rm CM}=\frac{c^2p}{(m_1+m_2)c^2+K_1},
+\end{equation}
+\begin{equation}
+W=\sqrt{(m_1+m_2)^2c^4+2m_2c^2K_1}.
+\end{equation}
+其余由式 \eqref{eq:Estar}--\eqref{eq:pstar} 求出。
+
+\noindent\textbf{第 9 题核对：}
+$\beta_{\rm CM}=1/\sqrt2$，$E_3^*=E_4^*=\sqrt2mc^2$，$p^*=mc$。逆变换给出
+\begin{equation}
+E_3=E_4=2mc^2,\qquad
+\vct p_3=(\sqrt2,1,0)mc,\quad
+\vct p_4=(\sqrt2,-1,0)mc.
+\end{equation}
+两动量点积为 $m^2c^2$，两者的模均为 $\sqrt3mc$，故夹角 $\psi$ 满足 $\cos\psi=1/3$，$\psi\simeq70.53^\circ$。这说明牛顿低速等质量静止靶散射中的 $90^\circ$ 夹角结论不能在相对论中直接照搬。
+
+\noindent\textbf{第 10 题核对：}
+\begin{equation}
+M^{\mu\nu}=J_0\begin{pmatrix}
+0&4&5&6\\-4&0&3&-2\\-5&-3&0&1\\-6&2&-1&0
+\end{pmatrix},\qquad
+M_{02}=-5J_0,\quad M_{13}=-2J_0.
+\end{equation}
+
+\noindent\textbf{第 11 题核对：}同向光子总四动量为零型，无惯性静止系。若两个反向光子各有能量 $\epsilon$，则总三动量为零，$W=2\epsilon$，系统不变质量为 $M=2\epsilon/c^2$，并不为零。
+
+\subsection{考试中的通用书写模板}
+\begin{exam}{证明题模板}
+\textbf{起点：}明确原理或定义，以及使用的度规、坐标或端点约定。
+
+\textbf{条件：}说明完整约束、理想性、坐标独立性、光滑性或参考系条件中哪些是本题所需。
+
+\textbf{变换：}展示使关键项消失的具体数学步骤：交叉项抵消、零虚功、导数恒等式或分部积分。
+
+\textbf{结论：}给出目标方程，并注明结论来自“对所有允许变化成立”，而非某次偶然取值。
+\end{exam}
+\begin{exam}{建模与计算题模板}
+\textbf{定义模型与坐标} $\to$ \textbf{写运动学或四动量} $\to$
+\textbf{建立 $T,V,L$ 或不变量} $\to$ \textbf{列方程并求解} $\to$
+\textbf{检查量纲、符号、极限及守恒}。
+
+碰撞题先辨认给的是总能量还是动能；摆题先固定角度方向和势能零点；张量题先固定 $N_a=M^{0a}$ 的约定。
+\end{exam}
+
+\subsection{最后核查表：这些步骤不能省}
+\begin{enumerate}
+\item 不变量证明：写出 $\gamma^2(1-\beta^2)=1$，并处理横向分量。
+\item 达朗贝尔推导：从理想反力虚功为零出发，完整证明惯性项恒等式。
+\item 作用量推导：固定端点的是 $\eta$，不是强加 $\dot\eta=0$；保留并消去边界项。
+\item 独立性：允许一个坐标的变分非零、其他为零；不是“各粒子互不作用”。
+\item 单摆：先精确得到 $\sin\theta$，之后才作小角近似。
+\item 双摆：两个质点的动能都要算，第二个质点贡献交叉项。
+\item 碰撞：每个四动量满足质量壳，总四动量同时守恒；变回实验室系用逆 boost。
+\item 角动量张量：检查 $(0,a)$ 与 $(a,0)$ 的反号，以及 $M^{13}=-L_y$。
+\end{enumerate}
+
+\clearpage
+\section*{本地参考范围与补充说明}
+\addcontentsline{toc}{section}{本地参考范围与补充说明}
+本笔记优先遵循对话列出的主题，推导参考本课程已有整理稿中的以下部分：
+\begin{itemize}
+\item Lecture 3、5：标准洛伦兹变换、时空间隔、四速度与四动量。
+\item Lecture 7：轨道角动量张量、时间--空间分量的符号一致性、相对论刚性。
+\item Lecture 8、9：能量中心、动量中心系、两体散射与实验室系转换。
+\item Lecture 10：完整与非完整约束、坐标及速度空间的维数区分。
+\item Lecture 11、12：达朗贝尔原理、动能恒等式、作用量变分及端点条件。
+\end{itemize}
+原课程 PDF 与已有英文整理稿均未改动。双摆的逐项推导、谐振子驻值反例、移动支点例题与闭卷练习是本复习笔记中的教学补充。符号已统一为 $(+---)$ 度规、$N_a=M^{0a}$、$s=W^2$ 的约定；若课堂使用另一约定，应整体转换，而不是单独更改某个公式的正负号。
+\end{document}

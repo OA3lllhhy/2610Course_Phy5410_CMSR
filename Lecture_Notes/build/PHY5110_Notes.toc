@@ -1,0 +1,89 @@
+\contentsline {chapter}{About these notes}{i}{chapter*.1}%
+\contentsline {section}{Notation and conventions used throughout}{i}{section*.2}%
+\contentsline {chapter}{\numberline {1}Reference frames and the relativity principle}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Events, observers, and measurements}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Inertial and noninertial frames}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Galilean relativity and its assumptions}{2}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Galilean mechanics and electromagnetism}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Velocity, acceleration, and Newtonian covariance}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Maxwell's equations and light waves}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Testing the wave operator explicitly}{4}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The Michelson--Morley comparison}{4}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Lorentz transformations and physical measurements}{6}{chapter.3}%
+\contentsline {section}{\numberline {3.1}From the postulates to a standard boost}{6}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}The equivalent wave-operator calculation}{6}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}The invariant spacetime interval}{7}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Time dilation: which events define a clock's ticks?}{7}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Length contraction: simultaneity is part of the definition}{8}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Spacetime diagrams, simultaneity, and causality}{9}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Reading a Lorentz-transformed coordinate grid}{9}{section.4.1}%
+\contentsline {section}{\numberline {4.2}What the repeated clock and ruler derivations establish}{9}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Light cones and possible causal connections}{10}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Time ordering and the sign of the interval}{10}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Velocity composition and four-vector mechanics}{12}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Velocity transformation and collinear composition}{12}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Metrics: from Euclidean distance to spacetime}{13}{section.5.2}%
+\contentsline {section}{\numberline {5.3}What makes an object a four-vector?}{13}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Four-velocity, invariant mass, and energy}{14}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Relativistic force and electromagnetic covariance}{15}{chapter.6}%
+\contentsline {section}{\numberline {6.1}From four-momentum to four-force}{15}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Covectors, contraction, and the gradient}{15}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Potentials, field tensor, and Maxwell's equations}{16}{section.6.3}%
+\contentsline {section}{\numberline {6.4}The covariant Lorentz force and work}{16}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Angular momentum and relativistic rigidity}{18}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Orbital angular momentum as an antisymmetric tensor}{18}{section.7.1}%
+\contentsline {section}{\numberline {7.2}What conservation of the boost components means}{19}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Why a Newtonian centre of mass needs care in relativity}{19}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Born rigidity and the acceleration of an extended body}{20}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Centres of energy, momentum, and collisions}{21}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Three different meanings of a system's centre}{21}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Centre-of-energy motion from a conserved boost quantity}{21}{section.8.2}%
+\contentsline {section}{\numberline {8.3}The COM frame and invariant system mass}{22}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Elastic two-body scattering in COM}{22}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}The general two-body final state used in Lecture 9}{23}{subsection.8.4.1}%
+\contentsline {chapter}{\numberline {9}From the COM frame to the laboratory}{25}{chapter.9}%
+\contentsline {section}{\numberline {9.1}The centre-of-momentum boost}{25}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Two-body outgoing kinematics}{26}{section.9.2}%
+\contentsline {section}{\numberline {9.3}The laboratory scattering angle and its branches}{26}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}A boost faster than the outgoing COM particle: $\zeta >1$}{27}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}An outgoing COM particle faster than the boost: $0<\zeta <1$}{27}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}The boundary and zero-boost cases}{27}{subsection.9.3.3}%
+\contentsline {section}{\numberline {9.4}Checked scattering examples}{28}{section.9.4}%
+\contentsline {chapter}{\numberline {10}Generalized coordinates and constraints}{29}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Newtonian preliminaries: work and energy}{29}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Why use the Lagrangian formulation?}{29}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Generalized coordinates and kinematics}{30}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Holonomic constraints and coordinate counting}{31}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Particles, rods, and planar rigid bodies}{31}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Spatial bodies, joints, and the car example}{32}{subsection.10.4.2}%
+\contentsline {section}{\numberline {10.5}Velocity constraints and nonholonomic systems}{32}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}A knife edge: choose the normal consistently}{33}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Straight-line rolling is integrable}{33}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}What does ``degrees of freedom'' mean here?}{34}{subsection.10.5.3}%
+\contentsline {section}{\numberline {10.6}Preparing to write equations of motion}{35}{section.10.6}%
+\contentsline {chapter}{\numberline {11}D'Alembert's principle and Lagrange's equations}{36}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Virtual displacement and ideal constraints}{36}{section.11.1}%
+\contentsline {subsection}{\numberline {11.1.1}The four ideal-constraint examples in the lecture}{37}{subsection.11.1.1}%
+\contentsline {section}{\numberline {11.2}Pendulum from virtual work}{38}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Projection into generalized coordinates}{38}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}The kinetic-energy identity, step by step}{39}{subsection.11.3.1}%
+\contentsline {section}{\numberline {11.4}Conservative forces and the Euler--Lagrange form}{39}{section.11.4}%
+\contentsline {section}{\numberline {11.5}Nonconservative forces and damping}{40}{section.11.5}%
+\contentsline {subsection}{\numberline {11.5.1}A general energy check}{42}{subsection.11.5.1}%
+\contentsline {chapter}{\numberline {12}Variational calculus and Hamilton's principle}{43}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Functions, functionals, and first variations}{43}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Stationary action gives the local equations}{44}{section.12.2}%
+\contentsline {subsection}{\numberline {12.2.1}Newton's second law as an immediate example}{45}{subsection.12.2.1}%
+\contentsline {section}{\numberline {12.3}Stationary does not always mean minimum}{45}{section.12.3}%
+\contentsline {section}{\numberline {12.4}The pendulum and nonuniqueness of the Lagrangian}{46}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}An explicit cancellation in the pendulum example}{46}{subsection.12.4.1}%
+\contentsline {subsection}{\numberline {12.4.2}Proof using the Euler--Lagrange operator}{46}{subsection.12.4.2}%
+\contentsline {subsection}{\numberline {12.4.3}Proof using the action and its boundary terms}{47}{subsection.12.4.3}%
+\contentsline {section}{\numberline {12.5}A unified procedure for these lectures}{47}{section.12.5}%
+\contentsline {section}{\numberline {12.6}Connection back to relativistic particle mechanics}{48}{section.12.6}%
+\contentsline {chapter}{\numberline {A}Source coverage map}{49}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Corrections, conventions, and verification}{53}{appendix.B}%
+\contentsline {section}{\numberline {B.1}New material: Lectures 1--8}{53}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Material retained and harmonized: Lectures 9--12}{54}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Verification and physical continuity}{55}{section.B.3}%
+\contentsline {chapter}{\numberline {C}External convention checks}{56}{appendix.C}%

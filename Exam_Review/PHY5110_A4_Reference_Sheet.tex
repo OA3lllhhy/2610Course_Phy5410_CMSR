@@ -1,0 +1,264 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper,margin=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,mathtools,bm,array,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8pt}
+\definecolor{ink}{HTML}{19354B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vb}[1]{\bm{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\et}{E_{\rm tot}}
+\newcommand{\bcm}{\beta_{\CM}}
+\newcommand{\gcm}{\gamma_{\CM}}
+\newcommand{\head}[1]{\par\vspace{2pt}\noindent
+ \colorbox{ink!9}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\bfseries\color{ink}#1}}\par\vspace{1pt}}
+\newcommand{\key}[1]{\textbf{#1}}
+\newsavebox{\leftsheet}\newsavebox{\rightsheet}
+\hypersetup{pdftitle={PHY5110 A4 Single-Sided Reference Sheet},pdfauthor={PHY5110 Study Notes}}
+\begin{document}
+\fontsize{8.2}{9.0}\selectfont
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\jot}{0.7pt}
+{\fontsize{12}{13}\selectfont\bfseries PHY5110: Mechanics \& Special Relativity}\hfill\textbf{A4 / ONE SIDE}\par
+\textbf{Conventions:} $g=\operatorname{diag}(1,-1,-1,-1)$; $x^0=ct$, $p^0=E/c$; $E$ is total energy, $m$ is invariant mass.
+$*$ denotes CM. Subscripts $x,y,z$ are Euclidean components; Greek indices are spacetime indices.\par
+\vspace{2pt}\hrule\vspace{2pt}
+\begin{lrbox}{\leftsheet}\begin{minipage}[t]{0.491\textwidth}
+\head{Four-vectors, boosts and invariants}
+\[
+ A_\mu=g_{\mu\nu}A^\nu=(A^0,-\vb A),\qquad
+ A_\mu B^\mu=A^0B^0-\vb A\cdot\vb B.
+\]
+$S'$ moves at $+v_B\hat{\vb x}$ relative to $S$; $\beta=v_B/c$, $\gamma=(1-\beta^2)^{-1/2}$ (passive boost):
+\[
+ \begin{aligned}
+ A'^0&=\gamma(A^0-\beta A^1),& A'^1&=\gamma(A^1-\beta A^0),\\
+ A'^2&=A^2,&A'^3&=A^3.
+ \end{aligned}
+\]
+Inverse: $\beta\to-\beta$; covectors: $A'_\mu=(\Lambda^{-1})^\nu{}_{\mu}A_\nu$.
+\key{Invariant proof:} cancel cross terms; use $\gamma^2(1-\beta^2)=1$:
+\[
+ \begin{aligned}
+ (A'^0)^2-(A'^1)^2
+ &=\gamma^2[(A^0-\beta A^1)^2-(A^1-\beta A^0)^2]\\
+ &=(A^0)^2-(A^1)^2.\qquad (A'^2=A^2,\ A'^3=A^3)
+ \end{aligned}
+\]
+$\Lambda^{\mathsf T}g\Lambda=g\Rightarrow A'_\mu B'^\mu=A_\mu B^\mu$.
+$\Delta s^2=c^2\Delta t^2-|\Delta\vb r|^2$: timelike $>0$, null $=0$, spacelike $<0$.
+Use event differences if origins are translated.
+For a massive particle, $\gamma_u=(1-u^2/c^2)^{-1/2}$:
+\[
+ \begin{aligned}
+ \dd\tau&=\dd t\sqrt{1-u^2/c^2},&U^\mu&=\gamma_u(c,\vb u),&U_\mu U^\mu&=c^2,\\
+ p^\mu&=mU^\mu=(E/c,\vb p),&E&=\gamma_umc^2,&\vb p&=\gamma_um\vb u.
+ \end{aligned}
+\]
+\[
+ \boxed{E^2=p^2c^2+m^2c^4},\qquad K=E-mc^2,\qquad\vb u=\frac{c^2\vb p}{E}.
+\]
+Massless: $E=c|\vb p|$; no proper-time four-velocity.
+\[
+ u'_x=\frac{u_x-v_B}{1-v_Bu_x/c^2},\qquad
+ u'_y=\frac{u_y}{\gamma(1-v_Bu_x/c^2)}.
+\]
+
+\head{Relativistic elastic scattering: fixed-target recipe}
+\key{Total four-momentum:} $P^\mu=\sum_i p_i^\mu=(\et/c,\vb P)$; conserved.
+\[
+ \boxed{W=\sqrt{\et^{\,2}-c^2P^2}=E_{\rm tot}^*=Mc^2},\quad s\equiv W^2.
+\]
+\key{Origin of $W$:} $c^2P_\mu P^\mu=W^2$ is invariant;
+$\vb P^*=0\Rightarrow W=E_{\rm tot}^*$. It includes rest and CM kinetic energy.
+CM exists for $\et>0$, $W^2>0$.
+
+\key{1. Initial state.} Particle 1 along $+x$; target 2 at rest ($m_2>0$):
+\[
+ \begin{aligned}
+ E_1&=m_1c^2+K_1,&pc&=\sqrt{E_1^2-m_1^2c^4},\\
+ \et&=E_1+m_2c^2,&\vb P&=(p,0,0),\\
+ W^2&=(m_1^2+m_2^2)c^4+2m_2c^2E_1.
+ \end{aligned}
+\]
+\key{2. CM boost parameters.} Use $W$ and $\et$ from above:
+\[
+ \boxed{\bcm=\frac{pc}{\et}=\frac{pc}{E_1+m_2c^2}},\qquad
+ \boxed{\gcm=\frac1{\sqrt{1-\bcm^2}}=\frac{\et}{W}}.
+\]
+$V_{\CM}=c\bcm$ along $+x$; generally $\vb V_{\CM}=c^2\vb P/\et$.
+\key{3. CM energies and momenta.}
+Elastic: $m_3=m_1$, $m_4=m_2$, $p_{\rm in}^*=p_{\rm out}^*=p^*$:
+\[
+ E_3^*=\frac{W^2+(m_1^2-m_2^2)c^4}{2W},\quad
+ E_4^*=W-E_3^*,\quad
+ p^*=\frac{\sqrt{(E_3^*)^2-m_1^2c^4}}{c}.
+\]
+\[
+ p^*=\frac{\sqrt{[W^2-(m_1+m_2)^2c^4][W^2-(m_1-m_2)^2c^4]}}{2Wc}.
+\]
+Equal masses only: $E_3^*=E_4^*=W/2$. Physical branch: $W\ge(m_1+m_2)c^2$.
+\key{4. Direction:} $\vb p_3^*=p^*(\cos\theta^*,\sin\theta^*,0)=-\vb p_4^*$.
+Conservation alone does not fix $\theta^*$.
+
+\key{5. Boost back (inverse, plus sign).} Set $\epsilon_3=+1$, $\epsilon_4=-1$:
+\[
+ \begin{aligned}
+ E_a&=\gcm(E_a^*+\epsilon_a\bcm cp^*\cos\theta^*),&&a=3,4,\\
+ p_{ax}&=\gcm(\epsilon_a p^*\cos\theta^*+\bcm E_a^*/c),&
+ p_{ay}&=\epsilon_a p^*\sin\theta^*.
+ \end{aligned}
+\]
+\key{6. Observables:} $\theta_{\rm lab}=\operatorname{atan2}(p_y,p_x)$, $K=E-mc^2$,
+$\vb u=c^2\vb p/E$. Zero momentum has no direction.
+\key{7. Check:} total $E$, all components of $\vb p$, and each mass shell.
+
+\head{Orbital angular-momentum tensor}
+\[
+ M^{\mu\nu}=x^\mu p^\nu-x^\nu p^\mu=-M^{\nu\mu},\quad
+ \vb L=\vb r\times\vb p,\quad\vb N=ct\vb p-\frac Ec\vb r.
+\]
+\[
+ M^{\mu\nu}=\begin{pmatrix}
+ 0&N_x&N_y&N_z\\-N_x&0&L_z&-L_y\\
+ -N_y&-L_z&0&L_x\\-N_z&L_y&-L_x&0
+ \end{pmatrix},\qquad
+ \begin{gathered}M_{0a}=-M^{0a},\\M_{ab}=M^{ab}.\end{gathered}
+\]
+Six components by antisymmetry; single-particle orbital $\vb L\cdot\vb N=0$.
+For $m>0$, define $f^\mu=\dd p^\mu/\dd\tau$:
+\[
+ M'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}M^{\rho\sigma},\qquad
+ \td{M^{\mu\nu}}{\tau}=x^\mu f^\nu-x^\nu f^\mu.
+\]
+Free particle: $M^{\mu\nu}$ is conserved.
+\head{Planar double pendulum: absolute angles}
+Both angles from downward vertical; $\Delta=\theta_1-\theta_2$.
+\[
+ \vb r_1=\ell_1(\sin\theta_1,-\cos\theta_1),\quad
+ \vb r_2=\vb r_1+\ell_2(\sin\theta_2,-\cos\theta_2).
+\]
+$A=(m_1+m_2)\ell_1^2$, $B=m_2\ell_1\ell_2$, $C=m_2\ell_2^2$:
+\[
+ \begin{aligned}
+ T&=\tfrac12A\dot\theta_1^2+\tfrac12C\dot\theta_2^2+B\dot\theta_1\dot\theta_2\cos\Delta,\\
+ V&=-(m_1+m_2)g\ell_1\cos\theta_1-m_2g\ell_2\cos\theta_2,\quad L=T-V,\\
+ 0&=A\ddot\theta_1+B\cos\Delta\,\ddot\theta_2+B\sin\Delta\,\dot\theta_2^2
+ +(m_1+m_2)g\ell_1\sin\theta_1,\\
+ 0&=C\ddot\theta_2+B\cos\Delta\,\ddot\theta_1-B\sin\Delta\,\dot\theta_1^2
+ +m_2g\ell_2\sin\theta_2.
+ \end{aligned}
+\]
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\rightsheet}\begin{minipage}[t]{0.491\textwidth}
+\head{Constraints, coordinates and virtual displacements}
+\key{Holonomic:} locally $f_\alpha(\vb r_1,\ldots,\vb r_N,t)=0$.
+\key{Non-holonomic:} cannot reduce to coordinate/time equalities.
+\key{Scleronomic:} no explicit $t$ in fixed coordinates; \key{rheonomic:} explicit $t$.
+Integrability and time dependence are distinct classifications.
+$\dot x-R\dot\phi=0\Rightarrow x-R\phi=C$ is integrable (holonomic);
+$-\sin\phi\dot x+\cos\phi\dot y=0$ is not. Velocity dependence alone is insufficient.
+\[
+ n=dN-k,\quad k=\operatorname{rank}(\partial f/\partial\vb r),\qquad
+ \vb r_i=\vb r_i(q_1,\ldots,q_n,t).
+\]
+Independent smooth holonomic constraints; non-holonomic allowed-velocity dimension is not configuration dimension.
+Planar pendulum: $n=1$; double pendulum: $n=2$.
+\[
+ \delta t=0,\quad\delta\vb r_i=\sum_j\pd{\vb r_i}{q_j}\delta q_j,\qquad
+ \dd\vb r_i=\sum_j\pd{\vb r_i}{q_j}\dd q_j+\pd{\vb r_i}{t}\dd t.
+\]
+\key{Ideal reactions:} $\sum_i\vb R_i\cdot\delta\vb r_i=0$.
+Holonomic need not mean ideal; zero virtual work need not mean zero actual power for moving constraints.
+
+\head{D'Alembert $\to$ Euler--Lagrange: proof skeleton}
+\key{Assume:} Newtonian constant masses, independent holonomic coordinates, smooth $\vb r_i(q,t)$, ideal eliminated reactions.
+\[
+ m_i\vb a_i=\vb F_i+\vb R_i
+ \Rightarrow\sum_i(\vb F_i-m_i\vb a_i)\cdot\delta\vb r_i=0.
+\]
+Let $T=\frac12\sum_i m_i v_i^2$, $\vb J_{ij}=\partial\vb r_i/\partial q_j$,
+$Q_j=\sum_i\vb F_i\cdot\vb J_{ij}$. Independence gives $\sum_i m_i\vb a_i\cdot\vb J_{ij}=Q_j$.
+\[
+ \begin{aligned}
+ \vb v_i&=\sum_k\vb J_{ik}\dot q_k+\pd{\vb r_i}{t},&
+ \pd{\vb v_i}{\dot q_j}&=\vb J_{ij},\\
+ \pd{T}{\dot q_j}&=\sum_i m_i\vb v_i\cdot\vb J_{ij},&
+ \dot{\vb J}_{ij}&=\pd{\vb v_i}{q_j},\\
+ \td{}{t}\pd{T}{\dot q_j}
+ &=\sum_i m_i\vb a_i\cdot\vb J_{ij}+\pd{T}{q_j}.&&
+ \end{aligned}
+\]
+Mixed partials commute; $\partial\vb v_i/\partial q_j$ holds $\dot q,t$ fixed.
+For $V(q,t)$ independent of velocity, $Q_j=-\partial V/\partial q_j+Q_j^{\rm nc}$, $L=T-V$:
+\[
+ \boxed{\td{}{t}\pd{T}{\dot q_j}-\pd{T}{q_j}=Q_j},\qquad
+ \boxed{\td{}{t}\pd{L}{\dot q_j}-\pd{L}{q_j}=Q_j^{\rm nc}}.
+\]
+Conservative case: $Q_j^{\rm nc}=0$. Explicit time dependence is allowed.
+Redundant/non-holonomic coordinates do not allow arbitrary independent $\delta q_j$.
+
+\head{Stationary action $\to$ Euler--Lagrange}
+Fix $t_1,t_2$ and endpoint positions; independent coordinates, smooth paths/$L$.
+\[
+ \begin{gathered}
+ S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,\dd t,\quad
+ q_\varepsilon=q+\varepsilon\eta,\quad \eta_j(t_1)=\eta_j(t_2)=0,\\
+ \delta S=\left.\pd{S[q_\varepsilon]}{\varepsilon}\right|_0,\qquad
+ \delta q_j=\eta_j,\quad\delta\dot q_j=\dot\eta_j.
+ \end{gathered}
+\]
+\[
+ \begin{aligned}
+ \delta S&=\int_{t_1}^{t_2}\sum_j\left(\pd{L}{q_j}\eta_j+\pd{L}{\dot q_j}\dot\eta_j\right)\dd t\\
+ &=\underbrace{\left[\sum_j\pd{L}{\dot q_j}\eta_j\right]_{t_1}^{t_2}}_{0}
+ +\int_{t_1}^{t_2}\sum_j\left(\pd{L}{q_j}-\td{}{t}\pd{L}{\dot q_j}\right)\eta_j\,\dd t.
+ \end{aligned}
+\]
+Integrate by parts. Each interior $\eta_j$ is arbitrary and independent.
+\key{Fundamental lemma:} continuous $h$, $\int h\eta\,\dd t=0$ for all smooth compactly supported $\eta$ implies $h=0$ (local same-sign bump).
+Thus $\delta S=0\iff$ homogeneous E--L.
+$\eta,\dot\eta$ are not independent; no need to fix endpoint $\dot\eta$.
+\key{Stationary need not mean minimum.} Adding $\dd F(q,t)/\dd t$ leaves fixed-endpoint equations unchanged. Non-holonomic systems need separate treatment.
+
+\head{Simple pendulum: exact first, small angle second}
+Fixed pivot; $y$ upward; $\theta$ from downward vertical; massless rod $\ell$.
+\[
+ \vb r=\ell(\sin\theta,-\cos\theta),\quad
+ \delta\vb r=\pd{\vb r}{\theta}\delta\theta,\quad
+ \vb a\cdot\pd{\vb r}{\theta}=\ell^2\ddot\theta.
+\]
+\key{D'Alembert:} $(-mg\ell\sin\theta-m\ell^2\ddot\theta)\delta\theta=0$.
+\[
+ T=\tfrac12m\ell^2\dot\theta^2,\quad V=mg\ell(1-\cos\theta),\quad L=T-V.
+\]
+\key{Action:} $\delta S=-\int(m\ell^2\ddot\theta+mg\ell\sin\theta)\eta\,\dd t=0$.
+\[
+ \boxed{\ddot\theta+\frac g\ell\sin\theta=0},\qquad
+ \tau=m\ell\dot\theta^2+mg\cos\theta.
+\]
+$|\theta|\ll1$: $\omega_0=\sqrt{g/\ell}$, $T_0=2\pi\sqrt{\ell/g}$.
+String requires $\tau\ge0$; $T+V$ is conserved.
+
+\head{Energy and cyclic coordinates}
+For homogeneous E--L:
+$\mathcal E=\sum_j\dot q_j\partial L/\partial\dot q_j-L$,
+$\dot{\mathcal E}=-\partial L/\partial t$;
+$\partial L/\partial q_j=0\Rightarrow\partial L/\partial\dot q_j$ conserved.
+\par\textbf{Energy centroid:} $\vb R_E=\sum_i E_i\vb r_i/\et$ for free particles.
+For an isolated complete system, $\dot{\vb R}_E=c^2\vb P/\et$ (include fields).
+\par\textbf{Rigid-body limit:} finite signal speed forbids instantaneous force transmission; Newtonian rigid rods are an approximation.
+\end{minipage}\end{lrbox}
+\typeout{LEFT HEIGHT: \the\dimexpr\ht\leftsheet+\dp\leftsheet\relax}
+\typeout{RIGHT HEIGHT: \the\dimexpr\ht\rightsheet+\dp\rightsheet\relax}
+\noindent\usebox{\leftsheet}\hfill\usebox{\rightsheet}
+\end{document}

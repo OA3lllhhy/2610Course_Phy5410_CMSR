@@ -1,0 +1,251 @@
+\chapter{Generalized coordinates and constraints}
+\label{ch:10}
+\source{Lecture10, pp. 1--22}
+The previous chapters used relativistic mechanics to make frame-independent statements about motion and collisions. The next three lectures develop analytical mechanics in its Newtonian form: velocities are small compared with $c$, time is the common Newtonian time, and ideal rigid links are modelling approximations. This change of regime is deliberate; a Newtonian rigid-body constraint is not a claim that real matter can respond instantaneously in relativity.
+\section{Newtonian preliminaries: work and energy}
+\source{Lecture10, pp. 2--3}
+For a particle of constant mass in an inertial frame,
+\begin{equation}
+ \vect v=\dot{\vect r},\qquad\vect p=m\vect v,\qquad
+ \dot{\vect p}=\vect F.
+\end{equation}
+The work along an actual trajectory from point 1 to point 2 is
+\begin{align}
+ \mathcal W_{1\to2}&=\int_1^2\vect F\cdot\dd\vect r
+ =\int_{t_1}^{t_2}m\dot{\vect v}\cdot\vect v\,\dd t
+ =\frac m2\int_{t_1}^{t_2}\td{}{t}|\vect v|^2\,\dd t\\
+ &=\tfrac12m|\vect v_2|^2-\tfrac12m|\vect v_1|^2=T_2-T_1.\label{eq:work-energy}
+\end{align}
+For a position-dependent conservative force, work is independent of path and
+\begin{equation}
+ \oint\vect F\cdot\dd\vect r=0,\quad
+ \vect F=-\nabla V,\quad \mathcal W_{1\to2}=V_1-V_2=-\mathcal W_{2\to1}.
+\end{equation}
+A potential can be constructed by $V(\vect r)-V(\vect r_0)=-\int_{\vect r_0}^{\vect r}\vect F\cdot\dd\vect r$. Path independence makes this definition unambiguous on the region considered. A curl-free force has a global potential on a simply connected region; global path independence is the stronger statement on a region with holes.
+
+Combining work and potential differences gives
+\begin{equation}
+ T_1+V_1=T_2+V_2.
+\end{equation}
+This energy conservation statement assumes an autonomous potential and no additional energy-transferring forces. More generally, $\dd(T+V)/\dd t=\partial V/\partial t$ if $\vect F=-\nabla V(\vect r,t)$ and no other forces act. The $T=\tfrac12mv^2$ used here is Newtonian, distinct from the relativistic energies of Lecture~9.
+
+\section{Why use the Lagrangian formulation?}
+\source{Lecture10, p. 4}
+Newton's equations in Cartesian coordinates often introduce unknown normal forces, tensions, and joint forces. For example, three particles joined by rigid rods form a constrained triangle. A force applied to one particle affects the others through rod reactions; writing one independent Newton equation per particle introduces those reactions even when the desired result is just the triangle's motion.
+
+The Lagrangian method first describes the allowed configurations using suitable coordinates. For \emph{ideal} constraints, admissible virtual displacements do zero total work against the constraint reactions. D'Alembert's principle can then eliminate those reactions and yield equations directly for the coordinates. The reactions can still be recovered later if needed. Constraint elimination is justified by ideality, not by the existence of a constraint alone.
+
+\section{Generalized coordinates and kinematics}
+\source{Lecture10, pp. 5--7}
+For one unconstrained particle, Cartesian components $a_1,a_2,a_3$ may be replaced locally by any smooth, invertible coordinate system $(q_1,q_2,q_3)$. More generally, after holonomic constraints have been solved, write
+\begin{equation}\label{eq:configuration-map}
+ \vect r_j=\vect r_j(q_1,\ldots,q_n,t),\qquad j=1,\ldots,N.
+\end{equation}
+The coordinates can be lengths, angles, or other scalar parameters; their units need not be the same. They must distinguish nearby configurations, so the coordinate Jacobian has rank $n$. Singular charts, such as the polar angle at the origin, require another local coordinate choice.
+
+Differentiating the configuration map gives
+\begin{equation}\label{eq:general-v}
+ \vect v_j=\sum_{i=1}^n\pd{\vect r_j}{q_i}\dot q_i+pd{\vect r_j}{t}.
+\end{equation}
+For a time-independent map, the final term vanishes, as assumed in the lecture's initial formulas. For completeness the acceleration is
+\begin{align}\label{eq:general-a}
+ \vect a_j={}&\sum_i\pd{\vect r_j}{q_i}\ddot q_i
+ +\sum_{i,k}\frac{\partial^2\vect r_j}{\partial q_i\partial q_k}\dot q_i\dot q_k
+ +2\sum_i\frac{\partial^2\vect r_j}{\partial q_i\partial t}\dot q_i
+ +\frac{\partial^2\vect r_j}{\partial t^2}.
+\end{align}
+Thus velocity is a function of $(q,\dot q,t)$ and acceleration of $(q,\dot q,\ddot q,t)$. The kinetic energy is
+\begin{equation}
+ T(q,\dot q,t)=\frac12\sum_jm_j|\vect v_j|^2.
+\end{equation}
+For a position-dependent potential, the natural Lagrangian is
+\begin{equation}
+ L(q,\dot q,t)=T(q,\dot q,t)-V(q,t).
+\end{equation}
+For a regular system, the Euler--Lagrange equations can be solved for $n$ second-order equations $\ddot q_i=f_i(q,\dot q,t)$. Regularity means that the velocity Hessian $\partial^2L/\partial\dot q_i\partial\dot q_k$ is invertible. An initial-value solution then needs $2n$ initial data $(q_i,\dot q_i)$ consistent with the constraints, subject to ordinary local existence and uniqueness conditions.
+
+\begin{clarification}{Configuration, velocity, and phase space}
+Configuration space has dimension $n$. The pairs $(q,\dot q)$ form a $2n$-dimensional \emph{state space} (the tangent bundle). The source calls this phase space. Canonical phase space uses $(q,p)$ with $p_i=\partial L/\partial\dot q_i$; the two descriptions are locally equivalent when the Legendre map is invertible. A trajectory is a curve through this state space, not an arbitrary curve in the plane of a single $q_i$ and $\dot q_i$ when $n>1$.
+\end{clarification}
+
+\section{Holonomic constraints and coordinate counting}
+\source{Lecture10, pp. 8--15}
+A holonomic constraint can be written as a scalar configuration equation
+\begin{equation}
+ f_k(\vect r_1,\ldots,\vect r_N,t)=0,\qquad k=1,\ldots,K.
+\end{equation}
+A constraint is \emph{scleronomous} if it has no explicit time dependence and \emph{rheonomous} otherwise. At fixed time, if the $K$ gradients are independent, the implicit function theorem gives a configuration manifold of dimension
+\begin{keyresult}{Holonomic configuration dimension}
+\begin{equation}\label{eq:dof-holo}
+ n=DN-K
+\end{equation}
+for $N$ particles in $D$ dimensions. Here $K$ is the rank of the constraint Jacobian, not merely the number of written equations. Locally, $n$ independent coordinates suffice.
+\end{keyresult}
+The independence qualification matters: an equation that repeats another equation removes no additional freedom. At singular configurations the rank can change, so a naive subtraction may fail. A single coordinate chart also need not cover an entire closed or curved configuration space.
+
+\begin{example}{A particle on a prescribed planar curve}
+In three-dimensional Cartesian space impose
+\[
+ f_1=z=0,\qquad f_2=y-h(x)=0.
+\]
+The gradients $(0,0,1)$ and $(-h'(x),1,0)$ are independent, so $n=3-2=1$. One choice is $q=x$, with $\vect r=(x,h(x),0)$. Its speed and kinetic energy are
+\[
+ v^2=[1+h'(x)^2]\dot x^2,\qquad T=\tfrac12m[1+h'(x)^2]\dot x^2.
+\]
+Alternatively use arc length $s$, where $\dd s/\dd x=\sqrt{1+h'(x)^2}>0$, to obtain $T=\tfrac12m\dot s^2$.
+\checked Both coordinates give the same speed because $\dot s=\sqrt{1+h'^2}\dot x$. With a potential restricted to the curve, $V_c(x)$, the $x$ equation is
+\[
+ m(1+h'^2)\ddot x+mh'h''\dot x^2+V_c'(x)=0.
+\]
+In arc length it is $m\ddot s+\dd V/\dd s=0$; multiplying the latter by $\dd s/\dd x$ reproduces the former. This dynamical check is a supplement to the lecture's coordinate-counting example.
+\end{example}
+
+\subsection{Particles, rods, and planar rigid bodies}
+Two unconstrained particles have six configuration coordinates in 3D and four in 2D. For two planar particles connected by a rigid rod of length $\ell>0$,
+\begin{equation}
+ |\vect r_2-\vect r_1|^2-\ell^2=0
+\end{equation}
+is one independent holonomic constraint, so $n=4-1=3$. Using $(x_1,y_1,\theta)$,
+\begin{equation}
+ \vect r_2=\vect r_1+\ell\vect e(\theta),\qquad
+ \vect e(\theta)=(\cos\theta,\sin\theta).
+\end{equation}
+Alternatively choose $(x_G,y_G,\theta)$, where $G$ is the centre of mass. With $M=m_1+m_2$,
+\begin{equation}\label{eq:rod-com}
+ \vect r_1=\vect R_G-\frac{m_2}{M}\ell\vect e,\qquad
+ \vect r_2=\vect R_G+\frac{m_1}{M}\ell\vect e.
+\end{equation}
+Substitution verifies both the rod length and $m_1\vect r_1+m_2\vect r_2=M\vect R_G$. Differentiation shows
+\begin{equation}
+ T=\tfrac12M|\dot{\vect R}_G|^2+\tfrac12\mu\ell^2\dot\theta^2,\qquad
+ \mu=\frac{m_1m_2}{M},
+\end{equation}
+because the cross terms cancel. This also verifies the chosen coordinates dynamically.
+
+A planar rigid body has two translations and one orientation: $(x_G,y_G,\theta)$, hence three coordinates. Two independent planar rigid bodies have six. A planar pin joint imposes coincidence of the joint's two Cartesian coordinates, removing two independent freedoms, leaving four. A fixed support for the first body removes two more: a planar double pendulum of rigid bodies has two angular coordinates $(\theta_1,\theta_2)$.
+
+\subsection{Spatial bodies, joints, and the car example}
+A generic spatial rigid body has three translational and three rotational coordinates, hence six. Local orientation angles suffice, although any particular angle convention can have chart singularities. Two free spatial bodies have 12 coordinates; a ball-and-socket joint imposes three joint-position equations and permits three relative rotations, so their configuration dimension is $12-3=9$.
+
+The lecture's two connected cars are treated as \emph{planar rigid bodies} with a positional joint. Each has three planar coordinates and their common joint imposes two equations, giving $6-2=4$. One may use the position and heading of car A and the heading of car B. Additional wheel rolling constraints have not been included in this count; adding them constrains allowed velocities and requires a separate analysis.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{0.62\textwidth}rr@{}}
+\toprule
+System & Independent constraints & $n$\\\midrule
+Two unconstrained particles in 3D & 0 & 6\\
+Two unconstrained particles in 2D & 0 & 4\\
+Two planar particles joined by one fixed-length rod & 1 & 3\\
+One planar rigid body (starting with its body coordinates) & 0 & 3\\
+Two free planar rigid bodies & 0 & 6\\
+Two planar bodies with one pin joint & 2 & 4\\
+Planar double pendulum of rigid bodies, fixed support & 4 & 2\\
+One free spatial rigid body & 0 & 6\\
+Two spatial bodies joined by one ball-and-socket joint & 3 & 9\\
+Two planar cars joined at a point, ignoring rolling & 2 & 4\\\bottomrule
+\end{tabular}
+\caption{Counts from Lecture10, pp. 10--15. For body systems, constraints are counted after each body's internal rigidity has already been imposed.}
+\end{table}
+
+\section{Velocity constraints and nonholonomic systems}
+\source{Lecture10, pp. 16--22}
+A common velocity constraint is linear in the generalized velocities:
+\begin{equation}\label{eq:pfaff}
+ \sum_{i=1}^n a_{\alpha i}(q,t)\dot q_i+a_{\alpha0}(q,t)=0,
+ \qquad\alpha=1,\ldots,S.
+\end{equation}
+The lecture treats the homogeneous case $a_{\alpha0}=0$. A constraint is genuinely \emph{nonholonomic} when it cannot be replaced locally by configuration equations. A velocity equation obtained by differentiating a configuration equation is integrable and is still holonomic in substance. Dependence on velocity by itself does not establish nonholonomy.
+
+\subsection{A knife edge: choose the normal consistently}
+Let a knife edge at $(x,y)$ point along $\vect e=(\cos\theta,\sin\theta)$. A perpendicular unit normal is
+\begin{equation}
+ \vect n=(-\sin\theta,\cos\theta),\qquad \vect e\cdot\vect n=0.
+\end{equation}
+No lateral slipping means
+\begin{equation}\label{eq:knife}
+ \dot{\vect r}\cdot\vect n=-\dot x\sin\theta+\dot y\cos\theta=0.
+\end{equation}
+Thus $q=(x,y,\theta)$ and the constraint row is $(-\sin\theta,\cos\theta,0)$. Allowed velocities have the form
+\begin{equation}
+ (\dot x,\dot y,\dot\theta)=(v\cos\theta,v\sin\theta,\omega),
+\end{equation}
+with two independent instantaneous components $v,\omega$, although three coordinates are needed to specify configuration.
+
+\supplement To see why no nonconstant local equation $f(x,y,\theta)=\text{constant}$ can encode this restriction, its derivative would have to vanish for every allowed $v,\omega$:
+\[
+ v(f_x\cos\theta+f_y\sin\theta)+\omega f_\theta=0.
+\]
+Arbitrary $\omega$ forces $f_\theta=0$. Then arbitrary $v$ and a local interval of headings force $f_x=f_y=0$. Such an $f$ is constant and imposes no configuration restriction. This distinguishes the constraint from motion on a fixed curve.
+
+\begin{clarification}{The knife-edge angle convention}
+The source writes $\dot x\sin\theta+\dot y\cos\theta=0$. This is consistent with an allowed edge direction $(\cos\theta,-\sin\theta)$ and a different signed-angle convention. It must not be combined with an allowed direction $(\cos\theta,\sin\theta)$. Equation~\eqref{eq:knife} uses the explicitly defined counterclockwise heading and perpendicular normal above. In the final rod-and-wheels example below, the forbidden normal points along the rod instead; that angle describes the rod, not the allowed edge direction.
+\end{clarification}
+A shopping-cart wheel is a physical illustration of rolling without lateral slip. The source also mentions shopping-cart instability. That observation motivates the example but the no-slip equation alone neither proves nor quantifies an instability: a stability calculation would need a specified wheel/caster geometry, inertia, forces, and a reference motion.
+
+\subsection{Straight-line rolling is integrable}
+\source{Lecture10, p. 20}
+For a wheel of radius $R$ rolling on a straight fixed track, choose $\theta$ positive in the direction of rolling. The instantaneous contact point is at rest relative to the track, giving
+\begin{equation}
+ \dot x=R\dot\theta\quad\Longrightarrow\quad x-R\theta=C.
+\end{equation}
+The integration constant is fixed by the initial contact configuration. With an unwrapped angle, this is a holonomic constraint and reduces the two coordinates $(x,\theta)$ to one. The material contact point changes as the wheel rolls; it is the currently contacting point whose velocity is zero.
+
+\begin{clarification}{Not every rolling constraint is nonholonomic}
+The source first calls $\dot x-R\dot\theta=0$ nonholonomic, then correctly integrates it. Its integrability makes this particular straight-track example holonomic. The source's subsequent equations with a variable heading are generally nonintegrable. The word ``holonomic'' in that part of p. 20 must therefore be read as ``nonholonomic'' for the variable-heading model.
+\end{clarification}
+
+For an upright wheel on a horizontal plane, assume no lean and use $(x,y,\phi,\theta)$: $\phi$ is heading and $\theta$ is the rolling angle. The model written in the lecture is
+\begin{equation}\label{eq:rolling-plane}
+ \dot x=R\cos\phi\,\dot\theta,\qquad
+ \dot y=R\sin\phi\,\dot\theta.
+\end{equation}
+These are two independent velocity constraints on four configuration coordinates. They are not the complete equations for an arbitrarily tilting three-dimensional disk. At fixed $\phi=0$ they reduce to straight-track rolling, with $\dot y=0$.
+
+\supplement Their nonintegrability follows directly. A configuration invariant $f$ would obey
+\[
+ \dot f=\dot\phi f_\phi+\dot\theta(R\cos\phi f_x+R\sin\phi f_y+f_\theta)=0.
+\]
+Arbitrary $\dot\phi$ gives $f_\phi=0$; varying $\phi$ then forces $f_x=f_y=f_\theta=0$. There are no nonconstant local configuration invariants replacing these two equations. Heading changes make the displacement depend on the path in $(\phi,\theta)$, not just its endpoints.
+
+\subsection{What does ``degrees of freedom'' mean here?}
+\source{Lecture10, pp. 21--22}
+After $K$ independent holonomic constraints in 3D, the configuration dimension is $n=3N-K$. If the matrix $a_{\alpha i}$ of $S$ further velocity constraints has rank $S$, the allowed velocities at each configuration form an $(n-S)$-dimensional linear space in the homogeneous case, or an affine space in the inhomogeneous case.
+\begin{keyresult}{Keep the two counts distinct}
+\begin{equation}
+ \underbrace{n=3N-K}_{\text{configuration dimension}},\qquad
+ \underbrace{d_v=n-S=3N-K-S}_{\text{independent allowed velocity components}}.
+\end{equation}
+The source calls $d_v$ the number of DOF. For holonomic systems $S=0$, it agrees with configuration dimension. For a nonintegrable velocity constraint, $d_v$ is not generally the number of coordinates needed to locate the system.
+\end{keyresult}
+With independent velocity constraints, the admissible initial states $(q,\dot q)$ have dimension $2n-S$, rather than automatically $2(n-S)$. Extra integrability or dynamical restrictions would require a separate analysis.
+
+\begin{example}{A rod with a no-slip direction along its axis}
+The final lecture drawing has two planar endpoints joined by a rod of fixed length $\ell$. Let $G$ be its midpoint and $\vect e=(\cos\theta,\sin\theta)$ its direction. The rod removes one of the original four Cartesian coordinates, leaving $q=(x_G,y_G,\theta)$.
+
+Assume the wheels/knife edges permit motion perpendicular to the rod, so that their \emph{forbidden} direction is $\vect e$. With
+\[
+ \vect r_{1,2}=\vect R_G\mp\tfrac12\ell\vect e,\quad
+ \dot{\vect e}=\dot\theta\,\vect n,
+\]
+we find
+\[
+ \dot{\vect r}_{1,2}\cdot\vect e
+ =\dot{\vect R}_G\cdot\vect e
+ \mp\tfrac12\ell\dot\theta\,\vect n\cdot\vect e
+ =\dot{\vect R}_G\cdot\vect e.
+\]
+Thus the two endpoint conditions reduce to \emph{one} independent constraint:
+\[
+ \dot x_G\cos\theta+\dot y_G\sin\theta=0.
+\]
+There are three configuration coordinates and two independent instantaneous velocity components, e.g. $\dot{\vect R}_G=v\vect n$ and $\dot\theta=\omega$.
+\checked Both endpoint velocities have zero projection along the rod for arbitrary $v,\omega$. The constraint row $(\cos\theta,\sin\theta,0)$ has rank one for every $\theta$. If instead both endpoints were forbidden to move perpendicular to the rod, the resulting equations would also impose $\dot\theta=0$; that is a different model and cannot be silently substituted for this drawing.
+\end{example}
+
+\section{Preparing to write equations of motion}
+Use independent holonomic coordinates with ideal constraints in Lecture~11. Redundant coordinates require constraint equations; nonholonomic systems require admissible virtual displacements consistent with their velocity constraints.
+
+\begin{connection}
+Choosing coordinates to satisfy a constraint is a geometric reduction, not a new force law. The metric calculation for spherical coordinates in Lecture~5 already illustrated why a coordinate change modifies kinetic-energy coefficients. Lecture~11 will project Newton's equations onto the corresponding admissible displacement directions, eliminating ideal reactions while keeping the actual dynamics.
+\end{connection}

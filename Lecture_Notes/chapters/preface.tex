@@ -1,0 +1,45 @@
+These notes form one continuous English account of the supplied \texttt{Lecture1.pdf}--\texttt{Lecture12.pdf}, \texttt{Lecture13-14.pdf} and \texttt{Lecture15.pdf}: 175 original PDF pages in all. The lecture order is retained. Repeated material is consolidated through explicit references, while missing intermediate steps, physical assumptions, and checks are supplied. Appendix~\ref{app:coverage} maps every original page, including blank and title pages, to the reconstruction. The original PDFs remain unchanged.
+
+\textbf{How to read the course.} Lectures~1--2 ask how a physical law can hold in different frames. Lectures~3--4 replace absolute time with spacetime geometry and explain what clocks, rulers, and causal ordering actually measure. Lectures~5--6 package this geometry into four-vectors and use it to construct energy, momentum, and force. Lectures~7--9 turn conservation laws into useful descriptions of extended systems and collisions. Lectures~10--12 return explicitly to Newtonian mechanics: constraints and virtual work lead to Lagrange's equations, and stationary action supplies a second derivation. Lectures~13--14 turn the invariance of the Lagrangian into conservation laws---the Jacobi integral and cyclic coordinates---and reduce central-force motion to a one-dimensional problem. Lecture~15 introduces velocity phase space, its equilibria and attractors, and the Hamiltonian formulation, which closes the course.
+
+\textbf{Editorial method.} Main derivations reconstruct the lecture material. A \emph{Supplement} identifies an extension used to explain or verify it. \emph{Clarification} boxes state a needed correction or qualification; Appendix~\ref{app:corrections} collects these by source location. Physical-connection boxes explain why a formula matters and what the next topic adds. Equalities obtained by a limiting approximation are distinguished from exact equalities.
+
+\textbf{Checks and limits.} Worked examples are checked by an independent relation, direct substitution, or an exact integral/rank calculation. The supplied Python audit reproduces important symbolic identities and numerical results. Such checks support the algebra under the stated hypotheses; they do not replace the hypotheses or the derivations. Ideal particle/field models, local smooth coordinate charts, constant particle masses, and ideal constraint reactions are specified where needed. The Herglotz--Noether theorem is stated with its domain, rather than offered as an elementary result proved here. Two external references used to check delicate conventions are identified in Appendix~\ref{app:references}.
+
+\section*{Notation and conventions used throughout}
+\phantomsection
+\addcontentsline{toc}{section}{Notation and conventions used throughout}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}
+\toprule Symbol & Meaning and convention\\\midrule\endfirsthead
+\toprule Symbol & Meaning and convention\\\midrule\endhead
+\bottomrule\endfoot
+$S,S'$ & Inertial frames. Standard boost: $S'$ moves at $+V\hat{\vect x}$ relative to $S$, origins coincide at $t=t'=0$.\\
+$V,\vect V$ & Frame speed/velocity; a signed $V$ may be negative. $|V|<c$ for a physical inertial-frame boost.\\
+$\vect v=\dd\vect r/\dd t$ & Particle three-velocity measured in the stated frame; $v=|\vect v|$. A prime indicates another frame's measurement.\\
+$\beta_V=V/c,\ \gamma_V$ & Boost parameters, $\gamma_V=(1-\beta_V^2)^{-1/2}$.\\
+$\gamma_v=\gamma(v)$ & Particle Lorentz factor, $(1-v^2/c^2)^{-1/2}$. It must not be confused with $\gamma_V$ unless the velocities are equal.\\
+$c,\tau,\chi$ & Vacuum light speed, particle proper time, and boost rapidity ($\tanh\chi=\beta_V$).\\
+$x^\mu=(ct,x,y,z)$ & Cartesian spacetime coordinates, $\mu,\nu=0,1,2,3$. Upper indices label components, not powers.\\
+$g_{\mu\nu}$ & Minkowski metric $\operatorname{diag}(1,-1,-1,-1)$. A repeated spacetime index is summed once up and once down.\\
+$\Delta s^2,\dd s^2$ & Squared spacetime separation or line element. $\Delta s^2=c^2\Delta t^2-|\Delta\vect r|^2$ can be negative; it is not a Euclidean squared distance.\\
+$U^\mu, f^\mu$ & Four-velocity $\dd x^\mu/\dd\tau$ and four-force $\dd p^\mu/\dd\tau$. $\vect F=\dd\vect p/\dd t$ is the three-force.\\
+$m,p^\mu,E,\vect p$ & Invariant particle mass, four-momentum $(E/c,\vect p)$, total energy, and three-momentum. For $m>0$, $E=\gamma_vmc^2$, $\vect p=\gamma_vm\vect v$.\\
+$T=E-mc^2$ & Kinetic energy of a massive particle. In the Newtonian chapters, $T=\tfrac12\sum_jm_jv_j^2$ is its controlled low-speed limit.\\
+$P^\mu,\vect P,E_{\rm tot}$ & Total four-momentum, its spatial part, and total system energy, including fields when necessary.\\
+$s,W,M$ & $s=c^2P^\mu P_\mu$ has energy-squared units; $W=\sqrt{s}=Mc^2$ is total COM energy and $M$ system invariant mass.\\
+$*,\ \vect V_\cm$ & COM-frame quantities and COM velocity relative to the laboratory. $\beta_\cm=V_\cm/c$, $\gamma_\cm=\gamma(V_\cm)$.\\
+$p^*,\theta^*,\theta,\zeta$ & Outgoing COM momentum magnitude, COM and lab scattering polar angles, and $\zeta=V_\cm/v_3^*$. Angles use both momentum components to determine the quadrant.\\
+$\vect E,\vect B,\Phi,\vect A$ & Electric field, magnetic field, scalar and vector electromagnetic potentials, in SI units. $A^\mu=(\Phi/c,\vect A)$, $J^\mu=(c\rho,\vect j)$.\\
+$F^{\mu\nu}$ & Field tensor $\partial^\mu A^\nu-\partial^\nu A^\mu$, so $F^{0a}=-E_a/c$. $\Box=\partial_\mu\partial^\mu=c^{-2}\partial_t^2-\nabla^2$.\\
+$M^{\mu\nu},\vect L_{\rm ang}$ & Orbital angular-momentum tensor and ordinary angular momentum $\vect r\times\vect p$. The Lagrangian is the unbold scalar $L$.\\
+\shortstack[l]{$j=1,\ldots,N$;\\$i=1,\ldots,n$} & Particle and generalized-coordinate indices in the Newtonian chapters. Spatial Cartesian tensor indices $a,b$ run over $1,2,3$.\\
+$q_i,n,K,S$ & Generalized coordinates, configuration dimension, independent holonomic-constraint rank, and additional velocity-constraint rank.\\
+$\vect J_{ji},Q_i$ & Coordinate tangent vector $\partial\vect r_j/\partial q_i$ and generalized applied force. The tangent vector is not a Lorentz factor or the electromagnetic current.\\
+$V(q,t),\mathcal W,\mathcal R$ & Mechanical potential energy, work, and Rayleigh dissipation function. A function argument distinguishes potential $V(q,t)$ from frame speed $V$.\\
+$L,\mathcal A[q],\eta_i,\epsilon$ & Lagrangian, action functional, variation direction, and family parameter. $\zeta$ is reserved for scattering, so $\eta_i$ always denotes a variation direction.\\
+$b,\alpha,\omega_d,\kappa$ & Damping coefficient, damping rate, damped frequency, and a constant with action units. $c$ is never a damping coefficient; the source's damping symbol is renamed $b$.\\
+$h$ & Jacobi integral (energy function) $\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$. It equals $H$ in canonical variables.\\
+$p_j,H$ & Conjugate momentum $\partial L/\partial\dot q_j$, Hamiltonian $H(q,p,t)$, and the planar orbital angular momentum $p_\theta=mr^2\dot\theta$.\\
+$V_{\rm eff}$ & Effective radial potential $p_\theta^2/(2mr^2)+V(r)$; its centrifugal term is kinetic in origin.\\
+\end{longtable}
+A polar or orientation angle such as $\theta$ has a locally specified geometrical meaning; it is never implicitly identified with an angle in another problem. Electromagnetic scalar potential $\Phi$ is distinct from mechanical potential energy $V$; the potential energy of a charge in a prescribed electrostatic potential is $q\Phi$.

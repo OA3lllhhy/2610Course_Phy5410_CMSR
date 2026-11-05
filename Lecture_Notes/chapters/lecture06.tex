@@ -1,0 +1,130 @@
+\chapter{Relativistic force and electromagnetic covariance}
+\label{ch:06}
+\source{Lecture6, pp. 1--13}
+\section{From four-momentum to four-force}
+\source{Lecture6, pp. 1--9}
+The first four source pages repeat the four-velocity, four-momentum, rest-energy, and kinetic-energy discussion reconstructed in Section~\ref{sec:four-momentum}. The invariant mass-shell relation is now a constraint on a particle's dynamics, not just a useful energy formula.
+
+Define the three-force and four-force by
+\begin{equation}\label{eq:four-force}
+ \vect F=\td{\vect p}{t},\qquad
+ f^\mu=\td{p^\mu}{\tau}
+ =\gamma_v\left(\frac1c\td{E}{t},\vect F\right).
+\end{equation}
+The source writes $K^\mu$ for four-force. We use $f^\mu$ to keep $K$ available for the holonomic-constraint count later. Differentiating $p^\mu p_\mu=m^2c^2$ for constant $m$ gives $p_\mu f^\mu=0$, hence
+\begin{equation}\label{eq:force-orthogonal}
+ U_\mu f^\mu=0,\qquad
+ \td{E}{t}=\vect F\cdot\vect v,\qquad
+ f^\mu=\gamma_v(\vect F\cdot\vect v/c,\vect F).
+\end{equation}
+Thus the temporal force component expresses \emph{power}, while the spatial components express momentum transfer. Orthogonality is in the Minkowski metric, not a Euclidean right-angle condition between ordinary force and velocity.
+
+\begin{clarification}{The constant-mass assumption}
+The source's statement that four-force is always orthogonal to four-velocity uses $p^\mu=mU^\mu$ with constant invariant $m$. If a composite object's rest mass changes, the same derivative gives $U_\mu f^\mu=c^2\dd m/\dd\tau$. The particle dynamics considered here keep $m$ fixed.
+\end{clarification}
+
+The vector $\vect F$ is not generally $m\vect a$ at relativistic speeds. Differentiating $\vect p=\gamma_vm\vect v$ gives
+\begin{equation}\label{eq:force-acceleration}
+ \vect F=m\gamma_v\vect a
+ +m\gamma_v^3\frac{\vect v\cdot\vect a}{c^2}\vect v.
+\end{equation}
+Resolving relative to the particle velocity yields $F_\parallel=m\gamma_v^3a_\parallel$ and $\vect F_\perp=m\gamma_v\vect a_\perp$. The nonrelativistic limit recovers $\vect F=m\vect a$. This distinction is why the unchanged form of the Lorentz \emph{three-force} below is compatible with changed relativistic trajectories.
+
+\section{Covectors, contraction, and the gradient}
+\source{Lecture6, pp. 5--6}
+The source returns to index placement before constructing the force. The essential rules from Lecture~5 are
+\begin{equation}
+ A_\mu=g_{\mu\nu}A^\nu,\quad A^\mu=g^{\mu\nu}A_\nu,\quad
+ A\cdot B=A^\mu B_\mu,\quad
+ \partial^\mu=g^{\mu\nu}\partial_\nu.
+\end{equation}
+For Cartesian coordinates, $\partial_\mu x^\nu=\delta_\mu{}^\nu$ and $\partial_\mu x^\mu=4$. The free index of a tensor equation must appear in the same position on both sides; a summed dummy index can be renamed but must occur exactly twice in each term. These rules encode covariance and prevent sign errors in the electromagnetic construction.
+
+\section{Potentials, field tensor, and Maxwell's equations}
+\label{sec:covariant-em}
+\source{Lecture6, pp. 10--12; repeated in Lecture7, pp. 1--3}
+Use the electromagnetic potentials
+\begin{equation}
+ \vect E=-\nabla\Phi-\pd{\vect A}{t},\qquad
+ \vect B=\nabla\times\vect A,\qquad A^\mu=(\Phi/c,\vect A).
+\end{equation}
+Define an antisymmetric tensor
+\begin{equation}\label{eq:field-tensor}
+ F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu
+ =\begin{pmatrix}
+ 0&-E_x/c&-E_y/c&-E_z/c\\
+ E_x/c&0&-B_z&B_y\\
+ E_y/c&B_z&0&-B_x\\
+ E_z/c&-B_y&B_x&0
+ \end{pmatrix}.
+\end{equation}
+For example $F^{01}=(\partial_t A_x+\partial_x\Phi)/c=-E_x/c$ and $F^{12}=-\partial_xA_y+\partial_yA_x=-B_z$. These component checks fix the signs for the chosen $+---$ metric. Another metric convention requires consistent changes throughout, not isolated sign changes.
+
+The potentials are not unique: adding $\partial^\mu\psi$ to $A^\mu$ leaves $F^{\mu\nu}$ unchanged because mixed partial derivatives commute. A convenient Lorenz gauge is
+\begin{equation}\label{eq:lorenz-gauge}
+ \partial_\mu A^\mu=\frac1{c^2}\pd{\Phi}{t}+\nabla\cdot\vect A=0.
+\end{equation}
+The source's wave equation must have the SI source normalization
+\begin{equation}\label{eq:covariant-maxwell}
+ \boxed{\partial_\mu F^{\mu\nu}=\mu_0J^\nu,\qquad
+ \Box A^\nu=\mu_0J^\nu\ \text{in Lorenz gauge},}
+ \qquad J^\mu=(c\rho,\vect j).
+\end{equation}
+Indeed substituting the tensor definition gives
+$\partial_\mu F^{\mu\nu}=\Box A^\nu-\partial^\nu(\partial_\mu A^\mu)$.
+Its temporal component gives $\nabla\cdot\vect E=\rho/\epsilon_0$; its spatial components give Ampere--Maxwell's law. The identity
+$\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$
+encodes the two homogeneous Maxwell equations.
+
+\begin{clarification}{Units and the distinction between invariance and covariance}
+With $A^\mu=(\Phi/c,\vect A)$ and $J^\mu=(c\rho,\vect j)$ in SI units, source pp. 10 and Lecture7 p. 1 omit $\mu_0$ from $\Box A^\mu=\mu_0J^\mu$. The factor is restored here and checked against the three-dimensional Maxwell equations; see external reference [R1] in Appendix~\ref{app:references}. Electric and magnetic field components need not be invariant: they transform as $F'=\Lambda F\Lambda^{\mathsf T}$. The equations are \emph{covariant}, meaning that all observers obtain the same tensor relation with their own components.
+\end{clarification}
+Antisymmetry also ensures charge conservation: $\partial_\nu\partial_\mu F^{\mu\nu}=0$ gives $\partial_\nu J^\nu=0$, or $\partial_t\rho+\nabla\cdot\vect j=0$.
+
+\section{The covariant Lorentz force and work}
+\source{Lecture6, pp. 10--13; repeated in Lecture7, pp. 1--4}
+For a particle of charge $q$, define
+\begin{equation}\label{eq:lorentz-force}
+ \boxed{f^\mu=qF^{\mu\nu}U_\nu.}
+\end{equation}
+Here $U_\nu=\gamma_v(c,-\vect v)$. The temporal component is
+\begin{equation}
+ f^0=q\sum_a(-E_a/c)(-\gamma_vv_a)
+ =\frac{q\gamma_v}{c}\vect E\cdot\vect v.
+\end{equation}
+The spatial components of Eq.~\eqref{eq:field-tensor} give
+\begin{equation}
+ f^a=q\gamma_v[\vect E+\vect v\times\vect B]_a.
+\end{equation}
+Comparing with Eq.~\eqref{eq:four-force},
+\begin{equation}\label{eq:lorentz-threeforce}
+ \boxed{\td{\vect p}{t}=q(\vect E+\vect v\times\vect B),\qquad
+ \td{E}{t}=q\vect E\cdot\vect v.}
+\end{equation}
+The antisymmetry of $F^{\mu\nu}$ makes $U_\mu f^\mu=qF^{\mu\nu}U_\mu U_\nu=0$ automatically. This is an independent consistency check with a constant-mass mass shell.
+
+\begin{clarification}{The Lorentz three-force is not restricted to low speed}
+The source introduces $q(\vect E+\vect v\times\vect B)$ as a nonrelativistic force. This expression remains valid relativistically when force means $\dd\vect p/\dd t$ with $\vect p=\gamma_vm\vect v$. Replacing that momentum derivative by $m\vect a$ would be the low-speed approximation.
+\end{clarification}
+Only the electric force does instantaneous work on the particle in the chosen frame, because $\vect v\cdot(\vect v\times\vect B)=0$. The division into electric and magnetic effects is frame-dependent; the covariant force relation encompasses both.
+
+\begin{example}{Uniform magnetic field: a force that changes direction (supplement)}
+Let $\vect E=0$, $\vect B=B\hat{\vect z}$, and the initial velocity lie in the $xy$ plane. Then $\dot E=0$, so $\gamma_v$, speed, and momentum magnitude stay constant. The momentum rotates with angular-frequency magnitude $\omega_B=|q|B/(\gamma_vm)$ and the orbit radius is
+\[
+ R=\frac{p}{|q|B}=\frac{\gamma_vmv}{|q|B}.
+\]
+\checked A circular momentum vector has $|\dot{\vect p}|=\omega_Bp=|q|vB$, exactly the magnetic-force magnitude; $v=\omega_BR$ also holds. The charge sign determines the rotation direction. These test-particle statements neglect radiation reaction.
+\end{example}
+
+\begin{example}{Constant longitudinal force and the light-speed limit (supplement)}
+A massive particle starts at rest at $x=0$. A constant prescribed force $F>0$ along $x$, such as $qE_x$ for a uniform electric field, gives $p_x=Ft$. Thus
+\begin{equation}
+ E=mc^2\sqrt{1+(Ft/mc)^2},\quad
+ v_x=\frac{Ft/m}{\sqrt{1+(Ft/mc)^2}},\quad
+ x=\frac{mc^2}{F}\left[\sqrt{1+(Ft/mc)^2}-1\right].
+\end{equation}
+\checked Differentiation gives $\dot x=v_x$ and $\dot E=Fv_x$; also $E-mc^2=Fx$ exactly. At small times $x\simeq Ft^2/(2m)$, whereas at late times $v_x\to c$ from below. The proper acceleration is $F/m$ but the coordinate acceleration is $F/(m\gamma_v^3)$, explaining how a continuing force is compatible with a bounded speed.
+\end{example}
+
+\textbf{Connection.} Momentum transfer and work are components of one force law. Lecture~7 extends this construction to angular momentum and explains why isolated-system totals can require field contributions.
+

@@ -1,0 +1,77 @@
+{
+  "total_pages": 160,
+  "sources": [
+    {
+      "lecture": 1,
+      "file": "Lecture1.pdf",
+      "pages": 4,
+      "sha256": "7b035679c911161717ee0b8c3251127309df094bb9967c99239b9e927beffe4d"
+    },
+    {
+      "lecture": 2,
+      "file": "Lecture2.pdf",
+      "pages": 11,
+      "sha256": "2ecaaf1e50166390576d96ac51635eb3c3c257849db2e3bb5134a340373a6d31"
+    },
+    {
+      "lecture": 3,
+      "file": "Lecture3.pdf",
+      "pages": 15,
+      "sha256": "42f58cc96ce22bf01da4152dea4887ce19b5cb8ae02e79461f2aa991949ba91a"
+    },
+    {
+      "lecture": 4,
+      "file": "Lecture4.pdf",
+      "pages": 17,
+      "sha256": "a0f2d5ec48d288d00024c2c5e18bce33c4ccc0f9f30f50311f67bf6e97a6debb"
+    },
+    {
+      "lecture": 5,
+      "file": "Lecture5.pdf",
+      "pages": 14,
+      "sha256": "720d7837c3340c27f710837807687c4f6ab8eb98f1449adcd60ca03998e77ad9"
+    },
+    {
+      "lecture": 6,
+      "file": "Lecture6.pdf",
+      "pages": 13,
+      "sha256": "c9c4abbeeb6b594a185112f8ca4e6a94c137ebd3edd1fb5ab2b6b581a2f82386"
+    },
+    {
+      "lecture": 7,
+      "file": "Lecture7.pdf",
+      "pages": 12,
+      "sha256": "759852015822fc63a5f22aed74c9f46916e1d3881f6f4caddf0c6061b8634120"
+    },
+    {
+      "lecture": 8,
+      "file": "Lecture8.pdf",
+      "pages": 16,
+      "sha256": "4fd1a54445d2342390dc79631fc0bb6b43337ef9ebcdb480b7675363b8436275"
+    },
+    {
+      "lecture": 9,
+      "file": "Lecture9.pdf",
+      "pages": 7,
+      "sha256": "0535bec51964bd1dce39848ad24e237cb5c27615558d8eaa5a4ad00dc8551003"
+    },
+    {
+      "lecture": 10,
+      "file": "Lecture10.pdf",
+      "pages": 22,
+      "sha256": "2b1bdb6a995b8106afbda8b7507d0f2f19bdc50456b0198020a329943a54aae6"
+    },
+    {
+      "lecture": 11,
+      "file": "Lecture11.pdf",
+      "pages": 15,
+      "sha256": "5f08d1b03df9cf2f82f443b6e494579a7dd6375e0fe21baf6bb8ca9d01faba7d"
+    },
+    {
+      "lecture": 12,
+      "file": "Lecture12.pdf",
+      "pages": 14,
+      "sha256": "24d3a3dfd2ef1523fd73f7f4ee2345eed2a08fda10299bc4dc1acd04ec5b0d86"
+    }
+  ]
+}

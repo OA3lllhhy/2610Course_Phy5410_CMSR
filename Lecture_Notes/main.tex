@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{microtype,mathtools,bm}
+\usepackage{xcolor,graphicx,booktabs,longtable,array,enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,angles,quotes,calc,decorations.pathmorphing,patterns}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr,titlesec,needspace,float}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal,pdfusetitle]{hyperref}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{lightblue}{HTML}{F0F5F9}
+\definecolor{warm}{HTML}{8F4B20}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.5em}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{chapter}
+\renewcommand{\chaptername}{Lecture}
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{navy}\raggedright\hyphenpenalty=10000}{\Large\chaptertitlename\ \thechapter}{8pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{22pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.7em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small PHY5110\quad Classical Mechanics and Special Relativity}
+\fancyhead[R]{\small PHY5110 Notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\tcbset{enhanced,breakable,boxrule=0.5pt,arc=1mm,left=9pt,right=9pt,top=7pt,bottom=7pt,before skip=10pt,after skip=10pt}
+\newtcolorbox{keyresult}[1]{colback=lightblue,colframe=navy,title={#1},fonttitle=\bfseries}
+\newtcolorbox{clarification}[1]{colback=orange!4,colframe=warm,title={Clarification: #1},fonttitle=\bfseries}
+\newcounter{example}[chapter]
+\renewcommand{\theexample}{\thechapter.\arabic{example}}
+\newenvironment{example}[1]{\refstepcounter{example}\begin{tcolorbox}[colback=teal!3,colframe=teal,title={Example \theexample\quad #1},fonttitle=\bfseries]}{\end{tcolorbox}}
+\newcommand{\source}[1]{\par{\small\color{teal}\textsf{Source: #1.}}\par}
+\newcommand{\supplement}{\textsf{Supplement.}\ }
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\cm}{\mathrm{cm}}
+\newcommand{\nc}{\mathrm{nc}}
+\newcommand{\euler}[2]{\frac{\dd}{\dd t}\frac{\partial #1}{\partial \dot #2}-\frac{\partial #1}{\partial #2}}
+\newtcolorbox{connection}{colback=teal!3,colframe=teal,title={Physical meaning and connection},fonttitle=\bfseries}
+\newcommand{\checked}{\par\textbf{Check.}\ }
+\title{PHY5110: Classical Mechanics and Special Relativity}
+\author{Prepared from the supplied handwritten lecture notes}
+\date{4 November 2026}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{20mm}
+{\sffamily\color{teal}\Large PHY5110\par}
+\vspace{8mm}
+{\Huge\bfseries\color{navy}Classical Mechanics\par and Special Relativity\par}
+\vspace{12mm}
+{\LARGE Lecture Notes\par}
+\vspace{6mm}
+{\large Spacetime\quad$\cdot$\quad Relativistic dynamics\quad$\cdot$\quad Scattering\par}
+{\large D'Alembert's principle\quad$\cdot$\quad Variational mechanics\par}
+\vspace{18mm}
+\begin{tikzpicture}[>=Latex]
+\draw[navy,thick,->] (0,0)--(11,0) node[right]{$t$};
+\draw[teal,very thick] (0.5,0.5) .. controls (3,0.8) and (7,3.0) .. (10,2.2);
+\draw[navy!35,thick] (0.5,0.5) .. controls (3,2.7) and (7,0.6) .. (10,2.2);
+\draw[navy!35,thick] (0.5,0.5) .. controls (3,-0.4) and (7,4.2) .. (10,2.2);
+\fill[navy] (0.5,0.5) circle (2pt) (10,2.2) circle (2pt);
+\node[teal,above] at (5.2,1.9) {$\displaystyle\delta\int_{t_1}^{t_2}L(q,\dot q,t)\,\dd t=0$};
+\end{tikzpicture}
+\vfill
+{\large A detailed, checked reconstruction of 175 source pages\par}
+\vspace{3mm}
+{\color{navy!75}English edition\quad\textbar\quad 4 November 2026\par}
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{About these notes}
+\addcontentsline{toc}{chapter}{About these notes}
+\input{chapters/preface}
+\tableofcontents
+\mainmatter
+\input{chapters/lecture01}
+\input{chapters/lecture02}
+\input{chapters/lecture03}
+\input{chapters/lecture04}
+\input{chapters/lecture05}
+\input{chapters/lecture06}
+\input{chapters/lecture07}
+\input{chapters/lecture08}
+\input{chapters/lecture09}
+\input{chapters/lecture10}
+\input{chapters/lecture11}
+\input{chapters/lecture12}
+\input{chapters/lecture13}
+\input{chapters/lecture14}
+\input{chapters/lecture15}
+\appendix
+\input{chapters/appendices}
+\end{document}

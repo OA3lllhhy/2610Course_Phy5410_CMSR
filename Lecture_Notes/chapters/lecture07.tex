@@ -1,0 +1,98 @@
+\chapter{Angular momentum and relativistic rigidity}
+\label{ch:07}
+\source{Lecture7, pp. 1--12}
+\section{Orbital angular momentum as an antisymmetric tensor}
+\source{Lecture7, pp. 1--6}
+Source pp. 1--4 repeat the electromagnetic force derivation from Section~\ref{sec:covariant-em} and Eq.~\eqref{eq:lorentz-force}. Its lesson is now used for a different familiar observable: an ordinary three-dimensional quantity may be only part of a Lorentz tensor.
+
+For a point particle define orbital angular momentum by
+\begin{equation}\label{eq:angular-tensor}
+ M^{\mu\nu}=x^\mu p^\nu-x^\nu p^\mu.
+\end{equation}
+It has six independent components. The spatial ones are the ordinary angular momentum $\vect L_{\rm ang}=\vect r\times\vect p$:
+\begin{equation}
+ M^{12}=L_{{\rm ang},z},\quad M^{23}=L_{{\rm ang},x},\quad M^{31}=L_{{\rm ang},y}.
+\end{equation}
+Define the remaining components, often called the boost components, as
+\begin{equation}\label{eq:boost-charge}
+ N_a=M^{0a}=ct\,p_a-\frac{E}{c}x_a.
+\end{equation}
+Here spatial subscripts on $p_a,x_a,N_a$ in the three-vector formulas denote Euclidean components, while spacetime lowering still uses $g_{\mu\nu}$. With this convention the full matrix is
+\begin{equation}
+ M^{\mu\nu}=\begin{pmatrix}
+ 0&N_x&N_y&N_z\\
+ -N_x&0&L_{{\rm ang},z}&-L_{{\rm ang},y}\\
+ -N_y&-L_{{\rm ang},z}&0&L_{{\rm ang},x}\\
+ -N_z&L_{{\rm ang},y}&-L_{{\rm ang},x}&0
+ \end{pmatrix}.
+\end{equation}
+\begin{clarification}{Consistent signs for the boost components}
+The source defines $N_a=M^{0a}$ but shows $-N_a$ in the first row of its matrix. Equation~\eqref{eq:boost-charge} fixes the definition here; the first row is then $+N_a$ and the first column $-N_a$. The explicit component definition, tensor matrix, and centre-of-energy relation in Lecture~8 all use this same choice.
+\end{clarification}
+Under a Lorentz transformation $M'^{\mu\nu}=\Lambda^\mu{}_{\rho}\Lambda^\nu{}_{\sigma}M^{\rho\sigma}$. Spatial angular momentum and boost components therefore mix; $\vect r\times\vect p$ alone is not the entire relativistic observable. Changing the origin also changes orbital angular momentum in the familiar way through a term $a^\mu p^\nu-a^\nu p^\mu$. Intrinsic spin, absent from the source's point-particle construction, would be an additional contribution.
+
+Differentiating with respect to particle proper time gives
+\begin{align}
+ \td{M^{\mu\nu}}{\tau}
+ &=U^\mu p^\nu-U^\nu p^\mu+x^\mu f^\nu-x^\nu f^\mu\\
+ &=x^\mu f^\nu-x^\nu f^\mu\equiv\mathcal T^{\mu\nu}.\label{eq:torque-tensor}
+\end{align}
+The first pair cancels because $p^\mu=mU^\mu$. The source calls the antisymmetric tensor on the right relativistic torque; we write $\mathcal T^{\mu\nu}$ to distinguish it from kinetic energy $T$.
+
+\section{What conservation of the boost components means}
+\source{Lecture7, pp. 7--9}
+For a free particle, $f^\mu=0$, and all components of $M^{\mu\nu}$ are constant. For an extended isolated system the corresponding \emph{total} energy--momentum and angular momentum are conserved when all interacting constituents and fields are included. In particular, zero net external force alone does not guarantee angular-momentum conservation if an external torque acts.
+
+For a free particle, $E$ and $\vect p$ are constant and Eq.~\eqref{eq:boost-charge} rearranges to
+\begin{equation}\label{eq:free-worldline}
+ \vect r(t)=\frac{c^2\vect p}{E}t-\frac{c\vect N}{E}.
+\end{equation}
+Thus boost-component conservation contains the straight-line, constant-velocity motion with $\vect v=c^2\vect p/E$. It is not an independent exotic force law. For an extended system, the analogous straight line describes its \emph{centre of energy}, not necessarily an invariant mass-weighted position. That distinction is developed in Lecture~8.
+
+\begin{example}{The sign of the boost component on a free worldline (supplement)}
+In units $c=1$, take a free particle with $E=5$, $p_x=3$ and $x(0)=2$. Equation~\eqref{eq:free-worldline} gives $x(t)=2+0.6t$. Then
+\[
+ N_x=t\,3-5(2+0.6t)=-10
+\]
+for every $t$, and the mass is $m=\sqrt{25-9}=4$.
+\checked Solving $x=(p_x/E)t-N_x/E$ recovers the same intercept and velocity. Reversing the matrix sign without changing the definition of $N_x$ would fail this simple check.
+\end{example}
+
+\section{Why a Newtonian centre of mass needs care in relativity}
+\source{Lecture7, pp. 9--11; repeated in Lecture8, pp. 3--5}
+For constant Newtonian masses,
+\begin{equation}\label{eq:newton-com}
+ \vect R_G=\frac{\sum_jm_j\vect r_j}{\sum_jm_j}.
+\end{equation}
+All positions in this formula are measured at a common Newtonian time. Pairwise equal-and-opposite internal forces cancel in
+$\dd^2(\sum_jm_j\vect r_j)/\dd t^2=\sum_j\vect F_j$, giving the usual centre-of-mass theorem.
+
+\begin{clarification}{Rigidity is not required for the Newtonian definition}
+The source lists the rigid-body concept beside simultaneous positions. Equation~\eqref{eq:newton-com} applies equally to deformable bodies or unconnected particles. Rigidity is unnecessary. The relativistic issues are frame-dependent simultaneity, energy and momentum carried by interactions, and the absence of instantaneous physical response.
+\end{clarification}
+In relativity, the set of particle events satisfying $t=\text{constant}$ is not the same as the set satisfying $t'=\text{constant}$. Transforming one simultaneous snapshot does not produce another observer's simultaneous snapshot. In addition, electromagnetic interactions can carry momentum in the fields: particle forces at one time need not cancel pairwise even in an isolated particle-plus-field system. Total conservation survives, but the Newtonian particle-only action--reaction argument is not a general relativistic proof.
+
+\section{Born rigidity and the acceleration of an extended body}
+\source{Lecture7, pp. 11--12; repeated in Lecture8, pp. 5--6}
+An ideal Newtonian rigid body can transmit a change in motion instantaneously throughout its extent. A real relativistic material cannot do that: disturbances have finite propagation speeds. There is nevertheless a more restricted \emph{kinematic} concept, Born rigidity, in which neighbouring worldlines retain their infinitesimal proper separations measured in their local comoving rest spaces. It does not assert instantaneous material response or permit arbitrary prescribed motions.
+
+\supplement A useful explicit Born-rigid translational motion has constant proper acceleration $a_0>0$ on one reference worldline. Label the initially resting points by their proper separation $\xi$ from that reference, and let $\tau_0$ be the reference proper time:
+\begin{align}\label{eq:born-param}
+ ct&=\left(\frac{c^2}{a_0}+\xi\right)\sinh(a_0\tau_0/c),\\
+ x&=\left(\frac{c^2}{a_0}+\xi\right)\cosh(a_0\tau_0/c)-\frac{c^2}{a_0}.
+\end{align}
+Substitution into the Minkowski line element gives
+\begin{equation}
+ \dd s^2=c^2\left(1+\frac{a_0\xi}{c^2}\right)^2\dd\tau_0^2-\dd\xi^2.
+\end{equation}
+At a common comoving time $\tau_0$, the proper separation is $\dd\xi$ and is unchanged. A point at fixed $\xi$ has proper acceleration
+\begin{equation}\label{eq:born-acc}
+ a(\xi)=\frac{a_0}{1+a_0\xi/c^2},\qquad 1+a_0\xi/c^2>0.
+\end{equation}
+The front of an accelerating rod must have a smaller proper acceleration than its rear to maintain this separation. Giving every point the same independent acceleration history in the original inertial frame would not satisfy this Born-rigidity condition.
+
+The Herglotz--Noether theorem further restricts \emph{rotational} Born-rigid motion in Minkowski spacetime: its velocity flow must be generated by a spacetime isometry (a Killing flow). In particular, a three-dimensional body cannot be spun up from rest into rotation while maintaining Born rigidity throughout the process. This is the theorem-level statement in the lecture; its full proof is outside the course reconstruction. Reference [R2] in Appendix~\ref{app:references} gives a precise formulation and proof.
+
+\begin{connection}
+A relativistic system can have a well-defined conserved total four-momentum even when a naive simultaneous mass-weighted position is unhelpful. Lecture~8 separates three ideas: Newtonian centre of mass, relativistic centre of energy in a specified frame, and the centre-of-momentum frame defined directly by total four-momentum. The last is the useful frame for scattering.
+\end{connection}

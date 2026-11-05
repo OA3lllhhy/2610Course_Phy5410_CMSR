@@ -1,0 +1,205 @@
+PHY5110 complete lecture-notes audit
+Python 3.13.0, SymPy 1.14.0
+Symbolic checks use explicit assumptions; numerical tolerance is 1e-11 unless stated.
+
+=== verification/verify.py (Lectures 1--12, coverage of all 175 source pages) ===
+PHY5110 complete lecture-notes audit: retained Lectures 9--12 checks
+Python 3.13.0, SymPy 1.14.0
+Symbolic checks use explicit assumptions; numerical tolerance is 1e-11 unless stated.
+
+PASS Lorentz mass-shell invariance
+PASS stationary-target invariant COM energy
+PASS total COM energy squared
+PASS two-body COM energy sum
+PASS two-body particle-3 mass shell
+PASS two-body particle-4 mass shell
+PASS Kallen factorization
+PASS fixed-target elastic eta minus one
+PASS scattering angular derivative
+PASS forward cone maximum tangent squared
+PASS equal mass particle 3 invariant
+PASS equal mass particle 4 invariant
+PASS equal mass conserved energy
+PASS equal mass conserved px
+PASS equal mass conserved py
+PASS equal mass lab angle
+  particle 3 (E, px, py) = (2.5, 2.121320343559643, 0.8660254037844384); angle = 22.2076542986 deg
+PASS equal mass printed E
+PASS equal mass printed px
+PASS equal mass printed py
+PASS backward case particle 3 invariant
+PASS backward case particle 4 invariant
+PASS backward case conserved energy
+PASS backward case conserved px
+PASS backward case conserved py
+PASS backward case lab angle
+  particle 3 (E, px, py) = (1.1387575059456436, -0.25690353555043166, 0.48038446141526114); angle = 118.1373079625 deg
+PASS backward case printed E
+PASS backward case printed px
+PASS backward case printed py
+PASS curve constraints have rank two
+PASS knife constraint has rank one
+PASS upright wheel velocity constraints have rank two
+PASS straight-track rolling is an exact derivative
+PASS curve-coordinate Euler equation
+PASS rod kinetic-energy decomposition
+PASS rod normal orthogonality
+PASS rod endpoint 1 axial no-slip projection
+PASS rod endpoint 2 axial no-slip projection
+PASS moving-map kinetic identity for q
+PASS moving-map kinetic identity for r
+PASS polar acceleration component 0
+PASS polar acceleration component 1
+PASS pendulum Euler equation
+PASS pendulum energy derivative
+PASS pendulum full Newton equation 0
+PASS pendulum full Newton equation 1
+PASS Atwood mass 2 Newton equation
+PASS Atwood mass 1 Newton equation
+PASS spring-damper Euler equation
+PASS spring-damper energy loss
+PASS underdamped solution ODE
+PASS underdamped initial position
+PASS underdamped initial velocity
+PASS critical-damping solution
+PASS critical-damping initial position
+PASS critical-damping initial velocity
+PASS overdamped characteristic root -1
+PASS overdamped characteristic root 1
+PASS free-particle Euler equation
+PASS free-particle action
+PASS free-particle action difference for sine variation
+PASS oscillator second variation
+PASS long-interval second variation is negative
+PASS pendulum total-derivative invariance
+PASS general total-derivative Euler operator for q
+PASS general total-derivative Euler operator for r
+PASS explicit time-dependent F invariance for q
+PASS explicit time-dependent F invariance for r
+PASS energy-function total-derivative shift
+PASS numerical oscillator displacement at 1 s
+PASS numerical oscillator velocity at 1 s
+PASS numerical oscillator energy at 1 s
+  oscillator at 1 s: x=0.0150574365 m, v=-0.0838559259 m/s, E=0.0039693609 J
+
+Retained checks passed: 71. Beginning Lectures 1--8 and cross-course checks.
+
+PASS Lorentz matrix preserves the common +--- metric
+PASS opposite boost is inverse
+PASS physical boost determinant
+PASS Lorentz wave-operator quadratic-form invariance
+PASS Galilean momentum example
+PASS Galilean kinetic-energy example
+PASS constant-speed circle acceleration and centrifugal force
+PASS Michelson--Morley leading time difference
+PASS Michelson--Morley phase includes pi
+PASS Michelson--Morley illustrative fringe count
+PASS Michelson--Morley illustrative phase
+PASS event interval invariance
+PASS time-dilation tick separation
+PASS length-contraction interval check
+PASS clock example Lorentz factor
+PASS clock example microsecond interval
+PASS ruler example length
+PASS spacelike reversed pair time
+PASS spacelike reversed pair position
+PASS timelike ordered pair time
+PASS timelike ordered pair position
+PASS spacelike simultaneity boost
+PASS rapidity addition
+PASS subluminal addition identity
+PASS numerical velocity-addition example
+PASS light speed fixed by velocity addition
+PASS 3D velocity transformation preserves causal speed type
+PASS spherical spatial metric from coordinate Jacobian
+PASS four-velocity norm
+PASS four-momentum mass shell
+PASS particle gamma derivative
+PASS relativistic force-power identity
+PASS constant-mass four-force orthogonality
+PASS kinetic-energy expansion
+PASS massive energy-momentum example mass
+PASS massive energy-momentum example rest energy
+PASS field tensor signs follow from the potential definition
+PASS Lorentz tensor force time component
+PASS Lorentz tensor force spatial components
+PASS electromagnetic force automatically preserves mass shell
+PASS magnetic force does no work
+PASS potential wave equation before imposing Lorenz gauge
+PASS Maxwell temporal equation is div E over c
+PASS Maxwell spatial equations are curl B minus time derivative E
+PASS SI temporal source normalization
+PASS homogeneous Maxwell identity (0, 1, 2)
+PASS homogeneous Maxwell identity (0, 1, 3)
+PASS homogeneous Maxwell identity (0, 2, 3)
+PASS homogeneous Maxwell identity (1, 2, 3)
+PASS electromagnetic gauge transformation leaves F unchanged
+PASS antisymmetric field divergence implies charge continuity
+PASS constant force position derivative
+PASS constant force work relation
+PASS constant force power relation
+PASS constant force longitudinal acceleration
+PASS constant force proper acceleration
+PASS constant force small-time trajectory
+PASS magnetic orbit force magnitude
+PASS magnetic orbit radius-speed relation
+PASS angular-momentum matrix agrees with component definitions
+PASS free-worldline boost component
+PASS free-worldline invariant mass
+PASS angular-momentum derivative equals relativistic torque
+PASS Born-rigid translational line element
+PASS Born-rigid proper acceleration profile
+PASS Born reference initial position
+PASS two-photon system invariant mass squared
+PASS two-photon energy centroid
+PASS two-photon centroid velocity
+PASS two-photon COM energy 1
+PASS two-photon COM energy 2
+PASS two-body energy-squared and source momentum-squared conventions
+PASS two-body reduced-mass low-momentum expansion
+PASS equal-mass COM example
+PASS relativistic action gives mechanical momentum
+PASS relativistic free Lagrangian gives total energy
+PASS low-speed free Lagrangian expansion
+PASS charged relativistic Euler equations give Lorentz force
+PASS charged-particle gauge change is a total derivative
+PASS all 175 source pages have one distinct coverage record
+
+RESULT: 151 checks passed. No failed assertions.
+
+=== verification/verify_13_15.py (Lectures 13--15) ===
+PHY5110 audit: Lectures 13--15
+Python 3.13.0, SymPy 1.14.0
+
+PASS total derivative leaves the q1 Euler operator unchanged
+PASS total derivative leaves the q2 Euler operator unchanged
+PASS Jacobi integral equals T + V for quadratic kinetic energy
+PASS dh/dt + dL/dt (partial) = qdot times the Euler-Lagrange operator
+PASS for time-independent L the Jacobi integral is constant on shell
+PASS pendulum Jacobi integral equals the mechanical energy
+PASS pendulum energy is constant on solutions
+PASS adding d(-kappa cos theta)/dt leaves the Jacobi integral unchanged
+PASS a coordinate absent from L has zero partial derivative
+PASS the conjugate momentum is the mechanical one, p_x = m xdot
+PASS the polar angle is cyclic: p_theta = m r^2 thetadot
+PASS the radial Euler-Lagrange equation is m rddot = m r thetadot^2 + f'(r)
+PASS the radial force is minus dV_eff/dr with p^2 = (m r^2 thetadot)^2
+PASS circular orbit: p^2 = m mu r0
+PASS Kepler circular orbit is a stable minimum
+PASS radial oscillation frequency equals the orbital frequency
+PASS linearization at theta=0 has characteristic polynomial s^2 + g/l
+PASS linearization at theta=pi has characteristic polynomial s^2 - g/l
+PASS theta=0 is a centre: the linear eigenvalues are purely imaginary
+PASS theta=pi is a saddle: the linear eigenvalues are real
+PASS separatrix speed at the bottom is omega_max^2 = 4 g/l
+PASS pendulum Hamiltonian equals the Jacobi integral
+PASS theta-dot = dH/dp_theta
+PASS Hamilton's second equation gives the pendulum equation of motion
+PASS Hamiltonian flow is divergence-free
+PASS damped energy decreases at rate -b xdot^2
+PASS damped linearized roots sum to -b
+PASS damped linearized roots multiply to k
+PASS double well has critical points at 0 and +-1
+PASS the barrier at 0 is a maximum and the wells at +-1 are minima
+
+RESULT: 30 checks passed. No failed assertions.

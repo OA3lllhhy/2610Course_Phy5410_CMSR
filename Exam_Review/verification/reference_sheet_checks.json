@@ -1,0 +1,25 @@
+{
+  "pages": 1,
+  "paper_mm": [
+    210.002,
+    297.0
+  ],
+  "language": "English",
+  "body_font_pt": 8.2,
+  "all_fonts_embedded": true,
+  "fonts": [
+    "PTDXOC+TeXGyreTermesX-Bold-Identity-H",
+    "HLHHKB+NewTXMI7",
+    "OGESZC+txmiaX",
+    "KJRQQC+TeXGyreTermesX-Regular",
+    "AXDUAQ+txsys",
+    "VAIWNF+TeXGyreTermesX-Regular-Identity-H",
+    "GIQLYM+NewTXMI5",
+    "DGKDUL+NewTXBMI7",
+    "BDXTPP+LMSans8-Regular",
+    "SKHYHY+txexs",
+    "KPNCPV+txexas"
+  ],
+  "minimum_text_margin_pt": 19.59,
+  "latex_warnings": 0
+}

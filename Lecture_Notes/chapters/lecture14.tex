@@ -1,0 +1,180 @@
+\chapter{Cyclic coordinates and central-force reduction}
+\label{ch:14}
+\source{Lecture13--14, pp. 5--6}
+A coordinate that does not appear in the Lagrangian is called cyclic, and its conjugate momentum is conserved. The lecture uses this observation on the central-force problem: the angular coordinate drops out, and the remaining radial motion is equivalent to one-dimensional motion in an effective potential. The reduction is the standard route from a two-body orbit problem to a single radial equation.
+\section{Cyclic coordinates}
+\label{sec:cyclic}
+\source{Lecture13--14, p. 5}
+Suppose that for some index $j$ the Lagrangian does not depend on $q_j$:
+\begin{equation}\label{eq:cyclic-condition}
+ \pd{L}{q_j}=0.
+\end{equation}
+The Euler--Lagrange equation for that coordinate is then
+\begin{equation}
+ \td{}{t}\pd{L}{\dot q_j}=0
+ \quad\Longrightarrow\quad
+ p_j\equiv\pd{L}{\dot q_j}=\text{constant}.
+\end{equation}
+The other coordinates are unaffected at this stage; their equations still contain the constant value of $p_j$, which can be inserted once it is determined from initial data.
+
+\begin{keyresult}{Cyclic coordinate and conjugate momentum}
+\begin{equation}
+ \pd{L}{q_j}=0
+ \quad\Longleftrightarrow\quad
+ \td{p_j}{t}=0,\qquad p_j=\pd{L}{\dot q_j}.
+\end{equation}
+The implication uses the Euler--Lagrange equation. It is a statement about the chosen coordinate description, not about the physical system having no forces in the direction of $q_j$.
+\end{keyresult}
+
+The source illustrates the result with Cartesian coordinates,
+\begin{equation}\label{eq:cartesian-L}
+ L=\sum_i\tfrac12m\dot x_i^2-V(x_1,\ldots),
+ \qquad
+ \pd{L}{\dot x_j}=m\dot x_j=p_j,
+ \qquad
+ \pd{L}{x_j}=-\pd{V}{x_j}.
+\end{equation}
+If $V$ does not depend on $x_j$, then $\partial L/\partial x_j=0$, so $p_j=m\dot x_j$ is constant: the $j$-component of momentum is conserved. The source calls $x_j$ a cyclic coordinate.
+
+\begin{clarification}{What the word ``cyclic'' asserts, and what it does not}
+A cyclic (or \emph{ignorable}) coordinate is one absent from $L$. Absence from $L$ is weaker than absence of the coordinate from the geometry: a coordinate can be cyclic in one coordinate system and not in another, and a conserved $p_j$ need not be an obvious physical momentum. In curvilinear coordinates $\partial L/\partial\dot q_j$ is generally not $m\dot q_j$; for the polar angle it is $mr^2\dot\theta$ (Section~\ref{sec:central}). With velocity-dependent potentials the canonical momentum also contains the potential term, as in $p_a=\gamma_vmv_a+qA_a$. Conservation of $p_j$ follows from the Euler--Lagrange equation and the stated absence; it is not an independent dynamical law.
+\end{clarification}
+
+\begin{connection}
+Equation~\eqref{eq:cyclic-condition} is the Noether statement of Section~\ref{sec:ch13-summary} for a shift $q_j\to q_j+\epsilon$: the action is unchanged because $L$ does not see $q_j$, and the conserved quantity is $p_j$. Translation invariance of $V$ gives momentum conservation; rotational invariance gives angular momentum conservation. The central-force problem below is the simplest case in which this symmetry removes a coordinate rather than merely producing a constant.
+\end{connection}
+
+\section{Central-force motion and the effective potential}
+\label{sec:central}
+\source{Lecture13--14, p. 6}
+Let a particle move in a plane under a central potential written in the source's form
+\begin{equation}\label{eq:central-V}
+ V(r)=-f(r),
+\end{equation}
+so that the force is radial with radial component $f'(r)$:
+\begin{equation}
+ \vect F=-\nabla V=f'(r)\,\hat{\vect r}.
+\end{equation}
+For the attractive Kepler case $f(r)=\mu/r$, with $\mu=GMm>0$, one has $V=-\mu/r$ and $\vect F=-(\mu/r^2)\hat{\vect r}$. In polar coordinates $(r,\theta)$ the kinetic energy and Lagrangian are
+\begin{equation}\label{eq:central-L}
+ T=\tfrac12m\big(\dot r^2+r^2\dot\theta^2\big),
+ \qquad
+ L=\tfrac12m\big(\dot r^2+r^2\dot\theta^2\big)+f(r).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\draw[->,navy] (-2.3,0)--(2.9,0) node[right]{$x$};
+\draw[->,navy] (0,-2.2)--(0,2.4) node[above]{$y$};
+\draw[gray!70,dashed] (0,0) circle (1.677);
+\node[below left] at (0,0) {$O$};
+\fill[teal] (1.5,0.75) circle (2.5pt) node[above right,inner sep=2pt]{$m$};
+\draw[teal,thick,->] (0,0)--(1.5,0.75);
+\node[teal,anchor=south east,inner sep=2pt] at (0.78,0.39) {$r$};
+\draw[teal] (0.55,0) arc (0:26.6:0.55);
+\node[teal] at (0.72,0.12) {$\theta$};
+\draw[warm,thick,->] (1.5,0.75)--(2.25,1.125);
+\node[warm,anchor=west] at (2.3,1.13) {$\vect F$};
+\end{tikzpicture}
+\caption{Plane polar coordinates for a central force. The potential depends on $r$ alone, so $\theta$ does not appear in $L$ and $p_\theta$ is conserved.}
+\end{figure}
+
+The angle $\theta$ is absent from Eq.~\eqref{eq:central-L}, so it is cyclic:
+\begin{equation}\label{eq:p-theta}
+ \pd{L}{\theta}=0
+ \quad\Longrightarrow\quad
+ p_\theta=\pd{L}{\dot\theta}=mr^2\dot\theta=\text{constant}.
+\end{equation}
+This constant is the magnitude of the orbital angular momentum about the origin. Its conservation is the planar special case of the angular-momentum results of Lectures~7--8.
+
+For the radial coordinate,
+\begin{equation}
+ \pd{L}{r}=mr\dot\theta^2+f'(r),
+ \qquad
+ \td{}{t}\pd{L}{\dot r}=m\ddot r,
+\end{equation}
+so
+\begin{equation}\label{eq:radial-eq}
+ m\ddot r=mr\dot\theta^2+f'(r).
+\end{equation}
+Eliminate $\dot\theta$ using Eq.~\eqref{eq:p-theta}, $\dot\theta=p_\theta/(mr^2)$:
+\begin{equation}\label{eq:radial-eq-2}
+ m\ddot r=\frac{p_\theta^2}{mr^3}+f'(r)
+ =-\td{}{r}\left(\frac{p_\theta^2}{2mr^2}-f(r)\right).
+\end{equation}
+The bracket is the \emph{effective potential}
+\begin{equation}\label{eq:Veff}
+ V_{\rm eff}(r)=\frac{p_\theta^2}{2mr^2}-f(r)
+ =\frac{p_\theta^2}{2mr^2}+V(r).
+\end{equation}
+
+\begin{keyresult}{Reduction to one dimension}
+For fixed $p_\theta$ the radial equation~\eqref{eq:radial-eq-2} is exactly the equation of a particle of mass $m$ moving in one dimension in the potential $V_{\rm eff}$ of Eq.~\eqref{eq:Veff}. The Jacobi integral of the two-dimensional problem,
+\begin{equation}\label{eq:central-energy}
+ h=\tfrac12m\dot r^2+\frac{p_\theta^2}{2mr^2}+V(r)
+ =\tfrac12m\dot r^2+V_{\rm eff}(r),
+\end{equation}
+is the energy of that one-dimensional problem. The angular motion is recovered afterwards by quadrature from $\dot\theta=p_\theta/(mr^2)$.
+\end{keyresult}
+
+\begin{clarification}{The centrifugal term is not a potential}
+The term $p_\theta^2/(2mr^2)$ in $V_{\rm eff}$ is the angular part of the true kinetic energy, rewritten with the conserved $p_\theta$. It is not a new interaction and does not appear in the force law. Equation~\eqref{eq:radial-eq}, which keeps $\dot\theta$, is the physical radial equation; Eq.~\eqref{eq:radial-eq-2} is the same equation after a change of variables. The reduction is valid only because $p_\theta$ is constant; for a non-central potential the angular momentum is not conserved and no such one-dimensional problem exists.
+\end{clarification}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.78\linewidth,height=6.0cm,
+ xlabel={$r$}, ylabel={$V_{\rm eff}(r)$},
+ axis lines=left,
+ xmin=0,xmax=7.2,ymin=-0.70,ymax=0.55,
+ domain=0.33:7.1,samples=250,
+ tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot[navy,very thick] {1/(2*x^2)-1/x};
+\addplot[warm,dashed,thick,domain=0.33:7.1] {-0.2};
+\addplot[only marks,mark=*,mark size=1.6pt,teal] coordinates {(0.5635,-0.2) (4.4365,-0.2)};
+\addplot[gray,dashed] coordinates {(1,-0.5) (1,0.12)};
+\node[font=\scriptsize,navy,anchor=west] at (axis cs:2.8,-0.36) {$V_{\rm eff}$};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:5.7,-0.165) {$E$};
+\node[font=\scriptsize,teal,anchor=east] at (axis cs:0.44,-0.27) {$r_1$};
+\node[font=\scriptsize,teal,anchor=west] at (axis cs:4.62,-0.27) {$r_2$};
+\node[font=\scriptsize,gray,anchor=west] at (axis cs:1.12,0.16) {circular orbit};
+\end{axis}
+\end{tikzpicture}
+\caption{Effective potential for $f=\mu/r$ with $p_\theta^2=\mu m$ (units $m=\mu=1$). Its minimum at $r=1$ is the circular orbit; an energy level $E=-0.2$ is crossed at the two turning points $r_1,r_2$, and the radial coordinate oscillates between them.}
+\end{figure}
+
+\subsection{Circular orbits and their stability}
+A circular orbit has $\dot r=\ddot r=0$ and fixed $r=r_0$. Equation~\eqref{eq:radial-eq-2} then requires
+\begin{equation}\label{eq:circular}
+ \frac{p_\theta^2}{mr_0^3}=f'(r_0)
+ \quad\Longleftrightarrow\quad
+ m r_0\dot\theta^2=f'(r_0),
+\end{equation}
+which is Newton's radial equation: the centripetal acceleration equals the radial force per unit mass. Equivalently, $r_0$ is a stationary point of $V_{\rm eff}$.
+
+Stability is decided by the curvature at the stationary point. Differentiating Eq.~\eqref{eq:Veff} twice,
+\begin{equation}\label{eq:Veff-second}
+ V_{\rm eff}''(r)=\frac{3p_\theta^2}{mr^4}-f''(r).
+\end{equation}
+For the Kepler case $f=\mu/r$, Eq.~\eqref{eq:circular} gives $p_\theta^2/m=\mu r_0$, so
+\begin{equation}
+ V_{\rm eff}''(r_0)=\frac{3\mu}{r_0^3}-\frac{2\mu}{r_0^3}=\frac{\mu}{r_0^3}>0.
+\end{equation}
+The minimum is stable: a small radial displacement produces oscillations about $r_0$. For a repulsive inverse-cube force or a sufficiently steep attractive one, $V_{\rm eff}''$ can be negative and the circular orbit is unstable; the sign of Eq.~\eqref{eq:Veff-second} is the general criterion.
+
+\begin{example}{Radial oscillation frequency near a circular orbit (supplement)}
+Expand $V_{\rm eff}$ about a stable minimum $r_0$ and write $r=r_0+x$. To quadratic order,
+\[
+ m\ddot x=-V_{\rm eff}''(r_0)\,x
+ \quad\Longrightarrow\quad
+ \Omega^2=\frac{V_{\rm eff}''(r_0)}{m}.
+\]
+For Kepler, $\Omega^2=\mu/(mr_0^3)=\dot\theta^2$: the radial oscillation period equals the orbital period. This degeneracy is special to the inverse-square force and is the reason Kepler orbits close. For a general central force the two periods differ and the orbit precesses after each radial cycle.
+\end{example}
+
+\begin{connection}
+The effective-potential method converts an orbit problem into the same one-dimensional language used for the phase portraits of Lecture~15. For a central force, the radial motion is a conservative one-dimensional system with potential $V_{\rm eff}$, so its turning points, equilibria, and stability can be read from a single graph. The conserved $p_\theta$ is the nonrelativistic limit of the angular-momentum components of Lecture~7; the pair $(p_\theta,h)$ plays the role of the two constants of motion that label an orbit.
+\end{connection}

@@ -1,0 +1,243 @@
+\chapter{Variational calculus and Hamilton's principle}
+\label{ch:12}
+\source{Lecture12, pp. 1--14}
+The local force-and-virtual-work derivation in Lecture~11 is now recast as a statement about complete paths. The first variation yields the equations of motion; endpoint terms explain why different Lagrangians can describe the same motion. A final supplement reconnects the method to the relativistic dynamics developed earlier.
+\section{Functions, functionals, and first variations}
+\source{Lecture12, pp. 2--5}
+A function assigns a number to a finite set of arguments, e.g. $f(x)$. A \emph{functional} assigns a number to an entire function or path, for example
+\begin{equation}
+ \mathcal A[x]=\int_{t_1}^{t_2}\Psi(x(t),t)\,\dd t.
+\end{equation}
+To define its first variation precisely, use a one-parameter family
+\begin{equation}
+ x_\epsilon(t)=x(t)+\epsilon\eta(t),\qquad
+ \delta\mathcal A[x;\eta]=\left.\td{}{\epsilon}\mathcal A[x_\epsilon]\right|_{\epsilon=0}.
+\end{equation}
+Here $\eta(t)$ specifies the direction in path space. If one instead writes $\delta x=\epsilon\eta$, the first-order \emph{change} is $\epsilon\,\delta\mathcal A[x;\eta]$. Both conventions occur in physics; we use $\delta\mathcal A$ for the directional first variation and $\delta q$ for its direction below, suppressing the common infinitesimal factor.
+
+For fixed integration limits and sufficiently smooth $\Psi$, differentiate under the integral:
+\begin{equation}
+ \delta\mathcal A[x;\eta]
+ =\int_{t_1}^{t_2}\pd{\Psi}{x}\eta(t)\,\dd t.
+\end{equation}
+This is a first-order statement. In general
+$\mathcal A[x+\epsilon\eta]-\mathcal A[x]=\epsilon\delta\mathcal A[x;\eta]+O(\epsilon^2)$,
+not an exact equality to the linear term.
+
+For several independent functions $f_i(t),g_i(t)$,
+\begin{equation}
+ \mathcal A[f,g]=\int\Psi(f_1,\ldots,g_1,\ldots,t)\,\dd t
+ \quad\Longrightarrow\quad
+ \delta\mathcal A=\int\left(\sum_i\pd{\Psi}{f_i}\delta f_i+
+ \sum_i\pd{\Psi}{g_i}\delta g_i\right)\dd t.
+\end{equation}
+In mechanics $g_i=\dot q_i$ is the derivative of $f_i=q_i$, not an independent arbitrary function. With $q_{i,\epsilon}=q_i+\epsilon\eta_i$,
+\begin{equation}\label{eq:delta-commute}
+ \delta q_i=\eta_i,\qquad \delta\dot q_i=\dot\eta_i
+ =\td{}{t}(\delta q_i).
+\end{equation}
+This commutation uses a fixed time parameter. Variations that also change time require a different endpoint analysis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,x=1.1cm,y=0.8cm]
+\draw[->,navy] (0,0)--(10.4,0) node[right]{$t$};
+\draw[->,navy] (0,0)--(0,4.5) node[above]{$q$};
+\draw[teal,very thick] (1,1) .. controls (3,0.9) and (6.8,3.7) .. (9,3.5);
+\draw[navy!40,thick] (1,1) .. controls (3,3.6) and (6.8,1.8) .. (9,3.5);
+\draw[navy!40,thick] (1,1) .. controls (3,-0.5) and (6.8,4.6) .. (9,3.5);
+\fill[navy] (1,1) circle (2pt) (9,3.5) circle (2pt);
+\draw[dashed] (1,0)--(1,1) (9,0)--(9,3.5);
+\node[below] at (1,0) {$t_1$};\node[below] at (9,0) {$t_2$};
+\node[teal,above] at (5.5,3) {$q(t)$};
+\node[navy!65,below] at (5.4,1.2) {$q_\epsilon(t)=q(t)+\epsilon\eta(t)$};
+\end{tikzpicture}
+\caption{A variation compares paths with the same endpoint positions at the same endpoint times: $\eta(t_1)=\eta(t_2)=0$. It changes the full path, not just an instant on a single solution.}
+\end{figure}
+
+\Needspace{8\baselineskip}
+\section{Stationary action gives the local equations}
+\source{Lecture12, pp. 2, 6--10}
+Hamilton's principle concerns the action functional
+\begin{equation}\label{eq:action}
+ \mathcal A[q]=\int_{t_1}^{t_2}L(q(t),\dot q(t),t)\,\dd t.
+\end{equation}
+Fix $t_1,t_2$ and $q(t_1),q(t_2)$. The admissible smooth variations obey
+\begin{equation}\label{eq:endpoints}
+ \eta_i(t_1)=\eta_i(t_2)=0.
+\end{equation}
+Their endpoint \emph{velocities} need not be fixed. The action has units of energy times time. A trial path need not satisfy the equations of motion; it need only satisfy the imposed configuration and endpoint conditions.
+
+For independent coordinates and a smooth Lagrangian,
+\begin{align}
+ \delta\mathcal A[q;\eta]
+ &=\int_{t_1}^{t_2}\sum_i\left(\pd{L}{q_i}\eta_i+
+ \pd{L}{\dot q_i}\dot\eta_i\right)\dd t.\label{eq:first-var}\\
+ \int_{t_1}^{t_2}\pd{L}{\dot q_i}\dot\eta_i\,\dd t
+ &=\left[\pd{L}{\dot q_i}\eta_i\right]_{t_1}^{t_2}
+ -\int_{t_1}^{t_2}\td{}{t}\pd{L}{\dot q_i}\eta_i\,\dd t.
+\end{align}
+The boundary term vanishes by Eq.~\eqref{eq:endpoints}, so
+\begin{equation}\label{eq:first-var-reduced}
+ \delta\mathcal A=\int_{t_1}^{t_2}\sum_i
+ \left[\pd{L}{q_i}-\td{}{t}\pd{L}{\dot q_i}\right]\eta_i\,\dd t.
+\end{equation}
+The fundamental lemma of the calculus of variations says that a continuous coefficient $h(t)$ with $\int h\eta\,\dd t=0$ for every smooth interior-supported $\eta$ must vanish. To see this, if $h$ were positive or negative at an interior point, continuity would preserve that sign in a small interval; a nonnegative smooth bump in that interval would make the integral nonzero. Apply this argument to one coordinate at a time.
+
+\begin{keyresult}{Hamilton's principle and the Euler--Lagrange equations}
+\begin{equation}
+ \delta\mathcal A[q;\eta]=0\quad\hbox{for all admissible }\eta
+ \quad\Longleftrightarrow\quad
+ \td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=0\quad(i=1,\ldots,n).
+\end{equation}
+This equivalence uses independent local configuration coordinates and fixed endpoint positions and times. It connects a global statement about paths to local differential equations at every interior time.
+\end{keyresult}
+With redundant holonomic coordinates, variations are related and multipliers or a coordinate reduction are needed. For genuinely nonholonomic constraints, simply inserting their velocity equations into an ordinary stationary-action principle is not generally equivalent to the physical D'Alembert equations. Arbitrary dissipative forces also require extra structure or a virtual-work term; the unmodified conservative action does not produce the damper force in Lecture~11.
+
+\subsection{Newton's second law as an immediate example}
+\source{Lecture12, p. 6}
+For $L=\tfrac12m\dot x^2-V(x)$,
+\begin{align}
+ \delta\mathcal A&=\int_{t_1}^{t_2}[-V'(x)\eta+m\dot x\dot\eta]\,\dd t\\
+ &=\left[m\dot x\eta\right]_{t_1}^{t_2}
+ -\int_{t_1}^{t_2}[m\ddot x+V'(x)]\eta\,\dd t.
+\end{align}
+The fixed-endpoint condition removes the boundary term. The fundamental lemma gives $m\ddot x=-V'(x)$, Newton's second law. This proof retains the integral in the final first-variation formula; omitting that integral, as in the compressed line in the source, obscures the step that justifies setting the coefficient to zero.
+
+\begin{example}{Free particle between fixed endpoints (supplement)}
+Take $L=\tfrac12m\dot x^2$, $\Delta t=t_2-t_1>0$, and endpoint positions $x_1,x_2$. The Euler--Lagrange equation gives $\ddot x=0$, so
+\[
+ x_{\rm cl}(t)=x_1+\frac{x_2-x_1}{\Delta t}(t-t_1),\qquad
+ \mathcal A[x_{\rm cl}]=\frac{m(x_2-x_1)^2}{2\Delta t}.
+\]
+For any other path $x=x_{\rm cl}+\eta$ with $\eta(t_1)=\eta(t_2)=0$,
+\[
+ \mathcal A[x]-\mathcal A[x_{\rm cl}]
+ =m\dot x_{\rm cl}\int_{t_1}^{t_2}\dot\eta\,\dd t
+ +\tfrac12m\int_{t_1}^{t_2}\dot\eta^2\,\dd t
+ =\tfrac12m\int_{t_1}^{t_2}\dot\eta^2\,\dd t\ge0.
+\]
+\checked The cross term is $m\dot x_{\rm cl}[\eta]_{t_1}^{t_2}=0$. Equality forces $\dot\eta=0$ and the endpoints then force $\eta=0$. The straight, uniform-speed path is thus the unique minimum in this example, not just a stationary path.
+\end{example}
+
+\section{Stationary does not always mean minimum}
+\source{Lecture12, pp. 5, 7--10}
+A zero first derivative of a function is a stationarity condition; it does not by itself distinguish a minimum, maximum, or stationary inflection. The same caution applies to a functional. The traditional phrase ``least action'' refers in general to \emph{stationary action}.
+
+\supplement Consider the harmonic-oscillator Lagrangian $L=\tfrac12m\dot x^2-\tfrac12m\omega^2x^2$, on $0\le t\le\mathcal T$, with zero endpoint positions. The path $x=0$ solves the equation. Its second variation in an endpoint-zero direction $\eta$ is
+\begin{equation}
+ \delta^2\mathcal A[0;\eta]
+ =m\int_0^{\mathcal T}(\dot\eta^2-\omega^2\eta^2)\,\dd t.
+\end{equation}
+Choosing $\eta(t)=a\sin(\pi t/\mathcal T)$, with $a$ a displacement, gives
+\begin{equation}\label{eq:second-var}
+ \delta^2\mathcal A=\frac{ma^2}{2}\left(\frac{\pi^2}{\mathcal T}-\omega^2\mathcal T\right).
+\end{equation}
+It is negative for $\mathcal T>\pi/\omega$. A higher-frequency variation $a\sin(k\pi t/\mathcal T)$ with $k\pi/\mathcal T>\omega$ gives a positive value. The stationary path is then a saddle. Since the action here is exactly quadratic, the finite action change is exactly $\tfrac12\epsilon^2\delta^2\mathcal A$; this directly verifies the conclusion without an uncontrolled remainder.
+
+\begin{clarification}{How to read the source's extremum language}
+Hamilton's principle requires the first variation to vanish. It does not assert that the action has a minimum over every possible interval. The fixed-endpoint conditions and independence of the variations, rather than a picture of a minimum, justify the Euler--Lagrange equations.
+\end{clarification}
+
+\section{The pendulum and nonuniqueness of the Lagrangian}
+\source{Lecture12, pp. 11--14}
+Using the pivot height as zero potential gives the source's pendulum Lagrangian
+\begin{equation}\label{eq:pend-L}
+ L_0=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta.
+\end{equation}
+The equation is again $m\ell^2\ddot\theta+mg\ell\sin\theta=0$. A Lagrangian is not unique: adding a constant or, more generally, a total derivative changes no Euler--Lagrange equations under the stated endpoint conditions.
+
+\subsection{An explicit cancellation in the pendulum example}
+Let $\kappa$ be a constant with units of action, and define
+\begin{equation}\label{eq:modified-pend}
+ L_1=L_0+\kappa\sin\theta\,\dot\theta
+ =L_0+\td{}{t}(-\kappa\cos\theta).
+\end{equation}
+Then
+\begin{align}
+ \pd{L_1}{\dot\theta}&=m\ell^2\dot\theta+\kappa\sin\theta,\\
+ \td{}{t}\pd{L_1}{\dot\theta}&=m\ell^2\ddot\theta+\kappa\cos\theta\,\dot\theta,\\
+ \pd{L_1}{\theta}&=-mg\ell\sin\theta+\kappa\cos\theta\,\dot\theta.
+\end{align}
+The $\kappa$ terms cancel exactly, leaving the original pendulum equation.
+
+\begin{clarification}{Dimensions of the added term}
+The source writes $mg\ell\sin\theta\,\dot\theta$ as the extra term. In SI units $mg\ell$ is an energy and $\dot\theta$ has inverse-time units, so the term needs a time scale to have Lagrangian units. Equation~\eqref{eq:modified-pend} uses a dimensionally correct coefficient $\kappa$, for example $\kappa=mg\ell\tau_0$ with a constant time $\tau_0$. The source's algebraic cancellation remains valid; an explicitly nondimensionalized time convention would also resolve its units.
+\end{clarification}
+
+\subsection{Proof using the Euler--Lagrange operator}
+Let $F(q,t)$ be a smooth scalar with units of action and set
+\begin{equation}\label{eq:gauge-L}
+ L'=L+\td{F}{t},\qquad
+ \td{F}{t}=\sum_k\pd{F}{q_k}\dot q_k+\pd{F}{t}.
+\end{equation}
+At fixed $q,t$, differentiating with respect to a velocity gives
+\begin{equation}
+ \pd{}{\dot q_i}\td{F}{t}=\pd{F}{q_i}.
+\end{equation}
+At fixed $\dot q,t$, differentiating with respect to a coordinate gives
+\begin{equation}
+ \pd{}{q_i}\td{F}{t}
+ =\sum_k\frac{\partial^2F}{\partial q_i\partial q_k}\dot q_k
+ +\frac{\partial^2F}{\partial q_i\partial t}
+ =\td{}{t}\pd{F}{q_i}.
+\end{equation}
+Consequently
+\begin{equation}
+ \td{}{t}\pd{L'}{\dot q_i}-\pd{L'}{q_i}
+ =\td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}.
+\end{equation}
+The equality is an identity on arbitrary smooth paths, not just on solutions. This result assumes $F$ depends only on coordinates and time. A velocity-dependent $F$ generally introduces accelerations into $L'$ and requires the corresponding higher-derivative variational treatment.
+
+\subsection{Proof using the action and its boundary terms}
+Integrating Eq.~\eqref{eq:gauge-L} gives
+\begin{equation}
+ \mathcal A'[q]=\mathcal A[q]+F(q(t_2),t_2)-F(q(t_1),t_1).
+\end{equation}
+All admissible paths share the same endpoint coordinates and times, so the added term is the same number for every path in the variational problem. Hence $\delta\mathcal A'=\delta\mathcal A$ and the stationary paths coincide.
+
+The endpoint term is not universally a constant independent of endpoint choices. The invariance claim refers to a variational problem whose endpoints have been fixed. With free endpoints, the boundary conditions need to be transformed as well.
+
+\supplement The canonical momenta change even though the coordinate equations do not:
+\begin{equation}
+ p_i'=\pd{L'}{\dot q_i}=p_i+\pd{F}{q_i},\qquad
+ H_{L'}=H_L-\pd{F}{t}.
+\end{equation}
+For $F=-\kappa\cos\theta$, the momentum shifts by $\kappa\sin\theta$ while the energy function is unchanged. This is an additional check that equivalence of equations does not require identical formulas for every canonical quantity.
+
+\section{A unified procedure for these lectures}
+For a holonomic mechanical problem, identify the independent configuration coordinates and state the force and constraint assumptions. Construct $T$ from the actual particle velocities, construct $V$ for the forces that admit a potential, and put the remaining generalized forces on the right side of Eq.~\eqref{eq:EL-forced}. Derive the equations, then check dimensions, signs, limiting cases, and an independent force or energy relation.
+
+For a conservative problem the same Euler--Lagrange equations follow from stationary action with fixed endpoint positions and times. These are two compatible derivations: D'Alembert's principle removes ideal reaction forces at each instant, while Hamilton's principle compares complete admissible paths. Nonholonomic systems require care with their allowed velocities and virtual displacements, and cannot be converted into ordinary reduced-coordinate problems by a DOF subtraction alone.
+
+\section{Connection back to relativistic particle mechanics}
+\label{sec:relativistic-action}
+\supplement The action method is broader than the Newtonian choice $L=T-V$. For a free massive particle, the invariant proper-time action is
+\begin{equation}
+ \mathcal A_{\rm free}=-mc^2\int\dd\tau
+ =\int L_{\rm free}\,\dd t,\qquad
+ L_{\rm free}=-mc^2\sqrt{1-v^2/c^2}.
+\end{equation}
+The spatial coordinates are the independent $q_i$. Differentiating with respect to $\vect v$ gives
+\begin{equation}
+ \pd{L_{\rm free}}{\vect v}=\gamma_vm\vect v=\vect p,\qquad
+ \vect v\cdot\pd{L_{\rm free}}{\vect v}-L_{\rm free}=\gamma_vmc^2=E.
+\end{equation}
+Thus the same variational structure produces the energy and momentum of Lecture~5. Expanding the Lagrangian at low speed gives $L_{\rm free}=-mc^2+\tfrac12mv^2+O(mv^4/c^2)$. Dropping the constant rest-energy term recovers the free Newtonian Lagrangian. The full relativistic free Lagrangian is \emph{not} the kinetic energy $T=(\gamma_v-1)mc^2$; substituting that kinetic energy for $L$ would give the wrong momentum.
+
+In prescribed electromagnetic potentials, with radiation reaction neglected,
+\begin{equation}\label{eq:charged-Lagrangian}
+ L=-mc^2\sqrt{1-v^2/c^2}+q\vect v\cdot\vect A(\vect r,t)-q\Phi(\vect r,t).
+\end{equation}
+The canonical momentum is $\vect p_{\rm can}=\gamma_vm\vect v+q\vect A$, whereas the mechanical momentum entering the Lorentz force is $\vect p=\gamma_vm\vect v$. For Cartesian component $a$, the Euler--Lagrange equation gives
+\begin{align}
+ \td{}{t}(p_a+qA_a)&=q\sum_bv_b\partial_aA_b-q\partial_a\Phi,\\
+ \td{p_a}{t}&=q\left[-\partial_a\Phi-\partial_tA_a
+ +\sum_bv_b(\partial_aA_b-\partial_bA_a)\right]\\
+ &=q[\vect E+\vect v\times\vect B]_a.
+\end{align}
+This is exactly Eq.~\eqref{eq:lorentz-threeforce}; taking its scalar product with $\vect v$ recovers the power equation. It also explains why the velocity-independent-potential derivation in Lecture~11 needs a broader Lagrangian for electromagnetic interactions.
+
+Under the same four-potential gauge change as in Lecture~6,
+$A^\mu\to A^\mu+\partial^\mu\psi$, one has
+$\Phi\to\Phi+\partial_t\psi$ and $\vect A\to\vect A-\nabla\psi$. Equation~\eqref{eq:charged-Lagrangian} then changes by $-q\,\dd\psi/\dd t$, a total derivative. The boundary-term theorem proves that the equations of motion are unchanged. Gauge freedom, relativistic force, and action invariance are thereby connected in one calculation.

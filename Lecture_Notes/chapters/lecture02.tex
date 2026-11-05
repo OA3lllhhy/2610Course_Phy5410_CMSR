@@ -1,0 +1,130 @@
+\chapter{Galilean mechanics and electromagnetism}
+\label{ch:02}
+\source{Lecture2, pp. 1--11; p. 1 is essentially blank}
+\section{Velocity, acceleration, and Newtonian covariance}
+\source{Lecture2, pp. 2--4}
+Differentiating Eq.~\eqref{eq:galilean} with $V$ constant gives
+\begin{equation}\label{eq:galilean-velocity}
+ \vect v'=\vect v-\vect V,\qquad\vect a'=\vect a,
+ \qquad\vect V=V\hat{\vect x}.
+\end{equation}
+Consequently Newton's equation has the same form if the mass is invariant and the relevant force transforms appropriately: $\vect F'=\vect F$ for the simple position-dependent Newtonian interactions considered here. Momentum $\vect p=m\vect v$ and kinetic energy $T=\tfrac12mv^2$ are \emph{not} invariant:
+\begin{equation}
+ \vect p'=\vect p-m\vect V,\qquad
+ T'=T-\vect V\cdot\vect p+\tfrac12mV^2.
+\end{equation}
+A change in kinetic energy between frames does not violate conservation: each frame applies its own energy accounting to the complete process.
+
+For two gravitating particles at the same Newtonian time,
+\begin{equation}
+ \vect F_{12}=-Gm_1m_2\frac{\vect r_1-\vect r_2}{|\vect r_1-\vect r_2|^3},
+ \qquad\vect r_1'-\vect r_2'=\vect r_1-\vect r_2.
+\end{equation}
+Thus the separation and the gravitational force have the same components under a uniform Galilean boost. The masses in the force law are \emph{assumed} invariant in Newtonian mechanics. Inferring mass invariance from both $\vect F'=\vect F$ and the same force law would otherwise be circular; this is exactly the caution made in the source.
+
+\begin{example}{Frame-dependent energy, frame-independent acceleration (supplement)}
+A $2\,\mathrm{kg}$ particle moves at $10\,\mathrm{m\,s^{-1}}$ in $S$; the frame $S'$ moves in the same direction at $3\,\mathrm{m\,s^{-1}}$. Then $v'=7\,\mathrm{m\,s^{-1}}$, $p'=14\,\mathrm{kg\,m\,s^{-1}}$, and $T'=49\,\mathrm J$, whereas $p=20\,\mathrm{kg\,m\,s^{-1}}$ and $T=100\,\mathrm J$.
+\checked The energy transformation gives $100-3(20)+\tfrac12(2)(3^2)=49\,\mathrm J$. A $4\,\mathrm N$ force produces $a=a'=2\,\mathrm{m\,s^{-2}}$ in this Newtonian model.
+\end{example}
+
+\section{Maxwell's equations and light waves}
+\source{Lecture2, pp. 5--7}
+In SI units the vacuum electromagnetic equations, allowing sources, are
+\begin{align}
+ \nabla\cdot\vect E&=\rho/\epsilon_0,& \nabla\cdot\vect B&=0,\label{eq:maxwell-div}\\
+ \nabla\times\vect E&=-\pd{\vect B}{t},&
+ \nabla\times\vect B&=\mu_0\vect j+\mu_0\epsilon_0\pd{\vect E}{t}.\label{eq:maxwell-curl}
+\end{align}
+Set $\rho=0$ and $\vect j=0$ in a source-free region. Taking the curl of Faraday's law, commuting spatial and time derivatives, and using Ampere--Maxwell's law gives
+\begin{align}
+ \nabla\times(\nabla\times\vect E)
+ &=-\pd{}{t}(\nabla\times\vect B)
+ =-\mu_0\epsilon_0\pd{^2\vect E}{t^2},\\
+ \nabla(\nabla\cdot\vect E)-\nabla^2\vect E
+ &=-\mu_0\epsilon_0\pd{^2\vect E}{t^2}.
+\end{align}
+Here the shorthand $\partial^2\vect E/\partial t^2$ means the second time derivative of each component. As $\nabla\cdot\vect E=0$,
+\begin{equation}\label{eq:wave-em}
+ \left(\nabla^2-\frac1{c^2}\pd{^2}{t^2}\right)\vect E=0,
+ \qquad c=\frac1{\sqrt{\mu_0\epsilon_0}}.
+\end{equation}
+The magnetic field obeys the same wave equation. A plane wave $\vect E=\vect E_0\cos(kx-\omega t)$ requires $\omega^2=c^2k^2$, so its phase fronts travel at $c$. The SI relation $c^{-2}=\mu_0\epsilon_0$ will be used consistently throughout the electromagnetic discussion.
+
+If Galilean velocity addition were used, a light ray with $v_x=c$ in $S$ would have $v_x'=c-V$ in $S'$. But if the same vacuum Maxwell equations hold there, their wave speed would again be $c$. The conflict is between a proposed symmetry and the electromagnetic law, rather than an inconsistency within the wave-equation derivation.
+
+\section{Testing the wave operator explicitly}
+\source{Lecture2, pp. 8--9}
+Define once and for all
+\begin{equation}\label{eq:box-definition}
+ \Box=\frac1{c^2}\pd{^2}{t^2}-\nabla^2.
+\end{equation}
+The source sometimes uses its negative or writes $\Box^2$ for this second-order operator. Here $\Box$ already denotes the second-order d'Alembertian; $\Box^2$ would mean applying it twice.
+
+From $x'=x-Vt$, $t'=t$, the chain rule gives
+\begin{equation}
+ \partial_x=\partial_{x'},\qquad
+ \partial_t=\partial_{t'}-V\partial_{x'},\qquad
+ \partial_y=\partial_{y'},\quad\partial_z=\partial_{z'}.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:box-galilean}
+ \Box=\frac1{c^2}\partial_{t'}^2-\frac{2V}{c^2}\partial_{t'}\partial_{x'}
+ -\left(1-\frac{V^2}{c^2}\right)\partial_{x'}^2
+ -\partial_{y'}^2-\partial_{z'}^2\ne\Box'.
+\end{equation}
+The mixed derivative and changed longitudinal coefficient are the obstruction. This operator calculation is a useful diagnostic; full Maxwell covariance also requires the correct transformations of fields and sources, constructed in Lectures~5--6.
+
+\section{The Michelson--Morley comparison}
+\source{Lecture2, pp. 10--11}
+Consider two perpendicular arms of equal one-way length $\ell$ attached to an interferometer. The classical aether calculation assumes that light has speed $c$ in an aether frame, that the apparatus moves through it at $V$, and that Galilean kinematics and unchanged arm lengths apply. The assumptions define the prediction being tested; they are not the relativistic model.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+\draw[navy,thick] (0,0)--(4,0) (0,0)--(0,3.3);
+\draw[very thick] (4,-0.4)--(4,0.4) (-0.4,3.3)--(0.4,3.3);
+\draw[teal,very thick] (-0.3,-0.3)--(0.3,0.3);
+\draw[teal,->,thick] (-2,0)--(-0.5,0) node[midway,above]{source};
+\draw[teal,->] (0.4,0.15)--(3.6,0.15);
+\draw[teal,->] (3.6,-0.15)--(0.4,-0.15);
+\draw[teal,->] (-0.15,0.4)--(-0.15,2.9);
+\draw[teal,->] (0.15,2.9)--(0.15,0.4);
+\draw[->,navy,thick] (5,2)--(6.5,2) node[right]{$V$};
+\node[below] at (2,-0.4){parallel arm $\ell$};
+\node[left] at (-0.4,1.7){transverse arm $\ell$};
+\draw[teal,->] (0,-0.4)--(0,-1.4) node[below]{detector};
+\end{tikzpicture}
+\caption{Interferometer geometry for the classical aether prediction. Compare the round-trip times before and after rotating the apparatus by $90^\circ$.}
+\end{figure}
+For the parallel arm, the outward and return closing speeds are $c-V$ and $c+V$, so
+\begin{equation}
+ t_\parallel=\frac\ell{c-V}+\frac\ell{c+V}
+ =\frac{2\ell}{c}\frac1{1-\beta_V^2}.
+\end{equation}
+For each half of the transverse trip, the light travels diagonally in the aether frame. If that half-trip time is $t_h$, then $(ct_h)^2=\ell^2+(Vt_h)^2$. Thus
+\begin{equation}
+ t_\perp=\frac{2\ell}{\sqrt{c^2-V^2}}
+ =\frac{2\ell}{c}\frac1{\sqrt{1-\beta_V^2}}.
+\end{equation}
+The difference is
+\begin{equation}
+ \Delta t=t_\parallel-t_\perp
+ =\frac{2\ell}{c}\left[\frac1{1-\beta_V^2}-\frac1{\sqrt{1-\beta_V^2}}\right]
+ =\frac{\ell V^2}{c^3}+O\!\left(\frac{\ell V^4}{c^5}\right).
+\end{equation}
+Rotation swaps the arms and reverses the delay, so the \emph{change} in relative travel time has magnitude $2\Delta t$. For wavelength $\lambda$ the predicted fringe count and phase change are
+\begin{equation}\label{eq:mm-phase}
+ \Delta N=\frac{2c\Delta t}{\lambda}\simeq\frac{2\ell V^2}{\lambda c^2},\qquad
+ \Delta\varphi=2\pi\Delta N\simeq\frac{4\pi\ell V^2}{\lambda c^2}.
+\end{equation}
+\begin{clarification}{A phase angle and a fringe count are different}
+The final phase formula on source p. 11 drops a factor of $\pi$ when simplifying. Equation~\eqref{eq:mm-phase} keeps the $2\pi$ radians per fringe. It also distinguishes the delay for one orientation from the twice-as-large change after rotation.
+\end{clarification}
+\begin{example}{A numerical fringe prediction (supplement)}
+Take hypothetical values $\ell=10\,\mathrm m$, $\lambda=500\,\mathrm{nm}$ and $V/c=10^{-4}$. The leading prediction is $\Delta N=0.4$ fringes and $\Delta\varphi=0.8\pi=2.51327\ldots$ radians.
+\checked All lengths enter as $\ell/\lambda$, so the result is dimensionless. Expansion of the exact time difference gives the same leading coefficient. In special relativity the apparatus rest frame instead has equal round-trip times $2\ell/c$ in both arms; no orientation-dependent delay is predicted. The numerical values illustrate the classical comparison and are not a fit to historical experimental data.
+\end{example}
+
+\begin{connection}
+The transformation $t'=t$ is the assumption that fails when relativity and a universal vacuum light speed are both retained. Lecture~3 derives a transformation that mixes space and time and preserves $\Box$. Its low-speed limit will recover the Galilean transformation, explaining why Newtonian mechanics remains useful.
+\end{connection}

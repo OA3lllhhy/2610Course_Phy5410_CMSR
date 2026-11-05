@@ -1,0 +1,58 @@
+\chapter{Reference frames and the relativity principle}
+\label{ch:01}
+\source{Lecture1, pp. 1--4}
+\section{Events, observers, and measurements}
+\label{sec:events}
+Motion is a relation between a system and a reference frame. A car can move relative to a person standing by the road while its driver remains at rest relative to the car. Neither statement specifies an absolute state of motion.
+
+A reference frame supplies spatial coordinates, clocks, and an operational procedure for assigning coordinates to events. An \emph{event} is an occurrence at one place and time: $(t,x,y,z)$, later packaged as $x^\mu=(ct,x,y,z)$. The same event has coordinates $(t',x',y',z')$ in another frame. A trajectory is a sequence of events, not a different event for each observer.
+
+For an inertial frame extending over space, coordinate time is assigned using a set of clocks at rest in that frame, synchronized by an agreed procedure. In special relativity we use Einstein synchronization, in which a reflected light signal has equal outward and return travel times. This convention makes the later statements about simultaneous endpoint measurements precise.
+
+\section{Inertial and noninertial frames}
+\source{Lecture1, pp. 2--3}
+An inertial frame is one in which a free test particle has constant velocity. In Newtonian mechanics, for constant mass,
+\begin{equation}
+ \vect F_{\rm net}=0\quad\Longrightarrow\quad\vect a=0,
+ \qquad\vect v=\text{constant}.
+\end{equation}
+A frame translating uniformly relative to an inertial frame is also inertial. A translating frame whose origin accelerates, or a rotating frame, generally requires inertial (fictitious) force terms to retain the form ``mass times coordinate acceleration equals forces.'' These terms arise from the frame, not from a new interaction.
+
+\supplement Let a frame's origin have acceleration $\vect A_O$ relative to an inertial frame, and let its axes rotate with angular velocity $\vect\Omega(t)$. In an instantaneously aligned basis, the transport rule
+$ (\dd\vect a/\dd t)_{\rm inertial}=(\dd\vect a/\dd t)_{\rm rot}+\vect\Omega\times\vect a$
+applied twice gives
+\begin{equation}
+ \vect a_{\rm inertial}=\vect A_O+\vect a'
+ +2\vect\Omega\times\vect v'
+ +\dot{\vect\Omega}\times\vect r'
+ +\vect\Omega\times(\vect\Omega\times\vect r').
+\end{equation}
+Thus the four inertial force terms in the source are
+\begin{align}
+ \vect F_{\rm trans}&=-m\vect A_O,&
+ \vect F_{\rm Cor}&=-2m\vect\Omega\times\vect v',\\
+ \vect F_{\rm Euler}&=-m\dot{\vect\Omega}\times\vect r',&
+ \vect F_{\rm cent}&=-m\vect\Omega\times(\vect\Omega\times\vect r').
+\end{align}
+The centrifugal term points away from the rotation axis; the Coriolis term is perpendicular to the rotating-frame velocity; the Euler term requires changing angular velocity. Here $\vect a'$ is acceleration measured with rotating coordinates.
+
+The train, ship, and aircraft examples in the lecture are \emph{approximations} to inertial frames when acceleration, turning, vibration, and Earth's rotation are negligible on the scale of the experiment. Constant speed alone is insufficient: motion around a bend changes velocity. Earth's surface is not an exactly inertial frame.
+
+\begin{example}{Why a turning vehicle is not an inertial frame (supplement)}
+A vehicle moving at constant speed $v$ round a circle of radius $R$ has acceleration of magnitude $v^2/R$ toward the centre. A passenger fixed in its rotating frame has $\vect v'=0$ and $\vect a'=0$, but the seat must provide a real inward force $mv^2/R$.
+\checked For uniform rotation $\Omega=v/R$, the centrifugal term in that frame has magnitude $m\Omega^2R=mv^2/R$ outward, balancing the seat force in the coordinate equation. Its appearance is consistent with the real inertial-frame acceleration and does not mean the passenger feels no force.
+\end{example}
+
+\section{Galilean relativity and its assumptions}
+\source{Lecture1, pp. 3--4}
+The Newtonian relativity principle states that the laws of mechanics have the same form in every inertial frame and that no internal mechanical experiment identifies absolute rest. This concerns the \emph{form of the laws}; positions, velocities, momenta, and kinetic energies can still differ between frames.
+
+Let $S'$ move at constant $+V\hat{\vect x}$ relative to $S$, with parallel axes and origins coincident at $t=t'=0$. The Galilean transformation is
+\begin{equation}\label{eq:galilean}
+ x'=x-Vt,\qquad y'=y,\qquad z'=z,\qquad t'=t.
+\end{equation}
+Its inverse is $x=x'+Vt'$. The sign can be checked without memorization: the moving origin has $x=Vt$ and must have $x'=0$. These equations assume a common absolute time for the two frames.
+
+\begin{connection}
+A coordinate transformation tells us how two observers describe the same events. It is a candidate symmetry of a physical theory only if the theory's equations retain their form under it. Lecture~2 tests the Galilean candidate first on Newtonian mechanics and then on electromagnetic waves. The mismatch for light motivates changing the spacetime transformation itself.
+\end{connection}

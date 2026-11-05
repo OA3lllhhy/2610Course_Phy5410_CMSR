@@ -1,0 +1,331 @@
+\chapter{Velocity phase space and Hamilton's equations}
+\label{ch:15}
+\source{Lecture15, pp. 1--9}
+The lectures have so far described motion by second-order equations for the coordinates. The same motion can be represented as a first-order flow in a larger space whose coordinates are the positions and the velocities. The lecture calls this the \emph{state space} or \emph{velocity phase space}, and reads qualitative features of the motion---equilibria, periodic orbits, attractors---from its trajectories. The final page introduces the Hamiltonian formulation, in which the velocity is replaced by the conjugate momentum.
+\section{From Newton's law to a first-order system}
+\source{Lecture15, pp. 1--2}
+For one coordinate with a force depending on position and velocity,
+\begin{equation}\label{eq:newton-state}
+ m\ddot x=F(x,\dot x).
+\end{equation}
+Introduce the velocity as a second unknown, $y=\dot x$. Then
+\begin{equation}\label{eq:state-system}
+ \dot x=y,\qquad
+ \dot y=\frac{F(x,y)}{m}\equiv f(x,y).
+\end{equation}
+Every solution of Eq.~\eqref{eq:newton-state} corresponds to a solution of this pair, and conversely. The pair is a system of two first-order equations, so a state is a point $(x,y)$ and the motion is a curve in the $(x,y)$ plane. The lecture's picture is of the plane ``flowing'': at each point the vector field $(y,f(x,y))$ gives the tangent of the trajectory through that point.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+\draw[->,navy] (-3.6,0)--(3.8,0) node[right]{$x$};
+\draw[->,navy] (0,-2.6)--(0,2.9) node[above]{$y=\dot x$};
+\foreach \x in {-2.6,-1.7,-0.9,0.9,1.7,2.6}{
+  \draw[teal,->] (\x,0.55)--(\x+0.05,1.15);
+  \draw[teal,->] (\x,-0.55)--(\x+0.05,-1.15);}
+\foreach \y in {-1.5,-0.75,0.75,1.5}{
+  \draw[teal,->] (-1.8,\y)--(-1.2,\y);
+  \draw[teal,->] (1.2,\y)--(1.8,\y);}
+\draw[warm,very thick,->] (-2.4,1.5) .. controls (-1.5,2.0) and (-0.2,1.2) .. (0.5,0.9);
+\fill[navy] (-2.4,1.5) circle (2pt);
+\node[warm,anchor=south,font=\small] at (-2.4,1.68) {initial state $(x_0,y_0)$};
+\node[teal,font=\small,align=left,anchor=west] at (2.05,1.9) {vector field\\$(y,\,f(x,y))$};
+
+\end{tikzpicture}
+\caption{Schematic velocity phase space for Eq.~\eqref{eq:state-system}. The arrows are the vector field; a trajectory is everywhere tangent to it, so trajectories do not cross.}
+\end{figure}
+
+\begin{clarification}{Dimension, autonomy, and the name of the space}
+For $n$ coordinates the pairs $(q_i,\dot q_i)$ form a space of dimension $2n$. It is the tangent bundle of configuration space, and Lecture~10 already distinguished it from canonical phase space $(q,p)$. The reduction to first order works only when the force does not depend on acceleration; a third-order equation would need a third coordinate. If $F$ depends explicitly on $t$, the flow is not autonomous and $t$ must be added as a coordinate; the plane picture then shows a family of non-autonomous trajectories. The lecture's ``2D system'' assumes Eq.~\eqref{eq:state-system} with no explicit time dependence.
+\end{clarification}
+
+\section{The pendulum in velocity phase space}
+\source{Lecture15, pp. 3--4}
+For a pendulum of length $\ell$ with $\theta$ measured from the downward vertical,
+\begin{equation}\label{eq:pendulum-eq}
+ \ddot\theta=-\frac{g}{\ell}\sin\theta.
+\end{equation}
+With $\omega=\dot\theta$ the first-order system is
+\begin{equation}\label{eq:pendulum-system}
+ \dot\theta=\omega,\qquad
+ \dot\omega=-\frac{g}{\ell}\sin\theta.
+\end{equation}
+Equilibrium points require $\omega=0$ and $\sin\theta=0$, so they are $(\theta,\omega)=(k\pi,0)$ for integer $k$: the downward position $\theta=0$ and its copies by $2\pi$, and the inverted position $\theta=\pi$ and its copies.
+
+Linearize about an equilibrium. Writing $\theta=\theta_0+\delta\theta$ and $\omega=\delta\omega$,
+\begin{equation}\label{eq:pendulum-linear}
+ \td{}{t}\begin{pmatrix}\delta\theta\\ \delta\omega\end{pmatrix}
+ =\begin{pmatrix}0&1\\ -\dfrac{g}{\ell}\cos\theta_0&0\end{pmatrix}
+ \begin{pmatrix}\delta\theta\\ \delta\omega\end{pmatrix}.
+\end{equation}
+At $\theta_0=0$, the eigenvalues are $\pm\mathrm{i}\sqrt{g/\ell}$: the equilibrium is a \emph{centre}, surrounded by closed orbits. At $\theta_0=\pi$, they are $\pm\sqrt{g/\ell}$: the equilibrium is a \emph{saddle}, approached along two directions and left along two others. The closed orbits are oscillations (librations) about the stable equilibrium; for large enough energy the pendulum turns over and $\theta$ increases without bound, which appears in the plane as a curve crossing the whole strip (a running or rotational solution).
+
+The energy per unit mass, with potential $U=-g\ell\cos\theta$,
+\begin{equation}\label{eq:pendulum-energy}
+ e=\tfrac12\ell^2\omega^2-g\ell\cos\theta
+\end{equation}
+is constant along solutions. Each trajectory is a level set of $e$. The level $e=g\ell$ separates libration from rotation and is called the \emph{separatrix}; on it the pendulum approaches the inverted position only as $t\to\pm\infty$. At the bottom of the well the maximum speed on the separatrix is $\omega_{\max}=2\sqrt{g/\ell}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.90\linewidth,height=6.3cm,
+ xlabel={$\theta$}, ylabel={},
+ axis lines=middle,
+ xmin=-5.3,xmax=5.3,ymin=-3.45,ymax=3.45,
+ xtick={-3.1416,0,3.1416}, xticklabels={$-\pi$,$0$,$\pi$},
+ ytick={-2.828,0,2.828}, yticklabels={$-2\sqrt{g/\ell}$,$0$,$2\sqrt{g/\ell}$},
+ tick label style={font=\scriptsize}, yticklabel style={font=\scriptsize,anchor=east},
+ label style={font=\small},
+ samples=400, unbounded coords=jump]
+% closed orbits (librations)
+\addplot[teal,thick,domain=-1.1593:1.1593] {sqrt(2*(-0.4+cos(deg(x))))};
+\addplot[teal,thick,domain=-1.1593:1.1593] {-sqrt(2*(-0.4+cos(deg(x))))};
+\addplot[teal,thick,domain=-1.7722:1.7722] {sqrt(2*(0.2+cos(deg(x))))};
+\addplot[teal,thick,domain=-1.7722:1.7722] {-sqrt(2*(0.2+cos(deg(x))))};
+\addplot[teal,thick,domain=-2.4189:2.4189] {sqrt(2*(0.75+cos(deg(x))))};
+\addplot[teal,thick,domain=-2.4189:2.4189] {-sqrt(2*(0.75+cos(deg(x))))};
+% separatrix
+\addplot[warm,very thick,domain=-5.3:5.3] {sqrt(2*(1+cos(deg(x))))};
+\addplot[warm,very thick,domain=-5.3:5.3] {-sqrt(2*(1+cos(deg(x))))};
+% rotational orbits
+\addplot[navy!55,thick,domain=-5.3:5.3] {sqrt(2*(1.8+cos(deg(x))))};
+\addplot[navy!55,thick,domain=-5.3:5.3] {-sqrt(2*(1.8+cos(deg(x))))};
+\addplot[navy!35,thick,domain=-5.3:5.3] {sqrt(2*(2.4+cos(deg(x))))};
+\addplot[navy!35,thick,domain=-5.3:5.3] {-sqrt(2*(2.4+cos(deg(x))))};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {(0,0)};
+\addplot[only marks,mark=x,mark size=3.2pt,navy] coordinates {(3.1416,0) (-3.1416,0)};
+\node[font=\scriptsize,anchor=south] at (axis cs:0,0.55) {librations};
+\node[font=\small,anchor=west] at (axis cs:0.22,3.20) {$\omega$};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:-4.65,1.60) {separatrix};
+\node[font=\scriptsize,navy,anchor=west] at (axis cs:-4.65,2.42) {rotations};
+\node[font=\scriptsize,anchor=north] at (axis cs:0,-0.30) {centre};
+\end{axis}
+\end{tikzpicture}
+\caption{Velocity phase plane of the pendulum, Eq.~\eqref{eq:pendulum-system}, in units $g=\ell=1$. Curves are level sets of Eq.~\eqref{eq:pendulum-energy}: closed curves around the centre (dot), the separatrix, and open rotation curves; the crosses mark the saddles at $\theta=\pm\pi$. The plot is drawn from the energy relation, not copied from the source sketch.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.90\linewidth,height=4.4cm,
+ xlabel={$\theta$}, ylabel={$U$},
+ axis lines=middle,
+ xmin=-7.0,xmax=7.0,ymin=-1.3,ymax=1.75,
+ xtick={-6.283,-3.1416,0,3.1416,6.283},
+ xticklabels={$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$},
+ tick label style={font=\scriptsize}, label style={font=\small},
+ samples=300, domain=-6.5:6.5]
+\addplot[navy,very thick] {-cos(deg(x))};
+\addplot[warm,dashed,thick] {1};
+\node[font=\scriptsize,warm,anchor=south west] at (axis cs:-4.2,1.06) {$e=g\ell$ (separatrix)};
+\end{axis}
+\end{tikzpicture}
+\caption{The pendulum potential $U=-mg\ell\cos\theta$ (drawn per unit mass). Energy levels below the dashed line give librations between two turning points; above it the pendulum rotates. At $e=g\ell$ the turning points merge with the maxima at $\theta=\pm\pi$.}
+\end{figure}
+
+The full picture over several periods is obtained by remembering that $\theta$ and $\theta+2\pi$ are the same configuration. The phase plane is therefore periodic in $\theta$, and each well of $U$ carries its own set of closed orbits and its own saddle. The source draws this periodic continuation, with $\pi$ and $-\pi$ identified; plotting it is a repetition of the pattern rather than new dynamics.
+
+\section{Equilibria and turning points from the potential}
+\source{Lecture15, p. 5}
+Consider the class of one-dimensional systems
+\begin{equation}\label{eq:1d-force}
+ \ddot x=f(x)=-\td{U}{x},
+ \qquad
+ U(x)=-\int f(x)\,\dd x,
+\end{equation}
+which covers every conservative one-dimensional problem with no velocity-dependent force. With $y=\dot x$,
+\begin{equation}\label{eq:1d-system}
+ \dot x=y,\qquad \dot y=-U'(x),
+\end{equation}
+and
+\begin{equation}\label{eq:1d-energy}
+ \tfrac12y^2+U(x)=E=\text{constant}.
+\end{equation}
+Equation~\eqref{eq:1d-energy} determines the trajectories: $y=\pm\sqrt{2(E-U(x))}$, defined where $U(x)\le E$. A \emph{turning point} is a point with $y=0$ and $U(x)=E$; the motion reverses there. Equilibria are points with $U'(x)=0$ and $y=0$.
+
+
+\begin{clarification}{The energy level tangent to a barrier}
+If the level $E$ lies strictly below a local maximum $U(x_0)$, the two turning points are distinct and are reached in finite time. If $E=U(x_0)$ exactly, the particle approaches $x_0$ with $\dot x\to0$ and reaches it only as $t\to\infty$; calling $x_0$ a turning point then means the limit of the turning points as $E\uparrow U(x_0)$. If $E>U(x_0)$ the trajectory crosses the barrier with $\dot x\ne0$. These three cases look similar on a sketch but have different time dependence.
+\end{clarification}
+
+A minimum of $U$ with $U''>0$ gives a centre: nearby trajectories are closed and the motion oscillates about the minimum with small-oscillation frequency $\Omega=\sqrt{U''(x_0)}$, since linearizing Eq.~\eqref{eq:1d-system} gives $\delta\ddot x=-U''(x_0)\delta x$. A maximum of $U$ gives a saddle: the linearized eigenvalues are $\pm\sqrt{-U''(x_0)}$ and the equilibrium is unstable. If $U'$ vanishes but $U''=0$, the linear test is inconclusive and the shape of $U$ to the next order decides.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+% left panel: potential
+\begin{scope}
+\draw[->,navy] (-0.3,0)--(4.9,0) node[right]{$x$};
+\draw[->,navy] (0,-1.25)--(0,2.0) node[above]{$U$};
+\draw[warm,very thick] plot[smooth,domain=0:4.6,samples=80] (\x,{1.65*exp(-((\x-1.25)^2)/0.55)-0.75*exp(-((\x-3.6)^2)/3.0)});
+\draw[gray,dashed] (0,1.65)--(4.7,1.65);
+\fill[navy] (1.25,1.65) circle (2pt);
+\draw[gray,->] (2.55,1.95)--(1.30,1.70);
+\node[font=\scriptsize,anchor=west] at (2.55,1.95) {turning point};
+\node[font=\scriptsize,warm,anchor=west] at (3.25,1.40) {$E$};
+\node[font=\scriptsize,anchor=north] at (1.25,-0.10) {$x_0$};
+\end{scope}
+% right panel: phase portrait
+\begin{scope}[xshift=7.4cm]
+\draw[->,navy] (-1.7,0)--(1.7,0) node[right]{$x$};
+\draw[->,navy] (0,-1.5)--(0,1.6) node[above]{$y$};
+\draw[teal,thick,->] (-1.5,-1.05) .. controls (-0.8,-0.45) and (-0.35,-0.2) .. (0,0);
+\draw[teal,thick,->] (0,0) .. controls (0.35,0.2) and (0.8,0.45) .. (1.5,1.05);
+\draw[teal,thick,->] (1.5,-1.05) .. controls (0.8,-0.45) and (0.35,-0.2) .. (0,0);
+\draw[teal,thick,->] (0,0) .. controls (-0.35,0.2) and (-0.8,0.45) .. (-1.5,1.05);
+\draw[navy!45,thick] (-1.45,0.55) .. controls (-0.6,0.35) and (-0.5,0.15) .. (-0.35,0.0);
+\draw[navy!45,thick] (1.45,0.55) .. controls (0.6,0.35) and (0.5,0.15) .. (0.35,0.0);
+\draw[navy!45,thick] (-1.45,-0.55) .. controls (-0.6,-0.35) and (-0.5,-0.15) .. (-0.35,0.0);
+\draw[navy!45,thick] (1.45,-0.55) .. controls (0.6,-0.35) and (0.5,-0.15) .. (0.35,0.0);
+\fill[navy] (0,0) circle (2pt);
+\node[font=\scriptsize,anchor=south] at (0,-1.45) {saddle};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic. Left: energy level tangent to a local maximum of $U$ at $x_0$; $x_0$ is the limiting turning point of the separatrix. Right: the corresponding phase portrait. Trajectories approach the saddle along its stable directions and recede along its unstable ones; the crossing curves are the separatrix.}
+\end{figure}
+
+
+\section{Damping, attractors, and basins}
+\source{Lecture15, pp. 6--7}
+The source adds a linear damping force to the one-dimensional system. With damping coefficient $b$ and potential $V$, the equation is
+\begin{equation}\label{eq:damped-1d}
+ \ddot x=-\td{V}{x}-b\dot x,\qquad b>0,
+\end{equation}
+and the first-order system becomes
+\begin{equation}\label{eq:damped-system}
+ \dot x=y,\qquad \dot y=-V'(x)-by.
+\end{equation}
+The source writes the damping coefficient as $c$. Here $c$ is reserved for the speed of light throughout this document, so $b$ is used instead.
+
+The mechanical energy $E=\tfrac12\dot x^2+V(x)$ now decreases along solutions:
+\begin{equation}\label{eq:damping-power}
+ \td{E}{t}=\dot x\ddot x+V'(x)\dot x=-b\dot x^2\le0.
+\end{equation}
+Consequently a trajectory cannot be a closed orbit unless $\dot x\equiv0$; closed orbits are replaced by spirals. This is the calculation behind the source's picture: the minima of a double-well potential become \emph{attractors}, and the two lobes of the figure-eight flow into them.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+% left panel: double well
+\begin{scope}
+\draw[->,navy] (-2.25,0)--(2.35,0) node[right]{$x$};
+\draw[->,navy] (0,-0.78)--(0,1.55) node[above]{$V$};
+\draw[warm,very thick] plot[smooth,domain=-1.72:1.72,samples=110] (\x,{0.32*(\x*\x-1)*(\x*\x-1)-0.32});
+\draw[gray,dashed] (-2.1,-0.16)--(2.1,-0.16);
+\draw[gray,dashed] (-2.1,0.30)--(2.1,0.30);
+\fill[navy] (-1,-0.32) circle (2pt) (1,-0.32) circle (2pt) (0,0) circle (2pt);
+\node[font=\scriptsize,anchor=north] at (-1,-0.37) {$x_-$};
+\node[font=\scriptsize,anchor=north] at (1,-0.37) {$x_+$};
+
+\node[font=\scriptsize,warm,anchor=west] at (0.75,0.36) {$E$};
+\end{scope}
+% right panel: damped flow
+\begin{scope}[xshift=7.3cm,yshift=1.0cm]
+\draw[->,navy] (-3.35,0)--(3.35,0) node[right]{$x$};
+\draw[->,navy] (0,-1.7)--(0,1.9) node[above]{$\dot x$};
+\draw[navy,very thick] (-3.0,0) .. controls (-3.0,1.55) and (-0.9,1.25) .. (0,0)
+  .. controls (-0.9,-1.25) and (-3.0,-1.55) .. (-3.0,0);
+\draw[navy,very thick] (3.0,0) .. controls (3.0,1.55) and (0.9,1.25) .. (0,0)
+  .. controls (0.9,-1.25) and (3.0,-1.55) .. (3.0,0);
+\foreach \s in {0.78,0.52}{
+ \draw[teal,thick] (-1.55,0) ellipse ({1.55*\s} and {0.95*\s});
+ \draw[teal,thick] (1.55,0) ellipse ({1.55*\s} and {0.95*\s});}
+\fill[navy] (0,0) circle (2pt) (-1.55,0) circle (2pt) (1.55,0) circle (2pt);
+\node[font=\scriptsize,anchor=south] at (-1.55,1.36) {attractor};
+\node[font=\scriptsize,anchor=south] at (1.55,1.36) {attractor};
+\draw[gray,->] (0,-1.25)--(0,-0.14);
+\node[font=\scriptsize,anchor=north] at (0,-1.30) {saddle};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic. Left: symmetric double well with two minima $x_\pm$ and a barrier at $0$; the dashed levels are two energies. Right: the damped flow. Each well is a spiral attractor; the stable manifold of the saddle is the boundary between the two \emph{basins of attraction}, so the unique fate of a trajectory is decided by which side of that curve it starts on.}
+\end{figure}
+
+Near a minimum $x_0$, write $x=x_0+\xi$ and let $k=V''(x_0)>0$. Equation~\eqref{eq:damped-1d} linearizes to
+\begin{equation}\label{eq:damped-linear}
+ \ddot\xi+b\dot\xi+k\xi=0,
+\end{equation}
+with roots $\lambda=-\tfrac12b\pm\sqrt{\tfrac14b^2-k}$. For weak damping, $\tfrac14b^2<k$, the roots are complex with negative real part $-\tfrac12b$: a stable spiral. For strong damping, $\tfrac14b^2\ge k$, both roots are real and negative: a stable node. In either case the equilibrium attracts a neighborhood. Near the maximum the linearized roots are $-\tfrac12b\pm\sqrt{\tfrac14b^2+|V''|}$; one is positive, so the saddle remains a saddle for every $b>0$.
+
+\begin{clarification}{Basin, attractor, and what a sketch can assert}
+A basin of attraction is the set of initial states whose trajectory tends to a given attractor; its boundary need not be a trajectory itself, and in this example it is the stable manifold of the saddle. Linearization establishes local stability, not the global extent of a basin. The ``basin'' shading in a hand-drawn figure is therefore an illustration of the flow, not a computed partition; the sign of Eq.~\eqref{eq:damping-power} and the linear analysis above are the parts that are actually proved.
+\end{clarification}
+
+\supplement In two autonomous dimensions the possible recurrent behavior is limited: no chaotic attractor can occur, and bounded trajectories either approach an equilibrium or a closed orbit (the Poincar\'e--Bendixson alternative). Adding periodic forcing to Eq.~\eqref{eq:damped-1d} makes the system non-autonomous; with $t$ promoted to a third coordinate the flow is three-dimensional and chaotic attractors become possible. This is the usual route from the damped pendulum to deterministic chaos.
+
+\section{The Hamiltonian formulation}
+\source{Lecture15, p. 9}
+The lecture closes with a comparison of the three formulations of mechanics.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Newton & Lagrange & Hamilton\\
+\midrule
+Forces and vectors. Difficult to handle for systems with constraints. &
+Generalized coordinates. A scalar function $L(q,\dot q,t)=T-V$. Variational principle and principle of least action. &
+Conjugate momenta $p_j=\partial L/\partial\dot q_j$ and a scalar $H(q,p,t)$. Flow in canonical phase space $(q,p)$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the Hamiltonian description the independent variables are the coordinates and the conjugate momenta,
+\begin{equation}\label{eq:hamilton-def}
+ p_j=\pd{L}{\dot q_j},
+ \qquad
+ H(q,p,t)=\sum_j p_j\dot q_j-L.
+\end{equation}
+For the standard mechanical Lagrangian $L=T-V$ with $T$ quadratic in the velocities, $H=T+V$, the total energy; the source writes this as $H=T+V$ and adds the label ``Total energy''. The final page notes the use of this formulation in statistical mechanics, where the probability of a state is proportional to $\mathrm e^{-H/k_BT}$.
+
+\begin{keyresult}{Hamilton's equations}
+\begin{equation}\label{eq:hamilton-eq}
+ \dot q_j=\pd{H}{p_j},
+ \qquad
+ \dot p_j=-\pd{H}{q_j},
+ \qquad
+ \pd{H}{t}=-\pd{L}{t}.
+\end{equation}
+The $2n$ first-order equations replace the $n$ second-order Euler--Lagrange equations. A trajectory is a curve in the $2n$-dimensional phase space, and the Hamiltonian is constant along it when $\partial H/\partial t=0$.
+\end{keyresult}
+
+\supplement The equations follow from the definition by differentiating. Treat $q,p,t$ as independent and regard $\dot q$ as the function of them obtained by inverting Eq.~\eqref{eq:hamilton-def}. Then
+\begin{align}
+ \dd H
+ &=\sum_j\dot q_j\,\dd p_j+\sum_j p_j\,\dd\dot q_j
+   -\sum_j\pd{L}{q_j}\dd q_j-\sum_j\pd{L}{\dot q_j}\dd\dot q_j-\pd{L}{t}\dd t\notag\\
+ &=\sum_j\dot q_j\,\dd p_j-\sum_j\pd{L}{q_j}\dd q_j-\pd{L}{t}\dd t,
+\end{align}
+because the terms containing $\dd\dot q_j$ cancel by $p_j=\partial L/\partial\dot q_j$. Comparing with the differential of $H(q,p,t)$ gives
+\begin{equation}
+ \pd{H}{p_j}=\dot q_j,\qquad
+ \pd{H}{q_j}=-\pd{L}{q_j},\qquad
+ \pd{H}{t}=-\pd{L}{t},
+\end{equation}
+and using the Euler--Lagrange equation in the second relation gives $\partial H/\partial q_j=-\dot p_j$. The transformation from $(q,\dot q)$ to $(q,p)$ is a Legendre transformation; it is invertible exactly when the velocity Hessian $\partial^2L/\partial\dot q_i\partial\dot q_j$ is nonsingular, which is the regularity condition of Lecture~10.
+
+\begin{example}{Pendulum Hamiltonian (supplement)}
+From $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ and $p_\theta=m\ell^2\dot\theta$,
+\[
+ H(\theta,p_\theta)=\frac{p_\theta^2}{2m\ell^2}-mg\ell\cos\theta.
+\]
+Hamilton's equations give $\dot\theta=p_\theta/(m\ell^2)$ and $\dot p_\theta=-mg\ell\sin\theta$, hence $\ddot\theta=-(g/\ell)\sin\theta$, which is Eq.~\eqref{eq:pendulum-eq}. \checked The Hamiltonian equals the Jacobi integral $h$ of Eq.~\eqref{eq:jacobi} for this Lagrangian, as it must: in the standard case $H=T+V=E$.
+\end{example}
+
+\begin{clarification}{$H=T+V$ is a special case, not the definition}
+Equation~\eqref{eq:hamilton-def} defines $H$ as the Legendre transform; the identity $H=T+V$ requires $T$ to be quadratic in the velocities and $V$ to be velocity independent. For the relativistic free particle $H=\gamma_vmc^2$, and for a charge in potentials $H=\gamma_vmc^2+q\Phi$; both are energies, but neither is $T+V$ with the Newtonian kinetic energy. In all cases $H$ coincides with the Jacobi integral $h$ when expressed in $(q,p)$, and $\partial H/\partial t=0$ is the condition for its conservation. The label ``total energy'' in the lecture's table is therefore a statement about the standard mechanical systems of this course.
+\end{clarification}
+
+\begin{connection}
+The velocity phase space of Sections~15.1--15.4 and the canonical phase space $(q,p)$ are related by the Legendre map $p_j=\partial L/\partial\dot q_j$. For $L=\tfrac12m\dot q^2-V(q)$ the map is $p=m\dot q$, a linear rescaling of the vertical axis, so the pendulum portraits above and the canonical portrait have the same shape. For a velocity-dependent potential, or for a relativistic particle, the two spaces differ in more than scale, and only the canonical one carries Hamilton's equations in the form~\eqref{eq:hamilton-eq}.
+
+The Hamiltonian flow is divergence-free in phase space,
+\begin{equation}
+ \sum_j\left(\pd{\dot q_j}{q_j}+\pd{\dot p_j}{p_j}\right)
+ =\sum_j\left(\frac{\partial^2H}{\partial q_j\partial p_j}
+ -\frac{\partial^2H}{\partial p_j\partial q_j}\right)=0,
+\end{equation}
+so it preserves phase-space volume (Liouville's theorem). This is the structural reason the canonical ensemble of statistical mechanics can be written as a density $\propto\mathrm e^{-H/k_BT}$ on phase space, completing the connection noted on the lecture's last page.
+\end{connection}

@@ -1,0 +1,1052 @@
+[
+  {
+    "lecture": 1,
+    "page": 1,
+    "topic": "Events, frames, coordinate systems, clocks and observers",
+    "location": "1.1"
+  },
+  {
+    "lecture": 1,
+    "page": 2,
+    "topic": "Inertial frames; centrifugal, Coriolis, Euler and translational terms",
+    "location": "1.2"
+  },
+  {
+    "lecture": 1,
+    "page": 3,
+    "topic": "Equivalent inertial frames; train, aircraft, ship and Earth qualifications",
+    "location": "1.2--1.3"
+  },
+  {
+    "lecture": 1,
+    "page": 4,
+    "topic": "Relativity principle and Galilean transformation",
+    "location": "1.3"
+  },
+  {
+    "lecture": 2,
+    "page": 1,
+    "topic": "Essentially blank page",
+    "location": "No technical content"
+  },
+  {
+    "lecture": 2,
+    "page": 2,
+    "topic": "Galilean velocity; Newtonian laws; momentum and kinetic energy",
+    "location": "2.1"
+  },
+  {
+    "lecture": 2,
+    "page": 3,
+    "topic": "Acceleration invariance; mass assumption",
+    "location": "2.1"
+  },
+  {
+    "lecture": 2,
+    "page": 4,
+    "topic": "Gravity under a Galilean boost; mass-invariance caution",
+    "location": "2.1"
+  },
+  {
+    "lecture": 2,
+    "page": 5,
+    "topic": "Electromagnetism title",
+    "location": "2.2"
+  },
+  {
+    "lecture": 2,
+    "page": 6,
+    "topic": "Maxwell equations and the vacuum wave equation",
+    "location": "2.2"
+  },
+  {
+    "lecture": 2,
+    "page": 7,
+    "topic": "Conflict between Galilean addition and invariant light speed",
+    "location": "2.2"
+  },
+  {
+    "lecture": 2,
+    "page": 8,
+    "topic": "Wave operator and Galilean chain rule",
+    "location": "2.3"
+  },
+  {
+    "lecture": 2,
+    "page": 9,
+    "topic": "Mixed derivatives and noninvariance of the wave operator",
+    "location": "2.3"
+  },
+  {
+    "lecture": 2,
+    "page": 10,
+    "topic": "Michelson--Morley arm times and leading delay",
+    "location": "2.4"
+  },
+  {
+    "lecture": 2,
+    "page": 11,
+    "topic": "Rotation, fringe change and phase change",
+    "location": "2.4"
+  },
+  {
+    "lecture": 3,
+    "page": 1,
+    "topic": "Demanding Maxwell/wave-operator invariance",
+    "location": "3.1.1"
+  },
+  {
+    "lecture": 3,
+    "page": 2,
+    "topic": "Linear transformation and moving-origin condition",
+    "location": "3.1--3.1.1"
+  },
+  {
+    "lecture": 3,
+    "page": 3,
+    "topic": "Coefficient matching and root/sign choices",
+    "location": "3.1.1"
+  },
+  {
+    "lecture": 3,
+    "page": 4,
+    "topic": "Lorentz transformation summary",
+    "location": "3.1"
+  },
+  {
+    "lecture": 3,
+    "page": 5,
+    "topic": "Einstein postulates; homogeneity and isotropy",
+    "location": "3.1"
+  },
+  {
+    "lecture": 3,
+    "page": 6,
+    "topic": "Linearity, null intervals and interval preservation",
+    "location": "3.1--3.2"
+  },
+  {
+    "lecture": 3,
+    "page": 7,
+    "topic": "Rotation analogy, rapidity and hyperbolic transformation",
+    "location": "3.2"
+  },
+  {
+    "lecture": 3,
+    "page": 8,
+    "topic": "Final Lorentz transformation",
+    "location": "3.1"
+  },
+  {
+    "lecture": 3,
+    "page": 9,
+    "topic": "Algebraic proof of invariant interval",
+    "location": "3.2"
+  },
+  {
+    "lecture": 3,
+    "page": 10,
+    "topic": "Noninvariance of separate distances/times; interval types",
+    "location": "3.2, 4.3"
+  },
+  {
+    "lecture": 3,
+    "page": 11,
+    "topic": "Two ticks at the same rest-frame position",
+    "location": "3.3"
+  },
+  {
+    "lecture": 3,
+    "page": 12,
+    "topic": "Time dilation and clock comparison",
+    "location": "3.3"
+  },
+  {
+    "lecture": 3,
+    "page": 13,
+    "topic": "Proper-time derivation from the interval",
+    "location": "3.3"
+  },
+  {
+    "lecture": 3,
+    "page": 14,
+    "topic": "Proper rod length and endpoint Lorentz equations",
+    "location": "3.4"
+  },
+  {
+    "lecture": 3,
+    "page": 15,
+    "topic": "Simultaneous endpoint measurement; length contraction",
+    "location": "3.4"
+  },
+  {
+    "lecture": 4,
+    "page": 1,
+    "topic": "Tilted spacetime axes, coordinate grid and rapidity",
+    "location": "4.1"
+  },
+  {
+    "lecture": 4,
+    "page": 2,
+    "topic": "Clock-tick Lorentz transformation (repeat)",
+    "location": "3.3, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 3,
+    "topic": "Time dilation (repeat)",
+    "location": "3.3, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 4,
+    "topic": "Proper time (repeat)",
+    "location": "3.3, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 5,
+    "topic": "Rest rod and moving length (repeat)",
+    "location": "3.4, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 6,
+    "topic": "Simultaneous endpoint rule (repeat)",
+    "location": "3.4, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 7,
+    "topic": "Spacetime title",
+    "location": "4.3"
+  },
+  {
+    "lecture": 4,
+    "page": 8,
+    "topic": "Interval-preservation algebra (repeat)",
+    "location": "3.2, 4.2"
+  },
+  {
+    "lecture": 4,
+    "page": 9,
+    "topic": "Timelike/null/spacelike classification",
+    "location": "4.3"
+  },
+  {
+    "lecture": 4,
+    "page": 10,
+    "topic": "Light cone and light propagation",
+    "location": "4.3"
+  },
+  {
+    "lecture": 4,
+    "page": 11,
+    "topic": "Interior of the light cone; causal connection",
+    "location": "4.3"
+  },
+  {
+    "lecture": 4,
+    "page": 12,
+    "topic": "Past, future, and spacelike elsewhere",
+    "location": "4.3"
+  },
+  {
+    "lecture": 4,
+    "page": 13,
+    "topic": "Time-ordering title",
+    "location": "4.4"
+  },
+  {
+    "lecture": 4,
+    "page": 14,
+    "topic": "Ordering question for a timelike event pair",
+    "location": "4.4"
+  },
+  {
+    "lecture": 4,
+    "page": 15,
+    "topic": "Lorentz transformation preserves causal time order",
+    "location": "4.4"
+  },
+  {
+    "lecture": 4,
+    "page": 16,
+    "topic": "Spacelike ordering depends on the frame",
+    "location": "4.4"
+  },
+  {
+    "lecture": 4,
+    "page": 17,
+    "topic": "Spacelike-ordering conclusion",
+    "location": "4.4"
+  },
+  {
+    "lecture": 5,
+    "page": 1,
+    "topic": "Frame/particle velocities and the addition question",
+    "location": "5.1"
+  },
+  {
+    "lecture": 5,
+    "page": 2,
+    "topic": "Differential derivation of velocity addition",
+    "location": "5.1"
+  },
+  {
+    "lecture": 5,
+    "page": 3,
+    "topic": "Multiplication of collinear boost matrices",
+    "location": "5.1"
+  },
+  {
+    "lecture": 5,
+    "page": 4,
+    "topic": "Composed velocity and Lorentz factor",
+    "location": "5.1"
+  },
+  {
+    "lecture": 5,
+    "page": 5,
+    "topic": "Four-vectors title",
+    "location": "5.3"
+  },
+  {
+    "lecture": 5,
+    "page": 6,
+    "topic": "Four-position and spacetime versus spatial distance",
+    "location": "5.2--5.3"
+  },
+  {
+    "lecture": 5,
+    "page": 7,
+    "topic": "Spherical-coordinate line element and spatial metric",
+    "location": "5.2"
+  },
+  {
+    "lecture": 5,
+    "page": 8,
+    "topic": "Minkowski metric and scalar product",
+    "location": "5.2"
+  },
+  {
+    "lecture": 5,
+    "page": 9,
+    "topic": "Definition and examples of four-vectors",
+    "location": "5.3--5.4, 6.3"
+  },
+  {
+    "lecture": 5,
+    "page": 10,
+    "topic": "Proper-time four-velocity",
+    "location": "5.4"
+  },
+  {
+    "lecture": 5,
+    "page": 11,
+    "topic": "Four-momentum, total energy and dynamical-mass terminology",
+    "location": "5.4"
+  },
+  {
+    "lecture": 5,
+    "page": 12,
+    "topic": "Mass shell and rest energy",
+    "location": "5.4"
+  },
+  {
+    "lecture": 5,
+    "page": 13,
+    "topic": "Kinetic energy, Newtonian limit and divergent momentum",
+    "location": "5.4"
+  },
+  {
+    "lecture": 5,
+    "page": 14,
+    "topic": "One-forms, scalar gradient, contraction and d'Alembertian",
+    "location": "5.3"
+  },
+  {
+    "lecture": 6,
+    "page": 1,
+    "topic": "Four-velocity (repeat)",
+    "location": "5.4, 6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 2,
+    "topic": "Four-momentum and energy (repeat)",
+    "location": "5.4, 6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 3,
+    "topic": "Mass shell and rest energy (repeat)",
+    "location": "5.4, 6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 4,
+    "topic": "Kinetic energy and limiting speed (repeat)",
+    "location": "5.4, 6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 5,
+    "topic": "Contravariant/covariant components; four-gradient",
+    "location": "6.2"
+  },
+  {
+    "lecture": 6,
+    "page": 6,
+    "topic": "Raised gradient, contraction, coordinate divergence and wave operator",
+    "location": "6.2"
+  },
+  {
+    "lecture": 6,
+    "page": 7,
+    "topic": "Force in special relativity title",
+    "location": "6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 8,
+    "topic": "Four-force, power and spatial three-force components",
+    "location": "6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 9,
+    "topic": "Four-force orthogonality",
+    "location": "6.1"
+  },
+  {
+    "lecture": 6,
+    "page": 10,
+    "topic": "Lorentz force, four-potential, Lorenz gauge and source wave equation",
+    "location": "6.3--6.4"
+  },
+  {
+    "lecture": 6,
+    "page": 11,
+    "topic": "Force in potential components; Faraday tensor definition",
+    "location": "6.3--6.4"
+  },
+  {
+    "lecture": 6,
+    "page": 12,
+    "topic": "Field tensor matrix; contraction; temporal force",
+    "location": "6.3--6.4"
+  },
+  {
+    "lecture": 6,
+    "page": 13,
+    "topic": "Electric work and zero magnetic work",
+    "location": "6.4"
+  },
+  {
+    "lecture": 7,
+    "page": 1,
+    "topic": "Potential, Lorenz gauge and wave equation (repeat)",
+    "location": "6.3, 7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 2,
+    "topic": "Field-tensor force construction (repeat)",
+    "location": "6.3--6.4, 7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 3,
+    "topic": "Tensor matrix and temporal force (repeat)",
+    "location": "6.4, 7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 4,
+    "topic": "Power and magnetic-work conclusion (repeat)",
+    "location": "6.4, 7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 5,
+    "topic": "Angular-momentum tensor, matrix and boost components",
+    "location": "7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 6,
+    "topic": "Derivative of angular momentum; relativistic torque",
+    "location": "7.1"
+  },
+  {
+    "lecture": 7,
+    "page": 7,
+    "topic": "Conservation; boost components and free motion",
+    "location": "7.2"
+  },
+  {
+    "lecture": 7,
+    "page": 8,
+    "topic": "Centre-of-mass title",
+    "location": "7.3"
+  },
+  {
+    "lecture": 7,
+    "page": 9,
+    "topic": "Rest energy; difficulty of relativistic mass-weighted centres",
+    "location": "5.4, 7.3"
+  },
+  {
+    "lecture": 7,
+    "page": 10,
+    "topic": "Newtonian centre of mass and simultaneity",
+    "location": "7.3"
+  },
+  {
+    "lecture": 7,
+    "page": 11,
+    "topic": "Action--reaction, fields, and instantaneous rigidity",
+    "location": "7.3--7.4"
+  },
+  {
+    "lecture": 7,
+    "page": 12,
+    "topic": "Born-rigid acceleration and Herglotz--Noether restriction",
+    "location": "7.4"
+  },
+  {
+    "lecture": 8,
+    "page": 1,
+    "topic": "Conserved angular momentum and boost quantities (repeat)",
+    "location": "7.2, 8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 2,
+    "topic": "Centre-of-mass title",
+    "location": "8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 3,
+    "topic": "Rest mass and centre-of-mass caveat (repeat)",
+    "location": "7.3, 8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 4,
+    "topic": "Newtonian centre and relativity of simultaneity (repeat)",
+    "location": "7.3, 8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 5,
+    "topic": "Action--reaction and rigidity (repeat)",
+    "location": "7.3--7.4, 8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 6,
+    "topic": "Herglotz--Noether statement (repeat)",
+    "location": "7.4, 8.1"
+  },
+  {
+    "lecture": 8,
+    "page": 7,
+    "topic": "Centre-of-momentum title",
+    "location": "8.3"
+  },
+  {
+    "lecture": 8,
+    "page": 8,
+    "topic": "Total momentum, COM definition and system mass",
+    "location": "8.3"
+  },
+  {
+    "lecture": 8,
+    "page": 9,
+    "topic": "Centre-of-energy title",
+    "location": "8.2"
+  },
+  {
+    "lecture": 8,
+    "page": 10,
+    "topic": "Total angular momentum and boost components",
+    "location": "8.2"
+  },
+  {
+    "lecture": 8,
+    "page": 11,
+    "topic": "Energy centroid and its uniform velocity",
+    "location": "8.2"
+  },
+  {
+    "lecture": 8,
+    "page": 12,
+    "topic": "Collision title",
+    "location": "8.4"
+  },
+  {
+    "lecture": 8,
+    "page": 13,
+    "topic": "Elastic scattering and opposite COM momenta",
+    "location": "8.4"
+  },
+  {
+    "lecture": 8,
+    "page": 14,
+    "topic": "Elastic COM momentum magnitudes; energy monotonicity",
+    "location": "8.4"
+  },
+  {
+    "lecture": 8,
+    "page": 15,
+    "topic": "Invariant momentum and algebra for the magnitude",
+    "location": "8.4"
+  },
+  {
+    "lecture": 8,
+    "page": 16,
+    "topic": "Final COM momentum formula and lab invariants",
+    "location": "8.3--8.4.1"
+  },
+  {
+    "lecture": 9,
+    "page": 1,
+    "topic": "COM-to-lab title",
+    "location": "Lecture 9 title"
+  },
+  {
+    "lecture": 9,
+    "page": 2,
+    "topic": "COM boost; total momentum and total energy",
+    "location": "9.1"
+  },
+  {
+    "lecture": 9,
+    "page": 3,
+    "topic": "Stationary target and COM velocity",
+    "location": "9.1, examples in 9.4"
+  },
+  {
+    "lecture": 9,
+    "page": 4,
+    "topic": "COM scattering geometry; boost of particles 3 and 4",
+    "location": "9.2"
+  },
+  {
+    "lecture": 9,
+    "page": 5,
+    "topic": "Laboratory angle from momentum components",
+    "location": "9.3"
+  },
+  {
+    "lecture": 9,
+    "page": 6,
+    "topic": "Outgoing COM speed; speed ratio greater than one",
+    "location": "9.3.1"
+  },
+  {
+    "lecture": 9,
+    "page": 7,
+    "topic": "Speed ratio below one; backward scattering; symmetric collision",
+    "location": "9.3.2--9.3.3, 9.4"
+  },
+  {
+    "lecture": 10,
+    "page": 1,
+    "topic": "Introduction to Lagrangian formalism",
+    "location": "Lecture 10 title"
+  },
+  {
+    "lecture": 10,
+    "page": 2,
+    "topic": "Newton's law, work, kinetic energy, conservative force",
+    "location": "10.1"
+  },
+  {
+    "lecture": 10,
+    "page": 3,
+    "topic": "Potential and total-energy conservation",
+    "location": "10.1"
+  },
+  {
+    "lecture": 10,
+    "page": 4,
+    "topic": "Why constraints motivate Lagrange's method; linked triangle",
+    "location": "10.2"
+  },
+  {
+    "lecture": 10,
+    "page": 5,
+    "topic": "Generalized coordinates and position maps",
+    "location": "10.3"
+  },
+  {
+    "lecture": 10,
+    "page": 6,
+    "topic": "Generalized-coordinate velocity and acceleration",
+    "location": "10.3"
+  },
+  {
+    "lecture": 10,
+    "page": 7,
+    "topic": "Multiparticle equations, $L=T-V$, state/phase space",
+    "location": "10.3"
+  },
+  {
+    "lecture": 10,
+    "page": 8,
+    "topic": "Holonomic definition and dimension formula",
+    "location": "10.4"
+  },
+  {
+    "lecture": 10,
+    "page": 9,
+    "topic": "Particle on a curve; $x$ or arc length as coordinate",
+    "location": "Example in 10.4"
+  },
+  {
+    "lecture": 10,
+    "page": 10,
+    "topic": "Two free particles in 3D and 2D",
+    "location": "10.4.1 and count table"
+  },
+  {
+    "lecture": 10,
+    "page": 11,
+    "topic": "Two planar particles joined by a rod; coordinate choices",
+    "location": "10.4.1"
+  },
+  {
+    "lecture": 10,
+    "page": 12,
+    "topic": "One and two planar rigid bodies",
+    "location": "10.4.1 and count table"
+  },
+  {
+    "lecture": 10,
+    "page": 13,
+    "topic": "Pin-connected bodies; double rigid-body pendulum",
+    "location": "10.4.1 and count table"
+  },
+  {
+    "lecture": 10,
+    "page": 14,
+    "topic": "Spatial rigid body; ball-and-socket pair",
+    "location": "10.4.2 and count table"
+  },
+  {
+    "lecture": 10,
+    "page": 15,
+    "topic": "Two connected cars",
+    "location": "10.4.2 and count table"
+  },
+  {
+    "lecture": 10,
+    "page": 16,
+    "topic": "Nonholonomic-constraints title",
+    "location": "10.5"
+  },
+  {
+    "lecture": 10,
+    "page": 17,
+    "topic": "Linear generalized-velocity constraints",
+    "location": "10.5"
+  },
+  {
+    "lecture": 10,
+    "page": 18,
+    "topic": "Knife-edge velocity normal; coefficient functions",
+    "location": "10.5.1"
+  },
+  {
+    "lecture": 10,
+    "page": 19,
+    "topic": "Shopping-cart illustration and instability remark",
+    "location": "10.5.1"
+  },
+  {
+    "lecture": 10,
+    "page": 20,
+    "topic": "Straight and variable-heading rolling",
+    "location": "10.5.2"
+  },
+  {
+    "lecture": 10,
+    "page": 21,
+    "topic": "Holonomic plus nonholonomic counting",
+    "location": "10.5.3"
+  },
+  {
+    "lecture": 10,
+    "page": 22,
+    "topic": "Rod/wheels example; coordinate and DOF distinction",
+    "location": "Example in 10.5.3, 10.6"
+  },
+  {
+    "lecture": 11,
+    "page": 1,
+    "topic": "D'Alembert/virtual-work title",
+    "location": "Lecture 11 title"
+  },
+  {
+    "lecture": 11,
+    "page": 2,
+    "topic": "Applied, constraint, and inertial forces",
+    "location": "11.1"
+  },
+  {
+    "lecture": 11,
+    "page": 3,
+    "topic": "Admissible displacements; vanishing constraint work",
+    "location": "11.1"
+  },
+  {
+    "lecture": 11,
+    "page": 4,
+    "topic": "Surface, circle, rope/pulley, and rigidity examples",
+    "location": "11.1.1 and Atwood check"
+  },
+  {
+    "lecture": 11,
+    "page": 5,
+    "topic": "D'Alembert principle consolidated",
+    "location": "11.1"
+  },
+  {
+    "lecture": 11,
+    "page": 6,
+    "topic": "Pendulum virtual displacement and polar velocity",
+    "location": "11.2"
+  },
+  {
+    "lecture": 11,
+    "page": 7,
+    "topic": "Polar acceleration; pendulum from virtual work",
+    "location": "11.2"
+  },
+  {
+    "lecture": 11,
+    "page": 8,
+    "topic": "Euler--Lagrange derivation title",
+    "location": "11.3"
+  },
+  {
+    "lecture": 11,
+    "page": 9,
+    "topic": "Projection vectors and velocity coefficients",
+    "location": "11.3"
+  },
+  {
+    "lecture": 11,
+    "page": 10,
+    "topic": "Independent versus redundant variations",
+    "location": "11.3 and 11.3.1"
+  },
+  {
+    "lecture": 11,
+    "page": 11,
+    "topic": "Generalized force and kinetic-energy identity",
+    "location": "11.3.1"
+  },
+  {
+    "lecture": 11,
+    "page": 12,
+    "topic": "Conservative-force potential; Lagrange equation",
+    "location": "11.4"
+  },
+  {
+    "lecture": 11,
+    "page": 13,
+    "topic": "Pendulum with lowest-point potential zero",
+    "location": "Example in 11.4"
+  },
+  {
+    "lecture": 11,
+    "page": 14,
+    "topic": "Conservative/nonconservative force split",
+    "location": "11.5"
+  },
+  {
+    "lecture": 11,
+    "page": 15,
+    "topic": "Spring--mass--damper generalized force and ODE",
+    "location": "Example in 11.5"
+  },
+  {
+    "lecture": 12,
+    "page": 1,
+    "topic": "Variational-formalism title",
+    "location": "Lecture 12 title"
+  },
+  {
+    "lecture": 12,
+    "page": 2,
+    "topic": "Action functional, variations, endpoint conditions",
+    "location": "12.1--12.2"
+  },
+  {
+    "lecture": 12,
+    "page": 3,
+    "topic": "Parameterized variation of a one-function functional",
+    "location": "12.1"
+  },
+  {
+    "lecture": 12,
+    "page": 4,
+    "topic": "Multiple functions; stationary-path condition",
+    "location": "12.1--12.2"
+  },
+  {
+    "lecture": 12,
+    "page": 5,
+    "topic": "Ordinary extrema analogy and path-space intuition",
+    "location": "12.3 and variation figure"
+  },
+  {
+    "lecture": 12,
+    "page": 6,
+    "topic": "Newton's second law from action variation",
+    "location": "12.2.1"
+  },
+  {
+    "lecture": 12,
+    "page": 7,
+    "topic": "Least action / Hamilton principle title",
+    "location": "12.2--12.3"
+  },
+  {
+    "lecture": 12,
+    "page": 8,
+    "topic": "Global action versus local motion",
+    "location": "12.2 and 12.5"
+  },
+  {
+    "lecture": 12,
+    "page": 9,
+    "topic": "Integration by parts and fixed-endpoint conditions",
+    "location": "12.2"
+  },
+  {
+    "lecture": 12,
+    "page": 10,
+    "topic": "Fundamental-lemma step and independent coordinates",
+    "location": "12.2"
+  },
+  {
+    "lecture": 12,
+    "page": 11,
+    "topic": "Pendulum with pivot-height potential zero",
+    "location": "11.4 example, 12.4"
+  },
+  {
+    "lecture": 12,
+    "page": 12,
+    "topic": "Modified pendulum Lagrangian; explicit cancellation",
+    "location": "12.4.1"
+  },
+  {
+    "lecture": 12,
+    "page": 13,
+    "topic": "Invariance of Euler--Lagrange operator under $\\dd F/\\dd t$",
+    "location": "12.4.2"
+  },
+  {
+    "lecture": 12,
+    "page": 14,
+    "topic": "Boundary-term proof of action invariance",
+    "location": "12.4.3"
+  },
+  {
+    "lecture": 13,
+    "page": 1,
+    "topic": "Invariance in Lagrangian formalism: L' = L + dF(q,t)/dt and the unchanged operator",
+    "location": "13.1"
+  },
+  {
+    "lecture": 13,
+    "page": 2,
+    "topic": "Action shifts by F(t2)-F(t1); the same paths extremize both actions",
+    "location": "13.2"
+  },
+  {
+    "lecture": 13,
+    "page": 3,
+    "topic": "Derivation of dh/dt = -dL/dt and definition of the Jacobi integral h",
+    "location": "13.3"
+  },
+  {
+    "lecture": 13,
+    "page": 4,
+    "topic": "If the Lagrangian has no explicit time dependence, h is conserved and equals the total energy",
+    "location": "13.3"
+  },
+  {
+    "lecture": 13,
+    "page": 5,
+    "topic": "Cyclic coordinates: p_j = const for L = sum m xdot^2/2 - V, Cartesian illustration",
+    "location": "14.1"
+  },
+  {
+    "lecture": 13,
+    "page": 6,
+    "topic": "Central-force example: theta cyclic, p_theta = m r^2 theta-dot, effective potential",
+    "location": "14.2"
+  },
+  {
+    "lecture": 15,
+    "page": 1,
+    "topic": "Title slide: state space, or velocity phase space",
+    "location": "15.1"
+  },
+  {
+    "lecture": 15,
+    "page": 2,
+    "topic": "Newton's equation as a two-dimensional first-order flow; phase-plane arrows, equilibria, periodic orbits, attractors",
+    "location": "15.1"
+  },
+  {
+    "lecture": 15,
+    "page": 3,
+    "topic": "Pendulum example: theta-ddot = -(g/l) sin theta, closed orbits and the stable equilibrium",
+    "location": "15.2"
+  },
+  {
+    "lecture": 15,
+    "page": 4,
+    "topic": "Full velocity phase space for U = -mg l cos theta: librations, separatrix, rotations, potential curve",
+    "location": "15.2"
+  },
+  {
+    "lecture": 15,
+    "page": 5,
+    "topic": "One-dimensional conservative system x-ddot = -dU/dx, turning points, generic phase portrait",
+    "location": "15.3"
+  },
+  {
+    "lecture": 15,
+    "page": 6,
+    "topic": "Double-well potential: turning points, separatrices, saddle points and centres",
+    "location": "15.3"
+  },
+  {
+    "lecture": 15,
+    "page": 7,
+    "topic": "Damping x-ddot = -dV/dx - c x-dot, basins of attraction, double-well attractors",
+    "location": "15.4"
+  },
+  {
+    "lecture": 15,
+    "page": 8,
+    "topic": "Title slide: Hamilton's equations",
+    "location": "15.5"
+  },
+  {
+    "lecture": 15,
+    "page": 9,
+    "topic": "Introduction: Newton, Lagrange and Hamilton compared; p_j, H(q,p,t), H = T + V, Boltzmann weight",
+    "location": "15.5"
+  }
+]

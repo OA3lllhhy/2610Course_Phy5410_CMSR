@@ -1,0 +1,121 @@
+\chapter{Lorentz transformations and physical measurements}
+\label{ch:03}
+\source{Lecture3, pp. 1--15}
+\section{From the postulates to a standard boost}
+\label{sec:lorentz-derivation}
+\source{Lecture3, pp. 1--8}
+The two postulates are: the laws of physics have the same form in every inertial frame, and the speed of light in vacuum is $c$ in every such frame, independent of source motion. Spatial and temporal homogeneity, spatial isotropy, and continuous dependence on frame speed supplement the postulates in the construction below. The frames use identically calibrated coordinates and Einstein-synchronized clocks.
+
+Homogeneity means that the transformation of a displacement cannot depend on where or when it occurs; with the usual smoothness assumption, inertial-frame transformations are affine. Choose a common origin event to remove the translation part, giving a linear map. For a boost along $x$ write
+\begin{equation}
+ x'=Ax+Bt,\qquad t'=Dx+Et.
+\end{equation}
+The moving origin has $x=Vt$ and $x'=0$, so $B=-AV$ and $x'=A(x-Vt)$. A right-moving light ray has $x=ct$ and $x'=ct'$; a left-moving ray has $x=-ct$ and $x'=-ct'$. Their two equations are
+\begin{equation}
+ A(c-V)=c^2D+cE,\qquad A(-c-V)=c^2D-cE.
+\end{equation}
+Adding and subtracting determines $D=-AV/c^2$ and $E=A$. Thus light-speed invariance fixes the map up to a scale:
+\begin{equation}
+ x'=A(V)(x-Vt),\qquad t'=A(V)(t-Vx/c^2).
+\end{equation}
+Reciprocity requires the inverse to be the transformation with $-V$. Isotropy gives $A(-V)=A(V)$, so composing the maps gives $A(V)^2(1-V^2/c^2)=1$. Continuity from the identity at $V=0$ selects the positive root.
+
+\begin{keyresult}{Standard Lorentz boost and inverse}
+\begin{align}\label{eq:lorentz}
+ x'&=\gamma_V(x-Vt),& ct'&=\gamma_V(ct-\beta_Vx),& y'&=y,&z'&=z,\\
+ x&=\gamma_V(x'+Vt'),& ct&=\gamma_V(ct'+\beta_Vx'),&&&
+\end{align}
+where $\beta_V=V/c$ and $\gamma_V=(1-\beta_V^2)^{-1/2}$. These equations describe the same events, not two different physical motions.
+\end{keyresult}
+At $|V|\ll c$, $\gamma_V=1+\tfrac12V^2/c^2+\cdots$, so $x'\simeq x-Vt$ and $t'\simeq t$ to leading Newtonian order. The relativity-of-simultaneity correction $-Vx/c^2$ must still be retained whenever its accumulated size matters.
+
+\subsection{The equivalent wave-operator calculation}
+The source also fixes the coefficients by demanding an invariant wave operator. The chain rule for the map above gives
+\begin{equation}
+ \partial_x=\gamma_V(\partial_{x'}-V\partial_{t'}/c^2),\qquad
+ \partial_t=\gamma_V(\partial_{t'}-V\partial_{x'}).
+\end{equation}
+Squaring and subtracting cancels the mixed derivatives:
+\begin{align}
+ \frac1{c^2}\partial_t^2-\partial_x^2
+ &=\gamma_V^2\left[\left(\frac1{c^2}-\frac{V^2}{c^4}\right)\partial_{t'}^2
+ -\left(1-\frac{V^2}{c^2}\right)\partial_{x'}^2\right]\\
+ &=\frac1{c^2}\partial_{t'}^2-\partial_{x'}^2.
+\end{align}
+As the transverse derivatives are unchanged, $\Box=\Box'$. This is the cancellation absent in Eq.~\eqref{eq:box-galilean}. In the source's coefficient matching, the signs of the square roots must be chosen together to obtain an identity-connected, future-preserving boost; arbitrary independent sign choices need not describe that physical transformation.
+
+\section{The invariant spacetime interval}
+\label{sec:interval}
+\source{Lecture3, pp. 9--10}
+Apply the linear transformation to the separation between any two events:
+\begin{align}
+ c^2\Delta t'^2-\Delta x'^2
+ &=\gamma_V^2\left[(c\Delta t-\beta_V\Delta x)^2
+ -(\Delta x-\beta_Vc\Delta t)^2\right]\\
+ &=\gamma_V^2(1-\beta_V^2)(c^2\Delta t^2-\Delta x^2)
+ =c^2\Delta t^2-\Delta x^2.
+\end{align}
+Including the transverse coordinates gives
+\begin{equation}\label{eq:interval}
+ \boxed{\Delta s^2=c^2\Delta t^2-|\Delta\vect r|^2=\Delta s'^2.}
+\end{equation}
+Neither the spatial distance nor the time difference is individually invariant. A separation is timelike if $\Delta s^2>0$, null if $\Delta s^2=0$, and spacelike if $\Delta s^2<0$. The sign is invariant and will classify possible causal relations in Lecture~4.
+
+The source's second derivation resembles an ordinary rotation, but preserves a difference of squares rather than a sum. Introduce rapidity $\chi$ by
+\begin{equation}\label{eq:rapidity}
+ \tanh\chi=\beta_V,\quad\cosh\chi=\gamma_V,\quad\sinh\chi=\gamma_V\beta_V.
+\end{equation}
+The boost is a hyperbolic rotation,
+\begin{equation}
+ \begin{pmatrix}ct'\\x'\end{pmatrix}
+ =\begin{pmatrix}\cosh\chi&-\sinh\chi\\-\sinh\chi&\cosh\chi\end{pmatrix}
+ \begin{pmatrix}ct\\x\end{pmatrix},
+\end{equation}
+and $\cosh^2\chi-\sinh^2\chi=1$ explains the invariant interval. The scale/reciprocity argument above supplies the justification for exact interval preservation; preserving only the light cone by itself would leave a possible overall scale unfixed.
+
+\section{Time dilation: which events define a clock's ticks?}
+\label{sec:time-dilation}
+\source{Lecture3, pp. 11--13; repeated in Lecture4, pp. 2--4}
+A clock at rest in $S'$ ticks twice at the same location there: $\Delta x'=0$. Its two ticks are events on its worldline. The Lorentz map then implies $\Delta x=V\Delta t$ and
+\begin{equation}
+ \Delta t'=\gamma_V\left(\Delta t-\frac{V\Delta x}{c^2}\right)
+ =\gamma_V(1-\beta_V^2)\Delta t=\frac{\Delta t}{\gamma_V}.
+\end{equation}
+The clock measures its proper time $\Delta\tau=\Delta t'$, so
+\begin{equation}\label{eq:time-dilation}
+ \boxed{\Delta t=\gamma_V\Delta\tau.}
+\end{equation}
+For a moving clock, more \emph{coordinate time} elapses in $S$ between the same two ticks than the proper time registered by that clock. This is a comparison with the synchronized $S$ clocks encountered at different locations, not a claim that a single stationary clock is present at both tick events.
+
+For general timelike motion, the differential interval gives an invariant local clock measure:
+\begin{equation}\label{eq:proper-time}
+ c^2\dd\tau^2=c^2\dd t^2-|\dd\vect r|^2,
+ \qquad\dd\tau=\dd t\sqrt{1-v^2/c^2}=\frac{\dd t}{\gamma_v}.
+\end{equation}
+For varying velocity one integrates this relation along the worldline; one cannot generally use a single constant $\gamma_V$ for the whole journey. A massive particle has a proper time and an instantaneous rest frame. A photon has neither a rest frame nor a usable proper-time parameter for a four-velocity.
+
+\section{Length contraction: simultaneity is part of the definition}
+\label{sec:length-contraction}
+\source{Lecture3, pp. 14--15; repeated in Lecture4, pp. 5--6}
+Let a rod rest along $x'$ with endpoint coordinates $x_1',x_2'$. Its proper length is $\ell_0=x_2'-x_1'$. To measure its length in $S$, record the two endpoint positions at the \emph{same $S$ time}, so $\Delta t=0$. Subtracting the endpoint transformation equations gives
+\begin{equation}
+ \ell_0=\Delta x'=\gamma_V(\Delta x-V\Delta t)=\gamma_V\ell.
+\end{equation}
+Thus the longitudinal length is
+\begin{equation}\label{eq:length-contraction}
+ \boxed{\ell=\ell_0/\gamma_V.}
+\end{equation}
+The two measurement events are not simultaneous in $S'$:
+\begin{equation}
+ \Delta t'=-\gamma_VV\ell/c^2=-V\ell_0/c^2.
+\end{equation}
+There is no contradiction with a stationary rod's length, because the two frames select different pairs of simultaneous endpoint events. Transverse lengths are unchanged for this standard boost. A photographic image adds light-travel-time effects and is not the simultaneous-coordinate measurement just defined.
+
+\begin{example}{Clock and ruler checks at $V=0.6c$ (supplement)}
+Here $\gamma_V=1.25$. Two ticks separated by $\Delta\tau=2\,\mathrm{\mu s}$ on the moving clock are separated by $\Delta t=2.5\,\mathrm{\mu s}$ in $S$. A rod with $\ell_0=5\,\mathrm m$ has simultaneous-coordinate length $\ell=4\,\mathrm m$ in $S$.
+\checked The tick separation satisfies $c^2\Delta t^2-(V\Delta t)^2=c^2\Delta\tau^2$. For the rod-measurement pair, $\Delta x'=5\,\mathrm m$ and $c\Delta t'=-3\,\mathrm m$, giving $\Delta s'^2=9-25=-16\,\mathrm{m^2}=\Delta s^2$. The negative sign is appropriate for two separated simultaneous positions.
+\end{example}
+
+\begin{connection}
+Time dilation and length contraction are not extra rules appended to the boost: they follow by selecting the events that define a clock or ruler measurement. Lecture~4 uses the same event-based reasoning to explain light cones, simultaneity, and why causal order is preserved even though some coordinate time orderings can change.
+\end{connection}

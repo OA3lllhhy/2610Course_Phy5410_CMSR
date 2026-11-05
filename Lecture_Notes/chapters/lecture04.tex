@@ -1,0 +1,81 @@
+\chapter{Spacetime diagrams, simultaneity, and causality}
+\label{ch:04}
+\source{Lecture4, pp. 1--17}
+\section{Reading a Lorentz-transformed coordinate grid}
+\source{Lecture4, p. 1}
+Use $x$ horizontally and $ct$ vertically, with equal length scales on the page. A light ray through the origin lies on $ct=\pm x$. The worldline of the moving origin $x'=0$ is $x=Vt$, so the $ct'$ axis tilts toward the future light ray. The line $t'=0$ is $ct=\beta_Vx$, so the $x'$ axis tilts upward. Lines parallel to the $x'$ axis are events simultaneous in $S'$; horizontal lines are simultaneous in $S$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.92]
+\draw[->,navy] (-4,0)--(4.2,0) node[right]{$x$};
+\draw[->,navy] (0,-2.8)--(0,4.5) node[above]{$ct$};
+\draw[teal!65,dashed] (-3,-3)--(4,4) (-3,3)--(3,-3);
+\draw[->,teal,thick] (-3,-1.5)--(4,2) node[right]{$x'$};
+\draw[->,teal,thick] (-1.2,-2.4)--(2.2,4.4) node[above]{$ct'$};
+\foreach \a in {1,2,3}{
+ \draw[teal!30] (-2,{0.5*(-2)+\a})--(3,{0.5*3+\a});
+}
+\node[navy] at (-2.6,3.9){future cone};
+\node[navy] at (2.9,-2.2){spacelike region};
+\fill[warm] (2,1) circle (2pt) node[above right]{$t'=0$};
+\node[teal,below right] at (0.3,0.1){$\beta_V=0.5$};
+\end{tikzpicture}
+\caption{Light-cone and tilted-axis geometry. The grid lines shown are constant $t'$ lines. Equal Euclidean distances along the two tilted axes are not automatically equal Lorentz coordinate intervals.}
+\end{figure}
+Rapidity $\chi$ in Eq.~\eqref{eq:rapidity} is a \emph{hyperbolic} angle; it is not the ordinary angle a tilted axis makes on the paper. Coordinate tick marks follow the Lorentz map: a point with $(ct',x')=(0,a)$ has $(ct,x)=(\gamma_V\beta_Va,\gamma_Va)$. Thus the invariant hyperbolae, not Euclidean projections, calibrate the transformed axes.
+
+\section{What the repeated clock and ruler derivations establish}
+\source{Lecture4, pp. 2--9}
+The source repeats the time-dilation, proper-time, length-contraction, and interval calculations from Lecture~3. Their complete derivations are in Sections~\ref{sec:interval}--\ref{sec:length-contraction}. The event-selection conditions are collected here because they are often the source of apparent paradoxes:
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.30\textwidth}p{0.33\textwidth}@{}}
+\toprule Measurement & Condition on selected events & Consequence\\\midrule
+Two ticks of one clock at rest in $S'$ & $\Delta\vect r'=0$ & $\Delta t=\gamma_V\Delta\tau$\\
+Length of a moving rod measured in $S$ & $\Delta t=0$ & $\ell=\ell_0/\gamma_V$\\
+Simultaneity at separated $S$ positions & $\Delta t=0$, $\Delta x\ne0$ & $\Delta t'=-\gamma_VV\Delta x/c^2$\\
+Invariant interval & Same two events in both frames & $\Delta s'^2=\Delta s^2$\\\bottomrule
+\end{tabular}
+\end{center}
+The proper time along an accelerated path is $\int\sqrt{1-v(t)^2/c^2}\,\dd t$. Reciprocal time-dilation statements compare different synchronization procedures; they do not assign two different proper times to one fixed worldline segment.
+
+\section{Light cones and possible causal connections}
+\label{sec:causality}
+\source{Lecture4, pp. 10--12}
+Relative to an event $A$, the future light cone consists of separations satisfying $c\Delta t=|\Delta\vect r|$ with $\Delta t>0$, and the past cone has $\Delta t<0$. The cone interior is timelike; the exterior is spacelike. In a one-space-dimensional diagram the cone is represented by two lines, but in 3+1 dimensions its spatial cross-sections are spheres.
+
+For a future timelike separation, $c\Delta t>|\Delta\vect r|$: a signal slower than light can in principle travel between the events. At a future null separation, a light-speed signal can connect them. For a spacelike separation, $c|\Delta t|<|\Delta\vect r|$: any direct connection would require faster-than-light propagation. These statements concern \emph{possible} causal connections; merely lying inside the cone does not prove that one event actually caused the other.
+
+\section{Time ordering and the sign of the interval}
+\source{Lecture4, pp. 13--17}
+Let $B-A$ have $\Delta t>0$. Under a boost along $x$,
+\begin{equation}
+ \Delta t'=\gamma_V\left(\Delta t-\frac{V\Delta x}{c^2}\right).
+\end{equation}
+If the separation is future timelike or null, then $|\Delta x|\le c\Delta t$ and
+\begin{equation}
+ \Delta t'\ge\gamma_V\Delta t(1-|V|/c)>0.
+\end{equation}
+All usual future-preserving inertial boosts agree on the order of causally connectable events. An explicit time-reversal transformation is excluded from this statement.
+
+If the separation is spacelike and is aligned along $x$, a frame in which the events are simultaneous has
+\begin{equation}\label{eq:simultaneous-boost}
+ V_0=\frac{c^2\Delta t}{\Delta x},\qquad |V_0|<c.
+\end{equation}
+Choosing an allowed boost on either side of $V_0$ changes the sign of $\Delta t'$. Frame-dependent ordering of spacelike events therefore does not reverse any allowed cause-and-effect relation.
+
+Conversely a timelike separation admits a frame in which its two events occur at the same place: choose $V=\Delta x/\Delta t$, which is subluminal. Its time separation is the proper time $\sqrt{\Delta s^2}/c$. A spacelike separation admits a simultaneity frame, but no rest frame joining the events by a massive particle worldline.
+
+\begin{example}{Changing order without changing causal type (supplement)}
+Measure $ct$ and $x$ in metres. Take a separation $(c\Delta t,\Delta x)=(1,2)$. Then $\Delta s^2=-3\,\mathrm{m^2}$. A boost with $\beta_V=0.8$, $\gamma_V=5/3$ gives
+\[
+ c\Delta t'=(5/3)(1-0.8\cdot2)=-1,\qquad
+ \Delta x'=(5/3)(2-0.8\cdot1)=2.
+\]
+The order reverses, but $(-1)^2-2^2=-3$ remains spacelike. At $\beta_V=0.5$ the events are simultaneous.
+\checked For the timelike separation $(2,1)$ and the same $0.8c$ boost, $c\Delta t'=2$ and $\Delta x'=-1$, so the interval remains $+3\,\mathrm{m^2}$ and the time direction stays future-pointing. Both examples satisfy the Lorentz map and the sign test.
+\end{example}
+
+\begin{connection}
+The invariant light cone explains why a subluminal frame change cannot make a causal signal travel backwards in time. Lecture~5 now differentiates a particle worldline with respect to invariant proper time, producing a four-velocity whose transformation law is as simple as that of the spacetime coordinates.
+\end{connection}

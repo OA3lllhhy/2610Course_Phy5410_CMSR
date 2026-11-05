@@ -1,0 +1,190 @@
+\chapter{From the COM frame to the laboratory}
+\label{ch:09}
+\source{Lecture9, pp. 1--7}
+Lecture~8 established the invariant energy and COM momenta. The remaining task is to describe the same final state in the detector's laboratory frame. A Lorentz boost fixes the kinematic conversion; it does not predict which COM angle an interaction is likely to produce.
+\section{The centre-of-momentum boost}
+\source{Lecture9, pp. 2--3}
+The centre-of-momentum frame is the inertial frame in which the \emph{total three-momentum} vanishes. In relativistic mechanics this definition is more precise than a Newtonian mass-weighted centre-of-mass velocity. Consider incoming particles 1 and 2, with
+\begin{equation}
+ \vect P=\vect p_1+\vect p_2,\qquad E_{\rm tot}=E_1+E_2,
+ \qquad E_a^2=c^2|\vect p_a|^2+m_a^2c^4.
+\end{equation}
+Choose the parallel axis along $\vect P$. The COM frame moves at $\vect V_\cm$ relative to the laboratory. The Lorentz transformation \emph{from the laboratory to COM} is
+\begin{equation}\label{eq:lab-to-com}
+ p_\parallel^*=\gamma_\cm\left(p_\parallel-\beta_\cm\frac{E}{c}\right),\quad
+ \vect p_\perp^*=\vect p_\perp,\quad
+ E^*=\gamma_\cm(E-\beta_\cm c p_\parallel).
+\end{equation}
+The minus sign is the same sign as in $x^*=\gamma_\cm(x-V_\cm t)$. Applying this transformation to the \emph{total} four-momentum and requiring $P_\parallel^*=0$ gives
+\begin{equation}
+ 0=\gamma_\cm\left(|\vect P|-\beta_\cm E_{\rm tot}/c\right).
+\end{equation}
+Thus
+\begin{keyresult}{Velocity of the COM frame}
+\begin{equation}\label{eq:vcm}
+ \boxed{\vect V_\cm=\frac{c^2\vect P}{E_{\rm tot}}},\qquad
+ \beta_\cm=\frac{c|\vect P|}{E_{\rm tot}},\qquad
+ \gamma_\cm=\frac{1}{\sqrt{1-\beta_\cm^2}}.
+\end{equation}
+A physical COM frame requires $E_{\rm tot}^2-c^2|\vect P|^2>0$. For $\vect P=0$, the laboratory itself is a COM frame.
+\end{keyresult}
+For positive-energy massive particles the total four-momentum is timelike and this condition holds. A collection of exactly parallel photons is an exceptional null system with no rest/COM frame.
+
+\supplement The invariant total COM energy is
+\begin{equation}\label{eq:W}
+ W=\sqrt{E_{\rm tot}^2-c^2|\vect P|^2},\qquad
+ \gamma_\cm=\frac{E_{\rm tot}}{W}.
+\end{equation}
+Indeed $E_{\rm tot}^*=\gamma_\cm(E_{\rm tot}-\beta_\cm c|\vect P|)=W$.
+
+For a stationary target of mass $m_2$, with the beam along $+x$,
+\begin{align}
+ &\vect p_2=0,\quad E_2=m_2c^2,\quad E_1=\sqrt{p_1^2c^2+m_1^2c^4},\\
+ &V_\cm=\frac{c^2p_1}{E_1+m_2c^2},\qquad
+ W^2=m_1^2c^4+m_2^2c^4+2m_2c^2E_1.\label{eq:fixed-target}
+\end{align}
+The nonrelativistic limit, $E_1\simeq m_1c^2+\tfrac12m_1v_1^2$, gives $V_\cm\simeq m_1v_1/(m_1+m_2)$, as required.
+
+\section{Two-body outgoing kinematics}
+\source{Lecture9, pp. 4--5}
+Consider $1+2\to3+4$. Conservation of momentum in COM gives $\vect p_4^*=-\vect p_3^*$, so $|\vect p_3^*|=|\vect p_4^*|=p^*$. The outgoing energies and common momentum magnitude have already been derived in Eqs.~\eqref{eq:estar}--\eqref{eq:kallen}. For elastic scattering their incoming and outgoing magnitudes agree by Section~\ref{sec:elastic-com}. For a general two-body final state, require $W\ge(m_3+m_4)c^2$; at threshold $p^*=0$, so a COM scattering angle is undefined.
+
+For $p^*>0$, choose the scattering plane as $xy$, with the boost along $+x$ and $0\le\theta^*\le\pi$:
+\begin{equation}
+ \vect p_3^*=p^*(\cos\theta^*,\sin\theta^*),\qquad
+ \vect p_4^*=-p^*(\cos\theta^*,\sin\theta^*).
+\end{equation}
+The inverse of Eq.~\eqref{eq:lab-to-com} gives the laboratory momenta and energies:
+\begin{align}
+ p_{3\parallel}&=\gamma_\cm(p^*\cos\theta^*+\beta_\cm E_3^*/c),&
+ p_{3\perp}&=p^*\sin\theta^*,\label{eq:p3lab}\\
+ p_{4\parallel}&=\gamma_\cm(-p^*\cos\theta^*+\beta_\cm E_4^*/c),&
+ p_{4\perp}&=-p^*\sin\theta^*,\label{eq:p4lab}\\
+ E_3&=\gamma_\cm(E_3^*+\beta_\cm cp^*\cos\theta^*),&
+ E_4&=\gamma_\cm(E_4^*-\beta_\cm cp^*\cos\theta^*).
+\end{align}
+Adding verifies $\vect p_3+\vect p_4=\gamma_\cm\beta_\cm W\,\hat{\vect x}/c=\vect P$ and $E_3+E_4=\gamma_\cm W=E_{\rm tot}$. Each transformed particle also satisfies its mass-shell equation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.94]
+\draw[->,navy] (-2.8,0)--(3.2,0) node[right]{boost axis};
+\draw[->,navy] (0,-1.9)--(0,2.2);
+\draw[very thick,->,teal] (0,0)--(2,1.5) node[right]{$\vect p_3^*$};
+\draw[very thick,->,teal] (0,0)--(-2,-1.5) node[left]{$\vect p_4^*$};
+\draw[->] (0.8,0) arc[start angle=0,end angle=36.87,radius=0.8];
+\node at (1.15,0.33) {$\theta^*$};
+\node[navy,above] at (-1.7,1.7) {COM frame};
+\draw[->,thick] (4,0.5)--(5.5,0.5) node[midway,above] {boost};
+\draw[->,navy] (6,-0.4)--(10.5,-0.4);
+\draw[very thick,->,teal] (6.5,-0.4)--(9.5,1.2) node[right]{$\vect p_3$};
+\draw[->] (7.5,-0.4) arc[start angle=0,end angle=28.07,radius=1];
+\node at (7.9,-0.05) {$\theta$};
+\node[navy,above] at (8,1.9) {laboratory};
+\end{tikzpicture}
+\caption{The transverse momentum is unchanged by a longitudinal boost. The polar angle must be recovered from both momentum components.}
+\end{figure}
+
+\section{The laboratory scattering angle and its branches}
+\source{Lecture9, pp. 5--7}
+For particle 3 define its COM speed and the lecture's speed ratio:
+\begin{equation}\label{eq:eta}
+ v_3^*=\frac{p^*c^2}{E_3^*}
+ =\frac{c}{\sqrt{1+(m_3c/p^*)^2}},\qquad
+ \zeta=\frac{V_\cm}{v_3^*}=\frac{\beta_\cm E_3^*}{cp^*}.
+\end{equation}
+The same particle-speed convention as in Lectures~5--6 is used here. The mass in the speed formula is the \emph{outgoing} mass $m_3$; it equals $m_1$ for elastic scattering of the incident particle.
+
+Taking the ratio of the components in Eq.~\eqref{eq:p3lab} gives
+\begin{equation}\label{eq:tan-angle}
+ \tan\theta=\frac{\sin\theta^*}{\gamma_\cm(\cos\theta^*+\zeta)}.
+\end{equation}
+\begin{keyresult}{Angle formula with the correct quadrant}
+\begin{equation}\label{eq:atan-angle}
+ \boxed{\theta=\operatorname{atan2}\!\left(\sin\theta^*,\,
+ \gamma_\cm(\cos\theta^*+\zeta)\right)}\,,\qquad 0\le\theta\le\pi.
+\end{equation}
+Here $\operatorname{atan2}(y,x)$ returns the angle of $(x,y)$. The formula is undefined if both laboratory momentum components vanish.
+\end{keyresult}
+\subsection{A boost faster than the outgoing COM particle: \texorpdfstring{$\zeta>1$}{zeta > 1}}
+Because $\cos\theta^*+\zeta>0$, every particle 3 goes forward: $0\le\theta<\pi/2$. Both $\theta^*=0$ and $\pi$ give $\theta=0$. Hence most attainable laboratory angles correspond to \emph{two} COM angles.
+
+\supplement Differentiating $\sin\alpha/(\zeta+\cos\alpha)$ gives
+\begin{equation}
+ \td{}{\alpha}\frac{\sin\alpha}{\zeta+\cos\alpha}
+ =\frac{1+\zeta\cos\alpha}{(\zeta+\cos\alpha)^2}.
+\end{equation}
+The maximum occurs at $\cos\theta^*=-1/\zeta$, and therefore
+\begin{equation}
+ \tan\theta_{\max}=\frac{1}{\gamma_\cm\sqrt{\zeta^2-1}}.
+\end{equation}
+This makes the forward-cone conclusion of the lecture quantitative.
+
+\subsection{An outgoing COM particle faster than the boost: \texorpdfstring{$0<\zeta<1$}{0 < zeta < 1}}
+The parallel momentum changes sign at $\cos\theta^*=-\zeta$. Thus
+\begin{equation}
+ \begin{cases}
+ 0\le\theta<\pi/2,& \cos\theta^*>-\zeta,\\
+ \theta=\pi/2,& \cos\theta^*=-\zeta,\\
+ \pi/2<\theta\le\pi,& \cos\theta^*<-\zeta.
+ \end{cases}
+\end{equation}
+\begin{clarification}{A negative tangent is not a negative polar angle}
+The source associates a negative $\tan\theta$ with a negative $\theta$. In the polar-angle convention above, it means $p_{3\parallel}<0$ and $p_{3\perp}\ge0$, so the particle is in the second quadrant and is scattered \emph{backwards}. The physical backward-scattering conclusion is correct; using a one-argument arctangent would lose the quadrant.
+\end{clarification}
+
+\subsection{The boundary and zero-boost cases}
+At $\zeta=1$, the particle goes forward for $0\le\theta^*<\pi$ and
+\begin{equation}
+ \tan\theta=\frac{1}{\gamma_\cm}\tan\frac{\theta^*}{2}.
+\end{equation}
+As $\theta^*\to\pi$, $\theta\to\pi/2$. At $\theta^*=\pi$ itself, the laboratory particle is at rest, so its angle is undefined. For $V_\cm=0$ and $p^*>0$, $\zeta=0$, $\gamma_\cm=1$, and the two frames coincide: $\theta=\theta^*$. This includes a symmetric, equal-and-opposite collider configuration.
+
+\supplement For elastic scattering from a stationary target, $m_3=m_1$ and $m_4=m_2$. Transforming the incident particle gives
+\begin{equation}
+ p^*=\frac{\gamma_\cm p_1m_2c^2}{E_1+m_2c^2},\quad
+ E_1^*=\gamma_\cm\frac{m_1^2c^4+m_2c^2E_1}{E_1+m_2c^2}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:eta-mass}
+ \zeta=\frac{m_1^2c^4+m_2c^2E_1}{m_2c^2(E_1+m_2c^2)},\qquad
+ \zeta-1=\frac{(m_1^2-m_2^2)c^4}{m_2c^2(E_1+m_2c^2)}.
+\end{equation}
+Thus a lighter incident particle, $m_1<m_2$, can scatter backwards; $m_1\ll m_2$ in the lecture is a sufficient, stronger condition. A heavier incident particle has $\zeta>1$. These mass criteria assume \emph{elastic, stationary-target} kinematics and need not hold for a general reaction.
+
+\section{Checked scattering examples}
+\begin{example}{Equal-mass stationary-target collision (supplement)}
+Use units $c=1$, take $m_1=m_2=m_3=m_4=1$, and give the incident particle $E_1=3$, $p_1=\sqrt8$. Then
+\[
+ E_{\rm tot}=4,\quad W=\sqrt8,\quad\beta_\cm=1/\sqrt2,\quad
+ \gamma_\cm=\sqrt2,\quad E_3^*=E_4^*=\sqrt2,\quad p^*=1.
+\]
+The target is at rest and $\zeta=1$. At $\theta^*=60^\circ$,
+\[
+ (E_3,p_{3x},p_{3y})=(2.5,3/\sqrt2,\sqrt3/2),\quad
+ (E_4,p_{4x},p_{4y})=(1.5,1/\sqrt2,-\sqrt3/2).
+\]
+Therefore $\theta=\arctan(1/\sqrt6)=22.20765^\circ$.
+\checked The four-vector sum is $(4,\sqrt8,0)$ and
+$2.5^2-[(3/\sqrt2)^2+(\sqrt3/2)^2]=1$; the second outgoing invariant is also 1. As $\theta^*\to180^\circ$, particle 3 comes to rest in the lab, explaining the undefined endpoint angle rather than assigning it a spurious direction.
+\end{example}
+
+\begin{example}{Backward scattering and the arctangent branch (supplement)}
+In units $c=1$, let the elastic projectile have mass 1 and energy 2, and the target mass 2 be stationary. Then
+\[
+ E_{\rm tot}=4,\quad p_1=\sqrt3,\quad W=\sqrt{13},\quad
+ \beta_\cm=\sqrt3/4,\quad \gamma_\cm=4/\sqrt{13},
+\]
+\[
+ p^*=2\sqrt3/\sqrt{13},\quad E_3^*=5/\sqrt{13},\quad\zeta=5/8<1.
+\]
+For $\theta^*=150^\circ$,
+\begin{align*}
+ p_{3x}&=\frac{5\sqrt3-12}{13}=-0.25690\ldots,\\
+ p_{3y}&=\sqrt{3/13}=0.48038\ldots,\qquad
+ E_3=\frac{20-3\sqrt3}{13}=1.13876\ldots.
+\end{align*}
+The laboratory angle is $\theta\simeq118.14^\circ$, while the principal $\arctan(p_{3y}/p_{3x})$ is about $-61.86^\circ$ and describes the wrong quadrant.
+\checked The exact expression satisfies $E_3^2-p_{3x}^2-p_{3y}^2=1$. Boosting the opposite COM momentum and the target COM energy $8/\sqrt{13}$ supplies particle 4; the total four-vector is $(4,\sqrt3,0)$.
+\end{example}
+

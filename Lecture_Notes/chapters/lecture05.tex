@@ -1,0 +1,149 @@
+\chapter{Velocity composition and four-vector mechanics}
+\label{ch:05}
+\source{Lecture5, pp. 1--14}
+\section{Velocity transformation and collinear composition}
+\label{sec:velocity-addition}
+\source{Lecture5, pp. 1--4}
+Differentiate the Lorentz transformation along the \emph{particle's} worldline. As $\dd t'=\gamma_V(1-Vv_x/c^2)\dd t$,
+\begin{equation}\label{eq:velocity-transform}
+ v_x'=\frac{v_x-V}{1-Vv_x/c^2},\qquad
+ v_y'=\frac{v_y}{\gamma_V(1-Vv_x/c^2)},\qquad
+ v_z'=\frac{v_z}{\gamma_V(1-Vv_x/c^2)}.
+\end{equation}
+The inverse follows by replacing $V$ by $-V$ and swapping primes. In particular,
+\begin{equation}\label{eq:velocity-inverse}
+ v_x=\frac{v_x'+V}{1+Vv_x'/c^2}.
+\end{equation}
+This is the source's velocity-addition formula with its frame speed and particle speed distinguished. The transverse components also change because the time intervals differ, even though $y'=y$ and $z'=z$.
+
+The matrix derivation uses the time--longitudinal block
+\begin{equation}
+ \Lambda(V)=\begin{pmatrix}\gamma_V&-\gamma_V\beta_V\\-\gamma_V\beta_V&\gamma_V\end{pmatrix}.
+\end{equation}
+For successive collinear boosts, $S\to S'\to S''$, multiplication gives
+\begin{equation}
+ \Lambda(V_2)\Lambda(V_1)
+ =\gamma_1\gamma_2\begin{pmatrix}
+ 1+\beta_1\beta_2&-(\beta_1+\beta_2)\\
+ -(\beta_1+\beta_2)&1+\beta_1\beta_2
+ \end{pmatrix}.
+\end{equation}
+Identifying this with $\Lambda(V_{12})$ yields
+\begin{equation}\label{eq:boost-composition}
+ V_{12}=\frac{V_1+V_2}{1+V_1V_2/c^2},\qquad
+ \gamma_{12}=\gamma_1\gamma_2(1+\beta_1\beta_2).
+\end{equation}
+Equivalently $\chi_{12}=\chi_1+\chi_2$. The simple addition of rapidities explains the fractional form of the velocity law. These formulas apply to \emph{collinear} boosts; noncollinear boosts generally also generate a spatial rotation.
+
+\begin{example}{Subluminal addition and a light ray (supplement)}
+A frame moves at $V=0.6c$ and a particle has $v_x'=0.8c$ in that frame. In $S$ its speed is $(0.8+0.6)c/(1+0.48)=35c/37\simeq0.945946c$, not $1.4c$. If $v_x'=c$, the same formula gives $v_x=c$.
+\checked The identity
+\[
+ 1-\frac{v_x^2}{c^2}
+ =\frac{(1-V^2/c^2)(1-v_x'^2/c^2)}{(1+Vv_x'/c^2)^2}
+\]
+is positive for two subluminal inputs. More generally Eq.~\eqref{eq:velocity-transform} gives $1-v'^2/c^2=(1-v^2/c^2)/[\gamma_V^2(1-Vv_x/c^2)^2]$, preserving the massive/null distinction.
+\end{example}
+
+\section{Metrics: from Euclidean distance to spacetime}
+\source{Lecture5, pp. 5--8}
+The spatial line element in Cartesian coordinates is $\dd\ell^2=\dd x^2+\dd y^2+\dd z^2$. A coordinate change does not change that geometric distance, but it changes its component formula. For spherical coordinates,
+\begin{equation}
+ \vect r=(r\sin\theta\cos\phi,\ r\sin\theta\sin\phi,\ r\cos\theta).
+\end{equation}
+The three derivative vectors $\partial\vect r/\partial r$, $\partial\vect r/\partial\theta$, $\partial\vect r/\partial\phi$ are mutually orthogonal and have lengths $1,r,r\sin\theta$. Consequently
+\begin{equation}\label{eq:spherical-metric}
+ \dd\ell^2=\dd r^2+r^2\dd\theta^2+r^2\sin^2\theta\,\dd\phi^2
+ =h_{ab}\dd q^a\dd q^b,
+ \qquad h=\operatorname{diag}(1,r^2,r^2\sin^2\theta).
+\end{equation}
+The coordinate-dependent metric entries do not mean ordinary space became curved. They reflect the non-Cartesian coordinates. At $r=0$ or at a polar axis this coordinate chart is singular.
+
+Spacetime instead uses an indefinite metric:
+\begin{equation}\label{eq:metric}
+ g_{\mu\nu}=g^{\mu\nu}=\operatorname{diag}(1,-1,-1,-1),\qquad
+ \dd s^2=g_{\mu\nu}\dd x^\mu\dd x^\nu.
+\end{equation}
+For four-vectors $A,B$, the scalar product is
+\begin{equation}
+ A\cdot B=g_{\mu\nu}A^\mu B^\nu=A^0B^0-\vect A\cdot\vect B.
+\end{equation}
+The spacetime product on the left and Euclidean three-vector dot product on the right are different operations. A nonzero null vector can have zero squared spacetime norm.
+
+\section{What makes an object a four-vector?}
+\source{Lecture5, pp. 9, 14}
+Four components alone are insufficient. A contravariant four-vector must transform according to $A'^\mu=\Lambda^\mu{}_{\nu}A^\nu$, with the same Lorentz matrix as the coordinates. For the standard boost,
+\begin{equation}\label{eq:boost-matrix}
+ \Lambda^\mu{}_{\nu}=
+ \begin{pmatrix}
+ \gamma_V&-\gamma_V\beta_V&0&0\\
+ -\gamma_V\beta_V&\gamma_V&0&0\\
+ 0&0&1&0\\0&0&0&1
+ \end{pmatrix},\qquad \Lambda^{\mathsf T}g\Lambda=g.
+\end{equation}
+The last identity proves scalar-product invariance for \emph{any} two four-vectors. For an affine translation, it is coordinate \emph{differences} that transform linearly without an extra origin term.
+
+Lowering an index gives a covector or one-form:
+\begin{equation}
+ A_\mu=g_{\mu\nu}A^\nu=(A^0,-A^1,-A^2,-A^3),\qquad
+ A\cdot B=A^\mu B_\mu.
+\end{equation}
+As a column of components a covector transforms with $(\Lambda^{-1})^{\mathsf T}$; explicitly $A'_\mu=(\Lambda^{-1})^\nu{}_{\mu}A_\nu$. A repeated contracted spacetime index must appear once up and once down. Two upper indices repeated without a metric are not the invariant contraction.
+
+Examples in the source are position, four-velocity, four-momentum, electric four-current $J^\mu=(c\rho,\vect j)$, and electromagnetic four-potential $A^\mu=(\Phi/c,\vect A)$. The current and potential are used dynamically in Lecture~6. The derivative of a scalar is a covector by the chain rule:
+\begin{equation}\label{eq:four-gradient}
+ \partial_\mu=\left(\frac1c\partial_t,\nabla\right),\qquad
+ \partial^\mu=\left(\frac1c\partial_t,-\nabla\right),\qquad
+ \partial_\mu\partial^\mu=\Box.
+\end{equation}
+These formulas refer to Cartesian inertial coordinates; a non-Cartesian divergence must also account for the changing coordinate basis or metric volume factor.
+
+\section{Four-velocity, invariant mass, and energy}
+\label{sec:four-momentum}
+\source{Lecture5, pp. 10--13; repeated in Lecture6, pp. 1--4}
+For a massive particle the invariant proper-time parameter gives
+\begin{equation}\label{eq:four-velocity}
+ U^\mu=\td{x^\mu}{\tau}=\gamma_v(c,\vect v),\qquad U^\mu U_\mu=c^2.
+\end{equation}
+Because $\tau$ is invariant and $x^\mu$ transforms linearly, $U^\mu$ is a four-vector. Constant invariant mass $m$ then gives the four-momentum
+\begin{equation}\label{eq:four-momentum}
+ p^\mu=mU^\mu=(E/c,\vect p),\qquad
+ E=\gamma_vmc^2,\quad\vect p=\gamma_vm\vect v.
+\end{equation}
+The invariant norm yields the mass-shell relation
+\begin{equation}\label{eq:mass-shell}
+ p^\mu p_\mu=m^2c^2
+ \quad\Longleftrightarrow\quad \boxed{E^2=m^2c^4+c^2p^2.}
+\end{equation}
+Here $p=|\vect p|$. For the positive-energy branch, a particle at rest has $E_0=mc^2$. The particle's energy changes between frames but $m$ does not. The source mentions ``dynamical mass'' $\gamma_vm$; these notes always keep $m$ invariant and write the factor $\gamma_v$ explicitly.
+
+Kinetic energy is energy above the particle's rest energy:
+\begin{align}\label{eq:rel-kinetic}
+ T&=E-mc^2=(\gamma_v-1)mc^2
+ =\sqrt{p^2c^2+m^2c^4}-mc^2,\\
+ T&=\tfrac12mv^2+\tfrac38m\frac{v^4}{c^2}+O(mv^6/c^4),\qquad
+ \vect p=m\vect v\,[1+\tfrac12v^2/c^2+\cdots].
+\end{align}
+Thus the Newtonian kinetic energy and momentum are low-speed approximations with a definite small parameter. For $m>0$, both $E$ and $p$ diverge as $v\to c$; finite work cannot accelerate such a particle to light speed.
+
+A massless particle has a null four-momentum with $E=cp>0$. Its momentum must be defined independently of $mU^\mu$, since proper-time four-velocity is not available for a null worldline. For a massive particle, or for a photon using its energy--momentum direction,
+\begin{equation}\label{eq:v-from-p}
+ \vect v=\frac{c^2\vect p}{E}.
+\end{equation}
+The energy and momentum boost exactly like the coordinate time and position components:
+\begin{equation}\label{eq:energy-boost}
+ E'=\gamma_V(E-Vp_x),\qquad
+ p_x'=\gamma_V(p_x-VE/c^2),\qquad \vect p_\perp'=\vect p_\perp.
+\end{equation}
+
+\begin{example}{A massive four-vector check (supplement)}
+Use $c=1$, $m=2$, and $v_x=0.6$. Then $\gamma_v=1.25$, $p^\mu=(2.5,1.5,0,0)$ and $T=0.5$. Boost by $V=0.6$ into the particle's rest frame:
+\[
+ E'=1.25(2.5-0.6\cdot1.5)=2,\qquad
+ p_x'=1.25(1.5-0.6\cdot2.5)=0.
+\]
+\checked The norm before and after is $2.5^2-1.5^2=4=m^2$. By contrast the Newtonian estimate $\tfrac12mv^2=0.36$ underestimates the exact kinetic energy at this substantial fraction of light speed. This difference is a controlled indication that the low-speed approximation is no longer accurate.
+\end{example}
+
+\textbf{Connection.} The metric and proper time make energy--momentum a four-vector. Lecture~6 differentiates it to obtain relativistic force; adding these vectors later gives a collision's invariant energy.
+

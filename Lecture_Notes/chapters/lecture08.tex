@@ -1,0 +1,131 @@
+\chapter{Centres of energy, momentum, and collisions}
+\label{ch:08}
+\source{Lecture8, pp. 1--16}
+\section{Three different meanings of a system's centre}
+\source{Lecture8, pp. 1--11}
+The opening six source pages repeat the conservation and rigidity discussion in Lecture~7. The distinction needed for the new collision material is:
+\begin{itemize}
+ \item The Newtonian centre of mass $\vect R_G=\sum m_j\vect r_j/\sum m_j$ uses invariant Newtonian masses and a common absolute time. It does not require a rigid body.
+ \item A relativistic centre of energy $\vect R_E(t)$ is an energy-weighted position on a simultaneous time slice of a specified frame. It is a useful position, but is not a universal observer-independent centre.
+ \item The centre-of-momentum (COM) frame is an inertial frame in which the total spatial momentum vanishes. It is a property of total four-momentum, not a chosen mass-weighted position formula.
+\end{itemize}
+The names ``centre of mass'' and ``COM'' are sometimes used loosely for the last frame. These notes use COM specifically for \emph{centre of momentum} throughout the relativistic collision chapters.
+
+\section{Centre-of-energy motion from a conserved boost quantity}
+\label{sec:center-energy}
+\source{Lecture8, pp. 9--11}
+For a collection of free particles, or with all interaction contributions included in the total definition, the boost components at a common frame time are
+\begin{equation}
+ \vect N_{\rm tot}=\sum_j\left(ct\vect p_j-\frac{E_j}{c}\vect r_j\right)
+ =ct\vect P-\frac{E_{\rm tot}}{c}\vect R_E,
+ \qquad \vect R_E=\frac{\sum_j E_j\vect r_j}{E_{\rm tot}}.
+\end{equation}
+When total $E_{\rm tot}$, $\vect P$, and $\vect N_{\rm tot}$ are conserved,
+\begin{equation}\label{eq:center-energy}
+ \boxed{\vect R_E(t)=\frac{c^2\vect P}{E_{\rm tot}}t
+ -\frac{c\vect N_{\rm tot}}{E_{\rm tot}},\qquad
+ \dot{\vect R}_E=\frac{c^2\vect P}{E_{\rm tot}}.}
+\end{equation}
+The equation describes uniform motion of the total energy centroid in that frame. It does not say every constituent moves uniformly or that the material is rigid.
+
+For interacting charged matter, a sum over particle energies alone need not be the complete conserved system energy or boost quantity. \supplement Let $u_{\rm en}(\vect r,t)$ be the total energy density and $\vect S_{\rm en}$ its flux. For an isolated system with no flux at infinity,
+\[
+ \partial_tu_{\rm en}+\nabla\cdot\vect S_{\rm en}=0,\qquad
+ E_{\rm tot}\vect R_E=\int\vect r\,u_{\rm en}\,\dd^3r.
+\]
+Integration by parts gives $E_{\rm tot}\dot{\vect R}_E=\int\vect S_{\rm en}\,\dd^3r$. For a symmetric total stress--energy tensor, the flux integral equals $c^2\vect P$, reproducing Eq.~\eqref{eq:center-energy}. This states the boundary and completeness assumptions behind the particle-style result in the source.
+
+\section{The COM frame and invariant system mass}
+\label{sec:com-frame}
+\source{Lecture8, pp. 7--8}
+Let total four-momentum be
+\begin{equation}
+ P^\mu=\sum_jp_j^\mu=(E_{\rm tot}/c,\vect P),\qquad
+ s\equiv c^2P^\mu P_\mu=E_{\rm tot}^2-c^2|\vect P|^2.
+\end{equation}
+The source uses $S=P^\mu P_\mu$ instead. We consistently use the energy-squared convention $s=c^2S$, so that
+\begin{equation}\label{eq:com-invariant}
+ W=\sqrt{s}=Mc^2,
+\end{equation}
+where $M$ is the invariant mass of the whole system. It includes internal kinetic energy and interaction energy; it need not equal the sum of constituent invariant masses.
+
+If $s>0$ and the total energy is positive, a boost along $\vect P$ makes the spatial total momentum zero. Its velocity is uniquely
+\begin{equation}\label{eq:com-velocity-8}
+ \vect V_\cm=\frac{c^2\vect P}{E_{\rm tot}}.
+\end{equation}
+The full derivation of this boost and its laboratory application is given in Lecture~9. In COM, $P^{*\mu}=(W/c,\vect0)$ and the energy $W$ is the invariant rest energy of the system. The COM \emph{velocity} is unique, but one can still rotate the axes or translate the spacetime origin; the source's ``unique frame'' should be understood up to these choices.
+
+A nonzero future-null total momentum has $s=0$ and admits no COM rest frame. For example, any collection of photons moving in exactly the same direction has $E_{\rm tot}=c|\vect P|$. Two nonparallel positive-energy photons can instead have $s>0$. Positive-energy massive constituents always give a timelike total momentum.
+
+\begin{example}{A massive system made of two photons (supplement)}
+Use $c=1$. A right-moving photon has energy 3 and starts at $x=-1$; a left-moving photon has energy 1 and starts at $x=1$. Then
+\[
+ E_{\rm tot}=4,\quad P_x=2,\quad W=\sqrt{16-4}=2\sqrt3,\quad V_\cm=1/2.
+\]
+Each photon is massless, yet the pair has system mass $M=2\sqrt3$. The energy centroid is
+\[
+ R_E(t)=\frac{3(-1+t)+(1-t)}4=-\tfrac12+\tfrac12t.
+\]
+\checked Its speed is $P_x/E_{\rm tot}=1/2$, as required. A boost with $V=1/2$ and $\gamma_V=2/\sqrt3$ gives $E_1^*=\gamma_V3(1-V)=\sqrt3$ and $E_2^*=\gamma_V1(1+V)=\sqrt3$, so their equal-and-opposite COM momenta sum to zero.
+\end{example}
+
+\section{Elastic two-body scattering in COM}
+\label{sec:elastic-com}
+\source{Lecture8, pp. 12--16}
+For $1+2\to3+4$, conservation of total four-momentum is
+\begin{equation}
+ p_1^\mu+p_2^\mu=p_3^\mu+p_4^\mu.
+\end{equation}
+In elastic scattering, particles keep their masses: $m_3=m_1$, $m_4=m_2$. In COM, incoming momenta are opposite with magnitude $p_{\rm in}^*$ and outgoing momenta are opposite with magnitude $p_{\rm out}^*$. Energy conservation says
+\begin{align}
+ &\sqrt{c^2(p_{\rm in}^*)^2+m_1^2c^4}+\sqrt{c^2(p_{\rm in}^*)^2+m_2^2c^4}\\
+ &\hspace{10mm}=\sqrt{c^2(p_{\rm out}^*)^2+m_1^2c^4}+\sqrt{c^2(p_{\rm out}^*)^2+m_2^2c^4}.
+\end{align}
+The sum on either side is a strictly increasing function of nonnegative momentum magnitude. Its derivative for $p>0$ is $c^2p(1/E_1^*+1/E_2^*)>0$. Hence
+\begin{equation}
+ p_{\rm in}^*=p_{\rm out}^*\equiv p^*.
+\end{equation}
+Elastic scattering changes the momentum \emph{directions} in COM while leaving both momentum magnitudes and each particle's COM energy fixed.
+
+To determine the magnitude, use $E_1^*+E_2^*=W$ and subtract the mass-shell relations:
+\begin{equation}
+ (E_1^*)^2-(E_2^*)^2=(m_1^2-m_2^2)c^4.
+\end{equation}
+Factoring the left side gives
+\begin{equation}
+ E_1^*=\frac{W^2+m_1^2c^4-m_2^2c^4}{2W},\qquad
+ E_2^*=\frac{W^2+m_2^2c^4-m_1^2c^4}{2W}.
+\end{equation}
+Substitute either expression into $(p^*c)^2=(E_a^*)^2-m_a^2c^4$. Factoring the numerator gives
+\begin{keyresult}{Two-body COM momentum}
+\begin{equation}\label{eq:elastic-pstar}
+ \boxed{p^*=\frac{\sqrt{[W^2-(m_1+m_2)^2c^4][W^2-(m_1-m_2)^2c^4]}}{2Wc}.}
+\end{equation}
+The physical positive-energy branch has $W\ge(m_1+m_2)c^2$; equality is the threshold with $p^*=0$.
+\end{keyresult}
+This is the source's final formula rewritten with $W^2=s$ in energy-squared units. Equivalently, in its momentum-squared convention $S=s/c^2$,
+\[
+ (p^*)^2=\frac{[S+(m_2^2-m_1^2)c^2]^2-4Sm_2^2c^2}{4S}.
+\]
+Conservation alone supplies the allowed magnitude. A dynamical interaction law or scattering amplitude is needed to predict the distribution of directions.
+
+\subsection{The general two-body final state used in Lecture 9}
+\supplement The same derivation works when outgoing masses differ from the incoming masses. Provided $W\ge(m_3+m_4)c^2$,
+\begin{align}\label{eq:estar}
+ E_3^*&=\frac{W^2+m_3^2c^4-m_4^2c^4}{2W},&
+ E_4^*&=\frac{W^2+m_4^2c^4-m_3^2c^4}{2W},\\
+ p^*&=\frac{\sqrt{\lambda(W^2,m_3^2c^4,m_4^2c^4)}}{2Wc},&
+ \lambda(a,b,d)&=a^2+b^2+d^2-2ab-2ad-2bd.\label{eq:kallen}
+\end{align}
+The threshold condition is essential: algebraic square roots alone can otherwise describe unphysical energy branches. At threshold there is no outgoing COM direction. Equations~\eqref{eq:estar}--\eqref{eq:kallen} will be used without repeating their derivation in the laboratory boost calculation.
+
+\begin{example}{Equal masses and the Newtonian reduced-mass limit (supplement)}
+For $m_1=m_2=m$, Eq.~\eqref{eq:elastic-pstar} becomes $p^*=\sqrt{W^2-4m^2c^4}/(2c)$ and $E_1^*=E_2^*=W/2$. With $c=1$, $m=1$, and $W=\sqrt8$, it gives $p^*=1$ and $E_a^*=\sqrt2$.
+\checked Each mass shell gives $(\sqrt2)^2-1^2=1$. For $m_1,m_2>0$ and $p^*\ll m_1c,m_2c$,
+$W\simeq(m_1+m_2)c^2+(p^*)^2/(2\mu)$,
+where $\mu=m_1m_2/(m_1+m_2)$; this follows by expanding the two square roots. Thus $(p^*)^2\simeq2\mu[W-(m_1+m_2)c^2]$, matching Newtonian relative-motion energy.
+\end{example}
+
+\begin{connection}
+The COM calculation isolates what energy--momentum conservation fixes, independent of the detector frame. Lecture~9 now boosts each outgoing four-momentum back to the laboratory, converting COM energies and angles into observable laboratory energies and scattering angles. Only the invariant energy $W$, rather than total lab energy by itself, is available as rest energy and relative kinetic energy in COM.
+\end{connection}
