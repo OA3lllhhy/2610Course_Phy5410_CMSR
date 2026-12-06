@@ -1,0 +1,1158 @@
+% !TeX program = xelatex
+% Standalone supplement. No repository files or external figures are required.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,longtable}
+\usepackage{xcolor,enumitem,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=teal!70!black,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{F0F5F8}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2em,topsep=5pt}
+\ctexset{section={format=\Large\bfseries\color{navy}},subsection={format=\large\bfseries\color{navy}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PHY5110\quad Hamiltonian mechanics 补充讲义}
+\fancyhead[R]{\small 详细推导版}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\pb}[2]{\left\{#1,#2\right\}}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\checkpoint}[1]{\par\noindent\textbf{检查：}#1\par}
+\tcbset{enhanced,breakable,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=9pt,after skip=9pt,fonttitle=\bfseries}
+\newtcolorbox{result}[1]{colback=pale,colframe=navy,title={#1}}
+\newtcolorbox{caution}[1]{colback=orange!4,colframe=orange!55!black,title={#1}}
+\newtcolorbox{exam}[1]{colback=teal!3,colframe=teal,title={#1}}
+\hypersetup{pdftitle={PHY5110 Hamiltonian mechanics 中文补充讲义},pdfauthor={PHY5110 Study Notes},pdfsubject={Legendre变换、Hamilton方程、Poisson括号、正则变换、生成函数、Hamilton-Jacobi理论}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{15mm}
+{\noindent\Large\sffamily\color{teal}PHY5110\quad 独立补充讲义\par}
+\vspace{9mm}
+{\noindent\Huge\bfseries\color{navy}Hamiltonian mechanics\par}
+\vspace{5mm}
+{\noindent\LARGE 从 Legendre 变换到 Hamilton--Jacobi 理论\par}
+\vspace{5mm}
+{\noindent\Large 中文详细推导、完整例题与自测\par}
+\vspace{12mm}
+\begin{result}{这份讲义要解决什么问题}
+从“为什么用动量替换速度”出发，逐步解释 Hamilton 方程的来源、Poisson 括号的作用、正则变换的判据、四类生成函数的符号，以及 Hamilton--Jacobi 方程如何把轨道问题化成求一个函数的问题。特别展开：变量分离为什么成立，$\int p\,\dd q$ 从哪里来，积分中的分支与常数如何还原运动。
+\end{result}
+\vspace{5mm}
+\noindent 沿用原复习笔记的记号、配色及“条件-推导-检查”风格。\par
+\noindent 含 7 个完整例题、16 道自测题及逐题解答。\par
+\vfill
+\noindent\textbf{阅读起点}\par
+\noindent 已掌握 $L(q,\dot q,t)$、广义动量定义和 E--L 方程。\par
+\noindent 本文不重写原笔记中的约束、两种 E--L 推导、单摆／双摆及相对论章节。\par
+\vspace{7mm}
+\noindent 2026 年 12 月 6 日\par
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\section*{使用说明、衔接范围与符号}
+\addcontentsline{toc}{section}{使用说明、衔接范围与符号}
+本讲义依据指定仓库中现有中文复习笔记、A4 参考表，以及 Lecture 15 整理稿的内容确定衔接位置。原中文复习笔记已经完整推导 E--L 方程；Lecture 15 最后一节已给出 $p_i=\partial L/\partial\dot q_i$、$H=\sum_i p_i\dot q_i-L$、Hamilton 方程的简短微分证明及单摆 Hamiltonian。这里仅保留继续推导所需的定义，把篇幅用于其中尚未展开的结构和求解方法。源文件与固定版本链接见文末。
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.66\textwidth}@{}}
+\toprule
+已有内容 & 本文的衔接方式\\\midrule
+中文复习笔记第 2--5 节：约束、两种 E--L 推导、摆模型 & 直接使用 E--L 结论；不再重写其证明或摆的例题。\\
+中文复习笔记第 1、6、7 节：相对论 & 不展开相对论例题，避免范围重复。\\
+Lecture 15 第 1--4 节：速度相空间、平衡、阻尼 & 不重画相图；区分 $(q,\dot q)$ 与 $(q,p)$ 后继续。\\
+Lecture 15 第 5 节：Hamilton 形式的起点 & 展开固定变量、局部可逆性、相空间变分及含时变换。\\
+Poisson 括号至 Hamilton--Jacobi & 作为新的独立补充；不声称它们全部出现在 Lecture 15，亦不据此预测考试范围。\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.67\textwidth}@{}}
+\toprule
+记号 & 约定\\\midrule
+$q_i,p_i$，$i=1,\ldots,n$ & 旧正则坐标与其共轭动量；求和一般显式写出。\\
+$Q_i,P_i$；$H,K$ & 新正则变量；旧、新 Hamiltonian。\\
+$v_i$ & 推导 Legendre 变换时临时把速度写作独立变量；反解后 $v_i=v_i(q,p,t)$。\\
+$\pb f g$ & $\sum_i(f_{q_i}g_{p_i}-f_{p_i}g_{q_i})$，故 $\pb{q_i}{p_j}=\delta_{ij}$。\\
+$\mathbb J$ & 正则结构矩阵 $\begin{psmallmatrix}0&I\\-I&0\end{psmallmatrix}$；不与作用量变量 $J_i$ 混用。\\
+$S[q]$；$S(q,t;\alpha)$ & 前者是路径泛函；后者是 HJ 主函数，局部可由真实轨道的作用量构造。\\
+$W(q;\alpha)$ & Hamilton 特征函数；与原相对论笔记中的 CM 能量 $W$ 无关。\\
+$\alpha_i,\beta_i$ & HJ 完全积分中的新动量常数、新坐标常数；不表示相对论 boost 参数。\\
+$\mathcal I, J$；$\mathcal T$ & $\mathcal I=\oint p\,\dd q$，$J=\mathcal I/(2\pi)$；$\mathcal T$ 是周期。\\
+$L_x,L_y,L_z$；$\ell$ & 前者为角动量分量，$L$ 无下标仍为拉格朗日量；$\ell=p_\phi$。\\
+\bottomrule
+\end{longtable}
+
+全文采用有限维、足够光滑的正则系统，在局部坐标图内讨论。约束已消去，未另外加入非保守广义力。Legendre 变换需速度 Hessian 非奇异；正则变换需可逆；HJ 解需注明适用分支。奇异 Lagrangian 的 Dirac 约束理论不在本文范围。
+
+\noindent\textbf{建议顺序：}第 1--2 节理解变量替换，第 3--5 节掌握结构与生成函数，第 6--8 节理解 HJ 及积分，第 9--10 节闭卷自测。所有练习均为本讲义新编。
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Legendre transformation：从速度改用动量}
+\subsection{先在一个变量中看清“换变量”}
+设有函数 $f(v)$，希望以斜率 $p=f'(v)$ 而不是 $v$ 标记同一个局部状态。若 $f''(v)\ne0$，隐函数定理允许局部反解 $v=v(p)$。定义
+\begin{equation}\label{eq:one-legendre}
+g(p)=p\,v(p)-f(v(p)).
+\end{equation}
+用链式法则逐项求导：
+\begin{equation}
+\td gp=v+p\td vp-f'(v)\td vp=v.
+\end{equation}
+因此正向关系是 $p=f'(v)$，逆向关系是 $v=g'(p)$；而 $f(v)=p(v)v-g(p(v))$。乘积项 $pv$ 正是让多余的 $\dd v$ 项抵消的关键。
+
+几何上，$f$ 在 $v$ 处的切线为 $y(u)=f(v)+p(u-v)=pu-g(p)$，所以 $-g$ 是切线在纵轴上的截距。若 $f$ 在所考虑的凸域内严格凸，且对给定 $p$ 的最大值在内部取得，还可写
+\begin{equation}
+g(p)=\sup_v\{pv-f(v)\}.
+\end{equation}
+驻点满足 $p=f'(v)$；由于 $(pv-f)''=-f''<0$，这是最大值。\textbf{力学中的局部 Legendre 变换只要求非奇异，不要求凸性或全局唯一反解。}
+
+\begin{caution}{三个容易混淆的操作}
+把 $p=mv$ 直接代进 $L$ 只得到 $L(q,v(q,p),t)$，它不是 Hamiltonian。必须先构造 $p\cdot v-L$，再消去速度。非奇异 Hessian 保证局部光滑可逆，不能直接推出全局一一对应；某个点上可一一对应也不保证该点存在光滑逆映射。
+\end{caution}
+
+\subsection{多自由度：把哪些量固定住}
+对 $L(q,v,t)$ 定义
+\begin{equation}
+p_i=\left.\pd L{v_i}\right|_{q,t,v_{j\ne i}},\qquad
+A_{ij}=\frac{\partial^2 L}{\partial v_i\partial v_j}.
+\end{equation}
+在固定 $q,t$ 下，$\dd p_i=\sum_j A_{ij}\dd v_j$。若 $\det A\ne0$，局部可得 $v(q,p,t)$。定义
+\begin{equation}\label{eq:Hdef}
+H(q,p,t)=\sum_i p_i v_i(q,p,t)-L(q,v(q,p,t),t).
+\end{equation}
+$q,p,t$ 是 $H$ 的独立变量，但速度仍通过反解隐含依赖它们。现在不省略任何链式法则项：
+\begin{align}
+\dd H&=\sum_i v_i\dd p_i+\sum_i p_i\dd v_i
+-\sum_i L_{q_i}\dd q_i-\sum_i L_{v_i}\dd v_i-L_t\dd t\notag\\
+&=\sum_i v_i\dd p_i-\sum_i L_{q_i}\dd q_i-L_t\dd t.
+\label{eq:dH}
+\end{align}
+这里 $L_{q_i}$ 固定 $v,t$，$L_t$ 固定 $q,v$。与 $H$ 的全微分比较，得到\textbf{尚未使用运动方程}的恒等式
+\begin{equation}\label{eq:Hpartials}
+\boxed{H_{p_i}=v_i,\qquad H_{q_i}=-L_{q_i},\qquad H_t=-L_t.}
+\end{equation}
+两侧偏导固定的变量不同：左侧分别固定其余 $q,p,t$，右侧固定其余 $q,v,t$；右侧最后都要代入 $v(q,p,t)$。
+
+还有一个有用核对：固定 $q,t$ 对 $p_j$ 求导，
+\begin{equation}
+H_{p_i p_j}=\pd{v_i}{p_j}=(A^{-1})_{ij}.
+\end{equation}
+这说明 $L$ 关于速度的 Hessian 与 $H$ 关于动量的 Hessian 互为逆矩阵。
+
+\subsection{一般二次型与线性速度项}
+若 $A(q,t)$ 是对称可逆矩阵，
+\begin{equation}\label{eq:quadraticL}
+L=\tfrac12 v\trans A v+b\trans v-V(q,t),
+\end{equation}
+则 $p=Av+b$，$v=A^{-1}(p-b)$。直接展开
+\begin{align}
+H&=p\trans v-\tfrac12 v\trans Av-b\trans v+V\notag\\
+&=(p-b)\trans v-\tfrac12 v\trans Av+V
+=\tfrac12 v\trans Av+V\notag\\
+&=\boxed{\tfrac12(p-b)\trans A^{-1}(p-b)+V.}
+\label{eq:quadraticH}
+\end{align}
+线性速度项从 $H$ 的速度表示中消去，却通过 $p-b$ 留在动量表示中。因此有线性速度项时，不能直接把共轭动量当作机械动量。
+
+\begin{exam}{完整例题 1：耦合动能的 Legendre 变换}
+给定 $m>0$、$k>0$、$|\lambda|<1$，
+\[
+L=\frac m2(\dot q_1^2+2\lambda\dot q_1\dot q_2+\dot q_2^2)
+-\frac k2(q_1^2+q_2^2).
+\]
+求 $H$ 并核对运动方程。
+\end{exam}
+动量为 $p_1=m(\dot q_1+\lambda\dot q_2)$、$p_2=m(\lambda\dot q_1+\dot q_2)$。速度 Hessian 的行列式为 $m^2(1-\lambda^2)>0$，所以
+\begin{equation}
+\dot q_1=\frac{p_1-\lambda p_2}{m(1-\lambda^2)},\qquad
+\dot q_2=\frac{p_2-\lambda p_1}{m(1-\lambda^2)}.
+\end{equation}
+于是
+\begin{equation}\label{eq:coupledH}
+H=\frac{p_1^2-2\lambda p_1p_2+p_2^2}{2m(1-\lambda^2)}
++\frac k2(q_1^2+q_2^2).
+\end{equation}
+第 2 节的 Hamilton 方程给出上述速度式及 $\dot p_i=-kq_i$。对动量定义求时间导数，得到
+\begin{equation}
+m(\ddot q_1+\lambda\ddot q_2)+kq_1=0,\qquad
+m(\lambda\ddot q_1+\ddot q_2)+kq_2=0,
+\end{equation}
+与直接代入 E--L 的结果一致。$\lambda=0$ 时回到两个独立振子；$\lambda\to\pm1$ 时不能继续使用含 $1/(1-\lambda^2)$ 的反解，因为 Legendre 映射退化。
+\checkpoint{$H$ 中交叉项为 $-2\lambda p_1p_2$，与 $L$ 中速度交叉项的正号不同；其来源是逆矩阵。}
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{Hamilton 方程：从微分恒等式到运动}
+\subsection{使用 E--L 方程的准确位置}
+沿物理轨道，已有 E--L 方程给出
+\begin{equation}
+\dot p_i=\td{}{t}L_{\dot q_i}=L_{q_i}.
+\end{equation}
+把它与式 \eqref{eq:Hpartials} 合并，才得到
+\begin{equation}\label{eq:Ham}
+\boxed{\dot q_i=H_{p_i},\qquad \dot p_i=-H_{q_i}.}
+\end{equation}
+第一个等式来自 Legendre 定义，第二个等式还用了动力学。反过来，若 $H$ 是上述正则 $L$ 的 Legendre 变换，Hamilton 第一式恢复 $p=L_{\dot q}$，第二式给出 $\dot p=L_q$，所以又回到 E--L。两种描述在此条件下等价。
+
+$2n$ 个一阶方程需要初始 $(q(t_0),p(t_0))$，与 $n$ 个二阶方程需要初始 $(q(t_0),\dot q(t_0))$ 的数据量相同。“$q,p$ 独立”指相空间坐标及变分的独立性，不是说它们沿运动互不相关。
+
+\subsection{相空间作用量：为什么可以独立变分动量}
+定义
+\begin{equation}\label{eq:phase-action}
+\mathcal A[q,p]=\int_{t_1}^{t_2}\left(\sum_i p_i\dot q_i-H(q,p,t)\right)\dd t.
+\end{equation}
+固定 $t_1,t_2$ 及两端的 $q$，不固定两端的 $p$。现在 $q(t)$、$p(t)$ 是两组独立的试探函数；$\delta\dot q=\dd(\delta q)/\dd t$ 仍成立。第一变分为
+\begin{align}
+\delta\mathcal A
+&=\int\sum_i[\dot q_i\delta p_i+p_i\delta\dot q_i-H_{q_i}\delta q_i-H_{p_i}\delta p_i]\dd t\notag\\
+&=\left[\sum_i p_i\delta q_i\right]_{t_1}^{t_2}
++\int\sum_i[(\dot q_i-H_{p_i})\delta p_i
+-(\dot p_i+H_{q_i})\delta q_i]\dd t.
+\end{align}
+边界项因 $\delta q(t_1)=\delta q(t_2)=0$ 消失。内部 $\delta p_i$ 与 $\delta q_i$ 独立任意，故各自系数为零，得到式 \eqref{eq:Ham}。不需要把端点的 $p$ 也固定。
+
+对正则系统，先由 $p$ 的变分得到 $\dot q=H_p$，代回式 \eqref{eq:phase-action} 恰好恢复 $\int L\dd t$。这是一种等价的变分表述，不是把拉格朗日变分中的 $\delta\dot q$ 错当成独立量。
+
+\subsection{守恒与“总能量”的条件}
+沿 Hamilton 轨道，
+\begin{align}
+\td Ht&=\sum_i(H_{q_i}\dot q_i+H_{p_i}\dot p_i)+H_t\notag\\
+&=\sum_i(H_{q_i}H_{p_i}-H_{p_i}H_{q_i})+H_t=H_t.
+\end{align}
+故 $H_t=0$ 保证 $H$ 守恒。$H$ 的定义仍是式 \eqref{eq:Hdef}；它是否等于通常的机械能要根据 $L$ 和坐标判断。例如定常坐标下 $L=T_2-V$，$T_2$ 是速度的二次齐次式，由 Euler 齐次定理 $\sum_i\dot q_i(T_2)_{\dot q_i}=2T_2$，所以 $H=T_2+V$。
+
+更一般地，若 $L=T_2+T_1+T_0-V$，其中 $T_r$ 对速度是 $r$ 次齐次的，则
+\begin{equation}
+H=(2T_2+T_1)-(T_2+T_1+T_0-V)=T_2-T_0+V.
+\end{equation}
+含时坐标变换可能产生 $T_0$，故不能不加判断地把新 Hamiltonian 当成原惯性系的能量。
+
+\begin{result}{本节闭卷推导链}
+正则 $L$ $\to$ 反解速度 $\to$ $\dd H$ 中 $\dd\dot q$ 项抵消 $\to$ 比较独立微分 $\to$ 使用 E--L 得 Hamilton 方程。另一条路线是独立变分式 \eqref{eq:phase-action} 中的 $q,p$。
+\end{result}
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{Poisson bracket：统一写出演化与对称性}
+\subsection{定义不是量子对易子}
+在正则坐标中定义
+\begin{equation}\label{eq:PB}
+\boxed{\pb f g=\sum_{i=1}^n\left(\pd f{q_i}\pd g{p_i}-\pd f{p_i}\pd g{q_i}\right).}
+\end{equation}
+求偏导时固定同一时刻的其他相空间变量。特别地，
+\begin{equation}
+\pb{q_i}{q_j}=0,\quad \pb{p_i}{p_j}=0,\quad
+\pb{q_i}{p_j}=\delta_{ij},\quad \pb{p_i}{q_j}=-\delta_{ij}.
+\end{equation}
+Poisson 括号作用于经典相空间函数；量子对易子 $[\hat f,\hat g]$ 作用于算符。形式对应 $[\hat f,\hat g]/(\mathrm i\hbar)\leftrightarrow\pb f g$ 在经典极限及适当量子化条件下有用，但不是说两者是同一个运算，也不能对任意函数无条件逐项替换。
+
+\subsection{演化公式与守恒量}
+对 $f(q,p,t)$ 用链式法则并代入 Hamilton 方程：
+\begin{equation}\label{eq:evolution}
+\td ft=\sum_i(f_{q_i}H_{p_i}-f_{p_i}H_{q_i})+f_t
+=\boxed{\pb f H+\pd ft}.
+\end{equation}
+因此没有显含时的 $f$ 守恒，当且仅当 $\pb f H=0$（在相应轨道域上）；含时 $f$ 的条件则是 $\pb f H+f_t=0$。不能把后者中的 $f_t$ 漏掉。
+
+\subsection{代数性质与 Jacobi 恒等式的来源}
+由定义直接得到双线性、反对称及乘法法则：
+\begin{align}
+\pb{af+bg}{h}&=a\pb f h+b\pb g h,\qquad \pb f g=-\pb g f,\\
+\pb{fg}{h}&=f\pb g h+g\pb f h.
+\end{align}
+其中 $a,b$ 是不依赖相空间的系数。Jacobi 恒等式为
+\begin{equation}\label{eq:Jacobi}
+\pb f{\pb g h}+\pb g{\pb h f}+\pb h{\pb f g}=0.
+\end{equation}
+下面说明它为什么成立，而非把它当作额外假设。写
+\begin{equation}
+z=(q_1,\ldots,q_n,p_1,\ldots,p_n)\trans,\qquad
+\mathbb J=\begin{pmatrix}0&I\\-I&0\end{pmatrix},
+\quad\pb f g=f_a\mathbb J_{ab}g_b,
+\end{equation}
+此小段中重复的 $a,b,c,d$ 对 $1,\ldots,2n$ 求和。展开一个嵌套括号：
+\begin{equation}
+\pb f{\pb g h}
+=f_a\mathbb J_{ab}g_{cb}\mathbb J_{cd}h_d
++f_a\mathbb J_{ab}g_c\mathbb J_{cd}h_{db}.
+\end{equation}
+循环相加后，所有项都含某一个函数的二阶导数。以 $f$ 的二阶导数为例，它们是
+\begin{equation}
+g_a\mathbb J_{ab}h_c\mathbb J_{cd}f_{db}
++h_a\mathbb J_{ab}f_{cb}\mathbb J_{cd}g_d.
+\end{equation}
+第一项中作指标替换 $(a,b,c,d)\mapsto(d,c,a,b)$，利用 $f_{bc}=f_{cb}$ 及 $\mathbb J_{dc}=-\mathbb J_{cd}$，它恰好变成第二项的负数。$g,h$ 的二阶导数项同理成对抵消。这里用了 $\mathbb J$ 常数且反对称、函数二阶混合偏导可交换。
+
+一个推论是：若 $f,g$ 都守恒，即使它们显含时间，$\pb f g$ 也守恒。因为 Jacobi 恒等式和显式时间微分的乘法法则给出
+\begin{equation}
+\td{}{t}\pb f g
+=\pb{\pb f H+f_t}{g}+\pb f{\pb g H+g_t}=0.
+\end{equation}
+
+\begin{exam}{完整例题 2：为什么经典角动量也满足同样的代数}
+给定 $L_x=yp_z-zp_y$、$L_y=zp_x-xp_z$，逐项求 $\pb{L_x}{L_y}$，并解释 $L_z$ 生成的变换。
+\end{exam}
+两组梯度分别为
+\begin{align}
+\nabla_qL_x&=(0,p_z,-p_y),&\nabla_pL_x&=(0,-z,y),\\
+\nabla_qL_y&=(-p_z,0,p_x),&\nabla_pL_y&=(z,0,-x).
+\end{align}
+于是
+\begin{equation}
+\pb{L_x}{L_y}=(0,p_z,-p_y)\cdot(z,0,-x)
+-(0,-z,y)\cdot(-p_z,0,p_x)=xp_y-yp_x=L_z.
+\end{equation}
+循环置换给出 $\pb{L_i}{L_j}=\epsilon_{ijk}L_k$。这个结论完全来自经典定义，没有使用算符或 $\hbar$。
+
+令 $\delta f=\varepsilon\pb f{L_z}$，则
+\begin{equation}
+\delta(x,y,z)=\varepsilon(-y,x,0),\qquad
+\delta(p_x,p_y,p_z)=\varepsilon(-p_y,p_x,0).
+\end{equation}
+这正是位置和动量同时绕 $+z$ 轴作主动小角转动。若 $H=p^2/(2m)+V(|q|)$，两个标量都不受该转动影响，故 $\pb H{L_z}=0$，并由反对称性得到 $\dot L_z=\pb{L_z}H=0$。
+\checkpoint{这里的经典 $L_z$ 与量子关系 $[\hat L_x,\hat L_y]=\mathrm i\hbar\hat L_z$ 结构相似；前者的右侧没有 $\mathrm i\hbar$。}
+
+\subsection{一般生成元与微小正则变换}
+给定函数 $G(q,p)$，规定
+\begin{equation}\label{eq:infinitesimal}
+\delta q_i=\varepsilon G_{p_i},\qquad
+\delta p_i=-\varepsilon G_{q_i},\qquad
+\delta f=\varepsilon\pb f G.
+\end{equation}
+例如 $G=p_x$ 生成沿 $x$ 的平移；$G=L_z$ 生成上述转动；以 $G=H$、$\varepsilon=\dd t$ 则恢复无显式时间项的动力学演化。这些变换为什么保持正则结构，下一节将给出精确判据。
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{Canonical transformation：保持什么才叫正则}
+\subsection{定义与基本括号判据}
+考虑同一时刻的局部可逆变换
+\begin{equation}
+Q_i=Q_i(q,p,t),\qquad P_i=P_i(q,p,t).
+\end{equation}
+本文采用保持正则辛结构的正则变换定义：在新变量中仍能以同一个时间参数写 Hamilton 方程，并保持正则 Poisson 括号。判据为
+\begin{equation}\label{eq:canonicalPB}
+\boxed{\pb{Q_i}{Q_j}_{q,p}=0,\quad
+\pb{P_i}{P_j}_{q,p}=0,\quad
+\pb{Q_i}{P_j}_{q,p}=\delta_{ij}.}
+\end{equation}
+左侧必须先把 $Q,P$ 当成旧变量的函数求导；若直接在新坐标中形式上宣布 $\pb QP=1$，等于跳过了待检验的内容。
+
+设 $Z=(Q,P)\trans$，$M=\partial Z/\partial z$。链式法则给出
+\begin{equation}
+\pb{Z_a}{Z_b}_{q,p}=(M\mathbb J M\trans)_{ab}.
+\end{equation}
+所以判据也可写为
+\begin{equation}\label{eq:symplectic}
+\boxed{M\mathbb J M\trans=\mathbb J.}
+\end{equation}
+由此又得 $M\trans\mathbb J M=\mathbb J$：对前式取逆，利用 $\mathbb J^{-1}=-\mathbb J$，再左右乘 $M\trans,M$ 即得。这是常见的另一种写法。
+
+对任意函数 $f,g$，$\nabla_z f=M\trans\nabla_Z f$，因此
+\begin{equation}\label{eq:PB-invariant}
+\pb f g_{q,p}=(\nabla_Z f)\trans M\mathbb J M\trans\nabla_Z g
+=\pb f g_{Q,P}.
+\end{equation}
+基本括号判据因而保证所有函数的括号都不变。
+
+\subsection{为什么 Hamilton 方程的形式得到保持}
+先看无显式时间依赖的变换，令 $K(Z,t)=H(z(Z),t)$。则
+\begin{equation}
+\dot Z=M\dot z=M\mathbb J\nabla_zH
+=M\mathbb J M\trans\nabla_ZK=\mathbb J\nabla_ZK.
+\end{equation}
+这正是 $\dot Q=K_P$、$\dot P=-K_Q$。它说明判据保持的是整个 Hamilton 结构，而非某一道题的方程恰巧长得相似。
+
+若变换显含时间，$\dot Z=M\dot z+\partial_tZ$ 多出一项，故一般不能只令 $K=H\circ z(Z,t)$。第 5 节将从生成函数推导所需修正。
+
+\subsection{与面积、体积的关系；为什么体积还不够}
+用微分形式写，正则结构是
+\begin{equation}
+\omega=\sum_i\dd q_i\wedge\dd p_i
+=\sum_i\dd Q_i\wedge\dd P_i.
+\end{equation}
+楔积 $\dd q\wedge\dd p$ 可理解为有方向的无穷小面积元。保持 $\omega$ 就保持由 $\omega^n/n!$ 定义的相空间体积及其方向，因此正则 Jacobian 满足 $\det M=+1$。仅对式 \eqref{eq:symplectic} 取行列式只能先得 $(\det M)^2=1$；正号由体积形式的方向也被保持得到。
+
+当 $n=1$ 时，$2\times2$ 矩阵满足 $M\mathbb J M\trans=(\det M)\mathbb J$，所以局部可逆且 $\det M=1$ 就足够。但 $n\ge2$ 时，保总体积不保证保每一对共轭变量的结构。例如
+\begin{equation}\label{eq:volume-counter}
+Q_1=2q_1,\quad P_1=p_1,\qquad
+Q_2=q_2,\quad P_2=p_2/2
+\end{equation}
+的总 Jacobian 行列式为 $1$，却有 $\pb{Q_1}{P_1}=2$、$\pb{Q_2}{P_2}=1/2$，故不是正则变换。
+
+\begin{exam}{完整例题 3：非线性坐标替换必须同时改动量}
+在 $q>0$ 上令 $Q=\ln(q/q_*)$，其中 $q_*>0$ 是固定长度。求使其正则的 $P$，并变换谐振子 Hamiltonian。
+\end{exam}
+要求 $\pb QP=Q_qP_p=P_p/q=1$，故 $P=qp+c(q,t)$。取最简单的 $c=0$，得到
+\begin{equation}
+Q=\ln(q/q_*),\quad P=qp,\qquad q=q_*\mathrm e^Q,\quad p=\frac{P}{q_*\mathrm e^Q}.
+\end{equation}
+一自由度的其余基本括号自动为零，且该变换在 $q>0$ 可逆。于是
+\begin{equation}
+K=\frac{P^2\mathrm e^{-2Q}}{2m q_*^2}
++\frac{m\omega^2 q_*^2\mathrm e^{2Q}}2.
+\end{equation}
+新方程为
+\begin{equation}
+\dot Q=\frac{P\mathrm e^{-2Q}}{m q_*^2},\qquad
+\dot P=\frac{P^2\mathrm e^{-2Q}}{m q_*^2}-m\omega^2q_*^2\mathrm e^{2Q}.
+\end{equation}
+在旧变量中，$\dot Q=\dot q/q=p/(mq)$，$\dot P=\dot q\,p+q\dot p=p^2/m-m\omega^2q^2$，与新方程完全一致。$Q$ 无量纲而 $P$ 有作用量量纲；对数中保留 $q_*$ 避免对有量纲的数直接取对数。
+\checkpoint{若只取 $Q=\ln(q/q_*)$、仍令 $P=p$，则 $\pb QP=1/q$，通常不等于 $1$。}
+
+\subsection{微小生成变换为什么正则}
+把式 \eqref{eq:infinitesimal} 写成 $Q_i=q_i+\varepsilon G_{p_i}$、$P_j=p_j-\varepsilon G_{q_j}$，则
+\begin{align}
+\pb{Q_i}{P_j}
+&=\delta_{ij}+\varepsilon\pb{G_{p_i}}{p_j}
+-\varepsilon\pb{q_i}{G_{q_j}}+O(\varepsilon^2)\notag\\
+&=\delta_{ij}+\varepsilon G_{p_iq_j}-\varepsilon G_{q_jp_i}
++O(\varepsilon^2)=\delta_{ij}+O(\varepsilon^2).
+\end{align}
+另外两类括号的一阶项同样抵消。更精确的有限变换由参数 $\varepsilon$ 的流方程 $\dd z/\dd\varepsilon=\mathbb J\nabla G$ 定义；这条流在存在范围内严格保持正则结构。有限步公式 $Z=z+\varepsilon\mathbb J\nabla G$ 本身通常只有一阶准确，不能直接当成任意有限 $\varepsilon$ 的精确正则映射。
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{生成函数：四种形式从同一个边界项得到}
+\subsection{从相空间作用量的全微分开始}
+希望旧、新相空间作用量描述同一运动，允许被积一形式相差一个全微分。局部取
+\begin{equation}\label{eq:oneform}
+\sum_i p_i\dd q_i-H\dd t
+=\sum_i P_i\dd Q_i-K\dd t+\dd F_1.
+\end{equation}
+于是
+\begin{equation}\label{eq:F1diff}
+\dd F_1=\sum_i p_i\dd q_i-\sum_i P_i\dd Q_i+(K-H)\dd t.
+\end{equation}
+“局部”很关键：固定时刻，正则性保证 $\sum p_i\dd q_i-\sum P_i\dd Q_i$ 是闭一形式；在单连通的小坐标域内它才保证是某个函数的微分。并且要能以 $(q,Q)$ 作为该变换图上的独立变量，才能选第一类生成函数 $F_1(q,Q,t)$。
+
+比较式 \eqref{eq:F1diff} 中各独立微分系数，得到
+\begin{equation}
+\boxed{p_i=(F_1)_{q_i},\qquad P_i=-(F_1)_{Q_i},\qquad
+K=H+(F_1)_t.}
+\end{equation}
+最后的时间偏导固定 $q,Q$。相空间作用量的端点差为 $F_1(t_2)-F_1(t_1)$；固定相容的端点数据后其变分不改变体内方程。不同生成函数对应不同的端点坐标选择，不能把“旧两端 $q$ 固定”未经转换就一律当作“新两端 $Q$ 固定”。
+
+\subsection{对生成函数再作 Legendre 变换}
+第一类的负号来自 $-P\dd Q$。若想用新动量 $P$ 取代 $Q$，定义
+\begin{equation}
+F_2(q,P,t)=F_1(q,Q,t)+\sum_iQ_iP_i.
+\end{equation}
+全微分中 $-P\dd Q$ 与 $+P\dd Q$ 抵消，故
+\begin{equation}
+\dd F_2=\sum_i p_i\dd q_i+\sum_iQ_i\dd P_i+(K-H)\dd t,
+\end{equation}
+比较系数得到 $p_i=(F_2)_{q_i}$、$Q_i=(F_2)_{P_i}$。
+
+同样地，定义 $F_3=F_1-\sum_iq_ip_i$，有
+\begin{equation}
+\dd F_3=-\sum_iq_i\dd p_i-\sum_iP_i\dd Q_i+(K-H)\dd t;
+\end{equation}
+再令 $F_4=F_1-\sum_iq_ip_i+\sum_iQ_iP_i$，得到
+\begin{equation}
+\dd F_4=-\sum_iq_i\dd p_i+\sum_iQ_i\dd P_i+(K-H)\dd t.
+\end{equation}
+四类公式归纳如下，时间偏导一律固定该行列出的两个独立变量：
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+类型与独立变量 & 旧变量关系 & 新变量关系 & Hamiltonian\\\midrule
+$F_1(q,Q,t)$ & $p_i=(F_1)_{q_i}$ & $P_i=-(F_1)_{Q_i}$ & $K=H+(F_1)_t$\\
+$F_2(q,P,t)$ & $p_i=(F_2)_{q_i}$ & $Q_i=(F_2)_{P_i}$ & $K=H+(F_2)_t$\\
+$F_3(p,Q,t)$ & $q_i=-(F_3)_{p_i}$ & $P_i=-(F_3)_{Q_i}$ & $K=H+(F_3)_t$\\
+$F_4(p,P,t)$ & $q_i=-(F_4)_{p_i}$ & $Q_i=(F_4)_{P_i}$ & $K=H+(F_4)_t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里先写 $H+(F_a)_t$，最后必须利用变换关系，把右侧所有旧变量改写成 $(Q,P,t)$，才是新 Hamiltonian $K(Q,P,t)$。
+
+\subsection{可逆性与如何选生成函数}
+给定 $F_2(q,P,t)$，先由 $p=\partial_qF_2$ 求 $P(q,p,t)$，再求 $Q=\partial_PF_2$。若
+\begin{equation}\label{eq:F2nondeg}
+\det\left(\frac{\partial^2F_2}{\partial q_i\partial P_j}\right)\ne0,
+\end{equation}
+这些步骤局部可行。其他三类有相应混合 Hessian 条件。任意一个函数不一定生成可逆的正则变换；生成函数类型也不是每种变换都能任意选。
+
+例如恒等变换 $Q=q$、$P=p$ 由 $F_2=\sum_iq_iP_i$ 生成，但一般不能写成只以独立 $q,Q$ 为变量的 $F_1$，因为在恒等变换的图上 $Q=q$，两者不独立。例题 3 则由
+\begin{equation}
+F_2(q,P)=P\ln(q/q_*)
+\end{equation}
+生成：$p=P/q$、$Q=\ln(q/q_*)$，混合导数 $1/q\ne0$。若再加仅依赖 $t$ 的函数，变量变换不变，$K$ 只增加其时间导数，不改变 Hamilton 方程。
+
+\begin{exam}{完整例题 4：含时平移，漏掉时间项会怎样}
+旧 Hamiltonian 为 $H=p^2/(2m)+V(q)$。取给定的光滑函数 $a(t)$，令 $Q=q-a(t)$、$P=p$。构造生成函数并求新运动方程。
+\end{exam}
+取
+\begin{equation}
+F_2(q,P,t)=[q-a(t)]P.
+\end{equation}
+它给出 $p=P$、$Q=q-a$ 及 $(F_2)_t=-\dot aP$，故
+\begin{equation}\label{eq:movingK}
+\boxed{K(Q,P,t)=\frac{P^2}{2m}+V(Q+a(t))-\dot a(t)P.}
+\end{equation}
+相应方程为
+\begin{equation}
+\dot Q=\frac Pm-\dot a,\qquad \dot P=-V'(Q+a).
+\end{equation}
+因此 $\dot q=\dot Q+\dot a=P/m$，$\dot p=-V'(q)$，与原方程一致。再微分一次可得 $m\ddot Q=-V'(Q+a)-m\ddot a$，显出加速坐标的惯性力。
+
+若漏掉 $-\dot aP$，就会错误得到 $\dot Q=P/m$，与 $Q=q-a$ 的链式法则冲突。这里 $P=p$ 仍是原惯性系动量，并非 $m\dot Q$；正则动量不必等于新坐标速度乘质量。
+\checkpoint{$a=\text{常数}$ 时 $K=H$ 的代换；$a=ut$ 时有 $-uP$ 项；$\ddot a\ne0$ 时新坐标方程出现惯性力。}
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{Hamilton--Jacobi theory：把运动藏进一个函数}
+\subsection{目标：找到运动过程中不再变化的新变量}
+若能作一个含时正则变换，使新 Hamiltonian 恰好为零，则
+\begin{equation}
+K=0\quad\Longrightarrow\quad\dot Q_i=0,\quad\dot P_i=0.
+\end{equation}
+这并不意味着粒子静止；运动被转移到含时的逆变换 $q(Q,P,t),p(Q,P,t)$ 中。选第二类生成函数，记为
+\begin{equation}
+F_2(q,P,t)=S(q,\alpha,t),\qquad P_i=\alpha_i,\quad Q_i=\beta_i.
+\end{equation}
+由上一节的公式，
+\begin{equation}
+p_i=\pd S{q_i},\qquad \beta_i=\pd S{\alpha_i},\qquad
+0=K=H(q,p,t)+\pd St.
+\end{equation}
+消去 $p$，得到 Hamilton--Jacobi（HJ）方程
+\begin{equation}\label{eq:HJ}
+\boxed{\pd St+H\left(q_1,\ldots,q_n,
+\pd S{q_1},\ldots,\pd S{q_n},t\right)=0.}
+\end{equation}
+它是一阶非线性偏微分方程；$p_i=\partial_{q_i}S$ 不是事后猜测，而是生成函数的定义关系。
+
+\subsection{什么叫完全积分，怎样恢复初始条件}
+为了表示一般局部运动，需要一族含 $n$ 个独立参数的解 $S(q,\alpha,t)$，并满足
+\begin{equation}\label{eq:complete}
+\det\left(\frac{\partial^2S}{\partial q_i\partial\alpha_j}\right)\ne0.
+\end{equation}
+这样的解族称为完全积分。额外的整体加法常数不改变 $p$，不算第 $n+1$ 个有效运动参数。HJ 方程的任意一个特解未必是完全积分。
+
+已知 $(q_0,p_0)$ 于 $t_0$，解题步骤为：
+\begin{enumerate}
+\item 在 $p_{0i}=S_{q_i}(q_0,\alpha,t_0)$ 中求 $\alpha$；式 \eqref{eq:complete} 保证局部可解。
+\item 计算 $\beta_i=S_{\alpha_i}(q_0,\alpha,t_0)$，此后 $\alpha,\beta$ 都固定。
+\item 从 $\beta_i=S_{\alpha_i}(q,\alpha,t)$ 反解 $q(t)$，再代回 $p_i=S_{q_i}$。
+\end{enumerate}
+这给出 $2n$ 个运动常数。若 $S$ 加上 $C(\alpha)$，$p$ 不变，$\beta$ 改为 $\beta+\partial_\alpha C$；它只是常数标记的重新选择。
+
+\subsection{直接核对：HJ 的解确实给出 Hamilton 轨道}
+固定参数 $\alpha$，有 $p_i=S_{q_i}$。对 HJ 方程关于 $\alpha_j$ 求导，
+\begin{equation}
+S_{t\alpha_j}+\sum_iH_{p_i}S_{q_i\alpha_j}=0.
+\end{equation}
+而 $\beta_j=S_{\alpha_j}$ 沿轨道不变，故
+\begin{equation}
+0=\dot\beta_j=S_{t\alpha_j}+\sum_iS_{q_i\alpha_j}\dot q_i.
+\end{equation}
+相减并用混合 Hessian 可逆，得到 $\dot q_i=H_{p_i}$。接着，对 HJ 方程关于 $q_i$ 求导，
+\begin{equation}
+S_{tq_i}+H_{q_i}+\sum_kH_{p_k}S_{q_kq_i}=0.
+\end{equation}
+另一方面 $\dot p_i=S_{q_it}+\sum_k S_{q_iq_k}\dot q_k$，代入第一条 Hamilton 方程即得 $\dot p_i=-H_{q_i}$。这也说明非退化条件在恢复一般轨道时为何必要。
+
+\subsection{为什么主函数与真实轨道的作用量有关}
+原笔记中的 $S[q]=\int L\dd t$ 是路径泛函；现在考虑两端点附近由运动方程选出的某一条真实轨道分支，定义端点函数
+\begin{equation}
+S_{\rm cl}(q,t;q_0,t_0)=\int_{t_0}^{t}L(q_{\rm cl},\dot q_{\rm cl},\tau)\dd\tau.
+\end{equation}
+它的端点变化不是固定端点变分。为看清时间项，设末端总坐标变化为 $\Delta q_i$，末端时间变化为 $\Delta t$。同一时刻的路径变化为 $\delta q_i=\Delta q_i-\dot q_i\Delta t$；运动方程使体内变分项消失，边界贡献为
+\begin{align}
+\Delta S_{\rm cl}
+&=\sum_i p_i\delta q_i+L\Delta t\notag\\
+&=\sum_i p_i\Delta q_i+
+\left(L-\sum_i p_i\dot q_i\right)\Delta t
+=\sum_i p_i\Delta q_i-H\Delta t.
+\end{align}
+若两端都可变化，完整式为
+\begin{equation}\label{eq:endpoint}
+\dd S_{\rm cl}=\sum_i p_i\dd q_i-H\dd t
+-\sum_i p_{0i}\dd q_{0i}+H_0\dd t_0.
+\end{equation}
+固定初始端点后，$S_{{\rm cl},q_i}=p_i$、$S_{{\rm cl},t}=-H$，因此满足 HJ 方程。这不是把“驻值作用量为零”代入：作用量一般不为零，消失的是固定端点时的第一变分。
+
+把初始端点或初始动量作为参数，并在适当非退化区域选取分支，就能构造所需解族。不同端点约定可能对应不同类的生成函数；不能把每一种端点作用量都未经变换直接认作同一个 $F_2$。
+
+\begin{exam}{完整例题 5：自由粒子的 HJ 完全积分}
+对 $n$ 维自由粒子 $H=\sum_i p_i^2/(2m)$，构造完全积分并恢复一般运动。
+\end{exam}
+取
+\begin{equation}
+S(q,\alpha,t)=\sum_i\alpha_iq_i-\frac{t}{2m}\sum_i\alpha_i^2.
+\end{equation}
+则 $S_t=-\alpha^2/(2m)$、$S_{q_i}=\alpha_i$，所以 HJ 方程恰好为零；混合 Hessian 是单位矩阵。由
+\begin{equation}
+p_i=\alpha_i,\qquad \beta_i=q_i-\alpha_it/m
+\end{equation}
+得到 $q_i(t)=\beta_i+\alpha_it/m$。在 $t_0$ 的初始条件给出 $\alpha_i=p_{0i}$、$\beta_i=q_{0i}-p_{0i}t_0/m$，即
+\begin{equation}
+q_i(t)=q_{0i}+\frac{p_{0i}}m(t-t_0),\qquad p_i(t)=p_{0i}.
+\end{equation}
+新变量确实都是常数，旧坐标仍随时间运动。
+
+固定两端的另一种写法为
+\begin{equation}
+S_{\rm cl}(q,t;q_0,t_0)=\frac{m|q-q_0|^2}{2(t-t_0)},\qquad t\ne t_0.
+\end{equation}
+它满足 $p=m(q-q_0)/(t-t_0)$ 和 $\partial_tS_{\rm cl}=-p^2/(2m)$。这是按端点标记的作用量，和上面的按常动量 $\alpha$ 标记的完全积分是相关但不同的函数。
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{变量分离与作用量积分：不是凭空猜出的积分}
+\subsection{时间分离：为什么写成负的能量乘时间}
+若 $H$ 不显含 $t$，能量 $E$ 沿轨道守恒。可寻找如下形式的 HJ 解族：
+\begin{equation}\label{eq:time-sep}
+S(q,\alpha,t)=W(q,\alpha)-E(\alpha)t.
+\end{equation}
+代入 HJ 方程，$S_t=-E$，因此
+\begin{equation}\label{eq:stationaryHJ}
+\boxed{H(q,\partial_qW)=E.}
+\end{equation}
+$W$ 称为 Hamilton 特征函数。负号不是约定任取：在本文 $K=H+S_t=0$ 的约定下，必须有 $S_t=-E$。这是构造自治系统完全积分的一种方法，不是说 HJ 方程的所有解都必须采用同一种分离形式。
+
+若选参数 $\alpha=(E,\alpha_2,\ldots)$，则
+\begin{equation}
+\beta_E=W_E-t,\qquad \beta_j=W_{\alpha_j}\quad(j\ge2).
+\end{equation}
+但若参数是 $(E_1,\ldots,E_n)$ 且 $E=\sum_iE_i$，就有 $\beta_i=W_{E_i}-t$。对参数求导时必须同时对 $E(\alpha)$ 求导，不能把它一律当作独立常数。
+
+\subsection{空间变量分离：常数究竟从哪来}
+以直角坐标中可加的系统为例，
+\begin{equation}
+H=\sum_{i=1}^n\left[\frac{p_i^2}{2m_i}+V_i(q_i)\right]
+=\sum_i h_i(q_i,p_i).
+\end{equation}
+尝试 $W(q)=\sum_iW_i(q_i)$，代入定态 HJ 方程得到
+\begin{equation}
+\sum_i\left[\frac{(W_i'(q_i))^2}{2m_i}+V_i(q_i)\right]=E.
+\end{equation}
+括号内每一项只依赖一个独立坐标。固定其他坐标，只改变 $q_j$，等式仍须在一个开域内成立；故第 $j$ 项对 $q_j$ 的导数必须为零。于是存在常数 $E_j$，使
+\begin{equation}\label{eq:separation}
+\frac{(W_j')^2}{2m_j}+V_j(q_j)=E_j,\qquad \sum_jE_j=E.
+\end{equation}
+这就是分离常数的来源。若总能量 $E$ 已指定，各 $E_j$ 中只有 $n-1$ 个独立；若构造包含所有能量的完全积分，可直接用 $n$ 个 $E_j$ 作为参数。
+
+以上只证明这类 $H$ 在这套坐标中可分离。耦合势 $V(q_1,q_2)$ 通常破坏该推导；有些系统在直角坐标不可分离，换成极坐标却可以。正则变换也不保证自动把一个一般非可积系统变成可分离系统。
+
+\subsection{从一阶微分关系到积分，而非倒猜答案}
+单自由度 $H=p^2/(2m)+V(q)$ 满足式 \eqref{eq:stationaryHJ} 时，
+\begin{equation}
+\frac1{2m}\left(\td Wq\right)^2+V(q)=E
+\quad\Longrightarrow\quad
+\td Wq=p(q,E)=\sigma\sqrt{2m[E-V(q)]},\quad\sigma=\pm1.
+\end{equation}
+现在只是解常微分方程 $W_q=p$：固定一个局部参考点 $q_*$，
+\begin{equation}\label{eq:Wquadrature}
+\boxed{W_\sigma(q,E)=\int_{q_*}^{q}
+\sigma\sqrt{2m[E-V(u)]}\,\dd u+C(E).}
+\end{equation}
+所以“把被积函数凑成根号”的依据是能量方程对 $p$ 的代数反解，再积分 $\dd W=p\dd q$。它不是事先知道轨道后再猜的表达式。实经典运动要求 $E\ge V(q)$；$\sigma$ 对应动量方向，不能在完整振动过程中始终只取正根。
+
+多维若已选定一个 HJ 解族，则在固定参数下
+\begin{equation}
+\dd W=\sum_i p_i(q;\alpha)\dd q_i,
+\qquad W=\int\sum_i p_i\dd q_i+\text{常数}.
+\end{equation}
+这里的 $p(q;\alpha)$ 是 HJ 解给出的梯度场，因而在适当小域内可积；任意指定的一组 $p_i(q)$ 未必满足 $\partial_jp_i=\partial_ip_j$，不能一概写成某个 $W$ 的梯度。只知道一个多维能量方程通常也不足以唯一确定全部 $p_i$。
+
+对上一小节的可分离系统，才进一步有
+\begin{equation}
+W=\sum_i\int^{q_i}p_i(u;E_i)\dd u.
+\end{equation}
+这解释了“一个多维作用量积分为何能拆成几个一维积分”所需的额外条件。
+
+\subsection{对能量求导，为什么能把时间找回来}
+在同一动量分支且参考点固定时，
+\begin{equation}
+\pd pE=\sigma\frac{m}{\sqrt{2m(E-V)}}=\frac mp.
+\end{equation}
+由 $\beta_E=S_E=W_E-t$ 得
+\begin{equation}\label{eq:time-integral}
+t+\beta_E=\int_{q_*}^{q}\frac m{p(u,E)}\dd u+C'(E).
+\end{equation}
+而 Hamilton 第一式为 $\dot q=p/m$，所以沿轨道 $\dd t=m\dd q/p$。式 \eqref{eq:time-integral} 正是时间积分；$\beta_E$ 或 $C'$ 负责起始时刻的选择。
+
+对式 \eqref{eq:time-integral} 关于 $t$ 求导，左侧为 $1$，右侧为 $(m/p)\dot q$，立即恢复 $\dot q=p/m$。因此只写出 $W$ 还不算完成 HJ 解题：还要对常数求偏导，才能恢复 $q(t)$。
+
+\begin{caution}{转向点附近应如何使用积分}
+在简单转向点 $q_t$，$p=0$，$W_q$ 可连续趋于零，但 $W_{qE}=m/p$ 发散，投影到同一个 $q$ 的局部动量分支失效。原 Hamilton 运动仍可光滑地经过转向点，只是必须换到另一动量分支。简单转向点的 $\int\dd q/\sqrt{|q-q_t|}$ 有限；分离曲线附近的周期则可能发散。
+
+若把积分下限也选成依赖 $E$ 的转向点，求导须使用变上、下限公式。对 $W=\int p\dd q$，下限边界项因 $p(q_t,E)=0$ 而消失；不可把这个结论随意用于其他被积函数。
+\end{caution}
+
+\begin{exam}{完整例题 6：谐振子的 HJ 解，逐步算出根号积分}
+对 $H=p^2/(2m)+m\omega^2q^2/2$、$E>0$，求 $W,S,q(t),p(t)$，说明分支，并计算闭合作用量与作用量-角变量。
+\end{exam}
+设 $A=\sqrt{2E/(m\omega^2)}$。先在 $-A<q<A$ 的 $p>0$ 分支、以 $q_*=0$ 为参考点工作。定态 HJ 方程给出
+\begin{equation}
+p_+=m\omega\sqrt{A^2-q^2},\qquad
+W_+(q,E)=m\omega\int_0^q\sqrt{A^2-u^2}\dd u.
+\end{equation}
+令 $u=A\sin\theta$，在 $-\pi/2<\theta<\pi/2$ 中 $\cos\theta>0$，所以
+\begin{align}
+\sqrt{A^2-u^2}\dd u
+&=A^2\cos^2\theta\dd\theta
+=\frac{A^2}{2}(1+\cos2\theta)\dd\theta,\\
+\int\sqrt{A^2-u^2}\dd u
+&=\frac{A^2}{2}(\theta+\sin\theta\cos\theta)+\text{常数}.
+\end{align}
+换回原变量得到
+\begin{equation}\label{eq:HO-W}
+\boxed{W_+=\frac{m\omega}{2}\left[
+q\sqrt{A^2-q^2}+A^2\arcsin(q/A)\right].}
+\end{equation}
+它也等于 $\frac E\omega[\arcsin x+x\sqrt{1-x^2}]$，其中 $x=q/A$。于是 $S=W_+-Et$。
+
+为了清楚展示对 $E$ 求导时的抵消，注意固定 $q$ 有 $x_E=-x/(2E)$，而
+\begin{equation}
+\td{}{x}[\arcsin x+x\sqrt{1-x^2}]=2\sqrt{1-x^2}.
+\end{equation}
+所以
+\begin{align}
+W_E&=\frac1\omega[\arcsin x+x\sqrt{1-x^2}]
++\frac E\omega\,2\sqrt{1-x^2}\left(-\frac x{2E}\right)\notag\\
+&=\frac1\omega\arcsin(q/A).
+\end{align}
+由 $\beta_E=W_E-t$，得局部解
+\begin{equation}\label{eq:HOsolution}
+q=A\sin[\omega(t+\beta_E)],\qquad
+p=m\omega A\cos[\omega(t+\beta_E)].
+\end{equation}
+在当前分支上要求余弦为正。完整周期运动由连续延伸相位、经过转向点后切换 $p_-$ 分支得到，不能在所有时刻都把 $\arcsin$ 限制在同一个主值区间。给定初始 $(q_0,p_0)\ne(0,0)$，
+\begin{equation}
+E=\frac{p_0^2}{2m}+\frac12m\omega^2q_0^2,\quad
+\theta_0=\operatorname{atan2}(m\omega q_0,p_0),\quad
+\omega(t+\beta_E)=\omega(t-t_0)+\theta_0
+\end{equation}
+按连续相位理解即可。$E=0$ 的平衡轨道应单独写 $q=p=0$。
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+\fill[teal!10] (0,0) ellipse (3 and 1.65);
+\draw[->,navy] (-3.6,0)--(3.7,0) node[right]{$q$};
+\draw[->,navy] (0,-2.2)--(0,2.25) node[above]{$p$};
+\draw[very thick,teal] (0,0) ellipse (3 and 1.65);
+\draw[very thick,teal,->] (-.55,1.62)--(.55,1.62);
+\draw[very thick,teal,->] (.55,-1.62)--(-.55,-1.62);
+\node[below left] at (-3,0){$-A$};\node[below right] at (3,0){$A$};
+\node[above right,font=\small] at (1.5,1.6){$p_+(q)>0$};
+\node[below right,font=\small] at (1.5,-1.6){$p_-(q)<0$};
+\node[navy,font=\small,fill=teal!10] at (0,.65){$\mathcal I=\oint p\,\dd q=\text{椭圆面积}$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{把几种“作用量”放在一起核对}
+对固定能量的真实轨道，有
+\begin{equation}
+L\dd t=\sum_i p_i\dd q_i-E\dd t,
+\end{equation}
+所以 $S$ 与 $W-Et$ 的关系也可直接从真实轨道积分理解。常见量必须区分如下：
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.38\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}@{}}
+\toprule
+对象 & 定义或关系 & 在哪里使用\\\midrule
+$S[q]$ & $\int L(q,\dot q,t)\dd t$ & 路径的泛函，可对试探轨道变分。\\
+$S(q,t;\alpha)$ & $S_q=p$、$S_t=-H$ & HJ 主函数，取定分支和参数后是端点变量的函数。\\
+$W(q;\alpha)$ & $\dd W=\sum_i p_i\dd q_i$，$S=W-Et$ & 自治系统的特征函数；局部梯度场积分。\\
+$\mathcal I(E)$ & $\oint p\dd q$ & 周期轨道的闭合积分，等于一自由度能量曲线围成的正面积。\\
+$J(E)$ & $\mathcal I(E)/(2\pi)$ & 作用量变量，与周期 $2\pi$ 的角变量共轭。\\
+\bottomrule
+\end{longtable}
+这些量都有作用量量纲，但不是同一个对象。对振子，$W(q)$ 在一条局部分支上是单值；沿整条闭合轨道走一周，累计的积分却为非零 $\mathcal I$，说明不能把跨越全部分支的 $W$ 当成全局单值函数并断言闭合积分必为零。
+
+\subsection{闭合作用量、周期与角变量}
+对具有两个简单转向点的单自由度束缚运动，
+\begin{equation}
+\mathcal I(E)=2\int_{q_-(E)}^{q_+(E)}\sqrt{2m[E-V(q)]}\dd q.
+\end{equation}
+因两端 $p=0$，求能量导数的边界项为零，因此
+\begin{equation}\label{eq:Iperiod}
+\boxed{\td{\mathcal I}{E}=2\int_{q_-}^{q_+}\frac m{p_+}\dd q=\mathcal T(E).}
+\end{equation}
+右侧是往返一次的时间。于是对 $J=\mathcal I/(2\pi)$，
+\begin{equation}
+\td EJ=\frac{2\pi}{\mathcal T(E)}=\Omega(J).
+\end{equation}
+在局部取第二类生成函数 $W(q,J)$，则 $p=W_q$、$\theta=W_J$；新 Hamiltonian 是 $K=E(J)$，所以 $\dot J=0$、$\dot\theta=\partial_JE=\Omega$。这里使用的是不含 $-Et$ 的 $W$，故新 Hamiltonian 为 $E(J)$；第 6 节使用 $S=W-Et$ 时则是 $K=0$，两者目标不同。
+
+对例题 6 的谐振子，用椭圆面积直接得到
+\begin{equation}
+\mathcal I=\pi A(m\omega A)=\frac{2\pi E}{\omega},\qquad
+J=\frac E\omega,\quad K=\omega J,\quad\dot\theta=\omega.
+\end{equation}
+也可显式写
+\begin{equation}\label{eq:HOactionangle}
+q=\sqrt{\frac{2J}{m\omega}}\sin\theta,\qquad
+p=\sqrt{2m\omega J}\cos\theta.
+\end{equation}
+逐项微分可验证
+\begin{equation}
+p\dd q=J\dd\theta+\dd(J\sin\theta\cos\theta).
+\end{equation}
+它与生成函数一形式关系一致，因而 $(\theta,J)$ 是正则变量。$\theta$ 是周期 $2\pi$ 的角，原点 $J=0$ 无法定义唯一相位。这里没有额外施加量子化条件；$\oint p\dd q$ 的经典定义本身不要求其为 $h$ 的整数倍。
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{综合应用：中心力中的分离、角度积分与轨道}
+\begin{exam}{完整例题 7：Kepler 势的 HJ 求解}
+平面内 $V(r)=-\kappa/r$，$\kappa>0$，$r>0$。从极坐标 Hamiltonian 出发，分离 HJ 方程，说明径向作用量积分如何产生时间和方位角，并求出圆锥曲线轨道。最后给出束缚椭圆的时间参数式。
+\end{exam}
+\subsection{先得到正确的正则动量}
+极坐标动能为 $T=m(\dot r^2+r^2\dot\phi^2)/2$。故
+\begin{equation}
+p_r=m\dot r,\qquad p_\phi=mr^2\dot\phi,\qquad
+H=\frac{p_r^2}{2m}+\frac{p_\phi^2}{2mr^2}-\frac\kappa r.
+\end{equation}
+$p_\phi$ 是角动量，不能写成 $m\dot\phi$。由于 $H_\phi=0$，$p_\phi=\ell$ 守恒。$H$ 虽不是单纯 $h_r(r,p_r)+h_\phi(\phi,p_\phi)$ 的和，仍可利用循环坐标分离。
+
+\subsection{从循环坐标得到分离形式}
+取参数为 $E,\ell$，尝试
+\begin{equation}
+S(r,\phi,t;E,\ell)=W_r(r;E,\ell)+\ell\phi-Et.
+\end{equation}
+这里 $S_\phi=\ell$ 正好落实已知守恒量。HJ 方程化为
+\begin{equation}
+\frac{(W_r')^2}{2m}+\frac{\ell^2}{2mr^2}-\frac\kappa r=E,
+\end{equation}
+所以在固定径向动量分支上
+\begin{equation}\label{eq:KeplerW}
+p_r=W_r'=\sigma\sqrt{2mE+\frac{2m\kappa}{r}-\frac{\ell^2}{r^2}},\qquad
+W_r=\int_{r_*}^{r}p_r(u;E,\ell)\dd u.
+\end{equation}
+这是径向积分的来源：先解能量方程得到 $p_r$，再积分 $W_r'=p_r$。方位部分是 $\int p_\phi\dd\phi=\ell\phi$。
+
+\subsection{对两个常数求导，分别得到时间和角度}
+固定积分参考点时，$\partial_Ep_r=m/p_r$、$\partial_\ell p_r=-\ell/(r^2p_r)$。于是
+\begin{align}
+\beta_E=S_E&=\int_{r_*}^{r}\frac m{p_r(u)}\dd u-t,
+\label{eq:Keplertime}\\
+\beta_\ell=S_\ell&=\phi-\int_{r_*}^{r}\frac{\ell}{u^2p_r(u)}\dd u.
+\label{eq:Keplerangle}
+\end{align}
+第一式等价于 $\dd t=m\dd r/p_r$；第二式等价于
+\begin{equation}
+\dd\phi=\frac{\ell}{r^2p_r}\dd r
+=\frac{\dot\phi}{\dot r}\dd r.
+\end{equation}
+所以“角度的积分”也来自对作用量求参数导数，并非额外塞入一条不相关的公式。混合 Hessian 为
+\begin{equation}
+\frac{\partial^2S}{\partial(r,\phi)\partial(E,\ell)}
+=\begin{pmatrix}m/p_r&-\ell/(r^2p_r)\\0&1\end{pmatrix},
+\end{equation}
+在 $p_r\ne0$ 的分支上行列式 $m/p_r\ne0$，满足局部完全积分条件。
+
+\subsection{把轨道积分真正算成圆锥曲线}
+取 $\ell>0$，$\ell<0$ 的情形可反转角度方向，$\ell=0$ 的径向运动另行处理。令 $u=1/r$，由式 \eqref{eq:Keplerangle} 或消去时间得到
+\begin{equation}
+\left(\td u\phi\right)^2
+=\frac{2mE}{\ell^2}+\frac{2m\kappa}{\ell^2}u-u^2.
+\end{equation}
+定义
+\begin{equation}
+c=\frac{m\kappa}{\ell^2},\qquad
+e=\sqrt{1+\frac{2E\ell^2}{m\kappa^2}}.
+\end{equation}
+根号内是 $c^2e^2-(u-c)^2$，于是局部分支上
+\begin{equation}
+\int\frac{\dd u}{\sqrt{c^2e^2-(u-c)^2}}
+=\arcsin\frac{u-c}{ce}+\text{常数}.
+\end{equation}
+选择近心点角度 $\phi_0$ 并把相位常数吸收后，得到
+\begin{equation}\label{eq:conic}
+\boxed{r(\phi)=\frac{\ell^2/(m\kappa)}{1+e\cos(\phi-\phi_0)}.}
+\end{equation}
+对有实际运动的参数，$0<e<1$ 为椭圆，$e=1$ 为抛物线，$e>1$ 为双曲线；$e=0$ 是圆轨道，应直接作为极限处理，不能使用含 $1/e$ 的中间代换。轨道只取使 $r>0$ 的部分。
+
+\subsection{椭圆如何恢复时间：偏近点角不是凭空引入}
+束缚非圆椭圆满足 $E<0$、$0<e<1$。令半长轴 $a=-\kappa/(2E)$，则由 $e$ 的定义
+\begin{equation}
+\ell^2=m\kappa a(1-e^2).
+\end{equation}
+设 $x=r/a$，径向能量方程给出
+\begin{equation}
+\dot r^2=\frac\kappa{ma}\frac{e^2-(x-1)^2}{x^2}.
+\end{equation}
+为了消去同样的二次根号，令
+\begin{equation}
+x=1-e\cos\eta,\qquad r=a(1-e\cos\eta).
+\end{equation}
+这就是偏近点角 $\eta$ 的代换来源。在从近心点向远心点运动的分支上 $0<\eta<\pi$，$\dd r=ae\sin\eta\dd\eta$，能量式中的根号变为 $e\sin\eta$，所以
+\begin{equation}
+\dd t=\sqrt{\frac{ma^3}{\kappa}}(1-e\cos\eta)\dd\eta.
+\end{equation}
+从近心点时刻 $t_p$ 积分并连续延伸，得到 Kepler 时间方程
+\begin{equation}\label{eq:Kepler-time}
+\boxed{t-t_p=\sqrt{\frac{ma^3}{\kappa}}(\eta-e\sin\eta).}
+\end{equation}
+它与 $r=a(1-e\cos\eta)$ 以及
+\begin{equation}
+\cos(\phi-\phi_0)=\frac{\cos\eta-e}{1-e\cos\eta},\qquad
+\sin(\phi-\phi_0)=\frac{\sqrt{1-e^2}\sin\eta}{1-e\cos\eta}
+\end{equation}
+共同给出完整的时间参数解。两条角度关系可由把 $r(\eta)$ 代入式 \eqref{eq:conic}，再用角度连续性确定正弦符号得到。$\mathcal T=2\pi\sqrt{ma^3/\kappa}$，与平方反比力的周期规律相符。
+
+\checkpoint{此例中的四步互相衔接：循环坐标给出 $\ell\phi$；能量方程给出 $\int p_r\dd r$；对 $E,\ell$ 求导给出时间及角度；二次根号的代换给出圆锥曲线和时间参数式。}
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{自测题：先遮住后面的解答}
+建议每题先写出独立变量、适用条件和目标，再做代数。这里的题目不复用原中文复习笔记中的摆、碰撞或四矢量题。
+
+\subsection{第一组：定义、偏导和守恒}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Legendre 变换与局部条件。}对 $f(v)=av^4/4$、$a>0$，在 $v>0$ 上求 $p(v)$、$g(p)$、$g'(p)$。$v=0$ 为什么不满足光滑逆映射条件？另给定 $L=(\dot q_1-\dot q_2)^2/2$，证明不能独立反解两个速度。
+\item \textbf{显含时的线性速度项。}给定 $L=m\dot q^2/2+a(t)\dot q-V(q)$，求 $p,H$ 和 Hamilton 方程，消去 $p$ 得二阶方程，并求沿轨道的 $\dot H$。
+\item \textbf{相空间作用量的端点。}对式 \eqref{eq:phase-action} 独立变分 $q,p$。说明为什么固定两端 $q$ 已足够，为什么不需要固定两端 $p$。
+\item \textbf{直接计算 Poisson 括号。}对一自由度 $f=q^2p$、$g=qp^2$，求 $\pb f g$ 和 $\pb g f$。
+\item \textbf{显含时的守恒量。}对自由粒子 $H=p^2/(2m)$，证明 $A=q-pt/m$、$B=p$ 都守恒，计算 $\pb AB$。为何 $\pb AH\ne0$ 并不构成反例？
+\end{enumerate}
+
+\subsection{第二组：正则判据与生成函数}
+\begin{enumerate}[resume,label=\textbf{\arabic*.}]
+\item \textbf{非线性正则变换。}检验 $Q=q^3$、$P=p/(3q^2)$ 在何域上正则，构造 $F_2(q,P)$，说明 $q=0$ 的问题。
+\item \textbf{体积判据的反例。}对式 \eqref{eq:volume-counter} 求 Jacobian 行列式及两个基本括号。对比一自由度时的结论。
+\item \textbf{第一类生成函数的符号。}给定 $F_1(q,Q)=m\omega qQ$，求 $Q,P$ 与 $q,p$ 的关系，把 $H=p^2/(2m)+m\omega^2q^2/2$ 改写成 $K$，并直接验算 $\pb QP$。
+\item \textbf{含时坐标中的完整运动。}对谐振子取 $Q=q-a(t)$、$P=p$。求 $K$、$Q$ 的二阶方程和一般解，说明为何不能令 $P=m\dot Q$。
+\end{enumerate}
+
+\subsection{第三组：HJ、变量分离与作用量}
+\begin{enumerate}[resume,label=\textbf{\arabic*.}]
+\item \textbf{负动量分支。}自由粒子 $E>0$，选 $S=-\sqrt{2mE}\,q-Et$。验证 HJ 方程，从 $\beta=S_E$ 求轨道和动量。若把负根漏掉，运动方向会如何改变？
+\item \textbf{两个独立振子。}对 $H=\sum_{i=1}^2[p_i^2/(2m_i)+m_i\omega_i^2q_i^2/2]$，用独立参数 $E_1,E_2$ 写出 $S$，求 $\beta_i$ 和轨道。再改用参数 $(E,\varepsilon)$，其中 $E_1=\varepsilon$、$E_2=E-\varepsilon$，写出对参数求导的结果。
+\item \textbf{分离失败。}若 $H=(p_1^2+p_2^2)/(2m)+\lambda q_1q_2$、$\lambda\ne0$，证明在这套坐标的开域中不存在 $S=W_1(q_1)+W_2(q_2)-Et$ 这种加法分离解。结论是否排除了其他坐标中的分离？
+\item \textbf{匀强重力场。}取 $V(q)=mgq$、$g>0$、$E-mgq>0$。在 $p>0$ 分支求 $W,S$，由 $S_E$ 恢复 $q(t)$ 和 $p(t)$，并说明转向时刻及之后的分支。
+\item \textbf{四次势的作用量与周期。}对 $V(q)=\lambda q^4$、$\lambda>0$，用 $q=(E/\lambda)^{1/4}x$ 求 $\mathcal I(E)$ 的能量标度，再用 $\dd\mathcal I/\dd E=\mathcal T$ 推出周期标度。无需求常数积分的数值。
+\item \textbf{全导数的 HJ 后果。}已知 $L'=L+\dd f(q,t)/\dd t$ 不改变旧笔记中的 E--L 运动方程。只从新动量的定义和 Legendre 变换证明 $P=p+f_q$、$K=H(q,P-f_q,t)-f_t$，并检验若 $S$ 满足旧 HJ 方程，则 $S'=S+f$ 满足新 HJ 方程。给出对应 $F_2$。
+\item \textbf{作用量-角变量的正则性。}对非零能量谐振子，取 $J=H/\omega$、$\theta=\operatorname{atan2}(m\omega q,p)$。在相位的局部分支上直接计算 $\pb\theta J$，再求 $\dot J,\dot\theta$，说明原点为何例外。
+\end{enumerate}
+
+\par\bigskip
+\Needspace{8\baselineskip}
+\section{自测题逐题解答}
+\subsection*{第 1 题：四次函数与退化动能}
+由定义 $p=av^3$，在 $v>0$ 可得 $v=(p/a)^{1/3}$、$p>0$。故
+\begin{equation}
+g=pv-f=av^4-\frac a4v^4
+=\frac34a^{-1/3}p^{4/3},\qquad
+g'=a^{-1/3}p^{1/3}=v.
+\end{equation}
+$f''=3av^2$ 在 $v=0$ 为零，逆函数 $v(p)$ 在 $p=0$ 的导数发散。映射仍可能连续且一一对应，但不满足此处要求的光滑局部逆。
+
+另一系统中 $p_1=\dot q_1-\dot q_2$、$p_2=-p_1$，Hessian 为
+\begin{equation}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad\det=0.
+\end{equation}
+动量只确定速度差，无法确定速度和；$p_1+p_2=0$ 还是一条动量约束。不能用普通非奇异公式硬算 $H(q,p)$ 并把所有动量当成独立变量。
+
+\subsection*{第 2 题：时间项不能漏}
+有 $p=m\dot q+a$，所以
+\begin{equation}
+H=\frac{[p-a(t)]^2}{2m}+V(q),\quad
+\dot q=\frac{p-a}m,\quad \dot p=-V'(q).
+\end{equation}
+对 $p=m\dot q+a$ 求导得到 $m\ddot q+\dot a=-V'$，即
+\begin{equation}
+m\ddot q+V'(q)+\dot a=0.
+\end{equation}
+固定 $q,p$ 求显式时间导数，沿 Hamilton 轨道有
+\begin{equation}
+\dot H=H_t=-\frac{p-a}m\dot a=-\dot q\dot a.
+\end{equation}
+把 $H$ 写回速度变量确实为 $m\dot q^2/2+V$，但 $a(t)$ 产生有效驱动力 $-\dot a$，所以它通常不守恒。
+
+\subsection*{第 3 题：只有坐标变化进入边界项}
+分部积分只作用于 $p_i\delta\dot q_i$，因此唯一边界项是 $[\sum_i p_i\delta q_i]_{t_1}^{t_2}$，没有 $\delta p$ 的边界项。固定 $q$ 端点后边界项为零，内部 $\delta p_i$、$\delta q_i$ 的系数分别给出 $\dot q_i-H_{p_i}=0$、$\dot p_i+H_{q_i}=0$。即使不限制 $\delta p$ 的端点值，也不会增加额外自然边界条件。
+
+\subsection*{第 4 题：先写四个偏导}
+有 $f_q=2qp$、$f_p=q^2$、$g_q=p^2$、$g_p=2qp$，故
+\begin{equation}
+\pb f g=(2qp)(2qp)-q^2p^2=3q^2p^2,\qquad
+\pb g f=-3q^2p^2.
+\end{equation}
+只按普通函数相乘不会得到这个结果；Poisson 括号是一种含导数的运算。
+
+\subsection*{第 5 题：显式时间变化与运动变化抵消}
+由 $A_q=1$、$A_p=-t/m$，
+\begin{equation}
+\pb AH=\frac pm,\quad A_t=-\frac pm,\quad
+\dot A=0;\qquad \pb BH=0,\quad B_t=0,\quad\dot B=0.
+\end{equation}
+另有 $\pb AB=1$，也守恒。$\pb fH=0$ 作为单独的守恒判据只适用于不显含时的 $f$；此处 $A_t$ 不为零，必须用完整公式。
+
+\subsection*{第 6 题：坐标立方变换}
+在 $q\ne0$ 上，
+\begin{equation}
+\pb QP=3q^2\frac1{3q^2}-0=1.
+\end{equation}
+取 $F_2=q^3P$，则 $p=3q^2P$、$Q=q^3$；混合导数为 $3q^2\ne0$。在 $q>0$ 或 $q<0$ 均有光滑局部逆。$q=0$ 处 $P$ 的表达式无定义且混合 Hessian 退化，不能把该点算进正则坐标图。
+
+\subsection*{第 7 题：总体积不足以控制共轭配对}
+按坐标次序 $(q_1,q_2,p_1,p_2)$，Jacobian 是对角矩阵 $\operatorname{diag}(2,1,1,1/2)$，行列式为 $1$。但基本括号为 $2$ 和 $1/2$，不是标准单位阵。对一自由度，基本括号 $\pb QP$ 恰好等于 $2\times2$ Jacobian 行列式，所以在保持方向且局部可逆的条件下行列式为 $1$ 足够；此特例不能推广到四维。
+
+\subsection*{第 8 题：交换坐标动量时的负号}
+第一类规则给出
+\begin{equation}
+p=m\omega Q,\qquad P=-m\omega q,
+\end{equation}
+即 $Q=p/(m\omega)$、$P=-m\omega q$。由于 $F_1$ 不含 $t$，
+\begin{equation}
+K=\frac{P^2}{2m}+\frac12m\omega^2Q^2.
+\end{equation}
+直接计算 $\pb QP=0-(1/(m\omega))(-m\omega)=1$。若把 $P$ 误写成 $+m\omega q$，就会得到 $-1$，破坏本文的正则约定。
+
+\subsection*{第 9 题：新坐标的一般解}
+生成函数仍取 $F_2=(q-a)P$。由式 \eqref{eq:movingK}，
+\begin{equation}
+K=\frac{P^2}{2m}+\frac12m\omega^2(Q+a)^2-\dot aP.
+\end{equation}
+因此 $\dot Q=P/m-\dot a$、$\dot P=-m\omega^2(Q+a)$，合并得
+\begin{equation}
+\ddot Q+\omega^2Q=-\ddot a-\omega^2a.
+\end{equation}
+由于 $q=Q+a$ 是普通谐振子，其一般解为
+\begin{equation}
+Q(t)=C\cos\omega t+D\sin\omega t-a(t),\qquad
+P(t)=m\omega[-C\sin\omega t+D\cos\omega t].
+\end{equation}
+$C,D$ 由 $Q(t_0),P(t_0)$ 确定。$P=m(\dot Q+\dot a)$，只有 $\dot a=0$ 时才等于 $m\dot Q$。
+
+\subsection*{第 10 题：负根给出负方向运动}
+由 $S_q=-\sqrt{2mE}$，$S_t=-E$，有 $S_t+(S_q)^2/(2m)=0$。对 $E$ 求导，
+\begin{equation}
+\beta=-\frac m{\sqrt{2mE}}q-t.
+\end{equation}
+故
+\begin{equation}
+q(t)=-\sqrt{\frac{2E}{m}}(t+\beta),\qquad
+p=-\sqrt{2mE}.
+\end{equation}
+正根则得到相反运动方向；只有能量值不能区分这两个分支。
+
+\subsection*{第 11 题：独立能量与总能量参数}
+对每个振子，令 $A_i=\sqrt{2E_i/(m_i\omega_i^2)}$，在 $p_i>0$ 的局部分支上取例题 6 的 $W_i$，即
+\begin{equation}
+W_i=\frac{m_i\omega_i}{2}\left[q_i\sqrt{A_i^2-q_i^2}
++A_i^2\arcsin(q_i/A_i)\right].
+\end{equation}
+完全积分为 $S=W_1(q_1,E_1)+W_2(q_2,E_2)-(E_1+E_2)t$，所以
+\begin{equation}
+\beta_i=\frac1{\omega_i}\arcsin(q_i/A_i)-t,\quad
+q_i=A_i\sin[\omega_i(t+\beta_i)],\quad
+p_i=m_i\omega_iA_i\cos[\omega_i(t+\beta_i)].
+\end{equation}
+这些式子的全局延伸仍需连续相位与分支切换。混合 Hessian 为 $\operatorname{diag}(m_1/p_1,m_2/p_2)$，在两个 $p_i\ne0$ 时可逆。
+
+若改用 $(E,\varepsilon)$，则
+\begin{align}
+\widetilde\beta_E&=S_E=(W_2)_{E_2}-t,\\
+\widetilde\beta_\varepsilon&=S_\varepsilon=(W_1)_{E_1}-(W_2)_{E_2}.
+\end{align}
+因为 $E_2=E-\varepsilon$。第二式没有 $-t$；这是时间项 $-Et$ 在固定 $E$ 下不依赖 $\varepsilon$ 的结果。两套常数只是在重新标记同一组轨道。
+
+\subsection*{第 12 题：用混合偏导检验加法分离}
+假设该形式成立，定态 HJ 方程变为
+\begin{equation}
+\frac{(W_1')^2+(W_2')^2}{2m}+\lambda q_1q_2=E.
+\end{equation}
+先对 $q_1$ 再对 $q_2$ 求导，左侧第一项的混合偏导为零，而耦合项给出 $\lambda$，右侧给出零，矛盾。因此这种坐标中的加法分离在开域内不成立。
+
+结论不排除换坐标。事实上取 $Q_\pm=(q_1\pm q_2)/\sqrt2$，同时取 $P_\pm=(p_1\pm p_2)/\sqrt2$，是正则线性变换，势能变成 $\lambda(Q_+^2-Q_-^2)/2$，便可在 $Q_\pm$ 中分离。
+
+\subsection*{第 13 题：重力场中的根号积分}
+在 $p>0$ 分支上，$p=\sqrt{2m(E-mgq)}$。一个方便的原函数是
+\begin{equation}
+W=-\frac{2\sqrt{2m}}{3mg}(E-mgq)^{3/2},\qquad S=W-Et.
+\end{equation}
+求导给出 $W_q=p$、$W_E=-\sqrt{2m(E-mgq)}/(mg)=-p/(mg)$，所以
+\begin{equation}
+p=-mg(t+\beta),\qquad
+q=\frac E{mg}-\frac g2(t+\beta)^2.
+\end{equation}
+在当前上升分支 $t+\beta<0$；$t=-\beta$ 为转向时刻，$q=E/(mg)$、$p=0$。此后二阶运动公式连续，但 HJ 的动量表达式要改取负根。直接微分给 $\dot q=p/m$、$\dot p=-mg$，能量也恒等为 $E$。
+
+\subsection*{第 14 题：四次势的能量标度}
+转向点为 $q_\pm=\pm(E/\lambda)^{1/4}$。令 $C=\int_0^1\sqrt{1-x^4}\dd x$，它是不依赖 $E$ 的正数。则
+\begin{align}
+\mathcal I
+&=4\int_0^{(E/\lambda)^{1/4}}\sqrt{2m(E-\lambda q^4)}\dd q\notag\\
+&=4\sqrt{2m}\lambda^{-1/4}E^{3/4}C,\\
+\mathcal T=\td{\mathcal I}E
+&=3\sqrt{2m}\lambda^{-1/4}E^{-1/4}C.
+\end{align}
+故能量越高周期越短；与谐振子周期不依赖能量的特性不同。若采用 $J=\mathcal I/(2\pi)$，应使用 $\mathcal T=2\pi\,\dd J/\dd E$，不要漏掉 $2\pi$。
+
+\subsection*{第 15 题：全导数改变主函数与正则动量}
+展开 $L'=L+f_q\dot q+f_t$，对速度求导得 $P=p+f_q$。于是
+\begin{equation}
+K=P\dot q-L'=p\dot q-L-f_t
+=H(q,P-f_q,t)-f_t.
+\end{equation}
+相应第二类生成函数为 $F_2(q,P,t)=qP-f(q,t)$，所以 $Q=q$、$p=P-f_q$。若 $S'=S+f$，则
+\begin{align}
+S'_t+K(q,S'_q,t)
+&=S_t+f_t+H(q,S_q+f_q-f_q,t)-f_t\notag\\
+&=S_t+H(q,S_q,t)=0.
+\end{align}
+原轨道未变，但动量标签、Hamiltonian 和端点主函数都相应变化；不能把不同表示的 $p$ 或 $S$ 混在同一公式中。
+
+\subsection*{第 16 题：直接验算角变量的括号}
+令 $D=p^2+m^2\omega^2q^2>0$。局部有
+\begin{equation}
+\theta_q=\frac{m\omega p}{D},\quad
+\theta_p=-\frac{m\omega q}{D},\quad
+J_p=\frac p{m\omega},\quad J_q=m\omega q.
+\end{equation}
+所以
+\begin{equation}
+\pb\theta J=\frac{p^2}{D}+\frac{m^2\omega^2q^2}{D}=1.
+\end{equation}
+因 $H=\omega J$，$\dot J=0$，$\dot\theta=\pb\theta H=\omega$。$D=0$ 的原点对应平衡轨道，振幅为零时不存在唯一相位；局部正则图不覆盖该点。全局相位还需以模 $2\pi$ 的角理解。
+
+\clearpage
+\section*{独立推导核查表}
+\addcontentsline{toc}{section}{独立推导核查表}
+\begin{result}{六条主线，必须会写中间步骤}
+\begin{enumerate}
+\item \textbf{Legendre：}$p=L_v$，确认 Hessian 非奇异，反解 $v(q,p,t)$；在 $H=pv-L$ 的全微分中明确消去 $\dd v$ 项。
+\item \textbf{Hamilton：}先比较偏导，再使用 E--L；或在 $\int(p\dot q-H)\dd t$ 中独立变分 $q,p$，保留正确边界项。
+\item \textbf{Poisson：}先固定 $\pb q p=1$ 的号约定；$\dot f=\pb fH+f_t$，含时守恒量不能漏掉第二项。
+\item \textbf{正则变换：}在旧变量中算新变量的全部基本括号；多自由度时 $\det M=1$ 不是充分条件。
+\item \textbf{生成函数：}由 $p\dd q-H\dd t=P\dd Q-K\dd t+\dd F_1$ 推四类符号；含时变换保留 $K=H+F_t$ 并代回新变量。
+\item \textbf{HJ：}从 $F_2=S$、$K=0$ 得方程；完全积分需 $n$ 个有效参数和非退化条件。由 $\beta=S_\alpha$ 恢复轨道，不能停在写出 $S$。
+\end{enumerate}
+\end{result}
+
+\begin{caution}{三个积分的检查}
+$W=\int p\dd q$ 来自 $W_q=p$；$t+\beta_E=\int(m/p)\dd q$ 来自对能量求导；$\mathcal I=\oint p\dd q$ 是跨越完整周期的闭合积分。每一步都要注明参数固定方式、参考点、根号分支和适用域。
+\end{caution}
+
+\noindent\textbf{做题书写模板：}写 $L$ 或 $H$ 及独立变量 $\to$ 检查正则／分离条件 $\to$ 展示关键微分或积分 $\to$ 解出常数与轨道 $\to$ 回代 Hamilton 方程、量纲及初始条件。
+
+\section*{参考文件、范围与复现说明}
+\addcontentsline{toc}{section}{参考文件、范围与复现说明}
+本讲义读取指定仓库的 \texttt{main} 分支后制作。核对日期为 2026 年 12 月 6 日，固定版本标识为
+\begin{center}
+\small\texttt{8fe3303a9da8723e00e18b9c48b02b58e074a193}。
+\end{center}
+\begin{enumerate}
+\item \href{https://github.com/OA3lllhhy/2610Course_Phy5410_CMSR/blob/8fe3303a9da8723e00e18b9c48b02b58e074a193/Exam_Review/PHY5110_Exam_Review_ZH.tex}{\texttt{Exam\_Review/PHY5110\_Exam\_Review\_ZH.tex}}：用于确定已有内容、中文术语和“详细推导-条件说明-例题-自测”的组织风格。
+\item \href{https://github.com/OA3lllhhy/2610Course_Phy5410_CMSR/blob/8fe3303a9da8723e00e18b9c48b02b58e074a193/Exam_Review/PHY5110_A4_Reference_Sheet.tex}{\texttt{Exam\_Review/PHY5110\_A4\_Reference\_Sheet.tex}}：核对现有能量、循环坐标及符号范围，本文不重复制作原参考表。
+\item \href{https://github.com/OA3lllhhy/2610Course_Phy5410_CMSR/blob/8fe3303a9da8723e00e18b9c48b02b58e074a193/Lecture_Notes/chapters/lecture15.tex}{\path{Lecture_Notes/chapters/lecture15.tex}}：第 5 节是本文 Hamilton 形式的衔接起点；其余相图内容不重述。
+\end{enumerate}
+Poisson 括号、正则变换、生成函数、HJ、作用量-角变量与本文例题均作为新的补充展开；它们不被归称为 Lecture 15 原文内容。全文不复制仓库的已有章节，也不修改仓库。
+
+\noindent\textbf{编译：}本源文件完全自包含，不依赖原仓库、外部图片或 \texttt{.bib}。需要支持中文的 TeX Live／MacTeX（\texttt{ctex}、Fandol、\texttt{amsmath}、\texttt{tcolorbox}、TikZ 等），使用 XeLaTeX 连续编译三次，或用 \texttt{latexmk -xelatex}。Tectonic 也可编译，首次使用须下载对应 TeX 包。具体命令见随附编译说明。
+
+\noindent\textbf{核验边界：}附带符号核验检查关键例题与恒等式的代数，包括 Legendre 逆变换、正则括号、含时平移、HJ 解及 Kepler 参数式；不能替代对光滑性、局部性、分支和全局拓扑条件的正文论证。
+\end{document}

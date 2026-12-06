@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.13)  4 NOV 2026 14:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.13)  6 DEC 2026 10:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1421,11 +1421,11 @@ File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 al/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec.enc}{/usr/local/texliv
 e/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}{/usr/local/texlive/2024
 /texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
-Package hyperref Info: Option `pageanchor' set `true' on input line 83.
+Package hyperref Info: Option `pageanchor' set `true' on input line 84.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.95pt on input line 84.
+(Font)              scaled to size 10.95pt on input line 85.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 20.74pt on input line 84.
+(Font)              scaled to size 20.74pt on input line 85.
  (./chapters/preface.tex
 LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 
 1.
@@ -1441,23 +1441,27 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.95pt on input line 5.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.4pt on input line 9.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 14.4pt on input line 9.
  [1
 
-])
+]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 87.
- [2]
-(build/main.toc [3
+(Font)              scaled to size 14.4pt on input line 10.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 14.4pt on input line 10.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 9.0pt on input line 14.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 61.
+ [2
 
-] [4] [5])
+])
+[3] (build/main.toc [4
+
+] [5] [6] [7] [8])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [6] (./chapters/lecture01.tex
+ [9] (./chapters/lecture01.tex
 Lecture 1.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 8.0pt on input line 17.
@@ -1546,17 +1550,58 @@ Lecture 14.
 Lecture 15.
 [57
 
-] [58] [59] [60] [61]) (./chapters/appendices.tex [62]
-Appendix A.
+] [58] [59] [60] [61]) (./chapters/lecture16.tex [62]
+Lecture 16.
 [63
 
-] [64] [65] [66]
-Appendix B.
-[67
+] [64] [65] [66] [67]) (./chapters/lecture17.tex [68]
+Lecture 17.
+[69
 
-] [68] [69] [70]
+] [70] [71] [72] [73]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.2pt on input line 299.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 5.5pt on input line 299.
+ [74]) (./chapters/lecture18.tex [75]
+Lecture 18.
+[76
+
+] [77] [78] [79] [80] [81]) (./chapters/lecture19.tex [82]
+Lecture 19.
+[83
+
+] [84] [85] [86]) (./chapters/lecture20.tex [87]
+Lecture 20.
+[88
+
+] [89] [90] [91] [92]) (./chapters/lecture21.tex [93]
+Lecture 21.
+[94
+
+] [95] [96]) (./chapters/lecture22.tex [97]
+Lecture 22.
+[98
+
+] [99] [100]) (./chapters/lecture23.tex [101]
+Lecture 23.
+[102
+
+] [103] [104]) (./chapters/lecture24.tex [105]
+Lecture 24.
+[106
+
+] [107] [108] [109]) (./chapters/appendices.tex [110]
+Appendix A.
+[111
+
+] [112] [113] [114] [115] [116] [117] [118]
+Appendix B.
+[119
+
+] [120] [121] [122] [123] [124] [125] [126] [127]
 Appendix C.
-) [71
+) [128
 
 ] (build/main.aux)
  ***********
@@ -1564,16 +1609,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 101D15C6CC892395CA7DC02BEB02BC64;28500.
+(rerunfilecheck)             Checksum: 35DC9BF52793878CA815E50D54DC06D2;47663.
  ) 
 Here is how much of TeX's memory you used:
- 47839 strings out of 474116
- 1070251 string characters out of 5743681
- 2214757 words of memory out of 5000000
- 68550 multiletter control sequences out of 15000+600000
- 742225 words of font info for 393 fonts, out of 8000000 for 9000
+ 48911 strings out of 474116
+ 1087708 string characters out of 5743681
+ 2242701 words of memory out of 5000000
+ 69072 multiletter control sequences out of 15000+600000
+ 766804 words of font info for 469 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 93i,14n,99p,1001b,2171s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,14n,99p,1752b,2171s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXBMI.pfb></u
 sr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXBMI7.pfb></usr/l
 ocal/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/local/t
@@ -1590,10 +1635,10 @@ b></usr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/
 local/texlive/2024/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2024
 /texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on build/main.pdf (78 pages, 654125 bytes).
+Output written on build/main.pdf (138 pages, 936466 bytes).
 PDF statistics:
- 1558 PDF objects out of 1728 (max. 8388607)
- 1400 compressed objects within 14 object streams
- 520 named destinations out of 1000 (max. 500000)
- 69093 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 2697 PDF objects out of 2984 (max. 8388607)
+ 2467 compressed objects within 25 object streams
+ 933 named destinations out of 1000 (max. 500000)
+ 76877 words of extra memory for PDF output out of 89155 (max. 10000000)
 

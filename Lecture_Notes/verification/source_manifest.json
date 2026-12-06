@@ -1,5 +1,5 @@
 {
-  "total_pages": 160,
+  "total_pages": 320,
   "sources": [
     {
       "lecture": 1,
@@ -72,6 +72,72 @@
       "file": "Lecture12.pdf",
       "pages": 14,
       "sha256": "24d3a3dfd2ef1523fd73f7f4ee2345eed2a08fda10299bc4dc1acd04ec5b0d86"
+    },
+    {
+      "lecture": "13-14",
+      "file": "Lecture13-14.pdf",
+      "pages": 6,
+      "sha256": "f1c35eb98e9060903492e003f700499c9c1585dc7e4642e74ca44ef4031bfb72"
+    },
+    {
+      "lecture": 15,
+      "file": "Lecture15.pdf",
+      "pages": 9,
+      "sha256": "abe8ddcad55e2a71eb87db3ec58c4689469a0dddccd2380e156c1901f67b6c32"
+    },
+    {
+      "lecture": 16,
+      "file": "Lecture16.pdf",
+      "pages": 12,
+      "sha256": "6eabe3f2b71f24a47ed711aa08b23ea07193ec42c2dc7b1a6ab07d072ccbaa4a"
+    },
+    {
+      "lecture": 17,
+      "file": "Lecture17.pdf",
+      "pages": 15,
+      "sha256": "1dae91d2ec27cd74addf14362accb26bbf63e3dd47760dbd03473a0f3b4b5456"
+    },
+    {
+      "lecture": 18,
+      "file": "Lecture18.pdf",
+      "pages": 19,
+      "sha256": "481dea82248666ecc3effe66011e71349367ced76a801620133ea342df96548d"
+    },
+    {
+      "lecture": 19,
+      "file": "Lecture19.pdf",
+      "pages": 16,
+      "sha256": "023917b12b25506815aeaa2ead3539325af112a275063266e032573b8583f572"
+    },
+    {
+      "lecture": 20,
+      "file": "Lecture20.pdf",
+      "pages": 18,
+      "sha256": "f633a6217c70d7f26e57d13245de870f4215d35267098004cd192084fb889795"
+    },
+    {
+      "lecture": 21,
+      "file": "Lecture21.pdf",
+      "pages": 14,
+      "sha256": "b31884d08e11506459cc6dab18f23fd9e9336e1b485e273f943df8cb2f38dbf7"
+    },
+    {
+      "lecture": 22,
+      "file": "Lecture22.pdf",
+      "pages": 19,
+      "sha256": "212d3169b348acfb65e7bdfb13f62a7b603a400f1a718dd8465d77e12ed86571"
+    },
+    {
+      "lecture": 23,
+      "file": "Lecture23.pdf",
+      "pages": 15,
+      "sha256": "78409608465d37b1981195c4c95c3283278bd365765a946d34d6f50d0f726bc4"
+    },
+    {
+      "lecture": 24,
+      "file": "Lecture24.pdf",
+      "pages": 17,
+      "sha256": "228732ee84f10ac85dc8ed82b016184c83966135cb877b4e2775fc0051c73cd0"
     }
   ]
 }

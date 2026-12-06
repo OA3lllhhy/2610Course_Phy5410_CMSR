@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1792747605.96702 "PHY5110_Notes.tex" "build/PHY5110_Notes.pdf" "PHY5110_Notes" 1792747608.26592 0
+["pdflatex"] 1796525651.83872 "PHY5110_Notes.tex" "build/PHY5110_Notes.pdf" "PHY5110_Notes" 1796525659.27587 0
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec.enc" 1529098226 2457 aaabbccba4df2a7f7371410ee4e075a3 ""
@@ -332,10 +332,10 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1728813573.89548 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1728813562 8221433 768bdecc86f1784899c6dd26cb770f40 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "PHY5110_Notes.tex" 1792747590.80395 158811 cf1f5300252f069c7066ab4b14c8389b ""
-  "build/PHY5110_Notes.aux" 1792747608.12196 27689 ac36b846e263e67c760721e74013bde1 "pdflatex"
-  "build/PHY5110_Notes.out" 1792747608.12371 24449 d491e52a0eb9eeab0e0788088809c6f5 "pdflatex"
-  "build/PHY5110_Notes.toc" 1792747608.12392 9216 63b34e3241d09ae5de51c732e369a57a "pdflatex"
+  "PHY5110_Notes.tex" 1796525600.77548 370789 c561d328b899c0e0d4d2cdb5aa4d8c11 ""
+  "build/PHY5110_Notes.aux" 1796525659.11262 63837 870167bf5bfc97102e06c7f33c1c1fb1 "pdflatex"
+  "build/PHY5110_Notes.out" 1796525659.11888 47663 35dc9bf52793878ca815e50d54dc06d2 "pdflatex"
+  "build/PHY5110_Notes.toc" 1796525659.11922 18495 d00c1d34cb2a623c9a18670876fb8f07 "pdflatex"
   (generated)
   "build/PHY5110_Notes.aux"
   "build/PHY5110_Notes.log"

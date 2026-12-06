@@ -1,0 +1,188 @@
+\chapter{Cyclic coordinates, the Routhian and canonical transformations}
+\label{ch:19}
+\source{Lecture19, pp. 1--16}
+Chapter~\ref{ch:14} introduced cyclic coordinates and used the angular momentum of a central-force problem to reduce the motion to one dimension. The present lecture returns to the theme in three steps. It first systematizes the elimination of a cyclic coordinate through a partial Legendre transformation, the Routhian, and shows why naive substitution fails. It then shows that a change of coordinates can reveal a symmetry hidden in the original variables. Finally it introduces canonical transformations, which change coordinates and momenta together while preserving the form of Hamilton's equations, and constructs their generating functions. The opening pages repeat Sections~14.1--14.2 and are consolidated here.
+\section{Cyclic coordinates revisited}
+\source{Lecture19, pp. 1--3}
+If a coordinate $q_i$ does not appear explicitly in $L$, then $\partial L/\partial q_i=0$ and the Euler--Lagrange equation gives
+\begin{equation}
+ \td{}{t}p_i=0,\qquad p_i=\pd{L}{\dot q_i}=\text{constant}.
+\end{equation}
+This is the statement of Section~14.1. The central-force example is the one of Section~14.2, except that this lecture writes the potential as $f(r)$ itself rather than as $-f(r)$ (see the clarification in Section~\ref{sec:routh}):
+\begin{equation}
+ L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-f(r),
+ \qquad
+ \pd{L}{\theta}=0,
+ \qquad
+ p_\theta=mr^2\dot\theta=\text{constant}.
+\end{equation}
+The lecture's new emphasis is what the constant is good for. Because $p_\theta$ is a constant of the motion, the angular velocity can be eliminated algebraically rather than by solving a differential equation:
+\begin{equation}\label{eq:cyclic-eliminate}
+ \dot\theta=\frac{p_\theta}{mr^2}.
+\end{equation}
+The source calls the constant $l$; this document keeps the notation $p_\theta$, because $\ell$ already denotes a length. Once $r(t)$ is known, Eq.~\eqref{eq:cyclic-eliminate} gives $\theta(t)$ by quadrature, and the two-dimensional problem has been reduced to one dimension. The question is how to perform that reduction without changing the equations of the remaining coordinates.
+
+\section{Routh's procedure}
+\label{sec:routh}
+\source{Lecture19, pp. 3--7}
+The obvious move is to substitute Eq.~\eqref{eq:cyclic-eliminate} directly into $L$. For the central-force Lagrangian this gives
+\begin{equation}\label{eq:naive-substitution}
+ L_{\rm sub}(r,\dot r)=\tfrac12m\dot r^2+\frac{p_\theta^2}{2mr^2}-f(r),
+\end{equation}
+and the Euler--Lagrange equation for $r$ is
+\begin{equation}
+ m\ddot r=-\frac{p_\theta^2}{mr^3}-f'(r),
+\end{equation}
+with \emph{both} the centrifugal term and the force term having the wrong sign. The correct equation, obtained below, is $m\ddot r=+p_\theta^2/(mr^3)-f'(r)$. Direct substitution is therefore a trap: the Lagrangian is not a function of $(r,\dot r)$ alone after a velocity is replaced by a constant of the motion, and varying the substituted expression does not reproduce the original dynamics.
+
+The safe elimination is a partial Legendre transformation, the \emph{Routhian}. Transform only the cyclic velocity into its momentum and leave the other coordinates and velocities alone:
+\begin{equation}\label{eq:routhian}
+ R(q_0,\dot q_0;\,p_n,t)=p_n\dot q_n-L(q_0,\dot q_0,q_n,\dot q_n,t),
+\end{equation}
+where $q_0$ denotes the non-cyclic coordinates, and $\dot q_n$ is eliminated in favour of $p_n$ and the other variables. The function is a hybrid: the non-cyclic coordinates keep their Lagrangian description, the cyclic one has its Hamiltonian description. The equations split accordingly.
+
+For the non-cyclic coordinates the Euler--Lagrange equations hold with $L$ replaced by $-R$:
+\begin{equation}\label{eq:routh-noncyclic}
+ \td{}{t}\pd{R}{\dot q_i}-\pd{R}{q_i}=0,\qquad i=1,\dots,n-1,
+\end{equation}
+since the two minus signs cancel. For the cyclic coordinate,
+\begin{equation}\label{eq:routh-cyclic}
+ \dot q_n=\pd{R}{p_n},
+ \qquad
+ \dot p_n=-\pd{R}{q_n}=0,
+\end{equation}
+which is Hamilton's equation for the pair $(q_n,p_n)$ and confirms that $p_n$ is conserved. The source's derivation notes that the Routhian is a partial Legendre transformation and that the negative sign in Eq.~\eqref{eq:routh-noncyclic} is what protects the remaining equations from the sign error of direct substitution.
+
+\begin{example}{Central force by the Routhian}
+For $L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-f(r)$ and $p_\theta=mr^2\dot\theta$,
+\[
+ R=p_\theta\dot\theta-L
+ =p_\theta\frac{p_\theta}{mr^2}
+ -\left[\tfrac12m\dot r^2+\tfrac12mr^2\left(\frac{p_\theta}{mr^2}\right)^2-f(r)\right]
+ =\frac{p_\theta^2}{2mr^2}-\tfrac12m\dot r^2+f(r).
+\]
+The kinetic term for $\dot r$ is negative; this is expected and is the signature of the partial Legendre transformation. Then
+\[
+ \pd{R}{\dot r}=-m\dot r,
+ \qquad
+ \pd{R}{r}=-\frac{p_\theta^2}{mr^3}+f'(r),
+\]
+and Eq.~\eqref{eq:routh-noncyclic} gives
+\[
+ \td{}{t}(-m\dot r)-\left(-\frac{p_\theta^2}{mr^3}+f'(r)\right)=0
+ \quad\Longrightarrow\quad
+ m\ddot r=\frac{p_\theta^2}{mr^3}-f'(r).
+\]
+\checked The centrifugal term is positive and the force term has the correct sign. The two-dimensional problem has been reduced to the one-dimensional radial equation, with no sign error.
+\end{example}
+
+\begin{clarification}{The sign of $f$ differs between Chapters 14 and 19}
+Chapter~\ref{ch:14} followed the source of Lectures 13--14 and wrote the potential as $V=-f(r)$, so that the radial force is $+f'(r)$; the attractive Kepler case was $f=\mu/r$. The present lecture writes $V=f(r)$, so the radial force is $-f'(r)$ and the same Kepler potential is $f=-\mu/r$. The two conventions describe the same physics; what must not be done is to carry the symbol $f$ from one chapter to the other without changing its sign. In this chapter $f$ is the potential itself, and the radial equation is Eq.~\eqref{eq:routh-noncyclic} with the minus sign displayed above.
+\end{clarification}
+
+\section{Hidden cyclic coordinates}
+\source{Lecture19, pp. 7--9}
+A symmetry may be present but invisible in the chosen coordinates. The lecture's example is a two-dimensional system with
+\begin{equation}\label{eq:hidden-L}
+ L=\tfrac12(\dot q_1^2+\dot q_2^2)+\frac{1}{(q_1^2+q_2^2)^{3/2}} .
+\end{equation}
+Neither coordinate is cyclic:
+\begin{equation}
+ \pd{L}{q_1}=-\frac{3q_1}{(q_1^2+q_2^2)^{5/2}}\neq0,
+ \qquad
+ \pd{L}{q_2}=-\frac{3q_2}{(q_1^2+q_2^2)^{5/2}}\neq0 .
+\end{equation}
+In these coordinates the equations of motion are coupled and no momentum is obviously conserved. The potential, however, depends only on $q_1^2+q_2^2$, which is the squared distance from the origin. The system is rotationally symmetric, and the symmetry is masked by the Cartesian-like coordinates.
+
+Introduce polar coordinates,
+\begin{equation}
+ q_1=r\cos\theta,\qquad q_2=r\sin\theta,
+ \qquad
+ q_1^2+q_2^2=r^2,
+\end{equation}
+so that the kinetic energy becomes $\tfrac12(\dot r^2+r^2\dot\theta^2)$ and the potential becomes $1/r^3$:
+\begin{equation}\label{eq:hidden-polar}
+ L=\tfrac12(\dot r^2+r^2\dot\theta^2)+\frac{1}{r^3}.
+\end{equation}
+Now $\partial L/\partial\theta=0$: the angle is cyclic in the new coordinates, and
+\begin{equation}
+ p_\theta=\pd{L}{\dot\theta}=r^2\dot\theta=\text{constant}.
+\end{equation}
+The conserved momentum was always there; changing coordinates made it visible.
+
+\begin{keyresult}{Conservation laws are coordinate independent}
+A conservation law reflects a symmetry of the system, not a property of the coordinate description. The same physical system may show the symmetry in one coordinate system and hide it in another. To exploit the conservation law computationally, one must choose coordinates adapted to the symmetry.
+\end{keyresult}
+
+\section{Canonical transformations}
+\label{sec:canonical-transformations}
+\source{Lecture19, pp. 10--12}
+Suppose that all coordinates were cyclic. Then $H$ would depend on the momenta alone,
+\begin{equation}
+ H=H(p_1,\dots,p_n),
+\end{equation}
+and Hamilton's equations would read
+\begin{equation}\label{eq:dream}
+ \dot p_i=-\pd{H}{q_i}=0
+ \quad\Longrightarrow\quad
+ p_i=\alpha_i=\text{constant},
+ \qquad
+ \dot q_i=\pd{H}{p_i}=\omega_i=\text{constant},
+\end{equation}
+so that
+\begin{equation}
+ q_i(t)=\omega_i t+\beta_i .
+\end{equation}
+The differential equations would disappear and the motion would be linear. Real problems do not come with all coordinates cyclic, but the previous section showed that a change of coordinates can reveal a cyclic coordinate. The Hamiltonian version of this idea is to change coordinates and momenta together,
+\begin{equation}
+ (q_i,p_i)\ \longrightarrow\ (Q_i,P_i),
+ \qquad
+ Q_i=Q_i(q,p,t),\quad P_i=P_i(q,p,t),
+\end{equation}
+where the new variables may mix all the old ones and may depend on time. Such a transformation is not arbitrary: to represent the same physics, the new variables must satisfy Hamilton's equations with some new Hamiltonian $K(Q,P,t)$. A transformation with this property is called \emph{canonical}.
+
+\begin{clarification}{A canonical transformation preserves the form of the dynamics}
+The requirement is structural, not a statement about the values of the coordinates. The transformed variables must obey the principle of least action in their own right, with the canonical form of the equations. Equivalently, the transformation must preserve the symplectic structure, which Section~\ref{sec:symplectic-condition} makes precise through the Jacobian. A mere relabelling of the old coordinates, without a corresponding transformation of the momenta, is generally not canonical.
+\end{clarification}
+
+\section{Generating functions: type 1}
+\label{sec:generating-functions}
+\source{Lecture19, pp. 13--16}
+Let $H(q,p,t)$ be the old Hamiltonian and $K(Q,P,t)$ the new one. The action principle must hold separately in the two descriptions:
+\begin{equation}
+ \delta\int_{t_1}^{t_2}\Bigl(\sum_i p_i\dot q_i-H\Bigr)\dd t=0,
+ \qquad
+ \delta\int_{t_1}^{t_2}\Bigl(\sum_i P_i\dot Q_i-K\Bigr)\dd t=0 .
+\end{equation}
+Two Lagrangians give the same equations of motion when they differ by a total time derivative of a function of the coordinates and time. Hence
+\begin{equation}\label{eq:master-equation}
+ \sum_i p_i\dot q_i-H=\sum_i P_i\dot Q_i-K+\td{F}{t},
+\end{equation}
+where $F$ is the \emph{generating function} of the transformation. It is a bridge between the old and new variables.
+
+A generating function of \emph{type 1} depends on the old coordinates and the new coordinates,
+\begin{equation}
+ F=F_1(q,Q,t).
+\end{equation}
+The total derivative is then
+\begin{equation}
+ \td{F_1}{t}=\sum_i\pd{F_1}{q_i}\dot q_i+\sum_i\pd{F_1}{Q_i}\dot Q_i+\pd{F_1}{t}.
+\end{equation}
+Substituting into Eq.~\eqref{eq:master-equation} and grouping the coefficients of the independent velocities $\dot q_i$ and $\dot Q_i$,
+\begin{equation}\label{eq:f1-grouped}
+ \sum_i\Bigl(p_i-\pd{F_1}{q_i}\Bigr)\dot q_i
+ +\sum_i\Bigl(-P_i-\pd{F_1}{Q_i}\Bigr)\dot Q_i
+ +\Bigl(K-H-\pd{F_1}{t}\Bigr)=0 .
+\end{equation}
+Because the velocities are independent, every bracket must vanish. This gives the three rules
+\begin{keyresult}{Type 1 generating function}
+\begin{equation}\label{eq:f1-rules}
+ p_i=\pd{F_1}{q_i},
+ \qquad
+ P_i=-\pd{F_1}{Q_i},
+ \qquad
+ K=H+\pd{F_1}{t}.
+\end{equation}
+Any differentiable $F_1(q,Q,t)$ that can be solved for $Q(q,p,t)$ generates a canonical transformation.
+\end{keyresult}
+The first rule gives the old momenta; the second the new momenta; the third the new Hamiltonian. If $F_1$ has no explicit time dependence, $K$ is the old Hamiltonian in the new variables. Inventing a reasonable $F_1$ and applying the three rules is guaranteed to produce a canonical transformation.

@@ -256,6 +256,7 @@ A basin of attraction is the set of initial states whose trajectory tends to a g
 \supplement In two autonomous dimensions the possible recurrent behavior is limited: no chaotic attractor can occur, and bounded trajectories either approach an equilibrium or a closed orbit (the Poincar\'e--Bendixson alternative). Adding periodic forcing to Eq.~\eqref{eq:damped-1d} makes the system non-autonomous; with $t$ promoted to a third coordinate the flow is three-dimensional and chaotic attractors become possible. This is the usual route from the damped pendulum to deterministic chaos.
 
 \section{The Hamiltonian formulation}
+\label{sec:hamilton-summary}
 \source{Lecture15, p. 9}
 The lecture closes with a comparison of the three formulations of mechanics.
 
@@ -291,20 +292,7 @@ For the standard mechanical Lagrangian $L=T-V$ with $T$ quadratic in the velocit
 The $2n$ first-order equations replace the $n$ second-order Euler--Lagrange equations. A trajectory is a curve in the $2n$-dimensional phase space, and the Hamiltonian is constant along it when $\partial H/\partial t=0$.
 \end{keyresult}
 
-\supplement The equations follow from the definition by differentiating. Treat $q,p,t$ as independent and regard $\dot q$ as the function of them obtained by inverting Eq.~\eqref{eq:hamilton-def}. Then
-\begin{align}
- \dd H
- &=\sum_j\dot q_j\,\dd p_j+\sum_j p_j\,\dd\dot q_j
-   -\sum_j\pd{L}{q_j}\dd q_j-\sum_j\pd{L}{\dot q_j}\dd\dot q_j-\pd{L}{t}\dd t\notag\\
- &=\sum_j\dot q_j\,\dd p_j-\sum_j\pd{L}{q_j}\dd q_j-\pd{L}{t}\dd t,
-\end{align}
-because the terms containing $\dd\dot q_j$ cancel by $p_j=\partial L/\partial\dot q_j$. Comparing with the differential of $H(q,p,t)$ gives
-\begin{equation}
- \pd{H}{p_j}=\dot q_j,\qquad
- \pd{H}{q_j}=-\pd{L}{q_j},\qquad
- \pd{H}{t}=-\pd{L}{t},
-\end{equation}
-and using the Euler--Lagrange equation in the second relation gives $\partial H/\partial q_j=-\dot p_j$. The transformation from $(q,\dot q)$ to $(q,p)$ is a Legendre transformation; it is invertible exactly when the velocity Hessian $\partial^2L/\partial\dot q_i\partial\dot q_j$ is nonsingular, which is the regularity condition of Lecture~10.
+\supplement The derivation of Eq.~\eqref{eq:hamilton-eq} from the Legendre transformation, together with its invertibility condition, is given in Section~\ref{sec:legendre-hamilton} of Chapter~\ref{ch:16}. The pendulum example below can be read as an instance of that derivation.
 
 \begin{example}{Pendulum Hamiltonian (supplement)}
 From $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ and $p_\theta=m\ell^2\dot\theta$,

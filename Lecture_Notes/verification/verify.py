@@ -427,8 +427,8 @@ exact('charged-particle gauge change is a total derivative',Lcnew-Lc,-charge*D3(
 coverage=json.loads((Path(__file__).parent/'coverage.json').read_text())
 # Lectures 13 and 14 live in one six-page source file; it is indexed as
 # lecture 13, pages 1--6, and the combined file leaves lecture 14 empty.
-counts=[4,11,15,17,14,13,12,16,7,22,15,14,6,0,9]
+counts=[4,11,15,17,14,13,12,16,7,22,15,14,6,0,9,12,15,19,16,18,14,19,15,17]
 expected={(n,p) for n,count in enumerate(counts,1) for p in range(1,count+1)}
-truth('all 175 source pages have one distinct coverage record',len(coverage)==175 and
+truth('all 320 source pages have one distinct coverage record',len(coverage)==320 and
       {(r['lecture'],r['page']) for r in coverage}==expected)
 print(f'\nRESULT: {len(checks)} checks passed. No failed assertions.')

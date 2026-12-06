@@ -1,0 +1,32 @@
+PASS coupled Legendre transform
+PASS Hamilton momentum Hessian equals inverse mass matrix
+PASS coupled Hamilton velocity
+PASS linear velocity term Hamiltonian time derivative
+PASS explicit-time free-particle first integral
+PASS polynomial Poisson bracket
+PASS angular momentum bracket
+PASS Jacobi identity on mixed polynomials
+PASS logarithmic canonical transformation
+PASS cubic canonical transformation
+PASS scaled coordinate-momentum swap
+PASS volume counterexample determinant
+PASS volume-preserving counterexample is not symplectic
+PASS time-dependent translation acceleration
+PASS free-particle HJ complete integral
+PASS negative-momentum HJ branch
+PASS oscillator W_q equals positive momentum
+PASS oscillator W_E cancellation
+PASS oscillator stationary HJ
+PASS action-angle Poisson bracket
+PASS action-angle one-form theta coefficient
+PASS action-angle one-form J coefficient
+PASS uniform-gravity W_q
+PASS uniform-gravity W_E
+PASS Kepler momentum energy derivative
+PASS Kepler momentum angular derivative
+PASS Kepler ellipse energy in eccentric anomaly
+PASS Kepler conic and anomaly radius agree
+PASS HJ gauge cancellation
+
+29 symbolic checks passed.
+Scope: algebraic identities only; local domains and branch assumptions are in the handout.

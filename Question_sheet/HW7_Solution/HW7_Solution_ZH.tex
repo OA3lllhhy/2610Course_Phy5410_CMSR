@@ -1,0 +1,477 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array}
+\usepackage{xcolor,enumitem,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=teal!70!black,bookmarksnumbered]{hyperref}
+
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{F0F5F8}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2.4em,topsep=5pt}
+\allowdisplaybreaks[2]
+
+\ctexset{
+  section={format=\Large\bfseries\color{navy}},
+  subsection={format=\large\bfseries\color{navy}}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PHY5110\qquad 作业七\, 参考答案}
+\fancyhead[R]{\small Legendre 变换与哈密顿力学}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\EL}[2]{\frac{\dd}{\dd t}\pd{#1}{#2}-\pd{#1}{#2}}
+
+\tcbset{enhanced,breakable,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,
+  top=6pt,bottom=6pt,before skip=9pt,after skip=9pt,fonttitle=\bfseries}
+\newtcolorbox{result}[1]{colback=pale,colframe=navy,title={#1}}
+\newtcolorbox{assume}[1]{colback=teal!3,colframe=teal,title={#1}}
+\newtcolorbox{remark}[1]{colback=orange!4,colframe=orange!60!black,title={#1}}
+
+\hypersetup{
+  pdftitle={PHY5110 作业七 参考答案},
+  pdfauthor={PHY5110},
+  pdfsubject={Legendre 变换、哈密顿方程、含时约束}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{navy} PHY5110\quad 作业七\quad 参考答案}\\[4pt]
+  {\large Legendre 变换、哈密顿方程与含时约束}
+\end{center}
+\vspace{-2pt}
+\hrule
+\vspace{8pt}
+
+\begin{assume}{符号、约定与假设}
+\begin{enumerate}
+  \item 所有约束均为理想约束：无摩擦、无耗散。求和约定：重复指标求和。
+  \item 题 3、题 4 取竖直向上为 $+z$，重力加速度大小 $g$。
+  \item 题 3 两弹簧自然长度（未伸长长度）皆为零，虎克定律
+        $F=-k\times(\text{长度})$。
+  \item 题 4 题面未给悬点转动的角速度符号，本解答记其大小为 $\Omega$（常量）；
+        悬点在竖直平面内的仰角为 $\Omega t$。
+  \item 题 1(a)、题 2 的 Legendre 反演要求相应 Hessian 非奇异
+        （$\det(\partial^2H/\partial p_i\partial p_j)\neq0$、
+        $\det(\partial^2L/\partial q_i\partial q_j)\neq0$），下文均默认满足。
+\end{enumerate}
+\end{assume}
+
+%======================================================================
+\section{题 1：Legendre 变换的反演与 $L'$}
+
+\subsection*{(a) 从 $H(q,p,t)$ 反演 $L(q,\dot q,t)$}
+
+设哈密顿量 $H(q,p,t)$ 已知，且对 $p$ 严格凸（Hessian 正定），故映射
+$p\mapsto\partial H/\partial p$ 可逆。把广义速度 $\dot q_i$ 视为独立变量，定义
+\begin{equation}
+  L(q,\dot q,t)
+  =\Bigl[\,p_i\dot q_i-H(q,p,t)\Bigr]_{\partial/\partial p_i=0},
+  \label{eq:1-defL}
+\end{equation}
+即对 $p_i$ 取驻值以消去 $p$：
+\begin{equation}
+  \pd{}{p_i}\bigl(p_j\dot q_j-H\bigr)=\dot q_i-\pd{H}{p_i}=0
+  \quad\Longrightarrow\quad
+  \dot q_i=\pd{H}{p_i}.
+  \label{eq:1-stat}
+\end{equation}
+\eqref{eq:1-stat} 给出 $p_i=p_i(q,\dot q,t)$，代回 \eqref{eq:1-defL} 即得 $L$。
+
+\paragraph{基本性质.} 在 $L=p_i\dot q_i-H$ 中，$p_i$ 经 \eqref{eq:1-stat} 依赖 $\dot q$。
+对 $\dot q_i$ 求偏导（$q,\dot q$ 独立）：
+\begin{align}
+  \pd{L}{\dot q_i}
+  &=p_i+\dot q_j\pd{p_j}{\dot q_i}-\pd{H}{p_j}\pd{p_j}{\dot q_i}
+   =p_i+\Bigl(\dot q_j-\pd{H}{p_j}\Bigr)\pd{p_j}{\dot q_i}
+   =p_i,
+  \label{eq:1-p}
+\end{align}
+其中最后一步用了驻值条件 \eqref{eq:1-stat}。同理
+\begin{align}
+  \pd{L}{q_i}
+  &=\dot q_j\pd{p_j}{q_i}-\pd{H}{q_i}-\pd{H}{p_j}\pd{p_j}{q_i}
+   =-\pd{H}{q_i},
+  \label{eq:1-dLdq}\\
+  \pd{L}{t}
+  &=\dot q_j\pd{p_j}{t}-\pd{H}{t}-\pd{H}{p_j}\pd{p_j}{t}
+   =-\pd{H}{t}.
+  \label{eq:1-dLdt}
+\end{align}
+由哈密顿方程 $\dot p_i=-\partial H/\partial q_i$ 与 \eqref{eq:1-dLdq}，
+\begin{equation}
+  \dot p_i=\pd{L}{q_i}.
+  \label{eq:1-pdot}
+\end{equation}
+把 \eqref{eq:1-p} 写成 $p_i=\partial L/\partial\dot q_i$ 并对时间求导，再用
+\eqref{eq:1-pdot}，即得欧拉--拉格朗日方程
+\begin{equation}
+  \boxed{\ \td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=0\ }.
+  \label{eq:1-EL}
+\end{equation}
+此外由 \eqref{eq:1-defL} 反解可得 $H=p_i\dot q_i-L$，与原哈密顿量一致。
+这完成了 Legendre 变换的反演。
+
+\subsection*{(b) 新函数 $L'(p,\dot p,t)$ 的运动方程}
+
+题设
+\begin{equation}
+  L'(p,\dot p,t)=-\dot p_i q_i-H(q,p,t).
+  \label{eq:1-Lprime}
+\end{equation}
+按与 (a) 完全相同的程序：把 $p_i$ 当作坐标、$\dot p_i$ 当作速度，对 $q_i$ 取驻值：
+\begin{equation}
+  \pd{L'}{q_i}=-\dot p_i-\pd{H}{q_i}=0
+  \quad\Longrightarrow\quad
+  \dot p_i=-\pd{H}{q_i}.
+  \label{eq:1-statq}
+\end{equation}
+\eqref{eq:1-statq} 给出 $q_i=q_i(p,\dot p,t)$。于是
+\begin{align}
+  \pd{L'}{\dot p_i}
+  &=-q_i+\Bigl(-\dot p_j-\pd{H}{q_j}\Bigr)\pd{q_j}{\dot p_i}
+   =-q_i,
+  \label{eq:1-pL}\\
+  \pd{L'}{p_i}
+  &=-\pd{H}{p_i}+\Bigl(-\dot p_j-\pd{H}{q_j}\Bigr)\pd{q_j}{p_i}
+   =-\pd{H}{p_i}.
+  \label{eq:1-dLdp}
+\end{align}
+对 $p_i$ 写欧拉--拉格朗日方程
+$\frac{\dd}{\dd t}\frac{\partial L'}{\partial\dot p_i}-\frac{\partial L'}{\partial p_i}=0$：
+\begin{equation}
+  -\dot q_i+\pd{H}{p_i}=0
+  \quad\Longrightarrow\quad
+  \dot q_i=\pd{H}{p_i}.
+  \label{eq:1-qdotH}
+\end{equation}
+
+\begin{result}{题 1(b) 结果}
+\begin{equation}
+  \boxed{\ \dot q_i=\pd{H}{p_i},\qquad \dot p_i=-\pd{H}{q_i}\ }
+  \label{eq:1-hameq}
+\end{equation}
+即 $L'$ 的欧拉--拉格朗日方程恰好给出标准哈密顿方程；此时 $p_i$ 充当"坐标"、
+$\dot p_i$ 充当"速度"，广义动量为 $\pi_i=\partial L'/\partial\dot p_i=-q_i$。
+\end{result}
+
+\begin{remark}{说明}
+$L'(p,\dot p,t)$ 称为"动量拉格朗日量"（Goldstein 称之为 jerky Lagrangian 的相关构造）。
+它把 $q$ 消去后以 $(p,\dot p)$ 为变量，其运动方程是 $p$ 的二阶方程；
+初值需给定 $p(0),\dot p(0)$，而 $q(0)$ 由 $q=-\partial L'/\partial\dot p$ 得到。
+\end{remark}
+
+%======================================================================
+\section{题 2：以 $(\dot q_i,\dot p_i)$ 为独立变量的哈密顿型表述}
+
+\subsection*{1. 函数 $G(\dot q,\dot p,t)$ 的构造}
+
+从标准拉格朗日表述出发。由
+\begin{equation}
+  p_i=\pd{L}{\dot q_i},
+  \qquad
+  \dot p_i=\pd{L}{q_i}
+  \label{eq:2-defs}
+\end{equation}
+（第二式即欧拉--拉格朗日方程）。设 $\det(\partial^2L/\partial q_i\partial q_j)\neq0$，
+使 $\dot p_i=\partial L/\partial q_i$ 可解出
+\begin{equation}
+  q_i=q_i(\dot q,\dot p,t).
+  \label{eq:2-qsol}
+\end{equation}
+作关于 $q_i$ 的 Legendre 变换，定义
+\begin{equation}
+  G(\dot q,\dot p,t)
+  \equiv p_i\dot q_i-q_i\dot p_i-H(q,p,t)
+  =L(q,\dot q,t)-q_i\dot p_i,
+  \label{eq:2-G}
+\end{equation}
+其中右端取 \eqref{eq:2-qsol} 的 $q$ 及 $p_i=\partial L/\partial\dot q_i$。
+等价地，$G$ 也可由 $G=p_i\dot q_i-H$ 在约束 $\dot p_i=\partial L/\partial q_i$ 下写出。
+
+\paragraph{基本性质.} 对 \eqref{eq:2-G} 求全微分：
+\begin{equation}
+  \dd G
+  =\pd{L}{\dot q_i}\dd\dot q_i
+   +\Bigl(\pd{L}{q_i}-\dot p_i\Bigr)\dd q_i
+   -q_i\,\dd\dot p_i
+   +\pd{L}{t}\dd t
+  =p_i\,\dd\dot q_i-q_i\,\dd\dot p_i+\pd{L}{t}\dd t,
+  \label{eq:2-dG}
+\end{equation}
+其中圆括号因 \eqref{eq:2-defs} 而为零。因此
+\begin{equation}
+  \boxed{\ \pd{G}{\dot q_i}=p_i,\qquad \pd{G}{\dot p_i}=-q_i,\qquad \pd{G}{t}=\pd{L}{t}\ }.
+  \label{eq:2-conj}
+\end{equation}
+这说明 $G$ 的共轭变量对为 $(\dot q_i,\,p_i)$ 与 $(\dot p_i,\,-q_i)$：
+与标准哈密顿量 $H(q,p)$ 满足 $\partial H/\partial q_i=-\dot p_i$、
+$\partial H/\partial p_i=\dot q_i$ 相对照，\eqref{eq:2-conj} 正是其在
+Legendre 对偶下的对应关系。
+
+\subsection*{2. 对应的"Hamilton 方程"}
+
+\eqref{eq:2-conj} 就是本表述的"Hamilton 方程"的第一组（共轭关系）。沿真实轨迹对
+\eqref{eq:2-conj} 求全导数，并代入欧拉--拉格朗日方程，得到运动方程
+\begin{equation}
+  \boxed{\ \td{}{t}\pd{G}{\dot q_i}=\dot p_i,
+  \qquad
+  \td{}{t}\pd{G}{\dot p_i}=-\dot q_i\ }.
+  \label{eq:2-hameq}
+\end{equation}
+把全导数展开（记 $G_{ab}\equiv\partial^2G/\partial a\partial b$）：
+\begin{align}
+  G_{\dot q_i\dot q_j}\,\ddot q_j+G_{\dot q_i\dot p_j}\,\ddot p_j+G_{\dot q_i t}
+  &=\dot p_i,
+  \label{eq:2-expand1}\\
+  G_{\dot p_i\dot q_j}\,\ddot q_j+G_{\dot p_i\dot p_j}\,\ddot p_j+G_{\dot p_i t}
+  &=-\dot q_i .
+  \label{eq:2-expand2}
+\end{align}
+这是关于加速度 $(\ddot q,\ddot p)$ 的 $2n$ 个线性方程；只要 $G$ 的 Hessian 非奇异，
+即可解出 $\ddot q,\ddot p$，从而 $(\dot q,\dot p)$ 的演化被完全确定。
+它们与原始欧拉--拉格朗日方程（等价地，与哈密顿方程）完全等价。
+
+\begin{remark}{与标准哈密顿方程的对应}
+把 \eqref{eq:2-hameq} 与标准方程并置：
+\[
+\begin{array}{ll}
+\text{标准:} & \dot q_i=\dfrac{\partial H}{\partial p_i},\qquad
+\dot p_i=-\dfrac{\partial H}{\partial q_i},\\[8pt]
+\text{本表述:} & \dot p_i=\dfrac{\dd}{\dd t}\dfrac{\partial G}{\partial\dot q_i},\\[6pt]
+& \dot q_i=-\dfrac{\dd}{\dd t}\dfrac{\partial G}{\partial\dot p_i}.
+\end{array}
+\]
+可见本表述确实以 $(\dot q,\dot p)$ 为"相空间"变量，$G$ 起哈密顿量的作用；
+由于 $G$ 不含 $q,p$ 本身，其"共轭动量" $(p,-q)$ 由 \eqref{eq:2-conj} 给出，
+而演化方程自然以对时间的全导数形式出现。
+\end{remark}
+
+\begin{remark}{一维谐振子校验}
+取 $L=\tfrac12 m\dot x^2-\tfrac12 kx^2$，则 $p=m\dot x$，$\dot p=-kx$，故
+$x=-\dot p/k$，于是
+\begin{equation}
+  G=L-x\dot p
+  =\tfrac12 m\dot x^2-\tfrac12 kx^2-x\dot p
+  =\tfrac12 m\dot x^2+\frac{\dot p^2}{2k}.
+  \label{eq:2-osc}
+\end{equation}
+\eqref{eq:2-conj}：$\partial G/\partial\dot x=m\dot x=p$，
+$\partial G/\partial\dot p=\dot p/k=-x$，均正确。
+\eqref{eq:2-hameq} 给出
+\begin{equation}
+  \td{}{t}(m\dot x)=\dot p\ \Rightarrow\ m\ddot x=\dot p,
+  \qquad
+  \td{}{t}\Bigl(\frac{\dot p}{k}\Bigr)=-\dot x\ \Rightarrow\ \ddot p=-k\dot x,
+  \label{eq:2-osceq}
+\end{equation}
+两式合起来正是 $m\ddot x=-kx$（第二式即其时间导数）。校验通过。
+\end{remark}
+
+%======================================================================
+\section{题 3：双弹簧约束的一维运动}
+
+\paragraph{1. 拉格朗日量.}
+质点位置为 $x$，速度 $\dot x$。左弹簧（锚点 $x=0$）的长度为 $|x|$，自然长度为零，
+故弹性势能为 $\tfrac12k_1x^2$；右弹簧（锚点 $x=a$）的长度为 $|x-a|$，势能为
+$\tfrac12k_2(x-a)^2$。于是
+\begin{align}
+  T&=\tfrac12m\dot x^2,
+  \label{eq:3-T}\\
+  V&=\tfrac12k_1x^2+\tfrac12k_2(x-a)^2
+   =\tfrac12(k_1+k_2)x^2-k_2ax+\tfrac12k_2a^2,
+  \label{eq:3-V}
+\end{align}
+\begin{result}{题 3(1)：拉格朗日量}
+\begin{equation}
+  \boxed{\ L=\tfrac12m\dot x^2-\tfrac12k_1x^2-\tfrac12k_2(x-a)^2\ }.
+  \label{eq:3-L}
+\end{equation}
+\end{result}
+
+\paragraph{2. 共轭动量.}
+\begin{equation}
+  \boxed{\ p=\pd{L}{\dot x}=m\dot x\ }.
+  \label{eq:3-p}
+\end{equation}
+
+\paragraph{3. 哈密顿量.}
+作 Legendre 变换 $H=p\dot x-L$。因 $T$ 是 $\dot x$ 的齐次二次型、$V$ 与速度无关，
+\begin{result}{题 3(3)：哈密顿量}
+\begin{equation}
+  \boxed{\
+  H(x,p)=\frac{p^2}{2m}+\tfrac12k_1x^2+\tfrac12k_2(x-a)^2\ }.
+  \label{eq:3-H}
+\end{equation}
+\end{result}
+$L$ 不显含时间，故 $H=T+V$ 即总机械能，守恒。
+
+\paragraph{4. 哈密顿方程.}
+\begin{align}
+  \dot x&=\pd{H}{p}=\frac{p}{m},
+  \label{eq:3-hx}\\
+  \dot p&=-\pd{H}{x}=-k_1x-k_2(x-a)=-(k_1+k_2)x+k_2a .
+  \label{eq:3-hp}
+\end{align}
+\begin{result}{题 3(4)：运动方程}
+\begin{equation}
+  \boxed{\ m\ddot x=-(k_1+k_2)x+k_2a\ }.
+  \label{eq:3-eom}
+\end{equation}
+平衡位置 $x_0=\dfrac{k_2a}{k_1+k_2}$，围绕 $x_0$ 作角频率
+$\omega=\sqrt{(k_1+k_2)/m}$ 的简谐振动。
+\end{result}
+
+%======================================================================
+\section{题 4：悬点在竖直圆周上匀速运动的单摆}
+
+\paragraph{几何与坐标.}
+取竖直平面为 $(x,z)$ 平面，$z$ 向上，圆心为原点。悬点位置为
+\begin{equation}
+  \vct r_{\rm p}(t)=a\cos\Omega t\,\vct e_x+a\sin\Omega t\,\vct e_z .
+  \label{eq:4-rp}
+\end{equation}
+摆线与竖直向下方向的夹角记为 $\theta$（向 $+x$ 一侧为正），摆长 $l$。摆球位置为
+\begin{equation}
+  \vct r=\bigl(a\cos\Omega t+l\sin\theta\bigr)\vct e_x
+        +\bigl(a\sin\Omega t-l\cos\theta\bigr)\vct e_z .
+  \label{eq:4-r}
+\end{equation}
+速度
+\begin{align}
+  \dot{\vct r}&=\bigl(-a\Omega\sin\Omega t+l\cos\theta\,\dot\theta\bigr)\vct e_x
+             +\bigl(a\Omega\cos\Omega t+l\sin\theta\,\dot\theta\bigr)\vct e_z,
+  \label{eq:4-v}\\
+  |\dot{\vct r}|^2&=a^2\Omega^2+l^2\dot\theta^2
+     +2a\Omega l\,\dot\theta\,\sin(\theta-\Omega t).
+  \label{eq:4-v2}
+\end{align}
+
+\paragraph{拉格朗日量.}
+势能 $V=mgz=mg\bigl(a\sin\Omega t-l\cos\theta\bigr)$，故
+\begin{equation}
+  L=\tfrac12m\Bigl[a^2\Omega^2+l^2\dot\theta^2
+      +2a\Omega l\,\dot\theta\sin(\theta-\Omega t)\Bigr]
+    -mga\sin\Omega t+mgl\cos\theta .
+  \label{eq:4-L}
+\end{equation}
+
+\paragraph{1. 哈密顿方程.}
+共轭动量
+\begin{equation}
+  p_\theta=\pd{L}{\dot\theta}
+  =ml^2\dot\theta+ma\Omega l\,\sin(\theta-\Omega t).
+  \label{eq:4-p}
+\end{equation}
+由 \eqref{eq:4-p} 反解
+\begin{equation}
+  \dot\theta=\frac{p_\theta-ma\Omega l\sin(\theta-\Omega t)}{ml^2}.
+  \label{eq:4-thetadot}
+\end{equation}
+Legendre 变换 $H=p_\theta\dot\theta-L$，利用 $T$ 的二次性得 $H=T+V$ 的显式：
+\begin{equation}
+  H=\tfrac12ml^2\dot\theta^2-\tfrac12ma^2\Omega^2
+    +mga\sin\Omega t-mgl\cos\theta .
+  \label{eq:4-Htheta}
+\end{equation}
+代入 \eqref{eq:4-thetadot}：
+\begin{result}{题 4(1)：哈密顿量}
+\begin{equation}
+  \boxed{\
+  H(\theta,p_\theta,t)
+  =\frac{\bigl[p_\theta-ma\Omega l\sin(\theta-\Omega t)\bigr]^2}{2ml^2}
+   -\tfrac12ma^2\Omega^2+mga\sin\Omega t-mgl\cos\theta\ }.
+  \label{eq:4-H}
+\end{equation}
+\end{result}
+哈密顿方程
+\begin{align}
+  \dot\theta&=\pd{H}{p_\theta}
+   =\frac{p_\theta-ma\Omega l\sin(\theta-\Omega t)}{ml^2},
+  \label{eq:4-h1}\\
+  \dot p_\theta&=-\pd{H}{\theta}
+   =ma\Omega l\,\dot\theta\cos(\theta-\Omega t)-mgl\sin\theta .
+  \label{eq:4-h2}
+\end{align}
+把 \eqref{eq:4-h1} 代入 \eqref{eq:4-h2} 的左边（即对 \eqref{eq:4-p} 求导），消去
+$p_\theta$，得运动方程
+\begin{equation}
+  \boxed{\ l\ddot\theta+g\sin\theta=a\Omega^2\cos(\theta-\Omega t)\ }.
+  \label{eq:4-eom}
+\end{equation}
+这正是受悬点加速度驱动的单摆方程：$\Omega\to0$ 时退化为
+$l\ddot\theta+g\sin\theta=0$；小角近似下为受迫简谐振子
+$l\ddot\theta+g\theta=a\Omega^2\cos\Omega t$。
+
+\paragraph{2. 共轭动量的物理意义.}
+记摆线方向 $\vct e_\theta=(\cos\theta,\sin\theta)$（摆球相对悬点速度的方向）。由
+\eqref{eq:4-v} 直接计算
+\begin{equation}
+  \vct v\cdot\vct e_\theta
+  =\dot x\cos\theta+\dot z\sin\theta
+  =l\dot\theta+a\Omega\sin(\theta-\Omega t),
+  \label{eq:4-vperp}
+\end{equation}
+故
+\begin{equation}
+  p_\theta=ml\bigl(\vct v\cdot\vct e_\theta\bigr)=m\,l\,v_\perp ,
+  \label{eq:4-pmech}
+\end{equation}
+其中 $v_\perp$ 是摆球\textbf{绝对速度}垂直于摆线的分量。
+等价地，$p_\theta$ 是摆球关于\textbf{瞬时悬点}的角动量（用绝对速度计）：
+$p_\theta=(\vct r-\vct r_{\rm p})\times m\vct v$ 的 $z$ 分量。
+它不是单纯的 $ml^2\dot\theta$，因为悬点在运动；多出的
+$ma\Omega l\sin(\theta-\Omega t)$ 来自悬点速度在摆线法向的投影。
+由于 $\theta$ 不是循环坐标（悬点运动破坏了绕悬点的旋转对称），$p_\theta$ 不守恒。
+
+\paragraph{3. 哈密顿量的物理性质.}
+\begin{enumerate}
+  \item $H$ 是 $L$ 的 Legendre 变换，即能量函数
+        $h=\dot\theta p_\theta-L$。由 \eqref{eq:4-Htheta}
+        \begin{equation}
+          H=\underbrace{\tfrac12ml^2\dot\theta^2+V}_{\text{相对机械能}}
+            -\tfrac12ma^2\Omega^2,
+          \label{eq:4-Hrel}
+        \end{equation}
+        其中 $V=mga\sin\Omega t-mgl\cos\theta$。
+  \item $H$ \textbf{不是}总机械能 $E=T+V$：$E$ 还包含悬点运动带来的动能项
+        $\tfrac12ma^2\Omega^2$ 与交叉项 $ma\Omega l\dot\theta\sin(\theta-\Omega t)$，
+        二者之差为
+        \begin{equation}
+          E-H=ma^2\Omega^2+ma\Omega l\,\dot\theta\sin(\theta-\Omega t)\neq0 .
+          \label{eq:4-EH}
+        \end{equation}
+        物理上，悬点的运动是\textbf{含时（rheonomic）约束}，外部机构对悬点做功，
+        $H$ 只描述摆球相对摆动的能量，不含被外部机构"锁定"的那部分。
+  \item $H$ \textbf{显含时间}（通过 $mga\sin\Omega t$ 与
+        $\sin(\theta-\Omega t)$），因此
+        \begin{equation}
+          \frac{\dd H}{\dd t}
+          =-\pd{L}{t}
+          =ma\Omega^2l\,\dot\theta\cos(\theta-\Omega t)+mga\Omega\cos\Omega t
+          \neq0 \ \text{(一般情形)} .
+          \label{eq:4-dH}
+        \end{equation}
+        故 $H$ \textbf{不守恒}。驱动悬点的外力周期性地与摆交换能量；
+        系统只有离散的时间平移对称（周期 $2\pi/\Omega$），没有连续对称性，
+        因而不存在守恒的能量。
+\end{enumerate}
+
+\begin{result}{题 4(3) 结论}
+$H$ 是本系统在实验室系中关于相对角 $\theta$ 的哈密顿量，等于"相对机械能
+$\tfrac12ml^2\dot\theta^2+V$"减去常量 $\tfrac12ma^2\Omega^2$；
+它既不是总机械能，也不守恒——含时约束（悬点被强制匀速转动）使外部机构对系统做功，
+$\dd H/\dd t=-\partial L/\partial t\neq0$。
+\end{result}
+
+\end{document}

@@ -1,0 +1,257 @@
+\chapter{The Legendre transformation and Hamilton's equations}
+\label{ch:16}
+\source{Lecture16, pp. 1--12}
+Lecture~15 closed with the definition $H=\sum_jp_j\dot q_j-L$ and with Hamilton's equations stated as the canonical form of the dynamics. The present lecture supplies the missing machinery. It defines the Legendre transformation for a general scalar function, proves that the transformation is its own inverse, separates active from passive variables, interprets the transform geometrically as a family of tangent intercepts, and then applies it to $L(q,\dot q,t)$ to derive the canonical equations and a six-step computational procedure.
+\section{The three formulations of mechanics}
+\source{Lecture16, pp. 1--2}
+The lecture opens with the title page followed by the comparison of Newtonian, Lagrangian and Hamiltonian mechanics that was already printed in Section~\ref{sec:hamilton-summary}. The table is repeated on the source page without change, so it is not repeated here. The source's opening sentence calls the Hamiltonian formalism one of the two important pillars of mechanics; the two pillars are the Lagrangian and Hamiltonian formulations, the Newtonian description being the common starting point.
+
+The three columns can be read as three answers to the same question. Newton's formulation works with forces and vectors, which is awkward when constraints are present. The Lagrangian formulation works with generalized coordinates and the scalar $L(q,\dot q,t)=T-V$, and it selects the motion by a variational principle. The Hamiltonian formulation replaces the velocities by the conjugate momenta $p_j=\partial L/\partial\dot q_j$, uses the scalar $H(q,p,t)$, and describes the motion as a flow in canonical phase space $(q,p)$. For standard mechanical systems $H=T+V$, the total energy; the source also notes the use of $H$ in statistical mechanics, where the probability of a state is proportional to $\mathrm e^{-H/k_BT}$. The qualification of the identity $H=T+V$ is the one already stated in Section~\ref{sec:hamilton-summary}: it requires a velocity-independent potential and a kinetic energy quadratic in the velocities.
+
+\section{The Legendre transformation}
+\label{sec:legendre}
+\source{Lecture16, pp. 3--4}
+Let $f:\mathbb R^n\to\mathbb R$ be smooth and write $u=(u_1,\dots,u_n)$. The Legendre transformation replaces the variables $u_i$ by the partial derivatives
+\begin{equation}\label{eq:legendre-gradient}
+ v_i=\pd{f}{u_i},\qquad i=1,\dots,n,
+\end{equation}
+and defines a new function $g$ of $v=(v_1,\dots,v_n)$ by
+\begin{equation}\label{eq:legendre-def}
+ g(v)=\sum_{i=1}^n u_i v_i-f(u)=\vect v\cdot\vect u-f(\vect u),
+\end{equation}
+with $\vect u$ understood as the function of $\vect v$ obtained by inverting Eq.~\eqref{eq:legendre-gradient}.
+
+The inversion is a hypothesis, not a convenience. The map $\vect u\mapsto\vect v=\nabla f(\vect u)$ must be invertible: for each $\vect v$ there must be a unique $\vect u$ with $\nabla f(\vect u)=\vect v$. For a twice differentiable $f$ the inverse function theorem gives a local criterion,
+\begin{equation}\label{eq:legendre-hessian}
+ \det\!\left(\frac{\partial^2f}{\partial u_i\partial u_j}\right)\neq0,
+\end{equation}
+and the transform is globally single-valued when $f$ is strictly convex. The source states the requirement as ``the map needs to be invertible''; Eq.~\eqref{eq:legendre-hessian} is its local form.
+
+The definition can be read as a change of variables that preserves the information in $f$. Differentiating Eq.~\eqref{eq:legendre-def} and using Eq.~\eqref{eq:legendre-gradient},
+\begin{equation}\label{eq:legendre-dg}
+ \dd g=\sum_i v_i\,\dd u_i+\sum_i u_i\,\dd v_i-\sum_i\pd{f}{u_i}\,\dd u_i
+ =\sum_i u_i\,\dd v_i,
+\end{equation}
+because the two sums containing $\dd u_i$ cancel. Hence
+\begin{equation}\label{eq:legendre-inverse-map}
+ u_i=\pd{g}{v_i},
+\end{equation}
+so the Legendre transform of $g$ is $f$ again:
+\begin{equation}\label{eq:legendre-involution}
+ f=\sum_i u_i v_i-g.
+\end{equation}
+The source calls this property \emph{involutive}: applying the transformation twice returns the original function.
+
+\begin{keyresult}{Properties of the Legendre transformation}
+\begin{equation}
+ g(v)=v\cdot u-f(u),\qquad
+ v=\nabla f(u),\qquad
+ u=\nabla g(v),\qquad
+ f=u\cdot v-g(v).
+\end{equation}
+The pair $(f,g)$ carries the same information when the gradient map is invertible. The transform exchanges the roles of the function and its gradient; it is not a change of the physical system.
+\end{keyresult}
+
+\begin{example}{A quadratic and the recovery of the original function}
+Take $f(x)=\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)$ with constant $a_i$. Then
+\[
+ y_i=\pd{f}{x_i}=x_i+a_i,
+ \qquad
+ x_i=y_i-a_i,
+\]
+and the transformed function is
+\[
+ g(y)=\sum_i x_iy_i-\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)
+ =\sum_i\tfrac12x_i^2
+ =\sum_i\tfrac12(y_i-a_i)^2.
+\]
+\checked The inverse map is $x_i=\partial g/\partial y_i=y_i-a_i$, as required by Eq.~\eqref{eq:legendre-inverse-map}. Substituting it back,
+\[
+ \sum_i\Bigl(y_ix_i-\tfrac12(y_i-a_i)^2\Bigr)
+ =\sum_i\Bigl(x_i(x_i+a_i)-\tfrac12x_i^2\Bigr)
+ =\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)=f(x),
+\]
+which is Eq.~\eqref{eq:legendre-involution} in this example. The transformation has returned the original function, and no information was lost.
+\end{example}
+
+\subsection{Active and passive variables}
+\source{Lecture16, p. 7}
+Suppose $f$ depends on additional variables $\vect w=(w_1,\dots,w_m)$ that are independent of the $u_i$:
+\begin{equation}
+ f=f(u_1,\dots,u_n;\,w_1,\dots,w_m)=f(\vect u,\vect w).
+\end{equation}
+The source calls the $u_i$ the \emph{active} variables, those transformed away, and the $w_j$ the \emph{passive} variables, those carried along unchanged. The transformation is performed only in the active variables:
+\begin{equation}\label{eq:legendre-active}
+ v_i=\pd{f}{u_i},\qquad
+ g(\vect v,\vect w)=\vect v\cdot\vect u-f(\vect u,\vect w),
+\end{equation}
+and the result is a function of $(\vect v,\vect w)$ because the active variables have been eliminated by inversion. For the passive variables,
+\begin{equation}\label{eq:legendre-passive}
+ \pd{g}{w_j}=-\pd{f}{w_j}.
+\end{equation}
+This follows by differentiating Eq.~\eqref{eq:legendre-active} at fixed $\vect v$: the terms $\sum_i v_i\,\dd u_i$ and $-\sum_i(\partial f/\partial u_i)\dd u_i$ cancel as before, leaving only $-\sum_j(\partial f/\partial w_j)\dd w_j$. The derivative with respect to a passive variable is carried over with a minus sign. In the mechanical application the coordinates $q_i$ are passive and the velocities $\dot q_i$ are active, so this rule is what produces $\partial H/\partial q_i=-\partial L/\partial q_i$ in Section~\ref{sec:legendre-hamilton}.
+
+\supplement The same algebra underlies the thermodynamic potentials, which the source mentions as the first use of the transformation. Let $U(S,V)$ be the internal energy, with entropy $S$ active and volume $V$ passive. The conjugate variable is the temperature $T=\partial U/\partial S$, and the transformed function is
+\[
+ g(T,V)=TS-U=-F(T,V),
+\]
+where $F=U-TS$ is the Helmholtz free energy. The minus sign is the one produced by the convention $g=uv-f$ of Eq.~\eqref{eq:legendre-def}; many thermodynamics texts instead define the transform as $f-uv$, which gives $F$ directly. With the present convention the passive rule~\eqref{eq:legendre-passive} still gives the pressure correctly:
+\[
+ \pd{g}{V}=-\pd{U}{V}=p.
+\]
+The sign convention must therefore be fixed once and used consistently, exactly as the source does.
+
+\subsection{Geometric interpretation}
+\source{Lecture16, p. 8}
+In one dimension the content of the transform is visible in a graph. Let $f(u)$ be smooth and fix $u_0$. The derivative
+\begin{equation}
+ v_0=\left.\td{f}{u}\right|_{u_0}
+\end{equation}
+is the slope of the tangent to the graph at $u_0$. The tangent line is
+\begin{equation}
+ y(u)=f(u_0)+v_0(u-u_0)=v_0u+\bigl[f(u_0)-u_0v_0\bigr].
+\end{equation}
+Its intercept with the vertical axis (the $f$-axis, where $u=0$) is
+\begin{equation}\label{eq:legendre-intercept}
+ I=f(u_0)-u_0v_0 .
+\end{equation}
+Comparing with Eq.~\eqref{eq:legendre-def},
+\begin{equation}\label{eq:legendre-minus-intercept}
+ g(v_0)=u_0v_0-f(u_0)=-I .
+\end{equation}
+The Legendre transform evaluated at the slope $v_0$ is therefore the negative of the intercept of the tangent at $u_0$. As $u_0$ varies, the tangents sweep a family of lines and their intercepts trace the graph of $-g(v)$; the source draws this for $f(u)=\tfrac12mu^2$. Equivalently, $g$ records the same curve by its supporting lines rather than by its points, which is the sense in which the transform is a duality.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ name=left,
+ width=0.47\linewidth,height=5.4cm,
+ xlabel={$u$}, ylabel={$f$},
+ axis lines=left,
+ xmin=-0.4,xmax=3.4,ymin=-2.6,ymax=4.9,
+ domain=-0.3:3.3,samples=120,
+ tick label style={font=\scriptsize}, label style={font=\small},
+ xtick={0,1,2,3}, ytick={-2,0,2,4}]
+\addplot[navy,very thick] {x^2/2};
+\addplot[warm,thick,domain=-0.3:3.3] {2*x-2};
+\addplot[only marks,mark=*,mark size=1.8pt,teal] coordinates {(2,2)};
+\node[font=\scriptsize,anchor=north] at (axis cs:2,-0.18) {$u_0$};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.10,3.35) {tangent, slope $v_0=2$};
+\addplot[only marks,mark=*,mark size=1.8pt,warm] coordinates {(0,-2)};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.25,-2.25) {$I=-2$};
+\end{axis}
+\begin{axis}[
+ at={(left.east)},anchor=west,xshift=1.1cm,
+ width=0.47\linewidth,height=5.4cm,
+ xlabel={$v$}, ylabel={$g$},
+ axis lines=left,
+ xmin=-0.4,xmax=3.4,ymin=-0.6,ymax=4.9,
+ domain=-0.3:3.3,samples=120,
+ tick label style={font=\scriptsize}, label style={font=\small},
+ xtick={0,1,2,3}, ytick={0,2,4}]
+\addplot[navy,very thick] {x^2/2};
+\addplot[only marks,mark=*,mark size=1.8pt,warm] coordinates {(2,2)};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.15,3.35) {$g(v_0)=-I=2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The Legendre transform in one dimension for $f(u)=\tfrac12u^2$. Left: the tangent at $u_0=2$ has slope $v_0=2$ and intercept $I=-2$. Right: the transformed function $g(v)=\tfrac12v^2$; at $v_0=2$ its value is $-I$. The transform records the curve by its tangent intercepts instead of its points.}
+\end{figure}
+
+\begin{clarification}{Signs and convexity}
+Two conventions are in circulation. Equation~\eqref{eq:legendre-def} follows the source and gives $g=-I$; the convention $g=f-uv$ gives $g=I$ and reverses every sign in Eqs.~\eqref{eq:legendre-dg}--\eqref{eq:legendre-involution}. Both are used consistently in the literature, and thermodynamic potentials are usually written in the second convention. What cannot be varied is the hypothesis of invertibility: if $f$ is not convex, $\nabla f$ can take the same value at two points, the intercept formula~\eqref{eq:legendre-minus-intercept} assigns the same $v_0$ two different tangents, and the Legendre transform as a single-valued function of $v$ does not exist. The transform is therefore a statement about convex functions, and the mechanical application requires the velocity Hessian condition~\eqref{eq:legendre-hessian}.
+\end{clarification}
+
+\section{From the Lagrangian to the Hamiltonian}
+\label{sec:legendre-hamilton}
+\source{Lecture16, pp. 9--11}
+Lagrange's equations for a system with generalized coordinates $q_i$ are
+\begin{equation}
+ \td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=0,
+\end{equation}
+and the state of the system is described by the pairs $(q_i,\dot q_i)$: the generalized coordinates and the generalized velocities. The conjugate momenta are
+\begin{equation}
+ p_i=\pd{L}{\dot q_i},
+\end{equation}
+conjugate to $q_i$. In the language of Section~\ref{sec:legendre} the coordinates $q_i$ are passive and the velocities $\dot q_i$ are active, so the Legendre transformation replaces the velocities by the momenta and carries the coordinates along:
+\begin{equation}
+ (q_i,\dot q_i,t)\ \longrightarrow\ (q_i,p_i,t).
+\end{equation}
+
+The transformed function is the Hamiltonian,
+\begin{equation}\label{eq:hamilton-transform}
+ H(q,p,t)=\sum_i p_i\dot q_i-L(q,\dot q,t),
+\end{equation}
+with $\dot q_i$ eliminated in favour of $(q,p,t)$ by inverting $p_i=\partial L/\partial\dot q_i$. This is exactly Eq.~\eqref{eq:legendre-def} with $f=L$, $u_i=\dot q_i$ and $v_i=p_i$.
+
+The differential of $L$ along an arbitrary variation is
+\begin{equation}\label{eq:dL-variation}
+ \dd L=\sum_i\pd{L}{q_i}\dd q_i+\sum_i\pd{L}{\dot q_i}\dd\dot q_i+\pd{L}{t}\dd t.
+\end{equation}
+Differentiating Eq.~\eqref{eq:hamilton-transform} and substituting Eq.~\eqref{eq:dL-variation},
+\begin{equation}\label{eq:dH-computed}
+ \dd H
+ =\sum_i\dot q_i\,\dd p_i+\sum_i p_i\,\dd\dot q_i-\dd L
+ =\sum_i\dot q_i\,\dd p_i-\sum_i\pd{L}{q_i}\dd q_i-\pd{L}{t}\dd t,
+\end{equation}
+since the terms containing $\dd\dot q_i$ cancel by $p_i=\partial L/\partial\dot q_i$. This is the source's boxed differential. On the other hand, $H$ is a function of the independent variables $(q,p,t)$, so
+\begin{equation}\label{eq:dH-independent}
+ \dd H=\sum_i\pd{H}{q_i}\dd q_i+\sum_i\pd{H}{p_i}\dd p_i+\pd{H}{t}\dd t.
+\end{equation}
+Comparing the coefficients of the independent differentials $\dd q_i$, $\dd p_i$, $\dd t$ in Eqs.~\eqref{eq:dH-computed} and~\eqref{eq:dH-independent} gives
+\begin{equation}\label{eq:hamilton-partials}
+ \pd{H}{p_i}=\dot q_i,\qquad
+ \pd{H}{q_i}=-\pd{L}{q_i},\qquad
+ \pd{H}{t}=-\pd{L}{t}.
+\end{equation}
+The first and third relations are identities that follow from the definition of $H$ and the invertibility of the momentum map; no equation of motion has been used. The second relation acquires its dynamical meaning only when the Euler--Lagrange equation is imposed, because that equation identifies $\partial L/\partial q_i$ with $\dot p_i$. The canonical equations of Hamilton are therefore
+\begin{keyresult}{Hamilton's canonical equations}
+\begin{equation}\label{eq:canonical-eq}
+ \dot q_i=\pd{H}{p_i},
+ \qquad
+ \dot p_i=-\pd{H}{q_i},
+ \qquad
+ \pd{H}{t}=-\pd{L}{t}.
+\end{equation}
+The $2n$ first-order equations replace the $n$ second-order Euler--Lagrange equations. A solution is a curve in the $2n$-dimensional canonical phase space $(q,p)$; the Hamiltonian is constant along it when $\partial H/\partial t=0$.
+\end{keyresult}
+The elimination of $\dot q_i$ used in Eq.~\eqref{eq:hamilton-transform} requires the same invertibility as in Section~\ref{sec:legendre}: the momentum map $\dot q\mapsto p=\partial L/\partial\dot q$ must be invertible, i.e.
+\begin{equation}\label{eq:velocity-hessian}
+ \det\!\left(\frac{\partial^2L}{\partial\dot q_i\partial\dot q_j}\right)\neq0.
+\end{equation}
+This is the regularity condition of Lecture~10 in its Lagrangian form; when it fails, the velocities cannot be expressed through the momenta, $H$ is not a function of $(q,p,t)$ alone, and the canonical formalism requires the constrained extension.
+
+\begin{clarification}{Which relations are identities and which use the equations of motion}
+The comparison of differentials is often presented as a single step. It is worth separating the two kinds of statement. Equation~\eqref{eq:hamilton-partials} for $\partial H/\partial p_i$ and $\partial H/\partial t$ is an identity of the transform: it holds for every path, not only for solutions. The relation $\dot p_i=-\partial H/\partial q_i$ is the Euler--Lagrange equation rewritten with the help of $\partial H/\partial q_i=-\partial L/\partial q_i$; it is the equation of motion. Consequently one may use $\dot q=\partial H/\partial p$ to eliminate velocities in any expression, but one may use $\dot p=-\partial H/\partial q$ only on solutions. The source writes the comparison after substituting the Euler--Lagrange equation into $\dd L$, which produces the same three relations in one line; the distinction is not visible there.
+\end{clarification}
+
+\subsection{The six-step procedure}
+\source{Lecture16, p. 12}
+The source closes with a procedure for constructing $H$:
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item Choose a set of generalized coordinates $q_i$.
+\item Construct the Lagrangian $L=T-V$.
+\item Compute the conjugate momenta $p_i=\partial L/\partial\dot q_i$ as functions of $(q,\dot q,t)$.
+\item Use $p_i$, $q_i$, $\dot q_i$, $t$ to express $H=\sum_i p_i\dot q_i-L$.
+\item Invert $\dot q_i$ as functions of $(q,p,t)$.
+\item Substitute to obtain $H$ as a function of $(q,p,t)$.
+\end{enumerate}
+Steps 5 and 6 are the ones that can fail. When the inversion is possible the procedure is mechanical; when it is not, the system is constrained and the naive Hamiltonian has no domain in $(q,p)$ space.
+
+\section{Examples and checks}
+\source{Lecture16, pp. 5--6, 9--11}
+The quadratic example of Section~\ref{sec:legendre} already illustrates the algebra, and Section~\ref{sec:oscillator} applies the six steps to the harmonic oscillator. The following check closes the involution property.
+
+\begin{example}{The dual of a quadratic and the mass--inverse-mass exchange (supplement)}
+For $f(u)=\tfrac12mu^2$ the gradient is $v=mu$, so $u=v/m$ and
+\[
+ g(v)=uv-f(u)=\frac{v^2}{m}-\frac{m}{2}\frac{v^2}{m^2}=\frac{v^2}{2m}.
+\]
+The transform exchanges $m$ with $1/m$: the same parabola, with the reciprocal coefficient. Applying the transform again returns $\tfrac12mu^2$, as required by Eq.~\eqref{eq:legendre-involution}. \checked This is the one-dimensional case drawn in Figure~16.1 with $m=1$.
+\end{example}
+
+The pendulum Hamiltonian was computed in Example~15.1 by the same rule; the derivation there used the definition directly and its result $H=p_\theta^2/(2m\ell^2)-mg\ell\cos\theta$ is the Legendre transform of $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ with active variable $\dot\theta$ and passive $\theta$. Section~\ref{sec:legendre-hamilton} adds the general derivation and the conditions under which the transform exists.
+
+\begin{connection}
+The Legendre transformation is the general device behind the three main structures of this part of the course. In Chapter~\ref{ch:13} the Jacobi integral $h$ was shown to be constant when $\partial L/\partial t=0$; in canonical variables $h$ equals $H$, so the conservation statement becomes $\partial H/\partial t=0$. In Chapter~\ref{ch:15} the velocity phase space $(q,\dot q)$ became the canonical phase space $(q,p)$ by the map $p=\partial L/\partial\dot q$, and for $L=\tfrac12m\dot q^2-V$ this is a linear rescaling that preserves the shapes of the portraits. The same transform produces the thermodynamic potentials of the supplement above. What changes from one application to the next is only which variables are active and which are passive.
+\end{connection}

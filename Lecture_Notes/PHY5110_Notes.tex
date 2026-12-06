@@ -50,8 +50,8 @@
 \newtcolorbox{connection}{colback=teal!3,colframe=teal,title={Physical meaning and connection},fonttitle=\bfseries}
 \newcommand{\checked}{\par\textbf{Check.}\ }
 \title{PHY5110: Classical Mechanics and Special Relativity}
-\author{Prepared from the supplied handwritten lecture notes}
-\date{4 November 2026}
+\author{Prepared from the supplied lecture notes}
+\date{6 December 2026}
 \begin{document}
 \frontmatter
 \hypersetup{pageanchor=false}
@@ -65,6 +65,7 @@
 \vspace{6mm}
 {\large Spacetime\quad$\cdot$\quad Relativistic dynamics\quad$\cdot$\quad Scattering\par}
 {\large D'Alembert's principle\quad$\cdot$\quad Variational mechanics\par}
+{\large Hamiltonian dynamics\quad$\cdot$\quad Hamilton--Jacobi theory\par}
 \vspace{18mm}
 \begin{tikzpicture}[>=Latex]
 \draw[navy,thick,->] (0,0)--(11,0) node[right]{$t$};
@@ -75,25 +76,28 @@
 \node[teal,above] at (5.2,1.9) {$\displaystyle\delta\int_{t_1}^{t_2}L(q,\dot q,t)\,\dd t=0$};
 \end{tikzpicture}
 \vfill
-{\large A detailed, checked reconstruction of 175 source pages\par}
+{\large A detailed, checked reconstruction of 320 source pages\par}
 \vspace{3mm}
-{\color{navy!75}English edition\quad\textbar\quad 4 November 2026\par}
+{\color{navy!75}English edition\quad\textbar\quad 6 December 2026\par}
 \end{titlepage}
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
 \chapter*{About these notes}
 \addcontentsline{toc}{chapter}{About these notes}
-These notes form one continuous English account of the supplied \texttt{Lecture1.pdf}--\texttt{Lecture12.pdf}, \texttt{Lecture13-14.pdf} and \texttt{Lecture15.pdf}: 175 original PDF pages in all. The lecture order is retained. Repeated material is consolidated through explicit references, while missing intermediate steps, physical assumptions, and checks are supplied. Appendix~\ref{app:coverage} maps every original page, including blank and title pages, to the reconstruction. The original PDFs remain unchanged.
+These notes form one continuous English account of the supplied \texttt{Lecture1.pdf}--\texttt{Lecture12.pdf}, \texttt{Lecture13-14.pdf}, and \texttt{Lecture15.pdf} through \texttt{Lecture24.pdf}: 320 original PDF pages in all. The lecture order is retained. Repeated material is consolidated through explicit references, while missing intermediate steps, physical assumptions, and checks are supplied. Appendix~\ref{app:coverage} maps every original page, including blank and title pages, to the reconstruction. The original PDFs remain unchanged.
 
-\textbf{How to read the course.} Lectures~1--2 ask how a physical law can hold in different frames. Lectures~3--4 replace absolute time with spacetime geometry and explain what clocks, rulers, and causal ordering actually measure. Lectures~5--6 package this geometry into four-vectors and use it to construct energy, momentum, and force. Lectures~7--9 turn conservation laws into useful descriptions of extended systems and collisions. Lectures~10--12 return explicitly to Newtonian mechanics: constraints and virtual work lead to Lagrange's equations, and stationary action supplies a second derivation. Lectures~13--14 turn the invariance of the Lagrangian into conservation laws---the Jacobi integral and cyclic coordinates---and reduce central-force motion to a one-dimensional problem. Lecture~15 introduces velocity phase space, its equilibria and attractors, and the Hamiltonian formulation, which closes the course.
+\textbf{How to read the course.} Lectures~1--2 ask how a physical law can hold in different frames. Lectures~3--4 replace absolute time with spacetime geometry and explain what clocks, rulers, and causal ordering actually measure. Lectures~5--6 package this geometry into four-vectors and use it to construct energy, momentum, and force. Lectures~7--9 turn conservation laws into useful descriptions of extended systems and collisions. Lectures~10--12 return explicitly to Newtonian mechanics: constraints and virtual work lead to Lagrange's equations, and stationary action supplies a second derivation. Lectures~13--14 turn the invariance of the Lagrangian into conservation laws---the Jacobi integral and cyclic coordinates---and reduce central-force motion to a one-dimensional problem. Lecture~15 introduces velocity phase space, its equilibria and attractors, and states the Hamiltonian; Lecture~16 derives the Hamiltonian from the Legendre transformation and obtains Hamilton's canonical equations; Lecture~17 derives the same equations from the phase-space action, solves the oscillator by a matrix exponential, and interprets the flow geometrically; Lecture~18 develops the phase-space geometry, Liouville's and Poincar\'e theorems, the symplectic form and the quadratic Lagrangian; Lectures~19--20 introduce the Routhian, canonical transformations, generating functions, the direct conditions and the symplectic condition. Lectures~21--22 develop infinitesimal generators, Poisson brackets, canonical volume preservation and finite Lie-series flows; Lectures~23--24 construct Hamilton--Jacobi theory, separate variables and derive action--angle coordinates for periodic motion.
 
 \textbf{Editorial method.} Main derivations reconstruct the lecture material. A \emph{Supplement} identifies an extension used to explain or verify it. \emph{Clarification} boxes state a needed correction or qualification; Appendix~\ref{app:corrections} collects these by source location. Physical-connection boxes explain why a formula matters and what the next topic adds. Equalities obtained by a limiting approximation are distinguished from exact equalities.
 
-\textbf{Checks and limits.} Worked examples are checked by an independent relation, direct substitution, or an exact integral/rank calculation. The supplied Python audit reproduces important symbolic identities and numerical results. Such checks support the algebra under the stated hypotheses; they do not replace the hypotheses or the derivations. Ideal particle/field models, local smooth coordinate charts, constant particle masses, and ideal constraint reactions are specified where needed. The Herglotz--Noether theorem is stated with its domain, rather than offered as an elementary result proved here. Two external references used to check delicate conventions are identified in Appendix~\ref{app:references}.
+\textbf{Checks and limits.} Worked examples are checked by an independent relation, direct substitution, or an exact integral/rank calculation. The supplied Python audit reproduces important symbolic identities and numerical results. Such checks support the algebra under the stated hypotheses; they do not replace the hypotheses or the derivations. Ideal particle/field models, local smooth coordinate charts, constant particle masses, and ideal constraint reactions are specified where needed. The Herglotz--Noether theorem is stated with its domain, rather than offered as an elementary result proved here. External references used to check delicate conventions and the new Hamilton--Jacobi and semiclassical connections are identified in Appendix~\ref{app:references}.
 
+\clearpage
 \section*{Notation and conventions used throughout}
 \phantomsection
 \addcontentsline{toc}{section}{Notation and conventions used throughout}
+A polar or orientation angle such as $\theta$ has a locally specified geometrical meaning; it is never implicitly identified with an angle in another problem. Electromagnetic scalar potential $\Phi$ is distinct from mechanical potential energy $V$; the potential energy of a charge in a prescribed electrostatic potential is $q\Phi$.
+{\footnotesize
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}
 \toprule Symbol & Meaning and convention\\\midrule\endfirsthead
 \toprule Symbol & Meaning and convention\\\midrule\endhead
@@ -115,19 +119,34 @@ $s,W,M$ & $s=c^2P^\mu P_\mu$ has energy-squared units; $W=\sqrt{s}=Mc^2$ is tota
 $*,\ \vect V_\cm$ & COM-frame quantities and COM velocity relative to the laboratory. $\beta_\cm=V_\cm/c$, $\gamma_\cm=\gamma(V_\cm)$.\\
 $p^*,\theta^*,\theta,\zeta$ & Outgoing COM momentum magnitude, COM and lab scattering polar angles, and $\zeta=V_\cm/v_3^*$. Angles use both momentum components to determine the quadrant.\\
 $\vect E,\vect B,\Phi,\vect A$ & Electric field, magnetic field, scalar and vector electromagnetic potentials, in SI units. $A^\mu=(\Phi/c,\vect A)$, $J^\mu=(c\rho,\vect j)$.\\
+$e$ & Electric charge in Chapter~\ref{ch:17}, where $q$ is the generalized coordinate. Chapters~5--6 and 12--13 write the same charge as $q$.\\
 $F^{\mu\nu}$ & Field tensor $\partial^\mu A^\nu-\partial^\nu A^\mu$, so $F^{0a}=-E_a/c$. $\Box=\partial_\mu\partial^\mu=c^{-2}\partial_t^2-\nabla^2$.\\
 $M^{\mu\nu},\vect L_{\rm ang}$ & Orbital angular-momentum tensor and ordinary angular momentum $\vect r\times\vect p$. The Lagrangian is the unbold scalar $L$.\\
 \shortstack[l]{$j=1,\ldots,N$;\\$i=1,\ldots,n$} & Particle and generalized-coordinate indices in the Newtonian chapters. Spatial Cartesian tensor indices $a,b$ run over $1,2,3$.\\
 $q_i,n,K,S$ & Generalized coordinates, configuration dimension, independent holonomic-constraint rank, and additional velocity-constraint rank.\\
-$\vect J_{ji},Q_i$ & Coordinate tangent vector $\partial\vect r_j/\partial q_i$ and generalized applied force. The tangent vector is not a Lorentz factor or the electromagnetic current.\\
+$\vect J_{ji},Q_i$ & Coordinate tangent vector $\partial\vect r_j/\partial q_i$ and generalized applied force. The tangent vector is not a Lorentz factor or the electromagnetic current. The plain $J$ of Chapters~17--18 is the symplectic matrix.\\
 $V(q,t),\mathcal W,\mathcal R$ & Mechanical potential energy, work, and Rayleigh dissipation function. A function argument distinguishes potential $V(q,t)$ from frame speed $V$.\\
 $L,\mathcal A[q],\eta_i,\epsilon$ & Lagrangian, action functional, variation direction, and family parameter. $\zeta$ is reserved for scattering, so $\eta_i$ always denotes a variation direction.\\
 $b,\alpha,\omega_d,\kappa$ & Damping coefficient, damping rate, damped frequency, and a constant with action units. $c$ is never a damping coefficient; the source's damping symbol is renamed $b$.\\
+$Q_i,P_i,K$ & New canonical coordinates, new momenta and transformed Hamiltonian of a canonical transformation (Chapters~19--24).\\
+$F_1,\ldots,F_4$ & Generating functions of the four standard types (Chapter~20); distinct from the force components $F_j$ and from the function $F(q,t)$ of Chapter~13.\\
+$R,\mathcal M$ & Routhian (Section~19.2) and Jacobian matrix of a canonical transformation (Section~20.6). Plain $M$ remains the system invariant mass.\\
+$\vect Z$ & New phase-space state vector $(Q,P)$ in Section~20.6; the source writes $\zeta$, reserved here for the scattering ratio.\\
+$\omega$ & Oscillator or orbital angular frequency in dynamics; the symplectic two-form $\omega=\sum\dd p_i\wedge\dd q_i$ in geometric statements. The context distinguishes them.\\
+$\vect X,\vect x$ & Phase-space state vector $(q_1,\dots,q_n,p_1,\dots,p_n)$; in one degree of freedom $\vect x=(q,p)$.\\
+$T(q,t),a(q,t),L_0$ & Inertia matrix, linear velocity coupling and velocity-independent term of the quadratic Lagrangian in Section~18.7. The context distinguishes the matrix $T$ from the scalar kinetic energy.\\
 $h$ & Jacobi integral (energy function) $\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$. It equals $H$ in canonical variables.\\
 $p_j,H$ & Conjugate momentum $\partial L/\partial\dot q_j$, Hamiltonian $H(q,p,t)$, and the planar orbital angular momentum $p_\theta=mr^2\dot\theta$.\\
 $V_{\rm eff}$ & Effective radial potential $p_\theta^2/(2mr^2)+V(r)$; its centrifugal term is kinetic in origin.\\
+$G,\epsilon,a$ & Canonical generator, infinitesimal parameter and finite flow parameter. The product $\epsilon G$ has action units; $a$ here is distinct from the quadratic-Lagrangian velocity coupling.\\
+$\{u,v\},\mathcal L_G$ & Poisson bracket $\sum_i(u_{q_i}v_{p_i}-u_{p_i}v_{q_i})$ and generator operator $\mathcal L_Gu=\{u,G\}$. The source's $[u,v]$ is reserved here for an operator commutator.\\
+$S(q,\alpha,t),W(q,\alpha)$ & Hamilton's principal and characteristic functions in Chapters~23--24. These scalar functions are distinct from inertial-frame labels, the constraint rank $S$, the action functional $\mathcal A[q]$ and the COM energy $W$.\\
+$\alpha_i,\beta_i,\beta_E$ & Constant new momenta, their conjugate constant coordinates, and the time-valued constant $\partial_ES$. These uses are distinct from damping and boost parameters.\\
+$I,\phi$ & Normalized action $I=(2\pi)^{-1}\oint p\,\dd q$ and its $2\pi$-periodic conjugate angle. The source writes the action as $J$, which is reserved here for the symplectic matrix.\\
+$h_{\rm P},\hbar$ & Planck's constant and its reduced value $h_{\rm P}/(2\pi)$; $h$ without subscript remains the Jacobi integral.\\
 \end{longtable}
-A polar or orientation angle such as $\theta$ has a locally specified geometrical meaning; it is never implicitly identified with an angle in another problem. Electromagnetic scalar potential $\Phi$ is distinct from mechanical potential energy $V$; the potential energy of a charge in a prescribed electrostatic potential is $q\Phi$.
+}
+
 \tableofcontents
 \mainmatter
 \chapter{Reference frames and the relativity principle}
@@ -188,6 +207,7 @@ Its inverse is $x=x'+Vt'$. The sign can be checked without memorization: the mov
 \begin{connection}
 A coordinate transformation tells us how two observers describe the same events. It is a candidate symmetry of a physical theory only if the theory's equations retain their form under it. Lecture~2 tests the Galilean candidate first on Newtonian mechanics and then on electromagnetic waves. The mismatch for light motivates changing the spacetime transformation itself.
 \end{connection}
+
 \chapter{Galilean mechanics and electromagnetism}
 \label{ch:02}
 \source{Lecture2, pp. 1--11; p. 1 is essentially blank}
@@ -318,6 +338,7 @@ Take hypothetical values $\ell=10\,\mathrm m$, $\lambda=500\,\mathrm{nm}$ and $V
 \begin{connection}
 The transformation $t'=t$ is the assumption that fails when relativity and a universal vacuum light speed are both retained. Lecture~3 derives a transformation that mixes space and time and preserves $\Box$. Its low-speed limit will recover the Galilean transformation, explaining why Newtonian mechanics remains useful.
 \end{connection}
+
 \chapter{Lorentz transformations and physical measurements}
 \label{ch:03}
 \source{Lecture3, pp. 1--15}
@@ -439,6 +460,7 @@ Here $\gamma_V=1.25$. Two ticks separated by $\Delta\tau=2\,\mathrm{\mu s}$ on t
 \begin{connection}
 Time dilation and length contraction are not extra rules appended to the boost: they follow by selecting the events that define a clock or ruler measurement. Lecture~4 uses the same event-based reasoning to explain light cones, simultaneity, and why causal order is preserved even though some coordinate time orderings can change.
 \end{connection}
+
 \chapter{Spacetime diagrams, simultaneity, and causality}
 \label{ch:04}
 \source{Lecture4, pp. 1--17}
@@ -520,6 +542,7 @@ The order reverses, but $(-1)^2-2^2=-3$ remains spacelike. At $\beta_V=0.5$ the 
 \begin{connection}
 The invariant light cone explains why a subluminal frame change cannot make a causal signal travel backwards in time. Lecture~5 now differentiates a particle worldline with respect to invariant proper time, producing a four-velocity whose transformation law is as simple as that of the spacetime coordinates.
 \end{connection}
+
 \chapter{Velocity composition and four-vector mechanics}
 \label{ch:05}
 \source{Lecture5, pp. 1--14}
@@ -668,6 +691,7 @@ Use $c=1$, $m=2$, and $v_x=0.6$. Then $\gamma_v=1.25$, $p^\mu=(2.5,1.5,0,0)$ and
 \end{example}
 
 \textbf{Connection.} The metric and proper time make energy--momentum a four-vector. Lecture~6 differentiates it to obtain relativistic force; adding these vectors later gives a collision's invariant energy.
+
 \chapter{Relativistic force and electromagnetic covariance}
 \label{ch:06}
 \source{Lecture6, pp. 1--13}
@@ -797,6 +821,7 @@ A massive particle starts at rest at $x=0$. A constant prescribed force $F>0$ al
 \end{example}
 
 \textbf{Connection.} Momentum transfer and work are components of one force law. Lecture~7 extends this construction to angular momentum and explains why isolated-system totals can require field contributions.
+
 \chapter{Angular momentum and relativistic rigidity}
 \label{ch:07}
 \source{Lecture7, pp. 1--12}
@@ -895,6 +920,7 @@ The Herglotz--Noether theorem further restricts \emph{rotational} Born-rigid mot
 \begin{connection}
 A relativistic system can have a well-defined conserved total four-momentum even when a naive simultaneous mass-weighted position is unhelpful. Lecture~8 separates three ideas: Newtonian centre of mass, relativistic centre of energy in a specified frame, and the centre-of-momentum frame defined directly by total four-momentum. The last is the useful frame for scattering.
 \end{connection}
+
 \chapter{Centres of energy, momentum, and collisions}
 \label{ch:08}
 \source{Lecture8, pp. 1--16}
@@ -1026,6 +1052,7 @@ where $\mu=m_1m_2/(m_1+m_2)$; this follows by expanding the two square roots. Th
 \begin{connection}
 The COM calculation isolates what energy--momentum conservation fixes, independent of the detector frame. Lecture~9 now boosts each outgoing four-momentum back to the laboratory, converting COM energies and angles into observable laboratory energies and scattering angles. Only the invariant energy $W$, rather than total lab energy by itself, is available as rest energy and relative kinetic energy in COM.
 \end{connection}
+
 \chapter{From the COM frame to the laboratory}
 \label{ch:09}
 \source{Lecture9, pp. 1--7}
@@ -1215,6 +1242,7 @@ For $\theta^*=150^\circ$,
 The laboratory angle is $\theta\simeq118.14^\circ$, while the principal $\arctan(p_{3y}/p_{3x})$ is about $-61.86^\circ$ and describes the wrong quadrant.
 \checked The exact expression satisfies $E_3^2-p_{3x}^2-p_{3y}^2=1$. Boosting the opposite COM momentum and the target COM energy $8/\sqrt{13}$ supplies particle 4; the total four-vector is $(4,\sqrt3,0)$.
 \end{example}
+
 \chapter{Generalized coordinates and constraints}
 \label{ch:10}
 \source{Lecture10, pp. 1--22}
@@ -1466,6 +1494,7 @@ Use independent holonomic coordinates with ideal constraints in Lecture~11. Redu
 \begin{connection}
 Choosing coordinates to satisfy a constraint is a geometric reduction, not a new force law. The metric calculation for spherical coordinates in Lecture~5 already illustrated why a coordinate change modifies kinetic-energy coefficients. Lecture~11 will project Newton's equations onto the corresponding admissible displacement directions, eliminating ideal reactions while keeping the actual dynamics.
 \end{connection}
+
 \chapter{D'Alembert's principle and Lagrange's equations}
 \label{ch:11}
 \source{Lecture11, pp. 1--15}
@@ -1748,6 +1777,7 @@ At $t=1\,\mathrm s$, $x=0.01505744\,\mathrm m$ and $\dot x=-0.08385593\,\mathrm{
 \begin{connection}
 D'Alembert's principle uses admissible directions at a single time; the kinetic-energy identity converts this projection into Lagrange's equations. Lecture~12 compares entire paths with fixed endpoints instead. The two approaches agree for the independent holonomic ideal systems treated here, while nonholonomic constraints and nonconservative forces require the qualifications already stated.
 \end{connection}
+
 \chapter{Variational calculus and Hamilton's principle}
 \label{ch:12}
 \source{Lecture12, pp. 1--14}
@@ -1991,6 +2021,7 @@ This is exactly Eq.~\eqref{eq:lorentz-threeforce}; taking its scalar product wit
 Under the same four-potential gauge change as in Lecture~6,
 $A^\mu\to A^\mu+\partial^\mu\psi$, one has
 $\Phi\to\Phi+\partial_t\psi$ and $\vect A\to\vect A-\nabla\psi$. Equation~\eqref{eq:charged-Lagrangian} then changes by $-q\,\dd\psi/\dd t$, a total derivative. The boundary-term theorem proves that the equations of motion are unchanged. Gauge freedom, relativistic force, and action invariance are thereby connected in one calculation.
+
 \chapter{Invariance and the Jacobi integral}
 \label{ch:13}
 \source{Lecture13--14, pp. 1--4}
@@ -2146,6 +2177,7 @@ Equation~\eqref{eq:jacobi-derivative} is a first instance of Noether's theorem: 
 Three statements are now available, and they should not be conflated. (i) Adding $\dd F(q,t)/\dd t$ to $L$ changes no Euler--Lagrange equation, identically in the path. (ii) The corresponding action changes by endpoint data alone, so for fixed endpoints the stationary paths agree. (iii) If $L$ has no explicit time dependence, $h=\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$ is constant on solutions; it equals the total energy for standard $L=T-V$ systems with quadratic kinetic energy.
 
 Statement (i) is a statement about equations, not about conserved quantities. Statement (ii) explains why the equations agree and why canonical momenta may nevertheless differ. Statement (iii) converts the absence of an explicit time dependence into a first integral. The next chapter applies the remaining case, the absence of a coordinate from $L$, to central-force motion.
+
 \chapter{Cyclic coordinates and central-force reduction}
 \label{ch:14}
 \source{Lecture13--14, pp. 5--6}
@@ -2326,6 +2358,7 @@ For Kepler, $\Omega^2=\mu/(mr_0^3)=\dot\theta^2$: the radial oscillation period 
 \begin{connection}
 The effective-potential method converts an orbit problem into the same one-dimensional language used for the phase portraits of Lecture~15. For a central force, the radial motion is a conservative one-dimensional system with potential $V_{\rm eff}$, so its turning points, equilibria, and stability can be read from a single graph. The conserved $p_\theta$ is the nonrelativistic limit of the angular-momentum components of Lecture~7; the pair $(p_\theta,h)$ plays the role of the two constants of motion that label an orbit.
 \end{connection}
+
 \chapter{Velocity phase space and Hamilton's equations}
 \label{ch:15}
 \source{Lecture15, pp. 1--9}
@@ -2584,6 +2617,7 @@ A basin of attraction is the set of initial states whose trajectory tends to a g
 \supplement In two autonomous dimensions the possible recurrent behavior is limited: no chaotic attractor can occur, and bounded trajectories either approach an equilibrium or a closed orbit (the Poincar\'e--Bendixson alternative). Adding periodic forcing to Eq.~\eqref{eq:damped-1d} makes the system non-autonomous; with $t$ promoted to a third coordinate the flow is three-dimensional and chaotic attractors become possible. This is the usual route from the damped pendulum to deterministic chaos.
 
 \section{The Hamiltonian formulation}
+\label{sec:hamilton-summary}
 \source{Lecture15, p. 9}
 The lecture closes with a comparison of the three formulations of mechanics.
 
@@ -2619,20 +2653,7 @@ For the standard mechanical Lagrangian $L=T-V$ with $T$ quadratic in the velocit
 The $2n$ first-order equations replace the $n$ second-order Euler--Lagrange equations. A trajectory is a curve in the $2n$-dimensional phase space, and the Hamiltonian is constant along it when $\partial H/\partial t=0$.
 \end{keyresult}
 
-\supplement The equations follow from the definition by differentiating. Treat $q,p,t$ as independent and regard $\dot q$ as the function of them obtained by inverting Eq.~\eqref{eq:hamilton-def}. Then
-\begin{align}
- \dd H
- &=\sum_j\dot q_j\,\dd p_j+\sum_j p_j\,\dd\dot q_j
-   -\sum_j\pd{L}{q_j}\dd q_j-\sum_j\pd{L}{\dot q_j}\dd\dot q_j-\pd{L}{t}\dd t\notag\\
- &=\sum_j\dot q_j\,\dd p_j-\sum_j\pd{L}{q_j}\dd q_j-\pd{L}{t}\dd t,
-\end{align}
-because the terms containing $\dd\dot q_j$ cancel by $p_j=\partial L/\partial\dot q_j$. Comparing with the differential of $H(q,p,t)$ gives
-\begin{equation}
- \pd{H}{p_j}=\dot q_j,\qquad
- \pd{H}{q_j}=-\pd{L}{q_j},\qquad
- \pd{H}{t}=-\pd{L}{t},
-\end{equation}
-and using the Euler--Lagrange equation in the second relation gives $\partial H/\partial q_j=-\dot p_j$. The transformation from $(q,\dot q)$ to $(q,p)$ is a Legendre transformation; it is invertible exactly when the velocity Hessian $\partial^2L/\partial\dot q_i\partial\dot q_j$ is nonsingular, which is the regularity condition of Lecture~10.
+\supplement The derivation of Eq.~\eqref{eq:hamilton-eq} from the Legendre transformation, together with its invertibility condition, is given in Section~\ref{sec:legendre-hamilton} of Chapter~\ref{ch:16}. The pendulum example below can be read as an instance of that derivation.
 
 \begin{example}{Pendulum Hamiltonian (supplement)}
 From $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ and $p_\theta=m\ell^2\dot\theta$,
@@ -2657,10 +2678,2083 @@ The Hamiltonian flow is divergence-free in phase space,
 \end{equation}
 so it preserves phase-space volume (Liouville's theorem). This is the structural reason the canonical ensemble of statistical mechanics can be written as a density $\propto\mathrm e^{-H/k_BT}$ on phase space, completing the connection noted on the lecture's last page.
 \end{connection}
+
+\chapter{The Legendre transformation and Hamilton's equations}
+\label{ch:16}
+\source{Lecture16, pp. 1--12}
+Lecture~15 closed with the definition $H=\sum_jp_j\dot q_j-L$ and with Hamilton's equations stated as the canonical form of the dynamics. The present lecture supplies the missing machinery. It defines the Legendre transformation for a general scalar function, proves that the transformation is its own inverse, separates active from passive variables, interprets the transform geometrically as a family of tangent intercepts, and then applies it to $L(q,\dot q,t)$ to derive the canonical equations and a six-step computational procedure.
+\section{The three formulations of mechanics}
+\source{Lecture16, pp. 1--2}
+The lecture opens with the title page followed by the comparison of Newtonian, Lagrangian and Hamiltonian mechanics that was already printed in Section~\ref{sec:hamilton-summary}. The table is repeated on the source page without change, so it is not repeated here. The source's opening sentence calls the Hamiltonian formalism one of the two important pillars of mechanics; the two pillars are the Lagrangian and Hamiltonian formulations, the Newtonian description being the common starting point.
+
+The three columns can be read as three answers to the same question. Newton's formulation works with forces and vectors, which is awkward when constraints are present. The Lagrangian formulation works with generalized coordinates and the scalar $L(q,\dot q,t)=T-V$, and it selects the motion by a variational principle. The Hamiltonian formulation replaces the velocities by the conjugate momenta $p_j=\partial L/\partial\dot q_j$, uses the scalar $H(q,p,t)$, and describes the motion as a flow in canonical phase space $(q,p)$. For standard mechanical systems $H=T+V$, the total energy; the source also notes the use of $H$ in statistical mechanics, where the probability of a state is proportional to $\mathrm e^{-H/k_BT}$. The qualification of the identity $H=T+V$ is the one already stated in Section~\ref{sec:hamilton-summary}: it requires a velocity-independent potential and a kinetic energy quadratic in the velocities.
+
+\section{The Legendre transformation}
+\label{sec:legendre}
+\source{Lecture16, pp. 3--4}
+Let $f:\mathbb R^n\to\mathbb R$ be smooth and write $u=(u_1,\dots,u_n)$. The Legendre transformation replaces the variables $u_i$ by the partial derivatives
+\begin{equation}\label{eq:legendre-gradient}
+ v_i=\pd{f}{u_i},\qquad i=1,\dots,n,
+\end{equation}
+and defines a new function $g$ of $v=(v_1,\dots,v_n)$ by
+\begin{equation}\label{eq:legendre-def}
+ g(v)=\sum_{i=1}^n u_i v_i-f(u)=\vect v\cdot\vect u-f(\vect u),
+\end{equation}
+with $\vect u$ understood as the function of $\vect v$ obtained by inverting Eq.~\eqref{eq:legendre-gradient}.
+
+The inversion is a hypothesis, not a convenience. The map $\vect u\mapsto\vect v=\nabla f(\vect u)$ must be invertible: for each $\vect v$ there must be a unique $\vect u$ with $\nabla f(\vect u)=\vect v$. For a twice differentiable $f$ the inverse function theorem gives a local criterion,
+\begin{equation}\label{eq:legendre-hessian}
+ \det\!\left(\frac{\partial^2f}{\partial u_i\partial u_j}\right)\neq0,
+\end{equation}
+and the transform is globally single-valued when $f$ is strictly convex. The source states the requirement as ``the map needs to be invertible''; Eq.~\eqref{eq:legendre-hessian} is its local form.
+
+The definition can be read as a change of variables that preserves the information in $f$. Differentiating Eq.~\eqref{eq:legendre-def} and using Eq.~\eqref{eq:legendre-gradient},
+\begin{equation}\label{eq:legendre-dg}
+ \dd g=\sum_i v_i\,\dd u_i+\sum_i u_i\,\dd v_i-\sum_i\pd{f}{u_i}\,\dd u_i
+ =\sum_i u_i\,\dd v_i,
+\end{equation}
+because the two sums containing $\dd u_i$ cancel. Hence
+\begin{equation}\label{eq:legendre-inverse-map}
+ u_i=\pd{g}{v_i},
+\end{equation}
+so the Legendre transform of $g$ is $f$ again:
+\begin{equation}\label{eq:legendre-involution}
+ f=\sum_i u_i v_i-g.
+\end{equation}
+The source calls this property \emph{involutive}: applying the transformation twice returns the original function.
+
+\begin{keyresult}{Properties of the Legendre transformation}
+\begin{equation}
+ g(v)=v\cdot u-f(u),\qquad
+ v=\nabla f(u),\qquad
+ u=\nabla g(v),\qquad
+ f=u\cdot v-g(v).
+\end{equation}
+The pair $(f,g)$ carries the same information when the gradient map is invertible. The transform exchanges the roles of the function and its gradient; it is not a change of the physical system.
+\end{keyresult}
+
+\begin{example}{A quadratic and the recovery of the original function}
+Take $f(x)=\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)$ with constant $a_i$. Then
+\[
+ y_i=\pd{f}{x_i}=x_i+a_i,
+ \qquad
+ x_i=y_i-a_i,
+\]
+and the transformed function is
+\[
+ g(y)=\sum_i x_iy_i-\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)
+ =\sum_i\tfrac12x_i^2
+ =\sum_i\tfrac12(y_i-a_i)^2.
+\]
+\checked The inverse map is $x_i=\partial g/\partial y_i=y_i-a_i$, as required by Eq.~\eqref{eq:legendre-inverse-map}. Substituting it back,
+\[
+ \sum_i\Bigl(y_ix_i-\tfrac12(y_i-a_i)^2\Bigr)
+ =\sum_i\Bigl(x_i(x_i+a_i)-\tfrac12x_i^2\Bigr)
+ =\sum_i\bigl(\tfrac12x_i^2+a_ix_i\bigr)=f(x),
+\]
+which is Eq.~\eqref{eq:legendre-involution} in this example. The transformation has returned the original function, and no information was lost.
+\end{example}
+
+\subsection{Active and passive variables}
+\source{Lecture16, p. 7}
+Suppose $f$ depends on additional variables $\vect w=(w_1,\dots,w_m)$ that are independent of the $u_i$:
+\begin{equation}
+ f=f(u_1,\dots,u_n;\,w_1,\dots,w_m)=f(\vect u,\vect w).
+\end{equation}
+The source calls the $u_i$ the \emph{active} variables, those transformed away, and the $w_j$ the \emph{passive} variables, those carried along unchanged. The transformation is performed only in the active variables:
+\begin{equation}\label{eq:legendre-active}
+ v_i=\pd{f}{u_i},\qquad
+ g(\vect v,\vect w)=\vect v\cdot\vect u-f(\vect u,\vect w),
+\end{equation}
+and the result is a function of $(\vect v,\vect w)$ because the active variables have been eliminated by inversion. For the passive variables,
+\begin{equation}\label{eq:legendre-passive}
+ \pd{g}{w_j}=-\pd{f}{w_j}.
+\end{equation}
+This follows by differentiating Eq.~\eqref{eq:legendre-active} at fixed $\vect v$: the terms $\sum_i v_i\,\dd u_i$ and $-\sum_i(\partial f/\partial u_i)\dd u_i$ cancel as before, leaving only $-\sum_j(\partial f/\partial w_j)\dd w_j$. The derivative with respect to a passive variable is carried over with a minus sign. In the mechanical application the coordinates $q_i$ are passive and the velocities $\dot q_i$ are active, so this rule is what produces $\partial H/\partial q_i=-\partial L/\partial q_i$ in Section~\ref{sec:legendre-hamilton}.
+
+\supplement The same algebra underlies the thermodynamic potentials, which the source mentions as the first use of the transformation. Let $U(S,V)$ be the internal energy, with entropy $S$ active and volume $V$ passive. The conjugate variable is the temperature $T=\partial U/\partial S$, and the transformed function is
+\[
+ g(T,V)=TS-U=-F(T,V),
+\]
+where $F=U-TS$ is the Helmholtz free energy. The minus sign is the one produced by the convention $g=uv-f$ of Eq.~\eqref{eq:legendre-def}; many thermodynamics texts instead define the transform as $f-uv$, which gives $F$ directly. With the present convention the passive rule~\eqref{eq:legendre-passive} still gives the pressure correctly:
+\[
+ \pd{g}{V}=-\pd{U}{V}=p.
+\]
+The sign convention must therefore be fixed once and used consistently, exactly as the source does.
+
+\subsection{Geometric interpretation}
+\source{Lecture16, p. 8}
+In one dimension the content of the transform is visible in a graph. Let $f(u)$ be smooth and fix $u_0$. The derivative
+\begin{equation}
+ v_0=\left.\td{f}{u}\right|_{u_0}
+\end{equation}
+is the slope of the tangent to the graph at $u_0$. The tangent line is
+\begin{equation}
+ y(u)=f(u_0)+v_0(u-u_0)=v_0u+\bigl[f(u_0)-u_0v_0\bigr].
+\end{equation}
+Its intercept with the vertical axis (the $f$-axis, where $u=0$) is
+\begin{equation}\label{eq:legendre-intercept}
+ I=f(u_0)-u_0v_0 .
+\end{equation}
+Comparing with Eq.~\eqref{eq:legendre-def},
+\begin{equation}\label{eq:legendre-minus-intercept}
+ g(v_0)=u_0v_0-f(u_0)=-I .
+\end{equation}
+The Legendre transform evaluated at the slope $v_0$ is therefore the negative of the intercept of the tangent at $u_0$. As $u_0$ varies, the tangents sweep a family of lines and their intercepts trace the graph of $-g(v)$; the source draws this for $f(u)=\tfrac12mu^2$. Equivalently, $g$ records the same curve by its supporting lines rather than by its points, which is the sense in which the transform is a duality.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ name=left,
+ width=0.47\linewidth,height=5.4cm,
+ xlabel={$u$}, ylabel={$f$},
+ axis lines=left,
+ xmin=-0.4,xmax=3.4,ymin=-2.6,ymax=4.9,
+ domain=-0.3:3.3,samples=120,
+ tick label style={font=\scriptsize}, label style={font=\small},
+ xtick={0,1,2,3}, ytick={-2,0,2,4}]
+\addplot[navy,very thick] {x^2/2};
+\addplot[warm,thick,domain=-0.3:3.3] {2*x-2};
+\addplot[only marks,mark=*,mark size=1.8pt,teal] coordinates {(2,2)};
+\node[font=\scriptsize,anchor=north] at (axis cs:2,-0.18) {$u_0$};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.10,3.35) {tangent, slope $v_0=2$};
+\addplot[only marks,mark=*,mark size=1.8pt,warm] coordinates {(0,-2)};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.25,-2.25) {$I=-2$};
+\end{axis}
+\begin{axis}[
+ at={(left.east)},anchor=west,xshift=1.1cm,
+ width=0.47\linewidth,height=5.4cm,
+ xlabel={$v$}, ylabel={$g$},
+ axis lines=left,
+ xmin=-0.4,xmax=3.4,ymin=-0.6,ymax=4.9,
+ domain=-0.3:3.3,samples=120,
+ tick label style={font=\scriptsize}, label style={font=\small},
+ xtick={0,1,2,3}, ytick={0,2,4}]
+\addplot[navy,very thick] {x^2/2};
+\addplot[only marks,mark=*,mark size=1.8pt,warm] coordinates {(2,2)};
+\node[font=\scriptsize,warm,anchor=west] at (axis cs:0.15,3.35) {$g(v_0)=-I=2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The Legendre transform in one dimension for $f(u)=\tfrac12u^2$. Left: the tangent at $u_0=2$ has slope $v_0=2$ and intercept $I=-2$. Right: the transformed function $g(v)=\tfrac12v^2$; at $v_0=2$ its value is $-I$. The transform records the curve by its tangent intercepts instead of its points.}
+\end{figure}
+
+\begin{clarification}{Signs and convexity}
+Two conventions are in circulation. Equation~\eqref{eq:legendre-def} follows the source and gives $g=-I$; the convention $g=f-uv$ gives $g=I$ and reverses every sign in Eqs.~\eqref{eq:legendre-dg}--\eqref{eq:legendre-involution}. Both are used consistently in the literature, and thermodynamic potentials are usually written in the second convention. What cannot be varied is the hypothesis of invertibility: if $f$ is not convex, $\nabla f$ can take the same value at two points, the intercept formula~\eqref{eq:legendre-minus-intercept} assigns the same $v_0$ two different tangents, and the Legendre transform as a single-valued function of $v$ does not exist. The transform is therefore a statement about convex functions, and the mechanical application requires the velocity Hessian condition~\eqref{eq:legendre-hessian}.
+\end{clarification}
+
+\section{From the Lagrangian to the Hamiltonian}
+\label{sec:legendre-hamilton}
+\source{Lecture16, pp. 9--11}
+Lagrange's equations for a system with generalized coordinates $q_i$ are
+\begin{equation}
+ \td{}{t}\pd{L}{\dot q_i}-\pd{L}{q_i}=0,
+\end{equation}
+and the state of the system is described by the pairs $(q_i,\dot q_i)$: the generalized coordinates and the generalized velocities. The conjugate momenta are
+\begin{equation}
+ p_i=\pd{L}{\dot q_i},
+\end{equation}
+conjugate to $q_i$. In the language of Section~\ref{sec:legendre} the coordinates $q_i$ are passive and the velocities $\dot q_i$ are active, so the Legendre transformation replaces the velocities by the momenta and carries the coordinates along:
+\begin{equation}
+ (q_i,\dot q_i,t)\ \longrightarrow\ (q_i,p_i,t).
+\end{equation}
+
+The transformed function is the Hamiltonian,
+\begin{equation}\label{eq:hamilton-transform}
+ H(q,p,t)=\sum_i p_i\dot q_i-L(q,\dot q,t),
+\end{equation}
+with $\dot q_i$ eliminated in favour of $(q,p,t)$ by inverting $p_i=\partial L/\partial\dot q_i$. This is exactly Eq.~\eqref{eq:legendre-def} with $f=L$, $u_i=\dot q_i$ and $v_i=p_i$.
+
+The differential of $L$ along an arbitrary variation is
+\begin{equation}\label{eq:dL-variation}
+ \dd L=\sum_i\pd{L}{q_i}\dd q_i+\sum_i\pd{L}{\dot q_i}\dd\dot q_i+\pd{L}{t}\dd t.
+\end{equation}
+Differentiating Eq.~\eqref{eq:hamilton-transform} and substituting Eq.~\eqref{eq:dL-variation},
+\begin{equation}\label{eq:dH-computed}
+ \dd H
+ =\sum_i\dot q_i\,\dd p_i+\sum_i p_i\,\dd\dot q_i-\dd L
+ =\sum_i\dot q_i\,\dd p_i-\sum_i\pd{L}{q_i}\dd q_i-\pd{L}{t}\dd t,
+\end{equation}
+since the terms containing $\dd\dot q_i$ cancel by $p_i=\partial L/\partial\dot q_i$. This is the source's boxed differential. On the other hand, $H$ is a function of the independent variables $(q,p,t)$, so
+\begin{equation}\label{eq:dH-independent}
+ \dd H=\sum_i\pd{H}{q_i}\dd q_i+\sum_i\pd{H}{p_i}\dd p_i+\pd{H}{t}\dd t.
+\end{equation}
+Comparing the coefficients of the independent differentials $\dd q_i$, $\dd p_i$, $\dd t$ in Eqs.~\eqref{eq:dH-computed} and~\eqref{eq:dH-independent} gives
+\begin{equation}\label{eq:hamilton-partials}
+ \pd{H}{p_i}=\dot q_i,\qquad
+ \pd{H}{q_i}=-\pd{L}{q_i},\qquad
+ \pd{H}{t}=-\pd{L}{t}.
+\end{equation}
+The first and third relations are identities that follow from the definition of $H$ and the invertibility of the momentum map; no equation of motion has been used. The second relation acquires its dynamical meaning only when the Euler--Lagrange equation is imposed, because that equation identifies $\partial L/\partial q_i$ with $\dot p_i$. The canonical equations of Hamilton are therefore
+\begin{keyresult}{Hamilton's canonical equations}
+\begin{equation}\label{eq:canonical-eq}
+ \dot q_i=\pd{H}{p_i},
+ \qquad
+ \dot p_i=-\pd{H}{q_i},
+ \qquad
+ \pd{H}{t}=-\pd{L}{t}.
+\end{equation}
+The $2n$ first-order equations replace the $n$ second-order Euler--Lagrange equations. A solution is a curve in the $2n$-dimensional canonical phase space $(q,p)$; the Hamiltonian is constant along it when $\partial H/\partial t=0$.
+\end{keyresult}
+The elimination of $\dot q_i$ used in Eq.~\eqref{eq:hamilton-transform} requires the same invertibility as in Section~\ref{sec:legendre}: the momentum map $\dot q\mapsto p=\partial L/\partial\dot q$ must be invertible, i.e.
+\begin{equation}\label{eq:velocity-hessian}
+ \det\!\left(\frac{\partial^2L}{\partial\dot q_i\partial\dot q_j}\right)\neq0.
+\end{equation}
+This is the regularity condition of Lecture~10 in its Lagrangian form; when it fails, the velocities cannot be expressed through the momenta, $H$ is not a function of $(q,p,t)$ alone, and the canonical formalism requires the constrained extension.
+
+\begin{clarification}{Which relations are identities and which use the equations of motion}
+The comparison of differentials is often presented as a single step. It is worth separating the two kinds of statement. Equation~\eqref{eq:hamilton-partials} for $\partial H/\partial p_i$ and $\partial H/\partial t$ is an identity of the transform: it holds for every path, not only for solutions. The relation $\dot p_i=-\partial H/\partial q_i$ is the Euler--Lagrange equation rewritten with the help of $\partial H/\partial q_i=-\partial L/\partial q_i$; it is the equation of motion. Consequently one may use $\dot q=\partial H/\partial p$ to eliminate velocities in any expression, but one may use $\dot p=-\partial H/\partial q$ only on solutions. The source writes the comparison after substituting the Euler--Lagrange equation into $\dd L$, which produces the same three relations in one line; the distinction is not visible there.
+\end{clarification}
+
+\subsection{The six-step procedure}
+\source{Lecture16, p. 12}
+The source closes with a procedure for constructing $H$:
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item Choose a set of generalized coordinates $q_i$.
+\item Construct the Lagrangian $L=T-V$.
+\item Compute the conjugate momenta $p_i=\partial L/\partial\dot q_i$ as functions of $(q,\dot q,t)$.
+\item Use $p_i$, $q_i$, $\dot q_i$, $t$ to express $H=\sum_i p_i\dot q_i-L$.
+\item Invert $\dot q_i$ as functions of $(q,p,t)$.
+\item Substitute to obtain $H$ as a function of $(q,p,t)$.
+\end{enumerate}
+Steps 5 and 6 are the ones that can fail. When the inversion is possible the procedure is mechanical; when it is not, the system is constrained and the naive Hamiltonian has no domain in $(q,p)$ space.
+
+\section{Examples and checks}
+\source{Lecture16, pp. 5--6, 9--11}
+The quadratic example of Section~\ref{sec:legendre} already illustrates the algebra, and Section~\ref{sec:oscillator} applies the six steps to the harmonic oscillator. The following check closes the involution property.
+
+\begin{example}{The dual of a quadratic and the mass--inverse-mass exchange (supplement)}
+For $f(u)=\tfrac12mu^2$ the gradient is $v=mu$, so $u=v/m$ and
+\[
+ g(v)=uv-f(u)=\frac{v^2}{m}-\frac{m}{2}\frac{v^2}{m^2}=\frac{v^2}{2m}.
+\]
+The transform exchanges $m$ with $1/m$: the same parabola, with the reciprocal coefficient. Applying the transform again returns $\tfrac12mu^2$, as required by Eq.~\eqref{eq:legendre-involution}. \checked This is the one-dimensional case drawn in Figure~16.1 with $m=1$.
+\end{example}
+
+The pendulum Hamiltonian was computed in Example~15.1 by the same rule; the derivation there used the definition directly and its result $H=p_\theta^2/(2m\ell^2)-mg\ell\cos\theta$ is the Legendre transform of $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ with active variable $\dot\theta$ and passive $\theta$. Section~\ref{sec:legendre-hamilton} adds the general derivation and the conditions under which the transform exists.
+
+\begin{connection}
+The Legendre transformation is the general device behind the three main structures of this part of the course. In Chapter~\ref{ch:13} the Jacobi integral $h$ was shown to be constant when $\partial L/\partial t=0$; in canonical variables $h$ equals $H$, so the conservation statement becomes $\partial H/\partial t=0$. In Chapter~\ref{ch:15} the velocity phase space $(q,\dot q)$ became the canonical phase space $(q,p)$ by the map $p=\partial L/\partial\dot q$, and for $L=\tfrac12m\dot q^2-V$ this is a linear rescaling that preserves the shapes of the portraits. The same transform produces the thermodynamic potentials of the supplement above. What changes from one application to the next is only which variables are active and which are passive.
+\end{connection}
+
+\chapter{From the variational principle to Hamilton's equations}
+\label{ch:17}
+\source{Lecture17, pp. 1--15}
+Chapter~16 obtained the canonical equations by differentiating the Legendre transform. The present lecture obtains the same equations a second time, from a variational principle formulated directly in phase space. The two routes are logically independent: the Legendre route starts from $L(q,\dot q,t)$ and inverts the momentum map, while the phase-space route treats $q$ and $p$ as independent functions from the outset. The lecture then works two examples---the harmonic oscillator and a charged particle in an electromagnetic field---solves the oscillator by a matrix exponential, and interprets the canonical equations geometrically. The printed page numbers of the source skip 10 and 11: the file has fifteen PDF pages, whose footers run 1--9 and 12--17.
+\section{The action in phase space}
+\source{Lecture17, pp. 1--2}
+The Legendre transformation relates the Hamiltonian and the Lagrangian in both directions,
+\begin{equation}\label{eq:legendre-pair}
+ H(q,p,t)=\sum_i p_i\dot q_i-L(q,\dot q,t),
+ \qquad
+ L(q,\dot q,t)=\sum_i p_i\dot q_i-H(q,p,t).
+\end{equation}
+The second form suggests treating $q$ and $p$ as the basic variables and writing the action as the time integral of the phase-space Lagrangian:
+\begin{equation}\label{eq:phase-action}
+ A[q,p]=\int_{t_1}^{t_2}\Bigl(\sum_i p_i\dot q_i-H(q,p,t)\Bigr)\dd t .
+\end{equation}
+This is a functional of the $2n$ independent functions $q_i(t)$ and $p_i(t)$, not of the $n$ functions $q_i(t)$ alone.
+
+Hamilton's principle is again $\delta A=0$, and now the variation is taken with respect to both $q$ and $p$. Varying the integrand,
+\begin{equation}\label{eq:phase-variation}
+ \delta A=\int_{t_1}^{t_2}\sum_i\Bigl(\delta p_i\,\dot q_i+p_i\,\delta\dot q_i
+ -\pd{H}{q_i}\delta q_i-\pd{H}{p_i}\delta p_i\Bigr)\dd t .
+\end{equation}
+The term $p_i\,\delta\dot q_i$ is integrated by parts, as in the configuration-space derivation:
+\begin{equation}\label{eq:phase-parts}
+ \int_{t_1}^{t_2}p_i\,\delta\dot q_i\,\dd t
+ =\Bigl[p_i\,\delta q_i\Bigr]_{t_1}^{t_2}-\int_{t_1}^{t_2}\dot p_i\,\delta q_i\,\dd t .
+\end{equation}
+The endpoints of the configuration are fixed, $\delta q_i(t_1)=\delta q_i(t_2)=0$, so the boundary term vanishes. No boundary condition is imposed on $\delta p_i$: the action~\eqref{eq:phase-action} contains no time derivative of $p$, so the variation never integrates $p$ by parts and the endpoints of the momentum are free. This asymmetry is the phase-space counterpart of the fact that $q$ and $p$ play different roles in the symplectic structure.
+
+Substituting Eq.~\eqref{eq:phase-parts} into Eq.~\eqref{eq:phase-variation} and collecting the coefficients of $\delta q_i$ and $\delta p_i$,
+\begin{equation}\label{eq:phase-stationary}
+ \delta A=\int_{t_1}^{t_2}\sum_i\left[
+ \Bigl(\dot q_i-\pd{H}{p_i}\Bigr)\delta p_i
+ -\Bigl(\dot p_i+\pd{H}{q_i}\Bigr)\delta q_i
+ \right]\dd t=0 .
+\end{equation}
+In the Hamiltonian formulation $q_i$ and $p_i$ are independent variables, so $\delta q_i$ and $\delta p_i$ are arbitrary and independent. For the integral to vanish for every such variation, each bracket must vanish separately:
+\begin{keyresult}{Hamilton's equations from the phase-space action}
+\begin{equation}\label{eq:phase-hamilton}
+ \dot q_i=\pd{H}{p_i},
+ \qquad
+ \dot p_i=-\pd{H}{q_i}.
+\end{equation}
+The stationarity of $A[q,p]$ in Eq.~\eqref{eq:phase-action} is equivalent to the canonical equations.
+\end{keyresult}
+
+\begin{clarification}{The phase-space Lagrangian is not the original Lagrangian}
+The integrand $p_i\dot q_i-H$ of Eq.~\eqref{eq:phase-action} equals $L(q,\dot q,t)$ only when $p_i=\partial L/\partial\dot q_i$. In the action it is a function of the independent variables $(q,p,\dot q,t)$, and the stationarity condition $\delta A/\delta p_i=0$ is precisely the equation $\dot q_i=\partial H/\partial p_i$ that restores the Legendre relation. The configuration-space action of Lecture~12 varied over $n$ functions and produced $n$ second-order equations; the phase-space action varies over $2n$ functions and produces $2n$ first-order equations, with the momentum treated as an independent field.
+\end{clarification}
+
+\begin{connection}
+The two derivations of Hamilton's equations are complementary. The Legendre route of Chapter~\ref{ch:16} begins with $L$ and requires the velocity Hessian to be invertible; the variational route begins with $H$ and requires no inversion, because $p$ is an independent variable from the start. When both are available they must agree, and Eq.~\eqref{eq:phase-hamilton} shows that they do. The phase-space action is also the natural starting point for canonical transformations and for the path-integral formulation of quantum mechanics, where $p$ and $q$ are integrated over independently.
+\end{connection}
+
+\section{The harmonic oscillator}
+\label{sec:oscillator}
+\source{Lecture17, pp. 3--5}
+For a one-dimensional oscillator of mass $m$ and natural frequency $\omega$,
+\begin{equation}
+ T=\tfrac12m\dot q^2,\qquad V=\tfrac12m\omega^2q^2,\qquad
+ L=T-V=\tfrac12m\dot q^2-\tfrac12m\omega^2q^2 .
+\end{equation}
+The conjugate momentum is
+\begin{equation}
+ p=\pd{L}{\dot q}=m\dot q .
+\end{equation}
+Unlike the electromagnetic example below, the Lagrangian has no term linear in the velocity, so the canonical momentum is the familiar mechanical momentum. Inverting the relation gives $\dot q=p/m$, and the Hamiltonian is
+\begin{equation}\label{eq:osc-hamiltonian}
+ H=p\dot q-L=p\Bigl(\frac pm\Bigr)
+ -\left[\tfrac12m\Bigl(\frac pm\Bigr)^2-\tfrac12m\omega^2q^2\right]
+ =\frac{p^2}{2m}+\tfrac12m\omega^2q^2 .
+\end{equation}
+This is exactly $H=T+V$. The coordinate transformation does not depend explicitly on time and the potential has no velocity dependence, so the standard identification applies and $H$ is the conserved total energy.
+
+Hamilton's equations are
+\begin{equation}\label{eq:osc-canonical}
+ \dot q=\pd{H}{p}=\frac pm,
+ \qquad
+ \dot p=-\pd{H}{q}=-m\omega^2q .
+\end{equation}
+These are two coupled first-order equations. Differentiating the first and substituting the second,
+\begin{equation}
+ m\ddot q=\dot p=-m\omega^2q
+ \quad\Longrightarrow\quad
+ \ddot q=-\omega^2q,
+\end{equation}
+which is Newton's second law for the oscillator. \checked The same second-order equation was obtained from the Euler--Lagrange equation; the two first-order equations are equivalent to it, and the energy $H$ is constant along their solutions because $\partial H/\partial t=0$.
+
+\section{A charged particle in an electromagnetic field}
+\source{Lecture17, pp. 5--9}
+A particle of mass $m$ and charge $e$ in prescribed fields experiences the Lorentz force
+\begin{equation}\label{eq:lorentz-force-17}
+ \vect F=e\vect E+e\,\vect v\times\vect B .
+\end{equation}
+The dynamics follows from the Lagrangian
+\begin{equation}\label{eq:charged-L17}
+ L=\tfrac12m\vect v^2-e\Phi(\vect r,t)+e\vect A(\vect r,t)\cdot\vect v,
+\end{equation}
+written in terms of the scalar potential $\Phi$ and the vector potential $\vect A$, with
+\begin{equation}
+ \vect B=\nabla\times\vect A,\qquad
+ \vect E=-\nabla\Phi-\pd{\vect A}{t}.
+\end{equation}
+The source writes the charge as $e$ and the scalar potential as $\phi$; this document uses $\Phi$ for the potential throughout and writes the charge as $e$ in this chapter, where $q$ denotes the coordinate. Chapters~5--6 and 12--13 write the same charge as $q$ in contexts where no coordinate conflict arises.
+
+In Cartesian coordinates, where $\vect A\cdot\vect v=A_i\dot x_i$,
+\begin{equation}
+ L=\tfrac12m\dot x_i^2-e\Phi(x_i)+eA_i(x_i)\dot x_i .
+\end{equation}
+The conjugate momentum is
+\begin{equation}\label{eq:em-canonical-momentum}
+ p_i=\pd{L}{\dot x_i}=m\dot x_i+eA_i(x_i).
+\end{equation}
+This is the lecture's critical result: the canonical momentum is not the mechanical momentum $m\dot x_i$. The vector potential shifts it by $eA_i$, so two particles with the same velocity but in different gauges have different canonical momenta.
+
+\subsection{The Hamiltonian and the Lorentz force}
+Constructing $H=p_i\dot x_i-L$ and substituting the definition of $p_i$,
+\begin{equation}
+ H=(m\dot x_i+eA_i)\dot x_i-\tfrac12m\dot x_i^2+e\Phi-eA_i\dot x_i
+ =\tfrac12m\dot x_i^2+e\Phi .
+\end{equation}
+The terms containing the vector potential cancel. This expression still contains the velocity, so it must be rewritten in phase-space variables. Inverting Eq.~\eqref{eq:em-canonical-momentum},
+\begin{equation}
+ \dot x_i=\frac{p_i-eA_i}{m},
+\end{equation}
+and substituting,
+\begin{equation}\label{eq:em-hamiltonian}
+ H(x,p)=\frac{1}{2}m\left(\frac{p_i-eA_i}{m}\right)^2+e\Phi
+ =\frac{(p_i-eA_i)^2}{2m}+e\Phi .
+\end{equation}
+
+The first canonical equation,
+\begin{equation}
+ \dot x_i=\pd{H}{p_i}=\frac{1}{m}(p_i-eA_i),
+\end{equation}
+simply recovers $p_i=m\dot x_i+eA_i$. The second is more involved because both potentials depend on position:
+\begin{equation}
+ \dot p_i=-\pd{H}{x_i}
+ =e\sum_j\dot x_j\pd{A_j}{x_i}-e\pd{\Phi}{x_i},
+\end{equation}
+where the chain rule has been applied to the square and $\dot x_j=(p_j-eA_j)/m$ used in the first term. This is the rate of change of the canonical momentum.
+
+To compare with Newton's law, differentiate Eq.~\eqref{eq:em-canonical-momentum} along the trajectory. Since $A_i$ depends on time explicitly and implicitly through the motion,
+\begin{equation}
+ \dot p_i=m\ddot x_i+e\pd{A_i}{t}+e\sum_j\dot x_j\pd{A_i}{x_j}.
+\end{equation}
+Equating the two expressions for $\dot p_i$ and rearranging,
+\begin{equation}\label{eq:em-newton}
+ m\ddot x_i=e\left(-\pd{\Phi}{x_i}-\pd{A_i}{t}\right)
+ +e\sum_j\dot x_j\left(\pd{A_j}{x_i}-\pd{A_i}{x_j}\right).
+\end{equation}
+The first bracket is the electric field,
+\begin{equation}
+ E_i=-\pd{\Phi}{x_i}-\pd{A_i}{t},
+\end{equation}
+and the second sum is the $i$-component of $\vect v\times\vect B$. Indeed, with $B_k=\epsilon_{klm}\partial A_m/\partial x_l$,
+\begin{equation}
+ (\vect v\times\vect B)_i
+ =\epsilon_{ijk}\dot x_j\epsilon_{klm}\pd{A_m}{x_l}
+ =\dot x_j\left(\pd{A_j}{x_i}-\pd{A_i}{x_j}\right),
+\end{equation}
+using $\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$. Equation~\eqref{eq:em-newton} is therefore
+\begin{equation}
+ m\ddot x_i=eE_i+e(\vect v\times\vect B)_i,
+\end{equation}
+which is the Lorentz force~\eqref{eq:lorentz-force-17} in components. \checked Hamilton's equations have recovered Newton's law with the correct electric and magnetic terms.
+
+\begin{clarification}{The canonical momentum and the Hamiltonian are gauge dependent}
+Equation~\eqref{eq:em-canonical-momentum} shows that $p_i$ depends on the choice of gauge. Under the transformation $\vect A\to\vect A+\nabla\chi$, $\Phi\to\Phi-\partial\chi/\partial t$ of Chapter~12, the canonical momentum shifts, $p_i\to p_i+e\partial\chi/\partial x_i$, and the Hamiltonian evaluated at the shifted momentum changes by $-e\partial\chi/\partial t$. The combination $p_i-eA_i$, and therefore the equations of motion, are unchanged. The Hamiltonian is not a gauge-invariant function of $(x,p)$, even though the energy $\tfrac12m\vect v^2+e\Phi$ is gauge invariant. The Jacobi integral of Chapter~\ref{ch:13} is the same function: for this velocity-dependent Lagrangian $h=\tfrac12m\vect v^2+e\Phi$, which is $H$ expressed in velocities, not $T+V$ in the Newtonian sense.
+\end{clarification}
+
+\section{Matrix exponential solution for the oscillator}
+\source{Lecture17, pp. 10--13}
+The two first-order equations~\eqref{eq:osc-canonical} can be written as a single linear system. Define the phase-space state vector
+\begin{equation}
+ \vect X=\begin{pmatrix}q\\ p\end{pmatrix}.
+\end{equation}
+Then $\dot{\vect X}=A\vect X$ with the constant evolution matrix
+\begin{equation}\label{eq:osc-matrix}
+ A=\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ \begin{pmatrix}q\\ p\end{pmatrix}.
+\end{equation}
+For any constant matrix $A$ the formal solution is the matrix exponential,
+\begin{equation}
+ \vect X(t)=\mathrm e^{At}\vect X(0),
+ \qquad
+ \vect X(0)=\begin{pmatrix}q_0\\ p_0\end{pmatrix},
+\end{equation}
+defined by the Taylor series
+\begin{equation}
+ \mathrm e^{At}=\mathbb I+At+\frac{1}{2!}A^2t^2+\frac{1}{3!}A^3t^3+\cdots,
+ \qquad
+ \mathbb I=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{equation}
+
+The series can be summed because $A$ has a special property. Squaring Eq.~\eqref{eq:osc-matrix},
+\begin{equation}
+ A^2=\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ \begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ =\begin{pmatrix}-\omega^2&0\\ 0&-\omega^2\end{pmatrix}
+ =-\omega^2\,\mathbb I .
+\end{equation}
+Consequently
+\begin{equation}
+ A^3=-\omega^2A,\qquad A^4=\omega^4\mathbb I,\qquad A^5=\omega^4A,
+\end{equation}
+and the series separates into even and odd powers:
+\begin{equation}
+ \mathrm e^{At}
+ =\mathbb I\left(1-\frac{\omega^2t^2}{2!}+\frac{\omega^4t^4}{4!}-\cdots\right)
+ +\frac{A}{\omega}\left(\omega t-\frac{\omega^3t^3}{3!}+\frac{\omega^5t^5}{5!}-\cdots\right).
+\end{equation}
+The two brackets are the Taylor series of $\cos\omega t$ and $\sin\omega t$, so
+\begin{equation}\label{eq:osc-exponential}
+ \mathrm e^{At}=\cos(\omega t)\,\mathbb I+\sin(\omega t)\,\frac{A}{\omega}.
+\end{equation}
+Inserting Eq.~\eqref{eq:osc-matrix},
+\begin{equation}\label{eq:osc-propagator}
+ \mathrm e^{At}=
+ \begin{pmatrix}
+ \cos\omega t & \dfrac{1}{m\omega}\sin\omega t\\[6pt]
+ -m\omega\sin\omega t & \cos\omega t
+ \end{pmatrix},
+\end{equation}
+and the solution for arbitrary initial data is
+\begin{equation}\label{eq:osc-solution}
+ \begin{pmatrix}q(t)\\ p(t)\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \cos\omega t & \dfrac{1}{m\omega}\sin\omega t\\[6pt]
+ -m\omega\sin\omega t & \cos\omega t
+ \end{pmatrix}
+ \begin{pmatrix}q_0\\ p_0\end{pmatrix}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\draw[->,navy] (-3.1,0)--(3.4,0) node[right]{$q=X_1$};
+\draw[->,navy] (0,-2.35)--(0,2.5) node[above]{$p=X_2$};
+\draw[gray!55,dashed] (0,0) ellipse (2.35 and 1.6);
+\foreach \a in {45,135,225,315}{
+  \draw[teal,thick,->] (\a:2.35 and 1.6) -- ++({sin(\a)*0.42},{-cos(\a)*0.42*1.6/2.35});
+}
+\fill[navy] (0,0) circle (1.6pt);
+\draw[warm,very thick,->] (0,0)--(2.035,0.80) node[above right,font=\scriptsize]{$\vect X(0)$};
+\draw[warm,very thick,->] (0,0)--(1.30,-1.333) node[below right,font=\scriptsize]{$\vect X(t)$};
+\end{tikzpicture}
+\caption{Phase-space orbit of the harmonic oscillator, Eq.~\eqref{eq:osc-solution}. The orbit is an ellipse centred on the origin, with semi-axis ratio $1/(m\omega)$; it is a circle when $m\omega=1$. The state vector is carried around it by the linear map $\mathrm e^{At}$, in the clockwise sense. In the rescaled coordinates $(q,p/(m\omega))$ the same map is an ordinary rotation by $\omega t$.}
+\end{figure}
+
+The matrix $\mathrm e^{At}$ is a rotation with scaling. If the momentum is measured in units of $m\omega$, that is $P=p/(m\omega)$, then Eq.~\eqref{eq:osc-solution} becomes
+\begin{equation}
+ \begin{pmatrix}q(t)\\ P(t)\end{pmatrix}
+ =\begin{pmatrix}\cos\omega t & \sin\omega t\\ -\sin\omega t & \cos\omega t\end{pmatrix}
+ \begin{pmatrix}q_0\\ P_0\end{pmatrix},
+\end{equation}
+an orthogonal rotation by $\omega t$. The orbit is therefore a circle in $(q,P)$ and an ellipse in $(q,p)$; in either case the system orbits the origin, and the motion is periodic with period $2\pi/\omega$. The source calls the map a rotation with scaling factors, which is exactly this statement.
+
+\section{Geometric interpretation of Hamilton's equations}
+\label{sec:phase-geometry}
+\source{Lecture17, pp. 14--15}
+Recall the canonical equations in two dimensions,
+\begin{equation}
+ \dot q=\pd{H}{p},\qquad \dot p=-\pd{H}{q}.
+\end{equation}
+The gradient of the Hamiltonian in phase space is
+\begin{equation}
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+\end{equation}
+and it points in the direction of steepest increase of the energy landscape. The velocity of the system as it moves through phase space is the vector
+\begin{equation}\label{eq:phase-velocity}
+ \vect v_{\rm ph}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}\partial H/\partial p\\ -\partial H/\partial q\end{pmatrix}.
+\end{equation}
+Taking the dot product with the gradient,
+\begin{equation}\label{eq:phase-orthogonal}
+ \vect v_{\rm ph}\cdot\nabla H
+ =\pd{H}{p}\pd{H}{q}-\pd{H}{q}\pd{H}{p}=0 .
+\end{equation}
+The phase-space velocity is therefore perpendicular to the gradient of $H$, and hence tangent to the level sets of $H$. This is the geometric content of energy conservation: the flow never crosses a level set, and $H$ is constant along a trajectory. In two dimensions the level sets are curves, and the flow circulates along them; for the oscillator the circulation at a point with $q>0$, $p=0$ is downward, that is, clockwise.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\draw[->,navy] (-2.6,0)--(2.8,0) node[right]{$q$};
+\draw[->,navy] (0,-2.3)--(0,2.5) node[above]{$p$};
+\draw[navy,very thick] (0,0) circle (1.9);
+\draw[gray!60,dashed] (0,0) circle (1.05);
+\coordinate (P) at (1.34,1.35);
+\fill (P) circle (2pt);
+\node[font=\scriptsize,anchor=south west] at (1.35,1.37) {$P$};
+\draw[warm,very thick,->] (P)--($(P)+(0.55,0.55)$) node[above right,font=\scriptsize]{$\nabla H$};
+\draw[teal,very thick,->] (P)--($(P)+(0.55,-0.55)$) node[right,font=\scriptsize]{$\vect v_{\rm ph}$};
+\node[font=\scriptsize,anchor=west] at (1.45,-1.35) {$H=\text{const}$};
+\end{tikzpicture}
+\caption{The geometric interpretation for $m=\omega=1$, whose level sets are circles. The phase-space velocity $\vect v_{\rm ph}$ is everywhere perpendicular to $\nabla H$, so trajectories lie along level sets of the Hamiltonian. The direction shown is the clockwise sense of the oscillator.}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\begin{clarification}{Orthogonality is a property of the symplectic structure}
+Equation~\eqref{eq:phase-orthogonal} is not a coincidence of the oscillator. Writing $\vect v_{\rm ph}=J\nabla H$ with the constant matrix
+\[
+ J=\begin{pmatrix}0&1\\ -1&0\end{pmatrix},
+ \qquad J^{\mathsf T}=-J,
+\]
+the vanishing dot product is the statement $J^{\mathsf T}J=\mathbb I$, i.e. $J$ is orthogonal. For a damped system the equations are not of the form $J\nabla H$ with a single scalar $H$; the energy decreases and the flow crosses the level sets, as in Section~15.4. The tangent flow therefore encodes conservation of energy, and it fails precisely when energy is not conserved.
+\end{clarification}
+
+\begin{connection}
+This chapter closes the Hamiltonian arc. Chapter~\ref{ch:13} turned invariance of the configuration-space action into conservation laws; Chapter~\ref{ch:16} obtained Hamilton's equations by the Legendre transform; the present chapter obtains them again from the phase-space action and interprets the result as a flow along the level sets of $H$. The three statements are different faces of one structure: the action principle, the Legendre duality between $L$ and $H$, and the symplectic form $J$ that rotates the gradient into the velocity. The matrix exponential of Section~17.4 is the exactly solvable illustration of all three at once.
+\end{connection}
+
+\chapter{Phase-space geometry and the quadratic Lagrangian}
+\label{ch:18}
+\source{Lecture18, pp. 1--19}
+The previous chapter interpreted Hamilton's equations as a flow along the level sets of $H$. The present lecture develops that picture. It derives energy conservation from the chain rule, shows with an explicit moving-cart example that the Hamiltonian and the mechanical energy are different notions, writes the canonical equations as $\dot{\vect x}=J\nabla H$ with the symplectic matrix $J$, interprets the phase-space flow as an incompressible fluid and states Liouville's theorem and the Poincar\'e recurrence theorem, introduces the symplectic two-form, and finally treats the general quadratic Lagrangian in matrix form, recovering the electromagnetic Hamiltonian as a special case. The first two pages repeat the geometric discussion of Section~\ref{sec:phase-geometry} without change; they are consolidated by reference.
+\section{Energy conservation from the geometry}
+\source{Lecture18, pp. 1--3}
+The gradient and velocity vectors of Section~\ref{sec:phase-geometry} are recalled on the source's first two pages: for a one-degree-of-freedom system,
+\begin{equation}
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+ \qquad
+ \vect v=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}\partial H/\partial p\\ -\partial H/\partial q\end{pmatrix},
+ \qquad
+ \vect v\cdot\nabla H=0 .
+\end{equation}
+The repetition introduces no new statement, so the derivation is not repeated here.
+
+The new content is the dynamical consequence. Differentiate $H(q,p,t)$ along a trajectory with the chain rule:
+\begin{equation}\label{eq:dH-chain}
+ \td{H}{t}=\pd{H}{q}\dot q+\pd{H}{p}\dot p+\pd{H}{t}.
+\end{equation}
+Substituting Hamilton's equations in the first two terms,
+\begin{equation}\label{eq:dH-cancel}
+ \td{H}{t}
+ =\pd{H}{q}\pd{H}{p}+\pd{H}{p}\left(-\pd{H}{q}\right)+\pd{H}{t}
+ =\pd{H}{t}.
+\end{equation}
+The two terms cancel because they are the same product with opposite signs. Hence
+\begin{keyresult}{Energy conservation}
+\begin{equation}
+ \pd{H}{t}=0\quad\Longrightarrow\quad \td{H}{t}=0 .
+\end{equation}
+A Hamiltonian with no explicit time dependence is constant along every trajectory; in one degree of freedom the level sets are the trajectories themselves.
+\end{keyresult}
+Geometrically, the system cannot move ``up'' or ``down'' the energy gradient: the flow is tangent to the level sets of $H$, and it is trapped on the level set on which it started. Equation~\eqref{eq:dH-cancel} is the same statement in coordinates, and it agrees with the Legendre identity $\partial H/\partial t=-\partial L/\partial t$ of Section~\ref{sec:legendre-hamilton}: $\partial L/\partial t=0$ and $\partial H/\partial t=0$ are the same condition.
+
+\section{Hamiltonian versus total energy: a moving cart}
+\label{sec:cart}
+\source{Lecture18, pp. 3--7}
+The identity $H=T+V$ is not universal, and even when it holds the conservation of $H$ is a separate question. The lecture makes both points with one system: a mass $m$ on a spring of stiffness $k$ whose other end is attached to a cart that is pulled at a constant velocity $v_0$. The same physical system is described by a stationary observer on the ground and by an observer riding on the cart.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+% ground
+\draw[gray!70,thick] (-0.4,0)--(6.0,0);
+% wheels
+\draw[navy,thick,fill=navy!10] (2.35,0.22) circle (0.22);
+\draw[navy,thick,fill=navy!10] (3.25,0.22) circle (0.22);
+% cart body
+\draw[navy,thick,fill=navy!8] (2.05,0.44) rectangle (3.55,1.10);
+% spring and mass
+\draw[warm,thick,decorate,decoration={coil,aspect=0.5,segment length=4pt,amplitude=4pt}] (2.05,0.80)--(1.15,0.80);
+\fill[warm] (1.00,0.80) circle (0.09);
+\node[font=\scriptsize,warm,above] at (1.00,0.92) {$m$};
+\fill[navy] (2.05,0.80) circle (1.6pt);
+% cart velocity
+\draw[->,thick,navy] (3.62,0.88)--(4.45,0.88) node[right,font=\scriptsize]{$v_0$};
+% coordinate x
+\draw[<->,teal] (1.00,-0.32)--(3.55,-0.32);
+\draw[teal] (1.00,-0.18)--(1.00,-0.46);
+\draw[teal] (3.55,-0.18)--(3.55,-0.46);
+\node[font=\scriptsize,teal,below] at (2.28,-0.34) {$x$};
+\end{tikzpicture}
+\caption{Schematic of the moving-cart system. The cart moves at the constant velocity $v_0$; the mass $m$ is attached to the cart by a spring of stiffness $k$. In the lab frame the anchor is at $v_0t$; in the co-moving frame it is at rest.}
+\end{figure}
+
+\subsection{The lab frame}
+Let $x$ be the position of the mass measured from a fixed point on the ground, and let the anchor point of the spring on the cart be at $v_0t$. The kinetic energy is $T=\tfrac12m\dot x^2$ and the spring extension is $x-v_0t$, so
+\begin{equation}
+ V=\tfrac12k(x-v_0t)^2,
+ \qquad
+ L=\tfrac12m\dot x^2-\tfrac12k(x-v_0t)^2 .
+\end{equation}
+The conjugate momentum is $p=m\dot x$, hence $\dot x=p/m$, and
+\begin{equation}\label{eq:cart-lab-H}
+ H(x,p,t)=p\dot x-L=\frac{p^2}{2m}+\tfrac12k(x-v_0t)^2 .
+\end{equation}
+This is the lab-frame mechanical energy, $H=T+V$. It is not conserved:
+\begin{equation}\label{eq:cart-lab-dH}
+ \td{H}{t}=\pd{H}{t}=k(x-v_0t)(-v_0)=-kv_0(x-v_0t)\neq0 .
+\end{equation}
+The reason is physical rather than mathematical. To keep the cart moving at a strictly constant velocity while the spring pulls it back and forth, an external motor must apply a varying force, and that agent does work on the system. Energy is pumped in and out.
+
+\subsection{The co-moving frame}
+Let $x'$ be the position of the mass relative to the cart. Then
+\begin{equation}
+ x'=x-v_0t,\qquad x=x'+v_0t,\qquad \dot x=\dot x'+v_0 .
+\end{equation}
+Substituting into $T$ and $V$ gives the new Lagrangian
+\begin{equation}
+ L'(x',\dot x',t)=\tfrac12m(\dot x'+v_0)^2-\tfrac12kx'^2 .
+\end{equation}
+The new conjugate momentum is
+\begin{equation}\label{eq:cart-comoving-p}
+ p'=\pd{L'}{\dot x'}=m(\dot x'+v_0),
+\end{equation}
+which is not the same function of the velocity as in the lab frame: momentum is frame dependent. Inverting,
+\begin{equation}
+ \dot x'=\frac{p'}{m}-v_0,
+\end{equation}
+and constructing $H'=p'\dot x'-L'$,
+\begin{align}
+ H'&=p'\Bigl(\frac{p'}{m}-v_0\Bigr)
+ -\left[\tfrac12m\Bigl(\frac{p'}{m}\Bigr)^2-\tfrac12kx'^2\right]
+ \notag\\
+ &=\frac{p'^2}{2m}-p'v_0+\tfrac12kx'^2 .
+ \label{eq:cart-comoving-H}
+\end{align}
+Equivalently, in terms of the velocity,
+\begin{equation}\label{eq:cart-comoving-velocity}
+ H'=\tfrac12m\dot x'^2+\tfrac12kx'^2-\tfrac12mv_0^2 .
+\end{equation}
+This Hamiltonian has no explicit time dependence, so it is conserved:
+\begin{equation}
+ \td{H'}{t}=\pd{H'}{t}=0 .
+\end{equation}
+
+\subsection{What the example shows}
+The two frames exhibit two different properties, and they should not be conflated.
+
+\emph{Is $H$ the mechanical energy?} In the lab frame, yes: Eq.~\eqref{eq:cart-lab-H} is $T+V$ at every instant. In the co-moving frame, no: Eq.~\eqref{eq:cart-comoving-H} differs from the lab-frame energy
+\begin{equation}
+ E=\tfrac12m(\dot x'+v_0)^2+\tfrac12kx'^2
+\end{equation}
+by the cross term and the constant,
+\begin{equation}
+ H'-E=-mv_0\dot x'-mv_0^2 .
+\end{equation}
+
+\emph{Is $H$ conserved?} In the lab frame, no: Eq.~\eqref{eq:cart-lab-dH} is nonzero. In the co-moving frame, yes: $H'$ is constant.
+
+\begin{clarification}{When $H$ equals the mechanical energy, and when it is conserved}
+The two questions have different answers and different criteria. The identity $H=T+V$ requires the kinetic energy to be a homogeneous quadratic function of the velocities and the potential to be velocity independent; it does not require the potential to be time independent. The conservation of $H$ requires $\partial H/\partial t=0$, which fails in the lab frame because the moving anchor makes $V$ explicitly time dependent. Conversely, in the co-moving frame the coordinate map $x=x'+v_0t$ is time dependent, so $T$ acquires the linear term $mv_0\dot x'$ and the constant $\tfrac12mv_0^2$; the Legendre transform removes them, and $H'$ is conserved but is not the mechanical energy. The source's parenthetical that $H$ equals the total energy only for a time-independent transformation to Cartesian coordinates is correct, provided it is understood as the condition on the map from the generalized coordinates to an inertial Cartesian frame. In the lab frame $x$ is already Cartesian, so $H=T+V$; the failure there is conservation, not the energy identity.
+\end{clarification}
+
+\begin{connection}
+The example is the Hamiltonian counterpart of the Jacobi-integral discussion of Chapter~\ref{ch:13}. There, $h=\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$ differed from $T+V$ when the kinetic energy was not homogeneous quadratic; here, the same function equals $H$ and differs from $T+V$ in the co-moving frame, where the coordinate map carries explicit time dependence. Section~15.5 already recorded that $H=T+V$ is a special case. The new point is that conservation is a separate question, decided by $\partial H/\partial t$, and that a change of frame can trade one property for the other.
+\end{connection}
+
+\section{The symplectic matrix}
+\label{sec:symplectic}
+\source{Lecture18, pp. 8--12}
+For one degree of freedom, write the state as a column vector and Hamilton's equations as a single matrix equation. With
+\begin{equation}
+ \vect x=\begin{pmatrix}q\\ p\end{pmatrix},
+ \qquad
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+\end{equation}
+the two canonical equations are
+\begin{equation}\label{eq:symplectic-1d}
+ \dot{\vect x}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}0&1\\ -1&0\end{pmatrix}
+ \begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix}
+ =J\nabla H(\vect x).
+\end{equation}
+The matrix
+\begin{equation}\label{eq:J-1d}
+ J=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}
+\end{equation}
+is called the \emph{symplectic matrix}. Its action is a rotation by $90^\circ$ clockwise: $J(1,0)^{\mathsf T}=(0,-1)^{\mathsf T}$ and $J(0,1)^{\mathsf T}=(1,0)^{\mathsf T}$. This is the algebraic form of the orthogonality of Section~\ref{sec:phase-geometry}: the gradient, which points uphill, is turned by $J$ into the velocity, which is tangent to the level curves.
+
+Two algebraic identities follow immediately:
+\begin{equation}\label{eq:J-properties}
+ J^{\mathsf T}=-J,\qquad J^2=-\mathbb I .
+\end{equation}
+The first says that $J$ is skew-symmetric; the second identifies its square with minus the identity. The second identity is the algebraic reason the matrix behaves like the imaginary unit $\mathrm i$, for which $\mathrm i^2=-1$. The analogy is exact at the level of the two-dimensional algebra and underlies the complex-coordinate description of phase space; it is a structural observation, not a derivation of quantum mechanics.
+
+For $n$ degrees of freedom the state vector stacks all coordinates followed by all momenta,
+\begin{equation}
+ \vect X=(q_1,\dots,q_n,p_1,\dots,p_n)^{\mathsf T},
+\end{equation}
+and the canonical equations become the single equation
+\begin{equation}\label{eq:symplectic-2n}
+ \dot{\vect X}=J\nabla H(\vect X),
+ \qquad
+ J=\begin{pmatrix}O_{n\times n}&\mathbb I_{n\times n}\\ -\mathbb I_{n\times n}&O_{n\times n}\end{pmatrix},
+\end{equation}
+where $O_{n\times n}$ is the zero matrix and $\mathbb I_{n\times n}$ the identity. The block matrix inherits the algebraic properties of Eq.~\eqref{eq:J-properties},
+\begin{equation}
+ J^{\mathsf T}=-J,\qquad J^2=-\mathbb I_{2n\times2n},
+\end{equation}
+so the geometric statement---the velocity is obtained from the gradient by a symplectic rotation---is independent of the number of degrees of freedom.
+
+\section{The phase-space fluid and Liouville's theorem}
+\label{sec:liouville}
+\source{Lecture18, pp. 12--14}
+Instead of one trajectory, consider an ensemble of initial conditions, each evolving under the same Hamiltonian. The phase-space velocity field
+\begin{equation}
+ \vect v(\vect x)=\dot{\vect X}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+\end{equation}
+can be treated as the velocity field of a fluid filling phase space. In fluid mechanics the divergence measures how much a small volume expands or compresses. In one degree of freedom,
+\begin{equation}\label{eq:phase-divergence-1d}
+ \nabla\cdot\vect v=\pd{\dot q}{q}+\pd{\dot p}{p}.
+\end{equation}
+Substituting Hamilton's equations,
+\begin{equation}
+ \nabla\cdot\vect v
+ =\pd{}{q}\Bigl(\pd{H}{p}\Bigr)+\pd{}{p}\Bigl(-\pd{H}{q}\Bigr)
+ =\frac{\partial^2H}{\partial q\partial p}-\frac{\partial^2H}{\partial p\partial q}=0,
+\end{equation}
+because mixed partial derivatives commute. The same computation in $2n$ dimensions,
+\begin{equation}\label{eq:phase-divergence-2n}
+ \nabla\cdot\vect v
+ =\sum_{i=1}^n\left(\pd{\dot q_i}{q_i}+\pd{\dot p_i}{p_i}\right)
+ =\sum_{i=1}^n\left(\frac{\partial^2H}{\partial q_i\partial p_i}
+ -\frac{\partial^2H}{\partial p_i\partial q_i}\right)=0,
+\end{equation}
+gives the same result.
+
+\begin{keyresult}{Liouville's theorem}
+The Hamiltonian flow is divergence-free, $\nabla\cdot\vect v=0$. Phase space behaves as an incompressible fluid: a blob of initial conditions may stretch and fold, but its volume is conserved.
+\end{keyresult}
+The conservation of phase-space volume is the geometric content of Liouville's theorem, already stated in Section~\ref{sec:hamilton-summary} in the form of the divergence of the flow. The fluid picture adds the interpretation: the flow cannot accumulate or deplete trajectories in any region, because it has no sources or sinks.
+
+\begin{clarification}{Divergence-free flow is special to Hamiltonian dynamics}
+Equation~\eqref{eq:phase-divergence-2n} uses both the canonical form of the equations and the equality of mixed partials. A damped system does not have this property: for $\dot q=y$ and $\dot y=-V'(q)-by$, the divergence is $-b$, so a phase-space volume contracts at the rate $b$ and trajectories accumulate on attractors, as in Section~15.4. The incompressibility is therefore a statement about conservative Hamiltonian flow, not about phase-space flows in general.
+\end{clarification}
+
+\section{Poincar\'e recurrence and time reversibility}
+\source{Lecture18, pp. 14--15}
+Volume conservation has a striking consequence for bounded systems.
+
+\begin{keyresult}{Poincar\'e recurrence theorem}
+If the accessible phase space has finite volume and the flow preserves that volume, then a trajectory returns arbitrarily close to its initial state, given enough time.
+\end{keyresult}
+The source states the theorem with its three conditions. \emph{Bounded phase space:} the system must have finite energy and be confined to a finite region, as a gas in a sealed box; in an infinite phase space a trajectory may simply drift away. \emph{Arbitrarily close:} the return is almost never to the identical mathematical point, but the trajectory enters every neighbourhood of the starting point, however small. \emph{Why it happens:} with finite available volume and volume-preserving flow, the trajectories cannot keep exploring new territory forever; they must eventually revisit where they have been.
+
+The recurrence theorem is often contrasted with time reversibility, and the two are different. Hamiltonian flow is time reversible: reversing all momenta and the direction of time retraces the trajectory exactly. Recurrence is stronger in one sense and weaker in another: it does not require reversing anything, but it only asserts an eventual return to a neighbourhood, not an exact return and not a bound on the waiting time.
+
+\begin{clarification}{What the recurrence theorem does and does not assert}
+Recurrence is a measure-theoretic statement. It requires a finite invariant volume and does not provide a quantitative recurrence time; for macroscopic systems that time can exceed the age of the universe by an enormous factor. It also concerns a neighbourhood, not the exact state. The theorem is therefore not in conflict with the observed irreversibility of macroscopic systems, and it does not by itself establish that a particular trajectory returns. The source's wording ``will eventually return'' is to be read with these qualifications.
+\end{clarification}
+
+\section{The symplectic two-form}
+\source{Lecture18, p. 16}
+The matrix $J$ has a coordinate-free counterpart. Define the differential two-form
+\begin{equation}\label{eq:symplectic-form}
+ \omega=\sum_{i=1}^n\dd p_i\wedge\dd q_i .
+\end{equation}
+The wedge product $\dd p_i\wedge\dd q_i$ is an oriented element of area in the $(q_i,p_i)$ plane, so $\omega$ is the object that measures oriented areas and volumes in the $2n$-dimensional phase space. The source records three properties: $\omega$ is a differential two-form on phase space; it is invariant under the Hamiltonian flow; and this invariance leads directly to Liouville's theorem.
+
+\supplement The two-form is closed, $\dd\omega=0$, because its coefficients are constant. With $\omega$, Hamilton's equations can be written without coordinates: for every vector $\vect w$,
+\[
+ \omega(\dot{\vect X},\vect w)=-\dd H(\vect w),
+\]
+which is the coordinate-free form of $\dot{\vect X}=J\nabla H$. In the canonical coordinates used here the two descriptions are equivalent; the advantage of $\omega$ is that it makes the invariance under canonical transformations manifest.
+
+\section{The quadratic Lagrangian in matrix form}
+\label{sec:quadratic}
+\source{Lecture18, pp. 17--19}
+The electromagnetic example of Chapter~\ref{ch:17} is a special case of a general structure. Let $q$ be the column vector of coordinates and $\dot q$ the column vector of velocities. The most general Lagrangian quadratic in the velocities is
+\begin{equation}\label{eq:quadratic-L}
+ L(q,\dot q,t)=\tfrac12\dot q^{\mathsf T}T(q,t)\dot q+\dot q^{\mathsf T}a(q,t)+L_0(q,t),
+\end{equation}
+where $T$ is a symmetric matrix (the kinetic-energy inertia tensor), $a$ is a vector of linear velocity couplings, and $L_0$ is the velocity-independent part. In three Cartesian dimensions with a single mass $m$,
+\[
+ \tfrac12\dot q^{\mathsf T}T\dot q
+ =\tfrac12(\dot x\ \dot y\ \dot z)
+ \begin{pmatrix}m&0&0\\0&m&0\\0&0&m\end{pmatrix}
+ \begin{pmatrix}\dot x\\ \dot y\\ \dot z\end{pmatrix}
+ =\tfrac12m(\dot x^2+\dot y^2+\dot z^2),
+\]
+and $\dot q^{\mathsf T}a=\dot xa_x+\dot ya_y+\dot za_z$.
+
+The conjugate momentum vector is the gradient with respect to the velocity vector:
+\begin{equation}\label{eq:quadratic-momentum}
+ p=\pd{L}{\dot q}=T\dot q+a .
+\end{equation}
+To construct the Hamiltonian, invert this relation. Multiplying by $T^{-1}$,
+\begin{equation}
+ \dot q=T^{-1}(p-a),\qquad
+ \dot q^{\mathsf T}=(p-a)^{\mathsf T}T^{-1},
+\end{equation}
+where the second form uses the symmetry of $T$, which makes $T^{-1}$ symmetric as well. Then
+\begin{align}
+ H&=p^{\mathsf T}\dot q-L \notag\\
+ &=(p-a)^{\mathsf T}T^{-1}(p-a)
+ -\tfrac12(p-a)^{\mathsf T}T^{-1}T\,T^{-1}(p-a)-L_0 \notag\\
+ &=\tfrac12(p-a)^{\mathsf T}T^{-1}(p-a)-L_0(q,t).
+ \label{eq:quadratic-H}
+\end{align}
+In the middle term $T^{-1}T=\mathbb I$, so the two quadratic forms are identical and their difference leaves exactly one half.
+
+\begin{keyresult}{Quadratic Lagrangian and its Hamiltonian}
+\begin{equation}
+ L=\tfrac12\dot q^{\mathsf T}T\dot q+\dot q^{\mathsf T}a+L_0
+ \quad\Longrightarrow\quad
+ H=\tfrac12(p-a)^{\mathsf T}T^{-1}(p-a)-L_0 .
+\end{equation}
+Any linear velocity coupling $a(q,t)$ simply shifts the momentum in the Hamiltonian from $p$ to $p-a$.
+\end{keyresult}
+The electromagnetic case is recovered by the identifications
+\begin{equation}
+ T=m\,\mathbb I,\qquad a=e\vect A,\qquad L_0=-e\Phi,
+\end{equation}
+for which Eq.~\eqref{eq:quadratic-H} becomes
+\begin{equation}
+ H=\frac{(\vect p-e\vect A)^2}{2m}+e\Phi,
+\end{equation}
+exactly Eq.~\eqref{eq:em-hamiltonian} of Chapter~\ref{ch:17}. The shift $p\to p-e\vect A$ is the general phenomenon of which the electromagnetic canonical momentum is the familiar example.
+
+\begin{example}{The one-dimensional oscillator in matrix form (supplement)}
+For $T=m$, $a=0$, $L_0=-\tfrac12kx^2$, Eq.~\eqref{eq:quadratic-H} gives
+\[
+ H=\frac{p^2}{2m}+\tfrac12kx^2,
+\]
+which is the oscillator Hamiltonian of Eq.~\eqref{eq:osc-hamiltonian}. The matrix formulation reduces to the scalar Legendre transform of Section~16.2.
+\end{example}
+
+\begin{clarification}{The inertia matrix must be invertible and positive}
+Equation~\eqref{eq:quadratic-H} uses $T^{-1}$ and therefore assumes that the kinetic-energy matrix is invertible; for a physical kinetic energy it is positive definite, so this holds. The formula also assumes that $L$ is exactly quadratic in the velocities. For a relativistic particle $T$ depends on the velocity and is not a fixed matrix, and the inversion of the momentum map is nonlinear. The formula is therefore the nonrelativistic, velocity-quadratic case, not a statement about all Lagrangians.
+\end{clarification}
+
+\begin{connection}
+Hamilton's equations are a divergence-free flow generated by rotating the energy gradient with $J$; the flow preserves the symplectic two-form and the phase-space volume; and the quadratic Lagrangian shows that the electromagnetic momentum shift is the general effect of a linear velocity coupling. Matrix, fluid and differential form are the same structure in three languages.
+\end{connection}
+
+\chapter{Cyclic coordinates, the Routhian and canonical transformations}
+\label{ch:19}
+\source{Lecture19, pp. 1--16}
+Chapter~\ref{ch:14} introduced cyclic coordinates and used the angular momentum of a central-force problem to reduce the motion to one dimension. The present lecture returns to the theme in three steps. It first systematizes the elimination of a cyclic coordinate through a partial Legendre transformation, the Routhian, and shows why naive substitution fails. It then shows that a change of coordinates can reveal a symmetry hidden in the original variables. Finally it introduces canonical transformations, which change coordinates and momenta together while preserving the form of Hamilton's equations, and constructs their generating functions. The opening pages repeat Sections~14.1--14.2 and are consolidated here.
+\section{Cyclic coordinates revisited}
+\source{Lecture19, pp. 1--3}
+If a coordinate $q_i$ does not appear explicitly in $L$, then $\partial L/\partial q_i=0$ and the Euler--Lagrange equation gives
+\begin{equation}
+ \td{}{t}p_i=0,\qquad p_i=\pd{L}{\dot q_i}=\text{constant}.
+\end{equation}
+This is the statement of Section~14.1. The central-force example is the one of Section~14.2, except that this lecture writes the potential as $f(r)$ itself rather than as $-f(r)$ (see the clarification in Section~\ref{sec:routh}):
+\begin{equation}
+ L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-f(r),
+ \qquad
+ \pd{L}{\theta}=0,
+ \qquad
+ p_\theta=mr^2\dot\theta=\text{constant}.
+\end{equation}
+The lecture's new emphasis is what the constant is good for. Because $p_\theta$ is a constant of the motion, the angular velocity can be eliminated algebraically rather than by solving a differential equation:
+\begin{equation}\label{eq:cyclic-eliminate}
+ \dot\theta=\frac{p_\theta}{mr^2}.
+\end{equation}
+The source calls the constant $l$; this document keeps the notation $p_\theta$, because $\ell$ already denotes a length. Once $r(t)$ is known, Eq.~\eqref{eq:cyclic-eliminate} gives $\theta(t)$ by quadrature, and the two-dimensional problem has been reduced to one dimension. The question is how to perform that reduction without changing the equations of the remaining coordinates.
+
+\section{Routh's procedure}
+\label{sec:routh}
+\source{Lecture19, pp. 3--7}
+The obvious move is to substitute Eq.~\eqref{eq:cyclic-eliminate} directly into $L$. For the central-force Lagrangian this gives
+\begin{equation}\label{eq:naive-substitution}
+ L_{\rm sub}(r,\dot r)=\tfrac12m\dot r^2+\frac{p_\theta^2}{2mr^2}-f(r),
+\end{equation}
+and the Euler--Lagrange equation for $r$ is
+\begin{equation}
+ m\ddot r=-\frac{p_\theta^2}{mr^3}-f'(r),
+\end{equation}
+with \emph{both} the centrifugal term and the force term having the wrong sign. The correct equation, obtained below, is $m\ddot r=+p_\theta^2/(mr^3)-f'(r)$. Direct substitution is therefore a trap: the Lagrangian is not a function of $(r,\dot r)$ alone after a velocity is replaced by a constant of the motion, and varying the substituted expression does not reproduce the original dynamics.
+
+The safe elimination is a partial Legendre transformation, the \emph{Routhian}. Transform only the cyclic velocity into its momentum and leave the other coordinates and velocities alone:
+\begin{equation}\label{eq:routhian}
+ R(q_0,\dot q_0;\,p_n,t)=p_n\dot q_n-L(q_0,\dot q_0,q_n,\dot q_n,t),
+\end{equation}
+where $q_0$ denotes the non-cyclic coordinates, and $\dot q_n$ is eliminated in favour of $p_n$ and the other variables. The function is a hybrid: the non-cyclic coordinates keep their Lagrangian description, the cyclic one has its Hamiltonian description. The equations split accordingly.
+
+For the non-cyclic coordinates the Euler--Lagrange equations hold with $L$ replaced by $-R$:
+\begin{equation}\label{eq:routh-noncyclic}
+ \td{}{t}\pd{R}{\dot q_i}-\pd{R}{q_i}=0,\qquad i=1,\dots,n-1,
+\end{equation}
+since the two minus signs cancel. For the cyclic coordinate,
+\begin{equation}\label{eq:routh-cyclic}
+ \dot q_n=\pd{R}{p_n},
+ \qquad
+ \dot p_n=-\pd{R}{q_n}=0,
+\end{equation}
+which is Hamilton's equation for the pair $(q_n,p_n)$ and confirms that $p_n$ is conserved. The source's derivation notes that the Routhian is a partial Legendre transformation and that the negative sign in Eq.~\eqref{eq:routh-noncyclic} is what protects the remaining equations from the sign error of direct substitution.
+
+\begin{example}{Central force by the Routhian}
+For $L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-f(r)$ and $p_\theta=mr^2\dot\theta$,
+\[
+ R=p_\theta\dot\theta-L
+ =p_\theta\frac{p_\theta}{mr^2}
+ -\left[\tfrac12m\dot r^2+\tfrac12mr^2\left(\frac{p_\theta}{mr^2}\right)^2-f(r)\right]
+ =\frac{p_\theta^2}{2mr^2}-\tfrac12m\dot r^2+f(r).
+\]
+The kinetic term for $\dot r$ is negative; this is expected and is the signature of the partial Legendre transformation. Then
+\[
+ \pd{R}{\dot r}=-m\dot r,
+ \qquad
+ \pd{R}{r}=-\frac{p_\theta^2}{mr^3}+f'(r),
+\]
+and Eq.~\eqref{eq:routh-noncyclic} gives
+\[
+ \td{}{t}(-m\dot r)-\left(-\frac{p_\theta^2}{mr^3}+f'(r)\right)=0
+ \quad\Longrightarrow\quad
+ m\ddot r=\frac{p_\theta^2}{mr^3}-f'(r).
+\]
+\checked The centrifugal term is positive and the force term has the correct sign. The two-dimensional problem has been reduced to the one-dimensional radial equation, with no sign error.
+\end{example}
+
+\begin{clarification}{The sign of $f$ differs between Chapters 14 and 19}
+Chapter~\ref{ch:14} followed the source of Lectures 13--14 and wrote the potential as $V=-f(r)$, so that the radial force is $+f'(r)$; the attractive Kepler case was $f=\mu/r$. The present lecture writes $V=f(r)$, so the radial force is $-f'(r)$ and the same Kepler potential is $f=-\mu/r$. The two conventions describe the same physics; what must not be done is to carry the symbol $f$ from one chapter to the other without changing its sign. In this chapter $f$ is the potential itself, and the radial equation is Eq.~\eqref{eq:routh-noncyclic} with the minus sign displayed above.
+\end{clarification}
+
+\section{Hidden cyclic coordinates}
+\source{Lecture19, pp. 7--9}
+A symmetry may be present but invisible in the chosen coordinates. The lecture's example is a two-dimensional system with
+\begin{equation}\label{eq:hidden-L}
+ L=\tfrac12(\dot q_1^2+\dot q_2^2)+\frac{1}{(q_1^2+q_2^2)^{3/2}} .
+\end{equation}
+Neither coordinate is cyclic:
+\begin{equation}
+ \pd{L}{q_1}=-\frac{3q_1}{(q_1^2+q_2^2)^{5/2}}\neq0,
+ \qquad
+ \pd{L}{q_2}=-\frac{3q_2}{(q_1^2+q_2^2)^{5/2}}\neq0 .
+\end{equation}
+In these coordinates the equations of motion are coupled and no momentum is obviously conserved. The potential, however, depends only on $q_1^2+q_2^2$, which is the squared distance from the origin. The system is rotationally symmetric, and the symmetry is masked by the Cartesian-like coordinates.
+
+Introduce polar coordinates,
+\begin{equation}
+ q_1=r\cos\theta,\qquad q_2=r\sin\theta,
+ \qquad
+ q_1^2+q_2^2=r^2,
+\end{equation}
+so that the kinetic energy becomes $\tfrac12(\dot r^2+r^2\dot\theta^2)$ and the potential becomes $1/r^3$:
+\begin{equation}\label{eq:hidden-polar}
+ L=\tfrac12(\dot r^2+r^2\dot\theta^2)+\frac{1}{r^3}.
+\end{equation}
+Now $\partial L/\partial\theta=0$: the angle is cyclic in the new coordinates, and
+\begin{equation}
+ p_\theta=\pd{L}{\dot\theta}=r^2\dot\theta=\text{constant}.
+\end{equation}
+The conserved momentum was always there; changing coordinates made it visible.
+
+\begin{keyresult}{Conservation laws are coordinate independent}
+A conservation law reflects a symmetry of the system, not a property of the coordinate description. The same physical system may show the symmetry in one coordinate system and hide it in another. To exploit the conservation law computationally, one must choose coordinates adapted to the symmetry.
+\end{keyresult}
+
+\section{Canonical transformations}
+\label{sec:canonical-transformations}
+\source{Lecture19, pp. 10--12}
+Suppose that all coordinates were cyclic. Then $H$ would depend on the momenta alone,
+\begin{equation}
+ H=H(p_1,\dots,p_n),
+\end{equation}
+and Hamilton's equations would read
+\begin{equation}\label{eq:dream}
+ \dot p_i=-\pd{H}{q_i}=0
+ \quad\Longrightarrow\quad
+ p_i=\alpha_i=\text{constant},
+ \qquad
+ \dot q_i=\pd{H}{p_i}=\omega_i=\text{constant},
+\end{equation}
+so that
+\begin{equation}
+ q_i(t)=\omega_i t+\beta_i .
+\end{equation}
+The differential equations would disappear and the motion would be linear. Real problems do not come with all coordinates cyclic, but the previous section showed that a change of coordinates can reveal a cyclic coordinate. The Hamiltonian version of this idea is to change coordinates and momenta together,
+\begin{equation}
+ (q_i,p_i)\ \longrightarrow\ (Q_i,P_i),
+ \qquad
+ Q_i=Q_i(q,p,t),\quad P_i=P_i(q,p,t),
+\end{equation}
+where the new variables may mix all the old ones and may depend on time. Such a transformation is not arbitrary: to represent the same physics, the new variables must satisfy Hamilton's equations with some new Hamiltonian $K(Q,P,t)$. A transformation with this property is called \emph{canonical}.
+
+\begin{clarification}{A canonical transformation preserves the form of the dynamics}
+The requirement is structural, not a statement about the values of the coordinates. The transformed variables must obey the principle of least action in their own right, with the canonical form of the equations. Equivalently, the transformation must preserve the symplectic structure, which Section~\ref{sec:symplectic-condition} makes precise through the Jacobian. A mere relabelling of the old coordinates, without a corresponding transformation of the momenta, is generally not canonical.
+\end{clarification}
+
+\section{Generating functions: type 1}
+\label{sec:generating-functions}
+\source{Lecture19, pp. 13--16}
+Let $H(q,p,t)$ be the old Hamiltonian and $K(Q,P,t)$ the new one. The action principle must hold separately in the two descriptions:
+\begin{equation}
+ \delta\int_{t_1}^{t_2}\Bigl(\sum_i p_i\dot q_i-H\Bigr)\dd t=0,
+ \qquad
+ \delta\int_{t_1}^{t_2}\Bigl(\sum_i P_i\dot Q_i-K\Bigr)\dd t=0 .
+\end{equation}
+Two Lagrangians give the same equations of motion when they differ by a total time derivative of a function of the coordinates and time. Hence
+\begin{equation}\label{eq:master-equation}
+ \sum_i p_i\dot q_i-H=\sum_i P_i\dot Q_i-K+\td{F}{t},
+\end{equation}
+where $F$ is the \emph{generating function} of the transformation. It is a bridge between the old and new variables.
+
+A generating function of \emph{type 1} depends on the old coordinates and the new coordinates,
+\begin{equation}
+ F=F_1(q,Q,t).
+\end{equation}
+The total derivative is then
+\begin{equation}
+ \td{F_1}{t}=\sum_i\pd{F_1}{q_i}\dot q_i+\sum_i\pd{F_1}{Q_i}\dot Q_i+\pd{F_1}{t}.
+\end{equation}
+Substituting into Eq.~\eqref{eq:master-equation} and grouping the coefficients of the independent velocities $\dot q_i$ and $\dot Q_i$,
+\begin{equation}\label{eq:f1-grouped}
+ \sum_i\Bigl(p_i-\pd{F_1}{q_i}\Bigr)\dot q_i
+ +\sum_i\Bigl(-P_i-\pd{F_1}{Q_i}\Bigr)\dot Q_i
+ +\Bigl(K-H-\pd{F_1}{t}\Bigr)=0 .
+\end{equation}
+Because the velocities are independent, every bracket must vanish. This gives the three rules
+\begin{keyresult}{Type 1 generating function}
+\begin{equation}\label{eq:f1-rules}
+ p_i=\pd{F_1}{q_i},
+ \qquad
+ P_i=-\pd{F_1}{Q_i},
+ \qquad
+ K=H+\pd{F_1}{t}.
+\end{equation}
+Any differentiable $F_1(q,Q,t)$ that can be solved for $Q(q,p,t)$ generates a canonical transformation.
+\end{keyresult}
+The first rule gives the old momenta; the second the new momenta; the third the new Hamiltonian. If $F_1$ has no explicit time dependence, $K$ is the old Hamiltonian in the new variables. Inventing a reasonable $F_1$ and applying the three rules is guaranteed to produce a canonical transformation.
+
+\chapter{Canonical transformations and the symplectic condition}
+\label{ch:20}
+\source{Lecture20, pp. 1--18}
+The previous chapter introduced canonical transformations and constructed the type-1 generating function from the equality of the two action principles. The present lecture continues the construction. It derives the type-2 generating function by a Legendre transformation, summarizes the four standard types, applies the machinery to the identity transformation and to the harmonic oscillator---where the canonical transformation produces the action-angle variables and turns the dynamics into uniform motion---and then characterizes canonical transformations directly, first through four partial-derivative conditions and finally through the symplectic condition on the Jacobian matrix. The lecture closes with the phase-space swap, the simplest transformation that is canonical without being a coordinate relabelling.
+\section{The type-2 generating function}
+\source{Lecture20, pp. 1--2}
+The type-1 function $F_1(q,Q,t)$ uses the old coordinates and the new coordinates as independent variables. For some problems it is more convenient to use the old coordinates and the new momenta, $F_2(q,P,t)$. The change is again a Legendre transformation, the same device that converted $L$ into $H$: define
+\begin{equation}\label{eq:f2-def}
+ F=F_2(q,P,t)-\sum_i Q_iP_i .
+\end{equation}
+Substituting into the master equation~\eqref{eq:master-equation} and expanding the total derivative with the product rule,
+\begin{equation}
+ \sum_i p_i\dot q_i-H
+ =\sum_i P_i\dot Q_i-K
+ +\sum_i\pd{F_2}{q_i}\dot q_i
+ +\sum_i\pd{F_2}{P_i}\dot P_i
+ +\pd{F_2}{t}
+ -\sum_i\dot Q_iP_i-\sum_iQ_i\dot P_i .
+\end{equation}
+The terms $\sum_iP_i\dot Q_i$ and $-\sum_i\dot Q_iP_i$ cancel identically. Regrouping the remaining terms,
+\begin{equation}
+ \sum_i\Bigl(p_i-\pd{F_2}{q_i}\Bigr)\dot q_i
+ +\sum_i\Bigl(Q_i-\pd{F_2}{P_i}\Bigr)\dot P_i
+ +\Bigl(K-H-\pd{F_2}{t}\Bigr)=0 .
+\end{equation}
+Independence of the velocities gives the type-2 rules:
+\begin{keyresult}{Type 2 generating function}
+\begin{equation}\label{eq:f2-rules}
+ p_i=\pd{F_2}{q_i},
+ \qquad
+ Q_i=\pd{F_2}{P_i},
+ \qquad
+ K=H+\pd{F_2}{t}.
+\end{equation}
+Compared with Eq.~\eqref{eq:f1-rules}, the rule for the new coordinate has changed sign and now involves the new momentum.
+\end{keyresult}
+
+\section{The four standard types}
+\source{Lecture20, p. 3}
+Continuing the Legendre transformations through the remaining combinations of old and new variables gives four standard types. Each is a function of $n$ old and $n$ new variables, which is the right number for $2n$-dimensional phase space.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type & Generating function & Variables & Transformation rules\\
+\midrule
+1 & $F_1(q,Q,t)$ & $(q,Q)$ & $p_i=\partial F_1/\partial q_i$, $P_i=-\partial F_1/\partial Q_i$\\
+2 & $F_2(q,P,t)-Q_iP_i$ & $(q,P)$ & $p_i=\partial F_2/\partial q_i$, $Q_i=\partial F_2/\partial P_i$\\
+3 & $F_3(p,Q,t)+q_ip_i$ & $(p,Q)$ & $q_i=-\partial F_3/\partial p_i$, $P_i=-\partial F_3/\partial Q_i$\\
+4 & $F_4(p,P,t)+q_ip_i-Q_iP_i$ & $(p,P)$ & $q_i=-\partial F_4/\partial p_i$, $Q_i=\partial F_4/\partial P_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case the new Hamiltonian is $K=H+\partial F_k/\partial t$. The types are related by Legendre transformations, exactly as the Hamiltonian is related to the Lagrangian. For a system with many degrees of freedom one may use a different type for each coordinate pair; the table is a menu, not a restriction.
+
+\section{The identity transformation}
+\source{Lecture20, p. 4}
+The simplest type-2 function is
+\begin{equation}
+ F_2(q,P)=\sum_iq_iP_i .
+\end{equation}
+The rules~\eqref{eq:f2-rules} give
+\[
+ p_i=\pd{F_2}{q_i}=P_i,
+ \qquad
+ Q_i=\pd{F_2}{P_i}=q_i,
+ \qquad
+ \pd{F_2}{t}=0\ \Longrightarrow\ K=H .
+\]
+The new variables coincide with the old ones. This is the identity transformation, and it confirms that the type-2 rules reduce to the trivial case in the expected limit.
+
+\section{The harmonic oscillator and action-angle variables}
+\label{sec:oscillator-ct}
+\source{Lecture20, pp. 5--10}
+For the one-dimensional oscillator,
+\begin{equation}
+ H=\frac{p^2}{2m}+\tfrac12m\omega^2q^2=\frac{1}{2m}\bigl(p^2+m^2\omega^2q^2\bigr).
+\end{equation}
+Solving Hamilton's equations directly gives coupled first-order equations. A canonical transformation can do better: choose $(Q,P)$ so that the new Hamiltonian depends only on $P$. Then
+\begin{equation}
+ \dot P=-\pd{K}{Q}=0
+ \quad\Longrightarrow\quad
+ P=\text{constant},
+ \qquad
+ \dot Q=\pd{K}{P}=\text{constant},
+ \quad\Longrightarrow\quad
+ Q(t)=\omega t+\beta .
+\end{equation}
+
+The combination $p^2+m^2\omega^2q^2$ resembles the equation of a circle. The lecture therefore guesses a transformation of polar type,
+\begin{equation}\label{eq:osc-guess}
+ p=f(P)\cos Q,
+ \qquad
+ q=\frac{f(P)}{m\omega}\sin Q,
+\end{equation}
+where $f(P)$ is to be determined. Substituting the guess into $H$, the terms $\sin^2Q$ and $\cos^2Q$ add to one, so $Q$ disappears from the Hamiltonian; the guess is structurally right. To prove that it is canonical, find a generating function that produces it.
+
+Divide the two equations of Eq.~\eqref{eq:osc-guess} to eliminate $f(P)$:
+\begin{equation}
+ \frac{p}{q}=m\omega\cot Q
+ \quad\Longrightarrow\quad
+ p=m\omega q\cot Q .
+\end{equation}
+For a type-1 function, $p=\partial F_1/\partial q$, so integrate with respect to $q$ at fixed $Q$:
+\begin{equation}
+ F_1(q,Q)=\int m\omega q\cot Q\,\dd q=\tfrac12m\omega q^2\cot Q .
+\end{equation}
+The second type-1 rule gives the new momentum:
+\begin{equation}\label{eq:osc-new-momentum}
+ P=-\pd{F_1}{Q}
+ =-\tfrac12m\omega q^2\left(-\csc^2Q\right)
+ =\frac{m\omega q^2}{2\sin^2Q}.
+\end{equation}
+Inverting this relation,
+\begin{equation}
+ q^2=\frac{2P}{m\omega}\sin^2Q
+ \quad\Longrightarrow\quad
+ q=\sqrt{\frac{2P}{m\omega}}\,\sin Q,
+\end{equation}
+and substituting into $p=m\omega q\cot Q$,
+\begin{equation}
+ p=m\omega\sqrt{\frac{2P}{m\omega}}\,\sin Q\,\frac{\cos Q}{\sin Q}
+ =\sqrt{2m\omega P}\,\cos Q .
+\end{equation}
+The guess~\eqref{eq:osc-guess} is recovered with $f(P)=\sqrt{2m\omega P}$, so the transformation is canonical by construction.
+
+Because $F_1$ has no explicit time dependence, $K=H$. Substituting the new variables,
+\begin{equation}
+ K=\frac{1}{2m}\Bigl(2m\omega P\cos^2Q+2m\omega P\sin^2Q\Bigr)=\omega P .
+\end{equation}
+The new coordinate $Q$ is absent: it is cyclic. Hamilton's equations in the new system are
+\begin{equation}
+ \dot P=-\pd{K}{Q}=0,
+ \qquad
+ \dot Q=\pd{K}{P}=\omega .
+\end{equation}
+Thus $P$ is constant and $Q$ grows uniformly. Since $K=\omega P$ is the energy, $P=E/\omega$, and with $Q(0)=\beta$,
+\begin{equation}
+ Q(t)=\omega t+\beta .
+\end{equation}
+Transforming back gives the familiar solution
+\begin{equation}\label{eq:osc-ct-solution}
+ q(t)=\sqrt{\frac{2E}{m\omega^2}}\,\sin(\omega t+\beta),
+ \qquad
+ p(t)=\sqrt{2mE}\,\cos(\omega t+\beta).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+% left panel: original phase space
+\draw[->,navy] (-1.8,0)--(1.9,0) node[right]{$q$};
+\draw[->,navy] (0,-2.6)--(0,2.7) node[above]{$p$};
+\draw[navy,very thick] (0,0) ellipse (1 and 2);
+\foreach \a in {45,135,225,315}{
+  \draw[teal,thick,->] (\a:1 and 2) -- ++({sin(\a)*0.30},{-cos(\a)*0.60});
+}
+\node[font=\scriptsize,anchor=south west] at (1.05,0.05) {$\sqrt{\dfrac{2E}{m\omega^2}}$};
+\node[font=\scriptsize,anchor=south west] at (0.08,2.02) {$\sqrt{2mE}$};
+% right panel: action-angle space
+\begin{scope}[xshift=7.2cm]
+\draw[->,navy] (0,0)--(6.9,0) node[right]{$Q$};
+\draw[->,navy] (0,-0.3)--(0,2.7) node[above]{$P$};
+\draw[warm,very thick] (0,1)--(6.283,1);
+\draw[teal,thick,->] (1.1,1)--(1.9,1);
+\node[font=\scriptsize,anchor=north] at (3.1416,-0.05) {$\pi$};
+\node[font=\scriptsize,anchor=north] at (6.283,-0.05) {$2\pi$};
+\node[font=\scriptsize,warm,anchor=west] at (6.35,1) {$P=E/\omega$};
+\end{scope}
+\end{tikzpicture}
+\caption{The same oscillator in two canonical descriptions. Left: in the original $(q,p)$ phase space the orbit is the ellipse with semi-axes $\sqrt{2E/(m\omega^2)}$ and $\sqrt{2mE}$. Right: in the action--angle variables $(Q,P)$ the momentum $P=E/\omega$ is constant and the angle $Q$ increases uniformly, so the orbit is a horizontal line on the cylinder $Q\bmod 2\pi$.}
+\end{figure}
+
+\begin{connection}
+The variables $P$ and $Q$ just constructed are the \emph{action--angle} variables. The momentum $P$ is the action, equal to $E/\omega$ and to the area of the ellipse divided by $2\pi$; the coordinate $Q$ is the angle that tracks the phase of the oscillation. For the oscillator the canonical transformation turns the two coupled equations into two trivial ones. For a general integrable system the same procedure, applied one degree of freedom at a time, produces a set of actions that label the invariant tori; this is the classical starting point of the Bohr--Sommerfeld quantization rule.
+\end{connection}
+
+\section{Direct conditions for a canonical transformation}
+\label{sec:direct-conditions}
+\source{Lecture20, pp. 11--13}
+Generating functions construct canonical transformations, but one may also be handed a transformation $Q_i(q,p)$, $P_i(q,p)$ and asked whether it is canonical. The direct conditions answer the question without searching for a generating function. The lecture treats restricted, time-independent transformations, for which $K=H$.
+
+For the new coordinate, the chain rule gives
+\begin{equation}\label{eq:direct-q1}
+ \dot Q_i=\sum_j\left(\pd{Q_i}{q_j}\dot q_j+\pd{Q_i}{p_j}\dot p_j\right)
+ =\sum_j\left(\pd{Q_i}{q_j}\pd{H}{p_j}-\pd{Q_i}{p_j}\pd{H}{q_j}\right),
+\end{equation}
+where Hamilton's equations have been used in the second equality. If the transformation is canonical, $Q_i$ must also obey Hamilton's equations in the new variables, so
+\begin{equation}\label{eq:direct-q2}
+ \dot Q_i=\pd{H}{P_i}
+ =\sum_j\left(\pd{H}{q_j}\pd{q_j}{P_i}+\pd{H}{p_j}\pd{p_j}{P_i}\right),
+\end{equation}
+where the chain rule has been applied to the inverse transformation $q_j(Q,P)$, $p_j(Q,P)$. Comparing Eqs.~\eqref{eq:direct-q1} and~\eqref{eq:direct-q2} for arbitrary $H$, the coefficients of $\partial H/\partial p_j$ and $\partial H/\partial q_j$ must agree:
+\begin{equation}
+ \pd{Q_i}{q_j}=\pd{p_j}{P_i},
+ \qquad
+ -\pd{Q_i}{p_j}=\pd{q_j}{P_i}.
+\end{equation}
+
+Repeating the argument for the new momentum,
+\begin{equation}
+ \dot P_i=\sum_j\left(\pd{P_i}{q_j}\pd{H}{p_j}-\pd{P_i}{p_j}\pd{H}{q_j}\right)
+ \quad\text{and}\quad
+ \dot P_i=-\pd{H}{Q_i}
+ =-\sum_j\left(\pd{H}{q_j}\pd{q_j}{Q_i}+\pd{H}{p_j}\pd{p_j}{Q_i}\right),
+\end{equation}
+and comparing coefficients gives the remaining two relations. The four \emph{direct conditions} are, for all $i,j$,
+\begin{keyresult}{Direct conditions for a time-independent canonical transformation}
+\begin{equation}\label{eq:direct-conditions}
+ \left(\pd{Q_i}{q_j}\right)_p=\left(\pd{p_j}{P_i}\right)_Q,
+ \qquad
+ \left(\pd{Q_i}{p_j}\right)_q=-\left(\pd{q_j}{P_i}\right)_Q,
+\end{equation}
+\begin{equation}
+ \left(\pd{P_i}{q_j}\right)_p=-\left(\pd{p_j}{Q_i}\right)_P,
+ \qquad
+ \left(\pd{P_i}{p_j}\right)_q=\left(\pd{q_j}{Q_i}\right)_P .
+\end{equation}
+A time-independent transformation is canonical if and only if all four hold. The subscripts indicate which variables are held fixed in the partial derivative.
+\end{keyresult}
+For example, the identity $Q_i=q_i$, $P_i=p_i$ satisfies all four trivially, and the swap $Q=p$, $P=-q$ of Section~\ref{sec:swap} satisfies all four with the signs shown. The conditions are local: they must hold on the region where the transformation is defined, and they require the inverse transformation to exist.
+
+\section{The symplectic condition}
+\label{sec:symplectic-condition}
+\source{Lecture20, pp. 14--16}
+The four conditions can be compressed into a single matrix equation. Stack the old variables into the $2n$-component vector $\vect X=(q_1,\dots,q_n,p_1,\dots,p_n)^{\mathsf T}$ and write $\nabla_X H$ for the gradient with respect to it. Hamilton's equations are
+\begin{equation}
+ \dot{\vect X}=J\nabla_XH,
+\end{equation}
+with the symplectic matrix $J$ of Section~\ref{sec:symplectic}. Let
+\begin{equation}
+ \vect Z=\begin{pmatrix}Q\\ P\end{pmatrix}=\vect Z(\vect X)
+\end{equation}
+be the new state vector. (The source writes $\zeta$; this document reserves $\zeta$ for the scattering ratio and uses $\vect Z$ here.) The chain rule in matrix form gives
+\begin{equation}
+ \dot{\vect Z}=\mathcal M\dot{\vect X},
+ \qquad
+ \mathcal M_{ij}=\pd{Z_i}{X_j},
+\end{equation}
+where $\mathcal M$ is the Jacobian matrix of the transformation. (The source writes $M$; this document uses $\mathcal M$ because $M$ denotes the system invariant mass in the scattering chapters.) Substituting $\dot{\vect X}=J\nabla_XH$,
+\begin{equation}\label{eq:symplectic-step1}
+ \dot{\vect Z}=\mathcal M J\,\nabla_XH .
+\end{equation}
+The gradient with respect to the old variables must be rewritten in the new ones. The chain rule gives
+\begin{equation}
+ \pd{H}{X_i}=\sum_j\pd{H}{Z_j}\pd{Z_j}{X_i}
+ \quad\Longrightarrow\quad
+ \nabla_XH=\mathcal M^{\mathsf T}\nabla_ZH,
+\end{equation}
+because $\partial Z_j/\partial X_i$ is the $(j,i)$ entry of $\mathcal M$, i.e. the $(i,j)$ entry of $\mathcal M^{\mathsf T}$. Substituting into Eq.~\eqref{eq:symplectic-step1},
+\begin{equation}
+ \dot{\vect Z}=\mathcal M J\mathcal M^{\mathsf T}\nabla_ZH .
+\end{equation}
+For the transformation to be canonical, $\vect Z$ must obey Hamilton's equations in the new variables, $\dot{\vect Z}=J\nabla_ZH$. Since the gradient is arbitrary, the two expressions agree for every $H$ if and only if
+\begin{keyresult}{Symplectic condition}
+\begin{equation}\label{eq:symplectic-condition}
+ \mathcal M J\mathcal M^{\mathsf T}=J .
+\end{equation}
+A transformation is canonical if and only if its Jacobian matrix is symplectic in this sense.
+\end{keyresult}
+The condition is the matrix form of the direct conditions~\eqref{eq:direct-conditions}: carrying out the block multiplication reproduces the four partial-derivative relations.
+
+\begin{clarification}{Equivalent forms of the symplectic condition}
+Because $J^{-1}=-J$ and $J^2=-\mathbb I$, Eq.~\eqref{eq:symplectic-condition} can be rewritten in several ways. Multiplying on the right by $(\mathcal M^{\mathsf T})^{-1}$ gives the equivalent form $\mathcal M J=J(\mathcal M^{\mathsf T})^{-1}$; transposing the condition gives $\mathcal M J^{\mathsf T}\mathcal M^{\mathsf T}=J^{\mathsf T}$, which is the same equation; and a further rearrangement gives $\mathcal M^{-1}J(\mathcal M^{\mathsf T})^{-1}=J$. The source also prints the form $(\mathcal M^{\mathsf T})^{-1}J\mathcal M=J$. That form is not equivalent to Eq.~\eqref{eq:symplectic-condition} in general: it fails for the squeeze $\mathcal M=\operatorname{diag}(\lambda,\lambda^{-1})$, which satisfies Eq.~\eqref{eq:symplectic-condition} but for which $(\mathcal M^{\mathsf T})^{-1}J\mathcal M=\bigl(\begin{smallmatrix}0&\lambda^{-2}\\-\lambda^{2}&0\end{smallmatrix}\bigr)$, not $J$. It also fails for the swap of Section~\ref{sec:swap}: with $\mathcal M=J$ the left-hand side is $-J$, not $J$. The condition to use is Eq.~\eqref{eq:symplectic-condition}.
+\end{clarification}
+
+\section{The phase-space swap}
+\label{sec:swap}
+\source{Lecture20, pp. 17--18}
+The canonical transformation generated by
+\begin{equation}
+ F_1(q,Q)=qQ
+\end{equation}
+has, by the type-1 rules,
+\begin{equation}
+ p=\pd{F_1}{q}=Q,
+ \qquad
+ P=-\pd{F_1}{Q}=-q .
+\end{equation}
+The new coordinate is the old momentum and the new momentum is minus the old coordinate. The Jacobian is
+\begin{equation}
+ \mathcal M=
+ \begin{pmatrix}
+ \dfrac{\partial Q}{\partial q} & \dfrac{\partial Q}{\partial p}\\[6pt]
+ \dfrac{\partial P}{\partial q} & \dfrac{\partial P}{\partial p}
+ \end{pmatrix}
+ =
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}=J .
+\end{equation}
+Since $\mathcal M=J$ and $J^{\mathsf T}=-J$, the symplectic condition reads
+\begin{equation}
+ \mathcal M J\mathcal M^{\mathsf T}=J\,J\,(-J)=(-\,\mathbb I)(-J)=J,
+\end{equation}
+so the transformation is canonical.
+
+The swap shows that coordinates and momenta are interchangeable: one may rename the momentum as the position and the position as minus the momentum, and the laws of physics keep the same form. Phase space has no intrinsic ``up'' or ``down'' between $q$ and $p$; the roles are fixed only by the Hamiltonian.
+
+\begin{connection}
+The four types generate canonical transformations by differentiation; the direct conditions test a transformation when no generating function is given; and the symplectic condition~\eqref{eq:symplectic-condition} packages the test into one matrix equation, the statement that the transformation preserves $\omega$. The oscillator example shows the payoff: a well-chosen canonical transformation turns a coupled problem into uniform motion.
+\end{connection}
+
+\chapter{Infinitesimal canonical transformations and Poisson brackets}
+\label{ch:21}
+\source{Lecture21, pp. 1--14}
+Chapter~\ref{ch:20} gave a test for a finite canonical transformation: its Jacobian must preserve the symplectic matrix. This lecture examines transformations close to the identity. Their first-order displacement is determined by one scalar generator. Poisson brackets express the effect of this generator on any observable, and their invariance explains why Hamiltonian mechanics has the same algebra in every canonical chart. The final application is phase-volume conservation.
+
+\section{A generator for a transformation close to the identity}
+\label{sec:ict}
+\source{Lecture21, pp. 1--3}
+Write $Q_i=q_i+\delta q_i$ and $P_i=p_i+\delta p_i$, with both displacements of order $\epsilon$. Perturb the type-2 generator of the identity:
+\begin{equation}
+ F_2(q,P,t)=\sum_iq_iP_i+\epsilon G(q,P,t).
+\end{equation}
+The type-2 rules give
+\[
+ p_i=P_i+\epsilon\pd{G}{q_i},\qquad
+ Q_i=q_i+\epsilon\pd{G}{P_i}.
+\]
+Since $P=p+O(\epsilon)$, replacing $P$ by $p$ in the derivatives changes the displacement only at order $\epsilon^2$. Thus
+\begin{keyresult}{Infinitesimal canonical transformation}
+\begin{equation}\label{eq:ict}
+ \delta q_i=\epsilon\pd{G}{p_i}+O(\epsilon^2),\qquad
+ \delta p_i=-\epsilon\pd{G}{q_i}+O(\epsilon^2),\qquad
+ \delta\vect X=\epsilon J\nabla_XG+O(\epsilon^2).
+\end{equation}
+The product $\epsilon G$ has units of action, so the parameter need not be dimensionless. For a time step, $\epsilon=\dd t$ and $G=H$ have the required units and reproduce Hamilton's equations.
+\end{keyresult}
+If $G$ depends explicitly on time, the corresponding passive transformation also changes the Hamiltonian: $K=H+\epsilon\partial G/\partial t$, with $H$ expressed in the new variables. Time evolution as an active flow and a change of Hamiltonian description are related but distinct uses of a canonical map.
+
+\section{The first-order symplectic test}
+\source{Lecture21, pp. 3--4}
+Let $A=\nabla_X^2G$ be the symmetric Hessian at fixed time. Equation~\eqref{eq:ict} implies
+\[
+ \mathcal M=\mathbb I+\epsilon JA+O(\epsilon^2),\qquad
+ \mathcal M^{\mathsf T}=\mathbb I-\epsilon AJ+O(\epsilon^2).
+\]
+Substitution into the symplectic condition gives
+\begin{align}
+ \mathcal M J\mathcal M^{\mathsf T}
+ &=J+\epsilon JAJ-\epsilon JAJ+O(\epsilon^2)\\
+ &=J+O(\epsilon^2).
+\end{align}
+The first-order terms cancel because the Hessian is symmetric. This is the infinitesimal version of the finite test in Section~\ref{sec:symplectic-condition}.
+
+\begin{clarification}{Infinitesimal accuracy is not an exact finite step}
+The source drops the quadratic terms and then writes $\mathcal M J\mathcal M^{\mathsf T}=J$. The precise conclusion for the truncated map $\vect X+\epsilon J\nabla G$ is equality through first order. For $G=(q^2+p^2)/2$, this map has matrix $\bigl(\begin{smallmatrix}1&\epsilon\\-\epsilon&1\end{smallmatrix}\bigr)$, whose determinant is $1+\epsilon^2$. Its exact flow is a rotation, which is symplectic for every finite parameter. The implicit transformation generated by the untruncated $F_2$ is also exactly canonical wherever its defining equations are locally invertible; it need not equal that exact flow beyond first order.
+\end{clarification}
+
+\supplement The exact Hamiltonian flow is symplectic even when $H$ depends on time. If $\mathcal M(t)=\partial X(t)/\partial X(t_0)$, differentiating Hamilton's equations gives $\dot{\mathcal M}=B(t)\mathcal M$, where $B=J\nabla_X^2H$ along the orbit. Symmetry of the Hessian implies $B^{\mathsf T}J+JB=0$, hence
+\[
+ \frac{\dd}{\dd t}(\mathcal M^{\mathsf T}J\mathcal M)
+ =\mathcal M^{\mathsf T}(B^{\mathsf T}J+JB)\mathcal M=0.
+\]
+Since $\mathcal M(t_0)=\mathbb I$, the finite flow obeys $\mathcal M^{\mathsf T}J\mathcal M=J$, equivalently $\mathcal M J\mathcal M^{\mathsf T}=J$. This proves exact preservation without mistaking a truncated Euler step for the finite flow.
+
+\section{Composition, inverses, and the group property}
+\source{Lecture21, pp. 4--5}
+The identity is canonical, since $\mathbb I J\mathbb I^{\mathsf T}=J$. If $\mathcal M$ is symplectic, it is invertible and
+\[
+ \mathcal M^{-1}J\mathcal M^{-\mathsf T}=J,
+\]
+so the inverse transformation is canonical. If $\Phi_1$ is performed first and $\Phi_2$ second, the chain rule gives
+\[
+ D(\Phi_2\circ\Phi_1)(X)=D\Phi_2\bigl(\Phi_1(X)\bigr)D\Phi_1(X).
+\]
+Writing the two Jacobians as $\mathcal M_2$ and $\mathcal M_1$ at these points,
+\[
+ (\mathcal M_2\mathcal M_1)J(\mathcal M_2\mathcal M_1)^{\mathsf T}
+ =\mathcal M_2(\mathcal M_1J\mathcal M_1^{\mathsf T})\mathcal M_2^{\mathsf T}=J.
+\]
+Composition is associative because function composition is associative. With compatible domains, canonical maps therefore have identity, inverse, closure, and associativity.
+
+\begin{clarification}{The linear group and the order of composition}
+The real symplectic group $\operatorname{Sp}(2n,\mathbb R)$ consists of linear symplectic matrices. General nonlinear canonical maps are symplectic diffeomorphisms, whose Jacobians belong to that matrix group at each point. With column state vectors, applying map 1 and then map 2 gives $\mathcal M_2\mathcal M_1$; the source prints the reverse order. Associativity does not imply commutativity.
+\end{clarification}
+
+\section{Poisson brackets and canonical invariance}
+\label{sec:poisson-definition}
+\source{Lecture21, pp. 6--8}
+For smooth phase-space observables $u$ and $v$, define the Poisson bracket at fixed time by
+\begin{equation}\label{eq:pb-definition}
+ \{u,v\}_{q,p}=\sum_i\left(\pd{u}{q_i}\pd{v}{p_i}-\pd{u}{p_i}\pd{v}{q_i}\right)
+ =(\nabla_Xu)^{\mathsf T}J\nabla_Xv.
+\end{equation}
+The source uses $[u,v]$ for this bracket. Here curly braces distinguish it from a quantum commutator. Direct differentiation gives the fundamental brackets
+\begin{equation}\label{eq:fundamental-pb}
+ \{q_i,q_j\}=0,\qquad \{p_i,p_j\}=0,\qquad \{q_i,p_j\}=\delta_{ij}.
+\end{equation}
+Thus the matrix with entries $\{X_a,X_b\}$ is exactly $J$.
+
+Let $\vect Z=\vect Z(\vect X,t)$ be a canonical change of variables, with Jacobian $\mathcal M$ at fixed time. Express the same scalar observables in the two charts. The gradient chain rule gives $\nabla_Xu=\mathcal M^{\mathsf T}\nabla_Zu$, and similarly for $v$. Hence
+\begin{align}
+ \{u,v\}_X
+ &=(\nabla_Zu)^{\mathsf T}\mathcal M J\mathcal M^{\mathsf T}\nabla_Zv\\
+ &=(\nabla_Zu)^{\mathsf T}J\nabla_Zv=\{u,v\}_Z.
+\end{align}
+\begin{keyresult}{A coordinate-independent canonical algebra}
+The Poisson bracket has the same value in every canonical chart. Conversely, if a locally invertible transformation satisfies
+\[
+ \{Q_i,Q_j\}_{q,p}=0,\quad \{P_i,P_j\}_{q,p}=0,\quad
+ \{Q_i,P_j\}_{q,p}=\delta_{ij},
+\]
+its Jacobian satisfies $\mathcal M J\mathcal M^{\mathsf T}=J$, so it is canonical. The brackets must be computed in the old variables when testing proposed new variables.
+\end{keyresult}
+
+\section{Algebraic properties and the quantum analogy}
+\source{Lecture21, pp. 8--10}
+The definition gives antisymmetry, bilinearity and the product rule:
+\begin{align}
+ \{u,v\}&=-\{v,u\},\qquad \{u,u\}=0,\\
+ \{a u+b v,w\}&=a\{u,w\}+b\{v,w\},\\
+ \{u,vw\}&=v\{u,w\}+\{u,v\}w.
+\end{align}
+Here $a,b$ are constants with respect to phase space. Equality of mixed partial derivatives also gives the Jacobi identity,
+\begin{equation}\label{eq:jacobi-pb}
+ \{u,\{v,w\}\}+\{v,\{w,u\}\}+\{w,\{u,v\}\}=0.
+\end{equation}
+One way to verify the last relation is to expand each inner bracket using Eq.~\eqref{eq:pb-definition}: every second derivative occurs in a pair with opposite signs. Antisymmetry and Jacobi make smooth observables a Lie algebra; the product rule additionally connects this algebra to ordinary multiplication.
+
+The source compares these properties with those of an operator commutator and introduces the canonical correspondence
+\[
+ \{q_i,p_j\}=\delta_{ij}
+ \quad\longleftrightarrow\quad
+ [\widehat q_i,\widehat p_j]=\mathrm i\hbar\delta_{ij}.
+\]
+\begin{clarification}{Correspondence is an additional quantum input}
+The commutator rule is a quantization prescription, not a deduction from classical phase-space geometry. Classical Poisson brackets alone imply no uncertainty bound. Given quantum operators, states and the canonical commutation relation, the quantum uncertainty inequality yields $\Delta q\,\Delta p\geq\hbar/2$. For general observables, operator ordering prevents treating the replacement of every Poisson bracket by a commutator as a universal exact rule.
+\end{clarification}
+
+\section{Phase volume and Liouville's theorem}
+\label{sec:canonical-volume}
+\source{Lecture21, pp. 11--14}
+Under an invertible map, the volume elements obey
+\[
+ \dd^{2n}Z=|\det\mathcal M|\,\dd^{2n}X.
+\]
+Taking determinants of $\mathcal M J\mathcal M^{\mathsf T}=J$ gives $(\det\mathcal M)^2=1$, already enough to establish volume preservation. In fact every real symplectic matrix has determinant $+1$. To fix the sign without assuming a path to the identity, use the equivalent preservation of the two-form $\omega=\sum_i\dd p_i\wedge\dd q_i$. Its $n$-fold wedge is a nonzero oriented volume form. A canonical map preserves $\omega$, hence also $\omega^n/n!$, so it preserves orientation and has determinant $+1$.
+\begin{clarification}{The negative determinant is not a canonical alternative}
+The source interprets $\det\mathcal M=-1$ as a possible canonical reflection disconnected from the identity. The determinant equation alone is only a necessary condition; symplecticity fixes the positive sign for all real symplectic matrices. In one degree of freedom, $Q=p$, $P=q$ gives $\mathcal M J\mathcal M^{\mathsf T}=-J$ and is anti-symplectic. Time reversal $q\mapsto q$, $p\mapsto-p$ is also anti-symplectic; evolution to a negative time is instead a canonical inverse flow.
+\end{clarification}
+For a canonical map $\Phi$, the precise region statement is
+\[
+ \int_{\Phi(\mathcal D)}\dd^{2n}Z=\int_{\mathcal D}\dd^{2n}X.
+\]
+Hamiltonian time evolution is such a map, so an ensemble region can shear and stretch while keeping its phase volume. This recovers Liouville's theorem from Section~18.4.
+
+
+
+\begin{connection}
+For a smooth probability density, continuity and the divergence-free Hamiltonian velocity imply
+\[
+ \pd{\rho}{t}+\{\rho,H\}=0,\qquad
+ \frac{\dd\rho(\vect X(t),t)}{\dd t}=0.
+\]
+The density is constant along a moving trajectory. Its value at a fixed phase-space location can change; stationarity would additionally require $\partial_t\rho=0$. This distinguishes incompressible transport from equilibrium.
+\end{connection}
+
+\chapter{Poisson dynamics and finite canonical flows}
+\label{ch:22}
+\source{Lecture22, pp. 1--19}
+Poisson brackets do more than test a canonical transformation. They give the evolution of every observable, characterize constants of motion, and turn an infinitesimal generator into a finite flow. The constant-force particle and the oscillator show how successive brackets reconstruct a trajectory. The lecture closes by distinguishing a change of coordinates from motion of the physical state.
+
+\section{The evolution of an observable}
+\label{sec:poisson-evolution}
+\source{Lecture22, pp. 1--3}
+For $u(q,p,t)$, the chain rule and Hamilton's equations give
+\begin{align}
+ \frac{\dd u}{\dd t}
+ &=\sum_i\left(\pd{u}{q_i}\dot q_i+\pd{u}{p_i}\dot p_i\right)+\pd{u}{t}\\
+ &=\sum_i\left(\pd{u}{q_i}\pd{H}{p_i}-\pd{u}{p_i}\pd{H}{q_i}\right)+\pd{u}{t}.
+\end{align}
+\begin{keyresult}{Hamiltonian evolution in bracket form}
+\begin{equation}\label{eq:observable-evolution}
+ \frac{\dd u}{\dd t}=\{u,H\}+\pd{u}{t}.
+\end{equation}
+The partial derivative holds the phase-space coordinates fixed; the total derivative follows the solution. In particular,
+\[
+ \dot q_i=\{q_i,H\}=\pd{H}{p_i},\qquad
+ \dot p_i=\{p_i,H\}=-\pd{H}{q_i},\qquad
+ \frac{\dd H}{\dd t}=\pd{H}{t}.
+\]
+\end{keyresult}
+In these equations $q_i$ and $p_i$ are the coordinate functions on the chosen chart and have no explicit time dependence. A time-dependent observable or transformed coordinate must retain its explicit derivative. Conservation of $H$ for an autonomous system is distinct from identifying $H$ with mechanical energy; the qualifications of Chapter~\ref{ch:18} still apply.
+
+A constant of motion $I(q,p,t)$ satisfies
+\begin{equation}\label{eq:constant-motion-pb}
+ \{I,H\}+\pd{I}{t}=0.
+\end{equation}
+Only when $I$ has no explicit time dependence does this reduce to $\{I,H\}=0$.
+\begin{example}{An explicitly time-dependent constant}
+\supplement For a free particle, $H=p^2/(2m)$, the quantity $I=q-pt/m$ is conserved: $\{I,H\}=p/m$ while $\partial_t I=-p/m$. Requiring the bracket alone to vanish would miss this constant, which records the initial position.
+\end{example}
+
+\section{Poisson's theorem for constants of motion}
+\source{Lecture22, pp. 3--4}
+Suppose first that $u$ and $v$ have no explicit time dependence and that $\{u,H\}=\{v,H\}=0$. Jacobi gives
+\[
+ \{u,\{v,H\}\}+\{v,\{H,u\}\}+\{H,\{u,v\}\}=0.
+\]
+The first two terms vanish, so $\{\{u,v\},H\}=0$: the bracket is another conserved observable. It may be zero or depend on constants already known; the theorem does not promise a new independent integral.
+
+For example, in Cartesian canonical coordinates let
+\[
+ L_x=yp_z-zp_y,\quad L_y=zp_x-xp_z,\quad L_z=xp_y-yp_x.
+\]
+Expanding the defining derivatives gives
+\[
+ \{L_x,L_y\}=xp_y-yp_x=L_z.
+\]
+Consequently, if $L_x$ and $L_y$ are conserved, so is $L_z$.
+
+\supplement The result extends to explicitly time-dependent constants. Define $\mathcal D_Hu=\partial_tu+\{u,H\}$. The product rule for $\partial_t$ and Jacobi imply
+\[
+ \mathcal D_H\{u,v\}=\{\mathcal D_Hu,v\}+\{u,\mathcal D_Hv\}.
+\]
+Thus $\mathcal D_Hu=\mathcal D_Hv=0$ still implies $\mathcal D_H\{u,v\}=0$.
+
+\section{From infinitesimal changes to Lie series}
+\label{sec:lie-series}
+\source{Lecture22, pp. 5--8}
+At fixed time, the first-order change in an observable under the generator $G$ is
+\[
+ \delta u=\sum_i\left(\pd{u}{q_i}\delta q_i+\pd{u}{p_i}\delta p_i\right)
+ =\epsilon\{u,G\}+O(\epsilon^2).
+\]
+Let $\Phi_a$ be the flow of a generator independent of the flow parameter $a$:
+\[
+ \frac{\dd\vect X}{\dd a}=\{\vect X,G\},\qquad \Phi_0=\mathrm{id}.
+\]
+Define $\mathcal L_Gu=\{u,G\}$. Along the flow, repeated derivatives of an observable without explicit $a$ dependence are nested brackets. Taylor expansion about the initial point gives
+\begin{keyresult}{Finite flow generated by a fixed $G$}
+\begin{align}\label{eq:lie-series}
+ u(\Phi_a(X_0))
+ &=\left[e^{a\mathcal L_G}u\right](X_0)\\
+ &=u(X_0)+a\{u,G\}_{X_0}
+ +\frac{a^2}{2!}\{\{u,G\},G\}_{X_0}+\cdots .\nonumber
+\end{align}
+The operator acts on the coordinate function or observable first; the resulting function is then evaluated at $X_0$. It does not differentiate an already evaluated number.
+\end{keyresult}
+For $G=H$ and an autonomous Hamiltonian, $a=t-t_0$ gives physical time evolution. For example, $G=p$ generates translations $Q=q+a$, $P=p$, while $G=qp$ generates the exact squeeze $Q=e^a q$, $P=e^{-a}p$. Both follow directly by solving the generator's flow equations.
+
+\begin{clarification}{Scope of the ordinary exponential}
+The source presents the exponential as a representation of every finite canonical transformation and every time evolution. A single fixed generator gives its own one-parameter Hamiltonian flow; it does not establish that an arbitrary canonical map is one autonomous exponential. A parameter-dependent generator requires ordered evolution. Likewise, $H(q,p,t)$ with explicit time dependence does not generally give $e^{(t-t_0)\mathcal L_H}$ with $H$ frozen at one time. The bracket Taylor series is exact where it converges; for merely smooth functions it can be only a formal expansion, although the local flow is still defined by its differential equation.
+\end{clarification}
+For nonautonomous evolution, the next derivative already shows the extra term:
+\[
+ \ddot q_i=\{\{q_i,H\},H\}+\{q_i,\partial_tH\}.
+\]
+This is a useful check on whether a proposed nested-bracket series has omitted explicit time dependence.
+
+\section{A constant force: a series that terminates}
+\source{Lecture22, pp. 8--12}
+For $m>0$ and constant acceleration $a_0$, take
+\[
+ H=\frac{p^2}{2m}-ma_0q.
+\]
+The first three nested brackets of $q$ are
+\[
+ \{q,H\}=\frac p m,\qquad
+ \{\{q,H\},H\}=\frac1m\{p,H\}=a_0,\qquad
+ \{a_0,H\}=0.
+\]
+Every higher bracket therefore vanishes. Evaluating at $(q_0,p_0)$ with $t_0=0$,
+\begin{equation}
+ q(t)=q_0+\frac{p_0}{m}t+\frac12a_0t^2,\qquad
+ p(t)=p_0+ma_0t.
+\end{equation}
+\checked Differentiation gives $m\dot q=p$ and $\dot p=ma_0$. Substitution into $H$ cancels the terms linear and quadratic in $t$, leaving the initial energy. The truncation is exact because the generator maps the coordinate functions through a finite chain ending in a constant.
+
+\section{The oscillator: summing an infinite Lie series}
+\source{Lecture22, pp. 12--15}
+For $H=p^2/(2m)+m\omega^2q^2/2$, with $m,\omega>0$, the bracket sequence is
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule Order & Nested bracket of $q$ & Reason\\\midrule
+0 & $q$ & Coordinate function\\
+1 & $p/m$ & $\{q,H\}=\partial_pH$\\
+2 & $-\omega^2q$ & $\{p,H\}=-m\omega^2q$\\
+3 & $-\omega^2p/m$ & Repeat the first bracket\\
+4 & $\omega^4q$ & Repeat the second bracket\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently,
+\[
+ \mathcal L_H^{2k}q=(-1)^k\omega^{2k}q,\qquad
+ \mathcal L_H^{2k+1}q=(-1)^k\omega^{2k}\frac p m.
+\]
+Separate the even and odd terms in Eq.~\eqref{eq:lie-series}:
+\begin{align}
+ q(t)&=q_0\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k}}{(2k)!}
+ +\frac{p_0}{m\omega}\sum_{k=0}^{\infty}\frac{(-1)^k(\omega t)^{2k+1}}{(2k+1)!}\\
+ &=q_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t,\\
+ p(t)&=p_0\cos\omega t-m\omega q_0\sin\omega t.
+\end{align}
+\checked These expressions satisfy both Hamilton equations and the initial data. They coincide with the matrix-exponential solution of Chapter~\ref{ch:17} and the generating-function solution of Section~\ref{sec:oscillator-ct}. Here the closure of the bracket sequence on the two functions $q,p$ is the algebraic reason that only sine and cosine appear.
+
+\section{Passive coordinates and active states}
+\label{sec:active-passive}
+\source{Lecture22, pp. 16--19}
+For a passive transformation, the physical phase-space point stays fixed while its coordinate labels change, $Z=\Phi(X)$. A scalar observable has representations related by
+\[
+ u_{\rm new}(Z)=u_{\rm old}(\Phi^{-1}(Z)),\qquad
+ u_{\rm new}(\Phi(X))=u_{\rm old}(X).
+\]
+For an active transformation, the chart stays fixed and the point moves from $X$ to $\Phi_a(X)$. The observable function is held fixed and its measured value becomes
+\[
+ u(\Phi_a(X))=u(X)+a\{u,G\}(X)+O(a^2).
+\]
+The inverse in the passive scalar rule is essential: for the same map, $u_{\rm new}(X)=u(X)-a\{u,G\}(X)+O(a^2)$ when both are evaluated at the same numerical argument. The geometry is shared, while the object being transformed differs.
+
+\begin{connection}
+Time evolution is an active canonical flow generated by $H$. Choosing coordinates adapted to a symmetry is a passive use of a canonical transformation. In the next chapter, an explicitly time-dependent passive transformation will make the new Hamiltonian vanish. The original particle still moves; its new coordinate labels encode constants that identify the entire trajectory.
+\end{connection}
+
+\chapter{Hamilton--Jacobi theory}
+\label{ch:23}
+\source{Lecture23, pp. 1--15}
+Generating functions become a systematic solution method when the new Hamiltonian is chosen in advance. Hamilton--Jacobi theory asks for a time-dependent type-2 function that makes the transformed Hamiltonian identically zero. The new canonical variables then label a trajectory by constants. One first solves a partial differential equation for the generating function, then recovers the original motion from its derivatives.
+
+\section{Choosing a description with zero Hamiltonian}
+\source{Lecture23, pp. 1--4}
+For a time-dependent canonical transformation generated by $F_2(q,P,t)$,
+\[
+ p_i=\pd{F_2}{q_i},\qquad Q_i=\pd{F_2}{P_i},\qquad
+ K=H+\pd{F_2}{t}.
+\]
+Demand $K\equiv0$ as a function in the new chart, not merely a zero value along one selected orbit. Hamilton's equations then give
+\[
+ \dot P_i=0,\quad \dot Q_i=0,\qquad P_i=\alpha_i,\quad Q_i=\beta_i.
+\]
+Denote the required type-2 function by Hamilton's principal function $S(q,\alpha,t)$. Eliminating $p$ through $p_i=\partial S/\partial q_i$ gives
+\begin{keyresult}{The Hamilton--Jacobi equation}
+\begin{equation}\label{eq:hj}
+ H\left(q_1,\ldots,q_n,\pd{S}{q_1},\ldots,\pd{S}{q_n},t\right)+\pd{S}{t}=0.
+\end{equation}
+It is one first-order partial differential equation for a scalar function. A usable solution replaces $2n$ coupled ordinary differential equations by differentiation and local inversion of $S$.
+\end{keyresult}
+The original $H$ can be nonzero and the original particle can move while $K=0$. The explicit time dependence of the transformation carries that motion, just as a label attached to a moving object can remain constant.
+
+\section{Complete integrals and trajectory constants}
+\label{sec:complete-integral}
+\source{Lecture23, pp. 4, 6--7}
+A \emph{complete integral} is a family $S(q,\alpha_1,\ldots,\alpha_n,t)$ containing $n$ essential independent parameters, in addition to an irrelevant additive constant. To serve as a local type-2 canonical generator, it must satisfy the nondegeneracy condition
+\begin{equation}\label{eq:hj-nondegenerate}
+ \det\left(\frac{\partial^2S}{\partial q_i\partial\alpha_j}\right)\ne0.
+\end{equation}
+This is the condition that lets one invert $p_i=\partial S/\partial q_i$ for the parameters or $\beta_i=\partial S/\partial\alpha_i$ for the coordinates. Merely displaying $n$ parameter symbols is insufficient if their dependence is redundant.
+
+Given initial data $(q_0,p_0)$ at $t_0$, the procedure is:
+\begin{enumerate}
+ \item Solve Eq.~\eqref{eq:hj} for a complete integral in a suitable local chart.
+ \item Determine $\alpha$ from $p_{0i}=\partial_{q_i}S(q_0,\alpha,t_0)$.
+ \item Set $\beta_i=\partial_{\alpha_i}S(q_0,\alpha,t_0)$.
+ \item Invert $\partial_{\alpha_i}S(q,\alpha,t)=\beta_i$ for $q(t)$, then evaluate $p_i(t)=\partial_{q_i}S(q(t),\alpha,t)$.
+\end{enumerate}
+The $n$ constants $\alpha_i$ and $n$ constants $\beta_i$ supply the $2n$ initial-data constants. A parameter-independent additive constant has no effect. Adding a function of $\alpha$ shifts the labels $\beta_i$ but leaves the recovered physical trajectories equivalent after that relabelling.
+
+\section{Why the principal function is an action}
+\label{sec:principal-action}
+\source{Lecture23, pp. 5--6}
+Along a physical trajectory, $\alpha$ is fixed. Using the generating relation and the Hamilton--Jacobi equation,
+\begin{align}
+ \frac{\dd S(q(t),\alpha,t)}{\dd t}
+ &=\sum_i\pd{S}{q_i}\dot q_i+\pd{S}{t}\\
+ &=\sum_ip_i\dot q_i-H=L.
+\end{align}
+Thus
+\begin{equation}\label{eq:principal-action}
+ S(q(t),\alpha,t)-S(q(t_0),\alpha,t_0)
+ =\int_{t_0}^{t}L(q,\dot q,t')\,\dd t'.
+\end{equation}
+This is the action evaluated on a physical path. It differs from the action functional $\mathcal A[q]$ of Chapter~12, which is defined on trial paths and then varied. Both use the same Lagrangian, but $S$ is a function of endpoint coordinates and constants after the equations of motion have been imposed.
+
+\begin{connection}
+Stationary action determines the physical curve among trial curves. Hamilton--Jacobi theory organizes a family of physical curves through a scalar whose coordinate gradient is momentum. Equation~\eqref{eq:principal-action} explains the name ``principal function'' without requiring us to solve a trajectory first and then integrate $L$; the useful direction of the method is to solve for $S$ and differentiate it.
+\end{connection}
+
+\section{Separating time: the characteristic function}
+\label{sec:characteristic-function}
+\source{Lecture23, pp. 7--10}
+If $H$ has no explicit time dependence, seek
+\begin{equation}\label{eq:s-w-et}
+ S(q,\alpha,t)=W(q,\alpha)-Et,
+\end{equation}
+with $E$ one of the $n$ independent parameters. Substitution gives the time-independent Hamilton--Jacobi equation
+\begin{equation}\label{eq:time-independent-hj}
+ H\left(q,\pd{W}{q}\right)=E.
+\end{equation}
+Here $E$ denotes the conserved value of the Hamiltonian; equality to mechanical energy requires the conditions discussed in Chapter~18. The characteristic function $W$ satisfies $p_i=\partial W/\partial q_i$. With the constants held fixed,
+\[
+ \dd W=\sum_ip_i\,\dd q_i,\qquad
+ W(q(t))-W(q(t_0))=\int_{q(t_0)}^{q(t)}\sum_ip_i\,\dd q_i.
+\]
+The integral follows the chosen branch of the solution. Globally $W$ may be multivalued; on a closed oscillator orbit its increment is the nonzero action integral even though the physical state returns.
+
+Why is $\partial S/\partial\alpha_j$ conserved? Differentiate Eq.~\eqref{eq:hj} with respect to $\alpha_j$, at fixed $(q,t)$:
+\[
+ \sum_i\pd{H}{p_i}\frac{\partial^2S}{\partial q_i\partial\alpha_j}
+ +\frac{\partial^2S}{\partial t\partial\alpha_j}=0.
+\]
+On a characteristic curve, $\dot q_i=\partial H/\partial p_i$, so this is exactly
+\[
+ \frac{\dd}{\dd t}\left(\pd{S}{\alpha_j}\right)=0.
+\]
+In particular, when $\alpha_1=E$,
+\begin{equation}\label{eq:jacobi-time}
+ \pd{W}{E}=t+\beta_E.
+\end{equation}
+The derivative is taken at fixed $q$ and fixed remaining parameters. It supplies time along the trajectory; the derivatives with respect to the other constants supply the remaining orbit equations.
+
+\section{The harmonic oscillator from a complete integral}
+\label{sec:hj-oscillator}
+\source{Lecture23, pp. 11--15}
+For $H=p^2/(2m)+m\omega^2q^2/2$, assume $m,\omega,E>0$ and write
+\[
+ A=\sqrt{\frac{2E}{m\omega^2}},\qquad
+ p^2=2mE-m^2\omega^2q^2.
+\]
+On the open branch $|q|<A$, $p>0$, choose the fixed lower limit $q=0$:
+\begin{equation}\label{eq:oscillator-w-integral}
+ W_+(q,E)=\int_0^q\sqrt{2mE-m^2\omega^2s^2}\,\dd s,
+ \qquad S_+=W_+-Et.
+\end{equation}
+The derivatives, rather than the integral itself, determine the motion:
+\begin{align}
+ p&=\pd{W_+}{q}=\sqrt{2mE-m^2\omega^2q^2},\\
+ \beta_E&=\pd{S_+}{E}
+ =\int_0^q\frac{m\,\dd s}{\sqrt{2mE-m^2\omega^2s^2}}-t\\
+ &=\frac1\omega\arcsin(q/A)-t.
+\end{align}
+In the last step set $u=s/A$, so $m\,\dd s/\sqrt{2mE-m^2\omega^2s^2}=\dd u/(\omega\sqrt{1-u^2})$. Inversion gives $q=A\sin[\omega(t+\beta_E)]$ on this branch.
+
+\begin{keyresult}{The physical oscillator trajectory}
+With the dimensionless phase $\theta_0=\omega\beta_E$, the continuation around the full orbit is
+\begin{equation}\label{eq:hj-oscillator-solution}
+ q(t)=A\sin(\omega t+\theta_0),\qquad
+ p(t)=m\omega A\cos(\omega t+\theta_0).
+\end{equation}
+For data at $t=0$,
+\[
+ E=\frac{p_0^2}{2m}+\frac12m\omega^2q_0^2,\qquad
+ \sin\theta_0=\frac{q_0}{A},\quad
+ \cos\theta_0=\frac{p_0}{m\omega A}.
+\]
+Both sine and cosine fix the quadrant; an isolated principal-value arcsine does not.
+\end{keyresult}
+
+\begin{clarification}{Branches, turning points, and units of the constants}
+$W_+$ and its arcsine are local: they cover the positive-momentum branch. One must change the sign of the momentum root and continue the phase through each turning point. A positive square root alone gives $|\cos\theta|$, not $\cos\theta$. The parameter $\beta_E=\partial S/\partial E$ has units of time, whereas $\theta_0$ is dimensionless. The equilibrium $E=0$ is a separate constant solution, where this energy--phase chart degenerates.
+\end{clarification}
+\supplement Evaluating Eq.~\eqref{eq:oscillator-w-integral} explicitly gives a useful independent check:
+\begin{equation}\label{eq:oscillator-w-explicit}
+ W_+=\frac q2\sqrt{2mE-m^2\omega^2q^2}
+ +\frac E\omega\arcsin(q/A).
+\end{equation}
+Differentiation gives the momentum and time derivatives above, and substitution of $S_+=W_+-Et$ into Eq.~\eqref{eq:hj} gives zero. The mixed derivative $\partial_q\partial_ES_+=m/p$ is nonzero on this branch, verifying local nondegeneracy.
+
+\section{The action evaluated along the oscillator orbit}
+\source{Lecture23, p. 15}
+Set $\theta=\omega t+\theta_0$. Equation~\eqref{eq:hj-oscillator-solution} gives $T=E\cos^2\theta$ and $V=E\sin^2\theta$, so
+\[
+ L=T-V=E\cos(2\omega t+2\theta_0).
+\]
+Integration along the physical trajectory yields
+\begin{equation}
+ S\big|_{\rm orbit}(t)-S\big|_{\rm orbit}(0)
+ =\frac{E}{2\omega}\left[\sin(2\omega t+2\theta_0)-\sin(2\theta_0)\right].
+\end{equation}
+This agrees with $\dd S/\dd t=L$. It is the value of $S$ along one solution after its constants have been chosen, not a replacement for the complete integral $S(q,E,t)$. Differentiating this one-variable function with respect to $q$ would lose the information needed for the canonical transformation.
+
+\begin{connection}
+The oscillator has now been solved by Hamilton's equations, matrix exponentiation, a guessed canonical transformation, a Lie series, and the Hamilton--Jacobi equation. These methods reorganize the same flow. The next lecture makes Hamilton--Jacobi theory practical in several dimensions by separating variables, then uses the increment of $W$ around a periodic orbit to define the action variable systematically.
+\end{connection}
+
+\chapter{Separation of variables and action--angle variables}
+\label{ch:24}
+\source{Lecture24, pp. 1--17}
+The Hamilton--Jacobi equation is compact but need not be easy to solve. In suitable coordinates, additive separation reduces it to ordinary differential equations and quadratures. Cyclic coordinates give particularly simple separated terms. For regular periodic motion, the characteristic function also generates action--angle variables, in which the action stays fixed and the angle advances uniformly.
+
+\section{Additive separation of the Hamilton--Jacobi equation}
+\label{sec:hj-separation}
+\source{Lecture24, pp. 1--4}
+For an autonomous system, first separate time once:
+\[
+ S(q,\alpha,t)=W(q,\alpha)-E(\alpha)t,\qquad
+ H(q,\partial_qW)=E(\alpha).
+\]
+Complete additive separation means that in the chosen coordinates there is a complete integral of the form
+\begin{equation}\label{eq:separated-w}
+ W(q,\alpha)=\sum_{i=1}^nW_i(q_i;\alpha_1,\ldots,\alpha_n).
+\end{equation}
+Then $p_i=\partial W_i/\partial q_i$ depends only on its own coordinate and on the shared constants. These constants need not be individual energy shares. One may choose them as $(E,\alpha_2,\ldots,\alpha_n)$ or choose another independent set with $E=E(\alpha)$.
+
+The elementary separation argument is an equality of the form
+\[
+ f_1(q_1,W_1';E)=g_1(q_2,\ldots,q_n,W_2',\ldots,W_n';E).
+\]
+If this holds throughout a coordinate patch with independent coordinates, both sides are independent of $q_1$ and of the remaining coordinates separately, and equal a separation constant. The first side supplies an ODE for $W_1$; repeat on the reduced equation when further separation is possible. Ultimately one obtains $n$ first-order ODEs whose solutions are quadratures. Together with the energy value there are $n$ independent constants, not $n$ extra constants in addition to energy.
+
+\begin{example}{An additive Cartesian potential}
+\source{Lecture24, p. 9}
+If $H=(p_1^2+p_2^2)/(2m)+V_1(q_1)+V_2(q_2)$, substitute $W=W_1+W_2$ and rearrange:
+\[
+ \frac{(W_1')^2}{2m}+V_1(q_1)
+ =E-\frac{(W_2')^2}{2m}-V_2(q_2)=\alpha.
+\]
+Therefore
+\[
+ W_1=\int^{q_1}\!\sigma_1\sqrt{2m[\alpha-V_1(s)]}\,\dd s,\qquad
+ W_2=\int^{q_2}\!\sigma_2\sqrt{2m[E-\alpha-V_2(s)]}\,\dd s,
+\]
+where $\sigma_i=\pm1$ selects a momentum branch. Two independent parameters are $E$ and $\alpha$; the second energy share is $E-\alpha$.
+\end{example}
+
+\section{The two-dimensional isotropic oscillator}
+\source{Lecture24, p. 5}
+For $H=H_1+H_2$, $H_i=p_i^2/(2m)+m\omega^2q_i^2/2$, choose the two independent parameters $E_1,E_2>0$. The total energy is $E=E_1+E_2$, and
+\[
+ S=\sum_{i=1}^2\left[W_i(q_i,E_i)-E_it\right],\qquad
+ W_i=\int_0^{q_i}\sqrt{2mE_i-m^2\omega^2s^2}\,\dd s.
+\]
+There is still just one total time term, $-(E_1+E_2)t$. Following the one-dimensional calculation gives, with local branches continued as needed,
+\[
+ \beta_i=\pd{S}{E_i}=\frac1\omega\arcsin(q_i/A_i)-t,\qquad
+ q_i=A_i\sin(\omega t+\theta_{i0}),\quad
+ A_i=\sqrt{\frac{2E_i}{m\omega^2}},\quad \theta_{i0}=\omega\beta_i.
+\]
+Equal frequencies make the configuration-space orbit closed. If $\delta=\theta_{20}-\theta_{10}$, eliminating time gives
+\begin{equation}\label{eq:isotropic-orbit}
+ \left(\frac{q_1}{A_1}\right)^2+
+ \left(\frac{q_2}{A_2}\right)^2-
+ 2\frac{q_1q_2}{A_1A_2}\cos\delta=\sin^2\delta.
+\end{equation}
+\begin{clarification}{Energy shares alone do not determine the orbit shape}
+The source associates line or circle limits with $E_1=E_2$. The relative phase also matters. A line occurs for $\delta=0$ or $\pi$ for any amplitude ratio. A nontrivial circle requires $A_1=A_2$ and $\delta=\pm\pi/2$. Other nondegenerate choices give ellipses. The constants $E_1/E_2$ and $\delta$ together determine the shape and orientation.
+\end{clarification}
+
+\section{Coordinate choice and the limits of separation}
+\source{Lecture24, pp. 6, 9--10}
+Separability is a property of a Hamiltonian \emph{in a coordinate system}. A potential that couples two Cartesian coordinates may simplify in coordinates adapted to its symmetry. A cyclic coordinate is the simplest example. Conversely, writing a sum ansatz for $W$ does not prove that it solves the equation; substitution must actually isolate the coordinate dependence.
+
+\begin{clarification}{Separation is a method with hypotheses}
+The source's claim that separation is the only general method is too strong: characteristic curves also construct local solutions, though solving them returns to Hamilton's equations. Its St\"ackel and coordinate-classification remarks require a specified metric, potential and coordinate family. They are not universal tests for arbitrary Hamiltonians. Here separability is verified by explicit substitution, as in Sections~24.1 and 24.4; those classifications are not used.
+\end{clarification}
+
+\Needspace{8\baselineskip}
+\section{Cyclic coordinates and the central-force reduction}
+\label{sec:cyclic-hj}
+\source{Lecture24, pp. 7--9}
+If $q_j$ is absent from an autonomous Hamiltonian, its conjugate momentum is constant, $p_j=\alpha_j$. Since $p_j=\partial W/\partial q_j$,
+\[
+ W=\alpha_jq_j+W_{\rm non}(q_{i\ne j};\alpha).
+\]
+With $s$ cyclic coordinates, sum the corresponding $s$ linear terms. Substituting into $H(q,\partial_qW)=E$ removes these coordinate arguments and leaves their momenta as parameters. The remaining equation involves $n-s$ coordinates; further additive separation still needs to be established.
+
+For planar central-force motion,
+\[
+ H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r),\qquad
+ W=p_\theta\theta+W_r(r;E,p_\theta).
+\]
+The radial Hamilton--Jacobi equation is
+\[
+ \frac{(W_r')^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r)=E,
+\]
+so, on a selected branch,
+\begin{equation}\label{eq:radial-hj}
+ W_r=\int^r\sigma_r\sqrt{2m[E-V(s)]-\frac{p_\theta^2}{s^2}}\,\dd s.
+\end{equation}
+The centrifugal barrier is exactly the term found by Routh reduction in Chapter~\ref{ch:19}. Hamilton--Jacobi theory additionally obtains time and the angular orbit by differentiating the same function:
+\begin{align}
+ \beta_E&=\pd{S}{E}=\int^r\frac{m}{p_r(s)}\,\dd s-t,\\
+ \beta_\theta&=\pd{S}{p_\theta}
+ =\theta-\int^r\frac{p_\theta}{s^2p_r(s)}\,\dd s.
+\end{align}
+These imply $\dot r=p_r/m$ and $\dd\theta/\dd r=p_\theta/(r^2p_r)$, agreeing with Hamilton's equations. The lower limits are fixed within the local patch; their choices shift the constants.
+
+\begin{clarification}{A cyclic momentum is not an energy share}
+The principal function contains the single term $-Et$. A term $\alpha_jq_j$ from a cyclic coordinate contributes no additional $-\alpha_jt$. Angular momentum, for example, has different dimensions from energy. The oscillator's expression $-\sum_iE_it$ is valid because those particular separation parameters are additive energy shares.
+\end{clarification}
+
+\section{Periodic motion and the action integral}
+\label{sec:action-definition}
+\source{Lecture24, pp. 11--14}
+For one autonomous degree of freedom, a regular periodic trajectory may be a libration, a closed loop with two turning points in the $(q,p)$ plane, or a rotation, a closed loop on a cylinder after identifying $q$ with $q+q_{\rm per}$. In the covering plane a rotating coordinate need not be bounded. A separatrix and an equilibrium are not regular periodic loops of this kind.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+\draw[->,navy] (-2.5,0)--(2.7,0) node[right]{$q$};
+\draw[->,navy] (0,-1.7)--(0,2.2) node[above]{$p$};
+\draw[teal,very thick] (0,0) ellipse (1.9 and 1.2);
+\draw[teal,thick,->] (0,1.2)--(0.6,1.14);
+\node[font=\small,navy] at (0,-2.1) {Libration: a loop in the plane};
+\begin{scope}[xshift=6.6cm]
+\draw[->,navy] (-0.5,0)--(5.4,0) node[right]{$q$};
+\draw[->,navy] (0,-0.35)--(0,2.2) node[above]{$p$};
+\draw[warm,very thick,domain=0:4.6,samples=70] plot (\x,{1.2+0.35*cos(360*\x/4.6)});
+\draw[warm,thick,->] (2.3,0.85)--(2.8,0.93);
+\draw[dashed,navy!45] (4.6,-0.15)--(4.6,1.9);
+\node[below,font=\small] at (4.6,-0.15) {$q_{\rm per}$};
+\node[font=\small,navy] at (2.3,-2.1) {Rotation: identify the two ends};
+\end{scope}
+\end{tikzpicture}
+\caption{Periodic motion, redrawn from Lecture24, p.~11: libration closes in the plane; rotation closes on the cylinder. The action follows one complete cycle.}
+\end{figure}
+
+Choose a consistent orientation for the cycle and define the normalized action
+\begin{equation}\label{eq:action-integral}
+ I(E)=\frac1{2\pi}\oint p(q,E)\,\dd q.
+\end{equation}
+The source calls this quantity $J$; here $I$ avoids confusion with the symplectic matrix $J$. The factor $1/(2\pi)$ makes its conjugate angle have period $2\pi$. For a libration followed in the physical direction, the integral is the positive enclosed area. With $p_\pm=\pm\sqrt{2m[E-V(q)]}$,
+\[
+ I=\frac1\pi\int_{q_-}^{q_+}\sqrt{2m[E-V(q)]}\,\dd q.
+\]
+The return leg uses $p_-$ and decreasing $q$, so its contribution adds rather than cancels. This branch orientation matters when converting a loop integral to an ordinary integral.
+
+If $E=E(I)$ is locally invertible, use a time-independent type-2 generator $W(q,I)$. Then
+\begin{equation}\label{eq:action-angle-rules}
+ p=\pd{W}{q},\qquad \phi=\pd{W}{I},\qquad K=H(I),\qquad
+ \dot I=0,\quad \dot\phi=\frac{\dd H}{\dd I}.
+\end{equation}
+Around one cycle, $\Delta\phi=2\pi$. Since
+\[
+ \Delta\phi=\oint\pd{}{q}\left(\pd{W}{I}\right)\dd q
+ =\frac{\partial}{\partial I}\oint p\,\dd q,
+\]
+integration gives $\oint p\,\dd q=2\pi I+\text{constant}$. Equation~\eqref{eq:action-integral} fixes the zero of action; for librations it naturally tends to zero as the loop shrinks. The multivalued increment of $W$ makes the angle advance rather than return to a single real-valued branch.
+
+\supplement A useful relation to the physical period $T(E)$ follows by differentiating $H(q,p(q,E))=E$ at fixed $q$:
+\[
+ \pd{p}{E}=\frac{1}{\partial_pH}=\frac1{\dot q},\qquad
+ \frac{\dd I}{\dd E}=\frac1{2\pi}\oint\frac{\dd q}{\dot q}=\frac{T(E)}{2\pi}.
+\]
+Thus $\dot\phi=\dd E/\dd I=2\pi/T$. For simple turning points the limiting integrals are well defined and the endpoint terms vanish in differentiating the action; the relation can fail as a regular chart at a separatrix, where the period may diverge.
+
+\section{The oscillator action and its angle}
+\source{Lecture24, pp. 14--16}
+For the oscillator, $A=\sqrt{2E/(m\omega^2)}$. Substituting $q=Au$ into the action integral gives
+\begin{align}
+ I&=\frac1\pi\int_{-A}^{A}\sqrt{2mE-m^2\omega^2q^2}\,\dd q\\
+ &=\frac{2E}{\pi\omega}\int_{-1}^{1}\sqrt{1-u^2}\,\dd u
+ =\frac{2E}{\pi\omega}\frac\pi2=\frac E\omega.
+\end{align}
+Consequently $H(I)=\omega I$ and $\phi(t)=\omega t+\phi_0$.
+On the positive-momentum branch, choose
+\[
+ W_+(q,I)=\int_0^q\sqrt{2m\omega I-m^2\omega^2s^2}\,\dd s.
+\]
+Differentiating at fixed $q$ gives
+\[
+ \phi=\pd{W_+}{I}=\int_0^q\frac{m\omega\,\dd s}{\sqrt{2m\omega I-m^2\omega^2s^2}}
+ =\arcsin\left(q\sqrt{\frac{m\omega}{2I}}\right).
+\]
+Continuing the angle across turning points yields
+\begin{keyresult}{Oscillator action--angle variables}
+\begin{equation}\label{eq:oscillator-action-angle}
+ q=\sqrt{\frac{2I}{m\omega}}\sin\phi,\qquad
+ p=\sqrt{2m\omega I}\cos\phi,\qquad
+ H=\omega I.
+\end{equation}
+Here $I>0$ and $\phi$ is defined modulo $2\pi$. These are the variables $P=I$, $Q=\phi$ obtained in Section~\ref{sec:oscillator-ct}, now derived from the cycle integral rather than guessed.
+\end{keyresult}
+\checked Differentiation verifies $\{q,p\}_{\phi,I}=1$ and $p=m\dot q$. The ellipse has semiaxes $\sqrt{2I/(m\omega)}$ and $\sqrt{2m\omega I}$, so its area is $2\pi I$. Also $\dd I/\dd E=1/\omega=T/(2\pi)$, independently checking the normalization.
+
+\begin{connection}
+Using $S=W(q,E)-Et$ gives a zero new Hamiltonian and the constant coordinate $\beta_E=\partial_ES$. Using $W(q,I)$ alone gives $K=H(I)$ and a moving angle. For the oscillator,
+\[
+ \phi=\partial_IW=\omega\partial_EW=\omega(t+\beta_E).
+\]
+The two constructions therefore differ by whether the known uniform motion is included in the coordinate transformation. They describe the same trajectories.
+\end{connection}
+
+\section{The semiclassical connection and its limits}
+\source{Lecture24, p. 17}
+The source ends with the historical Bohr--Sommerfeld prescription
+\[
+ \oint p\,\dd q=n h_{\rm P},\qquad I=n\hbar,\qquad h_{\rm P}=2\pi\hbar.
+\]
+Here $h_{\rm P}$ is Planck's constant, distinct from the Jacobi integral $h$ used earlier. This is a quantum prescription added to classical mechanics. Classical periodic motion itself permits a continuous range of action values.
+
+\begin{clarification}{Zero-point energy and the range of the WKB rule}
+The historical rule misses the oscillator's zero-point energy. For a one-dimensional bound state with two smooth simple turning points, leading WKB gives
+\[
+ \oint p\,\dd q=2\pi\hbar\left(n+\frac12\right),\qquad n=0,1,2,\ldots.
+\]
+Using $I=E/\omega$ gives $E_n=\hbar\omega(n+1/2)$, exact for the oscillator. WKB is generally approximate; other boundary structures need different phase corrections. These quantization rules require additional quantum input [R4].
+\end{clarification}
+
 \appendix
 \chapter{Source coverage map}
 \label{app:coverage}
-All 175 original PDF pages were inspected as rendered images. The combined file \texttt{Lecture13-14.pdf} is indexed as L13-14, pages 1--6; its pages 1--4 are reconstructed in Chapter~\ref{ch:13} and pages 5--6 in Chapter~\ref{ch:14}. Page numbers below refer to the PDF page index, including title and blank pages. Repeated material is mapped to its consolidated derivation. Section numbers refer to this document.
+All 320 original PDF pages were inspected as rendered images. The combined file \texttt{Lecture13-14.pdf} is indexed as L13-14, pages 1--6; its pages 1--4 are reconstructed in Chapter~\ref{ch:13} and pages 5--6 in Chapter~\ref{ch:14}. The file \texttt{Lecture17.pdf} has fifteen PDF pages whose printed footers run 1--9 and 12--17; the page index below follows the PDF order. Page numbers below refer to the PDF page index, including title and blank pages. Repeated material is mapped to its consolidated derivation. Section numbers refer to this document.
 \small
 \begin{longtable}{@{}p{0.12\textwidth}p{0.50\textwidth}p{0.30\textwidth}@{}}
 \toprule Source page & Content in the original & Location here\\\midrule\endfirsthead
@@ -2849,7 +4943,160 @@ L15: 5 & $\ddot x=f(x)$; turning points; saddle portrait & 15.3\\
 L15: 6 & Double well; minima, barrier, closed loops & 15.3--15.4\\
 L15: 7 & Damping; attractors; basins of attraction & 15.4\\
 L15: 8 & Hamilton's equations title & 15.5\\
-L15: 9 & Newton/Lagrange/Hamilton comparison; $H=T+V$; statistical use & 15.5\\
+L15: 9 & Newton/Lagrange/Hamilton comparison; $H=T+V$; statistical use & 15.5, 16.1\\
+\midrule
+L16: 1 & Title slide: Hamilton's equations & Lecture 16 title\\
+L16: 2 & Introduction: Newton, Lagrange and Hamilton compared; statistical weight & 15.5, 16.1\\
+L16: 3 & \mbox{Legendre} transform: gradient map, invertibility & 16.2\\
+L16: 4 & Inverse gradient; definition of $g(v)$ & 16.2\\
+L16: 5 & Involution; quadratic example & 16.2\\
+L16: 6 & Involution check; recovery of $f$ & 16.2\\
+L16: 7 & Active and passive variables; $\partial g/\partial w=-\partial f/\partial w$ & 16.2.1\\
+L16: 8 & Geometric interpretation: tangents, intercept $I$, $g=-I$ & 16.2.2\\
+L16: 9 & Lagrange equations; state $(q,\dot q)$; momenta; change of variables & 16.3\\
+L16: 10 & $H=\sum p\dot q-L$; differential of $L$ and of $H$ & 16.3\\
+L16: 11 & Comparing differentials; canonical equations & 16.3\\
+L16: 12 & Six-step procedure & 16.3.1\\
+\midrule
+L17: 1 & Phase-space action; variation of $q$ and $p$; integration by parts & 17.1\\
+L17: 2 & Boundary conditions; independent variations; canonical equations & 17.1\\
+L17: 3 & Harmonic oscillator: $L$, conjugate momentum, inversion, $H$ & 17.2\\
+L17: 4 & $H=p^2/(2m)+\tfrac12m\omega^2q^2$; canonical equations; Newton recovery & 17.2\\
+L17: 5 & Oscillator equation recovered; charged particle: Lorentz force and $L$ & 17.2--17.3\\
+L17: 6 & Canonical momentum $p=m\dot x+eA$; construction of $H$ & 17.3\\
+L17: 7 & $H=(p-eA)^2/(2m)+e\Phi$; velocity equation & 17.3\\
+L17: 8 & Coordinate equation; chain rule for $dA/dt$ & 17.3\\
+L17: 9 & Equating $\dot p$; electric and magnetic terms; Lorentz force & 17.3\\
+L17: 10 & Matrix-exponential title; phase-space state vector & 17.4\\
+L17: 11 & $\dot X=AX$; matrix $A$; formal solution; Taylor series & 17.4\\
+L17: 12 & $A^2=-\omega^2\mathbb I$; powers; series grouping; $e^{At}$ & 17.4\\
+L17: 13 & Explicit propagator and solution; rotation with scaling & 17.4\\
+L17: 14 & Geometric interpretation: gradient of $H$; level sets & 17.5\\
+L17: 15 & Phase-space velocity; orthogonality to $\nabla H$; tangent flow & 17.5\\
+\midrule
+L18: 1 & Gradient and velocity vectors; level sets (repeat of L17 pp.~14--15) & 17.5, 18.1\\
+L18: 2 & Orthogonality of velocity and gradient; start of energy-conservation chain rule & 17.5, 18.1\\
+L18: 3 & Cancellation; $dH/dt=\partial H/\partial t$; conservation; Hamiltonian versus energy; cart setup & 18.1--18.2\\
+L18: 4 & Lab frame: Lagrangian, conjugate momentum, Hamiltonian & 18.2.1\\
+L18: 5 & Lab $H$ not conserved; physical reason; co-moving frame transformation & 18.2.2\\
+L18: 6 & Co-moving Hamiltonian; conservation & 18.2.2\\
+L18: 7 & $H'$ versus $E$; Hamiltonian is not total energy & 18.2.3\\
+L18: 8 & Symplectic form in 1D: state, velocity, gradient, matrix $J$ & 18.3\\
+L18: 9 & $\dot x=J\nabla H$; $90^\circ$ rotation; $J^2=-\mathbb I$; complex analogy & 18.3\\
+L18: 10 & General $2n$-dimensional phase space; stacked state vector & 18.3\\
+L18: 11 & Velocity and gradient vectors; block matrix & 18.3\\
+L18: 12 & General symplectic matrix; skew symmetry; fluid motivation & 18.3--18.4\\
+L18: 13 & Phase-space velocity field; divergence in 1D & 18.4\\
+L18: 14 & Vanishing divergence; $2n$ dimensions; incompressible flow; recurrence introduction & 18.4--18.5\\
+L18: 15 & Poincar\'e recurrence conditions; time reversibility & 18.5\\
+L18: 16 & Symplectic two-form; area interpretation; invariance & 18.6\\
+L18: 17 & Quadratic Lagrangian; inertia matrix, velocity coupling; conjugate momentum & 18.7\\
+L18: 18 & Inversion of the momentum map; construction of $H$ & 18.7\\
+L18: 19 & Conclusion; electromagnetic identification $a=eA$, $L_0=-e\Phi$ & 18.7\\
+\midrule
+L19: 1 & Cyclic coordinates: definition and conservation law & 14.1, 19.1\\
+L19: 2 & Conserved momentum; central-force example; $\theta$ cyclic & 14.2, 19.1\\
+L19: 3 & $p_\theta=mr^2\dot\theta$; eliminating the angular velocity; Routh introduction & 19.1--19.2\\
+L19: 4 & Failure of direct substitution; partial Legendre transformation; Routhian & 19.2\\
+L19: 5 & Routh's equations for the cyclic pair; central-force Routhian & 19.2\\
+L19: 6 & Simplification of the Routhian; radial equation; Newton recovered & 19.2\\
+L19: 7 & Centrifugal term; hidden-cyclic-coordinate example & 19.2--19.3\\
+L19: 8 & Non-cyclic Cartesian derivatives; polar transformation & 19.3\\
+L19: 9 & Polar Lagrangian; $\theta$ cyclic; $p_\theta$; coordinate-independent conservation & 19.3\\
+L19: 10 & Canonical transformations: the all-cyclic dream & 19.4\\
+L19: 11 & Linear motion in the dream; coordinate change in phase space & 19.4\\
+L19: 12 & Transformation $(q,p)\to(Q,P)$; rule for validity & 19.4\\
+L19: 13 & Generating function: old and new actions; total derivative & 19.5\\
+L19: 14 & Master equation; type-1 function; expansion & 19.5\\
+L19: 15 & Grouping velocities; type-1 rules for $p_i$ and $P_i$ & 19.5\\
+L19: 16 & Rule for the new Hamiltonian; payoff & 19.5\\
+L20: 1 & Type-2 generating function; Legendre motivation & 20.1\\
+L20: 2 & Expansion; cancellation; type-2 rules & 20.1\\
+L20: 3 & Summary of the four types; mixed types & 20.2\\
+L20: 4 & Identity transformation & 20.3\\
+L20: 5 & Oscillator Hamiltonian; goal; polar guess & 20.4\\
+L20: 6 & Guess inverted; ratio $p/q$; type-1 function & 20.4\\
+L20: 7 & $F_1=\tfrac12m\omega q^2\cot Q$; new momentum; inversion & 20.4\\
+L20: 8 & $K=\omega P$; cyclic coordinate; $P=E/\omega$; $Q=\omega t+\beta$ & 20.4\\
+L20: 9 & Physical solution; phase-space figure & 20.4\\
+L20: 10 & Horizontal line in action--angle space; action--angle interpretation & 20.4\\
+L20: 11 & Direct conditions: chain rule for $\dot Q_i$ & 20.5\\
+L20: 12 & Hamilton's equations in new variables; coordinate conditions; $\dot P_i$ & 20.5\\
+L20: 13 & Momentum conditions; four direct conditions & 20.5\\
+L20: 14 & Symplectic approach: state vector, gradient, $J$; new state; chain rule & 20.6\\
+L20: 15 & Jacobian; velocity transformation; gradient chain rule & 20.6\\
+L20: 16 & Symplectic condition $\mathcal M J\mathcal M^{\mathsf T}=J$; properties & 20.6\\
+L20: 17 & Phase-space swap; Jacobian; verification & 20.7\\
+L20: 18 & Condition holds; physical significance & 20.7\\
+\midrule
+L21: 1 & Near-identity shifts and the perturbed type-2 generator & 21.1\\
+L21: 2 & Type-2 displacement rules; replacement of P by p to first order & 21.1\\
+L21: 3 & Hamiltonian time step; gradient, Hessian and Jacobian & 21.1--21.2\\
+L21: 4 & First-order symplectic cancellation; identity and group introduction & 21.2--21.3\\
+L21: 5 & Inverse, closure and associativity; composition order & 21.3\\
+L21: 6 & Poisson bracket definition, matrix form and fundamental brackets & 21.4\\
+L21: 7 & Fundamental-bracket matrix; gradient chain rule for invariance & 21.4\\
+L21: 8 & Canonical invariance; antisymmetry, linearity and product rule & 21.4--21.5\\
+L21: 9 & Jacobi identity; classical-quantum correspondence and its limits & 21.5\\
+L21: 10 & Quantum uncertainty claim qualified as additional quantum input & 21.5\\
+L21: 11 & Phase-volume element and Jacobian determinant & 21.6\\
+L21: 12 & Determinant argument; positive orientation of symplectic maps & 21.6\\
+L21: 13 & Anti-symplectic reflections distinguished from canonical inverse evolution & 21.6\\
+L21: 14 & Liouville transport, ensemble-volume sketch and density interpretation & 21.6\\
+\midrule
+L22: 1 & Chain rule and the bracket evolution equation for an observable & 22.1\\
+L22: 2 & Hamilton equations, dH/dt and the definition of a constant of motion & 22.1\\
+L22: 3 & Bracket criterion for conservation; Jacobi proof of Poisson theorem & 22.1--22.2\\
+L22: 4 & Poisson theorem and the angular-momentum bracket example & 22.2\\
+L22: 5 & Infinitesimal changes written as brackets with a generator & 22.3\\
+L22: 6 & Flow parameter and Taylor derivatives as nested brackets & 22.3\\
+L22: 7 & Lie series and exponential notation; scope of a fixed generator & 22.3\\
+L22: 8 & Hamiltonian as time-evolution generator; constant-force setup & 22.3--22.4\\
+L22: 9 & Constant-force Hamiltonian and first nested bracket & 22.4\\
+L22: 10 & Constant-force second bracket and exact truncation & 22.4\\
+L22: 11 & Constant-acceleration solution and Newtonian verification & 22.4\\
+L22: 12 & Transition from a terminating series to the oscillator Hamiltonian & 22.4--22.5\\
+L22: 13 & First three oscillator brackets and the fourth-bracket recurrence & 22.5\\
+L22: 14 & Oscillator bracket pattern; even and odd powers in the series & 22.5\\
+L22: 15 & Sine and cosine resummation; exact oscillator solution & 22.5\\
+L22: 16 & Passive-view diagram and fixed physical point & 22.6\\
+L22: 17 & Passive scalar transformation rule; active-view introduction & 22.6\\
+L22: 18 & Active-state diagram and time evolution on a fixed chart & 22.6\\
+L22: 19 & Relation between the two interpretations and the Hamiltonian generator & 22.6\\
+\midrule
+L23: 1 & Canonical transformation framework and the goal of simple dynamics & 23.1\\
+L23: 2 & Zero new Hamiltonian; action master equation & 23.1\\
+L23: 3 & Type-2 relations and the Hamilton-Jacobi equation & 23.1\\
+L23: 4 & Constant new variables; principal function and essential parameters & 23.1--23.2\\
+L23: 5 & Total derivative of S and its identification with the on-shell action & 23.3\\
+L23: 6 & Trajectory reconstruction by parameter and coordinate derivatives & 23.2--23.3\\
+L23: 7 & Solution procedure; separating time for an autonomous Hamiltonian & 23.2, 23.4\\
+L23: 8 & Characteristic function and the momentum line integral & 23.4\\
+L23: 9 & Conservation of the energy derivative of S & 23.4\\
+L23: 10 & Recovering time from the energy derivative of W & 23.4\\
+L23: 11 & Oscillator Hamilton-Jacobi PDE and complete-integral parameter & 23.5\\
+L23: 12 & Energy separation, turning points and positive-branch quadrature & 23.5\\
+L23: 13 & Differentiation with respect to energy and the time integral & 23.5\\
+L23: 14 & Arcsine inversion; branch continuation; position, momentum and initial data & 23.5\\
+L23: 15 & Initial phase; oscillator Lagrangian and action evaluated along one orbit & 23.5--23.6\\
+\midrule
+L24: 1 & Separation motivation and one-coordinate additive ansatz & 24.1\\
+L24: 2 & Complete separation; essential constants; the single total time term & 24.1\\
+L24: 3 & Reduced Hamilton-Jacobi equation; equality of independent variable functions & 24.1\\
+L24: 4 & Successive separation and quadratures; consistent constant counting & 24.1\\
+L24: 5 & Two-dimensional isotropic oscillator; amplitudes, phases and orbit shape & 24.2\\
+L24: 6 & Coordinate dependence; qualifications of the Stackel classification remark & 24.3\\
+L24: 7 & Linear characteristic-function terms for cyclic coordinates & 24.4\\
+L24: 8 & Reduced PDE with cyclic momenta as parameters; central-force setup & 24.4\\
+L24: 9 & Radial quadrature and centrifugal barrier; additive Cartesian example & 24.1, 24.4\\
+L24: 10 & Coordinate-adapted separability and limits of classification statements & 24.3\\
+L24: 11 & Libration and rotation; phase-plane and phase-cylinder interpretation & 24.5\\
+L24: 12 & Characteristic generator and action-angle evolution equations & 24.5\\
+L24: 13 & Angle normalization and the cycle-integral definition of action & 24.5\\
+L24: 14 & Action inversion; oscillator momentum and turning points & 24.5--24.6\\
+L24: 15 & Oscillator action integral, H(I) and uniform angle evolution & 24.6\\
+L24: 16 & Angle from W; signed momentum and full oscillator trajectory & 24.6\\
+L24: 17 & Bohr-Sommerfeld and WKB rules; zero-point energy and quantum scope & 24.7\\
 \end{longtable}
 \normalsize
 \chapter{Corrections, conventions, and verification}
@@ -2903,19 +5150,109 @@ The reconstruction fixes the following assumptions or conventions explicitly. A 
 \item \textbf{L15, pp. 3--4: pendulum portrait.} Equilibrium types follow from the linearized eigenvalues. The separatrix speed $\omega_{\max}=2\sqrt{g/\ell}$ and the periodic continuation in $\theta$ are derived from the energy level sets, and the figures are computed from that relation rather than traced from the sketches.
 \item \textbf{L15, p. 5: turning points.} A level strictly below a barrier has two turning points reached in finite time. At $E=U(x_0)$ the approach to $x_0$ is asymptotic, so the label ``turning point'' at a tangent level is qualified.
 \item \textbf{L15, pp. 6--7: damping.} The damping coefficient is renamed $b$, because $c$ denotes the speed of light in this document. Energy decreases at the rate $-b\dot x^2$. Linearization establishes local stability only; the boundary of a basin is identified as the stable manifold of the saddle, while the shading in a sketch is illustrative.
-\item \textbf{L15, p. 9: Hamiltonian.} $H$ is defined by the Legendre transform; $H=T+V$ is not universal. Hamilton's equations and the divergence-free flow are derived in the supplements, and the conservation condition $\partial H/\partial t=0$ is matched to the Jacobi integral of Chapter~\ref{ch:13}.
+\item \textbf{L15, p. 9: Hamiltonian.} $H$ is defined by the Legendre transform; $H=T+V$ is not universal. The derivation of Hamilton's equations, the invertibility condition and the six-step procedure are given in Chapter~\ref{ch:16}; the divergence-free flow remains a supplement in Section~\ref{sec:hamilton-summary}, and the conservation condition $\partial H/\partial t=0$ is matched to the Jacobi integral of Chapter~\ref{ch:13}.
+\end{enumerate}
+
+\section{New material: Lecture 16}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L16, pp. 1--2: comparison table.} The Newton--Lagrange--Hamilton table repeats page 9 of Lecture 15 without change. It is printed once, in Section~\ref{sec:hamilton-summary}, and referenced from Section~16.1 rather than duplicated.
+\item \textbf{L16, pp. 3--4: Legendre transformation.} The source defines $v_i=\partial f/\partial u_i$ and $g(v)=v\cdot u-f(u)$ and requires the gradient map to be invertible. The document adds the local criterion $\det(\partial^2f/\partial u_i\partial u_j)\neq0$ and states that global single-valuedness requires convexity.
+\item \textbf{L16, pp. 5--6: involution and example.} The identity $u_i=\partial g/\partial v_i$ and the recovery $f=v\cdot u-g$ are proved; the quadratic example $f=\sum(\tfrac12x_i^2+a_ix_i)$ is checked both ways. The source's ``involutive'' transformation is the standard involution property.
+\item \textbf{L16, p. 7: active and passive variables.} Only the active variables are transformed; the passive derivatives satisfy $\partial g/\partial w_j=-\partial f/\partial w_j$. The thermodynamic analogue is supplied as a supplement with the sign convention of Eq.~\eqref{eq:legendre-def} stated explicitly, because the common thermodynamic convention uses the opposite overall sign.
+\item \textbf{L16, p. 8: geometry.} The transform at slope $v_0$ equals minus the intercept of the tangent at $u_0$. With the source's sign convention $g=-I$; the alternative convention $g=I$ reverses every sign but not the construction.
+\item \textbf{L16, pp. 9--11: Hamiltonian.} $H=\sum p_i\dot q_i-L$ is the Legendre transform of $L$ in the velocities, with the coordinates passive. The comparison of $\dd H$ with the differential in $(q,p,t)$ is split into an identity part ($\dot q=\partial H/\partial p$, $\partial H/\partial t=-\partial L/\partial t$) and a dynamical part ($\dot p=-\partial H/\partial q$, which uses Euler--Lagrange). The inversion requires the velocity Hessian~\eqref{eq:velocity-hessian} to be nonsingular, the Lagrangian form of the regularity condition of Lecture~10.
+\item \textbf{L16, p. 12: procedure.} The six steps are reproduced in order; steps 5 and 6 are identified as the ones that fail when the momentum map is not invertible.
+\item \textbf{Consolidation.} The derivation of Hamilton's equations previously sketched as a supplement in Section~\ref{sec:hamilton-summary} is now given once, in Section~\ref{sec:legendre-hamilton}; the earlier section points forward to it. The pendulum Hamiltonian of Example~15.1 is an instance of the transform and is referenced, not recomputed.
+\end{enumerate}
+
+\section{New material: Lecture 17}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L17, pp. 1--2: phase-space action.} $A[q,p]=\int(\sum p_i\dot q_i-H)\dd t$ is varied over the $2n$ independent functions $q_i$ and $p_i$. The boundary term from integrating $p_i\,\delta\dot q_i$ vanishes because $\delta q=0$ at the endpoints; no condition is imposed on $\delta p$, since $p$ appears without a time derivative. The resulting equations are Hamilton's. The document states explicitly that the integrand is the phase-space Lagrangian, not the original $L$; it equals $L$ only on the Legendre relation.
+\item \textbf{L17, pp. 3--5: harmonic oscillator.} The source's construction is reproduced as source material in Section~\ref{sec:oscillator}. Because the oscillator now has a source derivation, the supplementary oscillator example previously placed in Section~16.4 was removed; that section now points to Section~\ref{sec:oscillator}.
+\item \textbf{L17, pp. 5--9: charged particle.} The source writes the charge as $e$ and the scalar potential as $\phi$. This chapter writes the charge as $e$ (to avoid a clash with the coordinate $q$; the notation table records the convention) and the potential as $\Phi$, as elsewhere. The source's ``critical result'' $p_i=m\dot x_i+eA_i$ is retained: the canonical momentum is not the mechanical momentum. The recovery of the Lorentz force is checked in the text, including the epsilon identity for $(\vect v\times\vect B)_i$.
+\item \textbf{L17, pp. 5--7: gauge dependence.} A clarification records that $p$ and $H$ change under a gauge transformation, while $p_i-eA_i$ and the equations of motion do not. This is the qualification of the familiar statement that $H$ is the energy.
+\item \textbf{L17, pp. 10--13: matrix exponential.} $A^2=-\omega^2\mathbb I$ and $e^{At}=\cos(\omega t)\mathbb I+\sin(\omega t)A/\omega$ are verified; the explicit propagator and the solution are given. The document adds the rescaling $P=p/(m\omega)$, in which the map is an ordinary rotation, making the source's phrase ``rotation with scaling factors'' precise.
+\item \textbf{L17, pp. 14--15: geometry.} The phase-space velocity is $J\nabla H$ with $J^{\mathsf T}=-J$; the vanishing dot product is the statement that the flow is tangent to the level sets of $H$. A clarification notes that this is a property of the symplectic structure and fails for damped systems.
+\item \textbf{Provenance.} The supplied file has fifteen PDF pages whose printed footers skip 10 and 11; the coverage index follows the PDF order. The absent slides are not reconstructed.
+\end{enumerate}
+
+\section{New material: Lecture 18}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L18, pp. 1--2: repeated recap.} The gradient, the phase-space velocity and their orthogonality repeat page 15 of Lecture 17 without change. They are printed once, in Section~\ref{sec:phase-geometry}, and referenced from Section~18.1.
+\item \textbf{L18, pp. 2--3: energy conservation.} The chain-rule derivation gives $dH/dt=\partial H/\partial t$ on solutions, so conservation follows from the absence of explicit time dependence. The document qualifies the statement that the level sets are the trajectories: this holds in one degree of freedom; in $2n$ dimensions a trajectory lies inside a level set.
+\item \textbf{L18, pp. 3--7: Hamiltonian versus energy.} The moving-cart example separates two questions that the source's concluding paragraph runs together. In the lab frame $H=T+V$ but $H$ is not conserved because the moving anchor makes $V$ time dependent and an external agent does work. In the co-moving frame $H'$ is conserved but differs from the mechanical energy by $-mv_0\dot x'-mv_0^2$. $H=T+V$ requires a velocity-quadratic kinetic energy, a velocity-independent potential and a time-independent map to an inertial frame; conservation requires $\partial H/\partial t=0$. The source's parenthetical about a time-independent transformation to Cartesian coordinates is interpreted in these terms.
+\item \textbf{L18, pp. 8--12: symplectic matrix.} $J$ is the $90^\circ$ clockwise rotation in the $(q,p)$ plane, with $J^{\mathsf T}=-J$ and $J^2=-\mathbb I$; the block form for $n$ degrees of freedom has the same properties. The complex-number analogy is presented as a structural observation, not as a derivation of quantum mechanics.
+\item \textbf{L18, pp. 12--14: Liouville.} The divergence of the Hamiltonian flow vanishes by equality of mixed partials, so phase-space volume is preserved. A clarification notes that a damped flow has divergence $-b$ and contracts volume; incompressibility is a property of conservative Hamiltonian flow.
+\item \textbf{L18, pp. 14--15: recurrence.} The Poincar\'e theorem is stated with its hypotheses: finite invariant volume and an accessible region of finite measure. A clarification notes that it is measure-theoretic, gives no quantitative recurrence time, and asserts a return to a neighbourhood rather than to the exact state; it is distinguished from time reversibility.
+\item \textbf{L18, p. 16: symplectic two-form.} $\omega=\sum\dd p_i\wedge\dd q_i$ is introduced as the oriented area form. A supplement records $\dd\omega=0$ and the coordinate-free form $\omega(\dot X,\vect w)=-\dd H(\vect w)$ with the sign convention used here.
+\item \textbf{L18, pp. 17--19: quadratic Lagrangian.} For $L=\tfrac12\dot q^{\mathsf T}T\dot q+\dot q^{\mathsf T}a+L_0$ the Hamiltonian is $\tfrac12(p-a)^{\mathsf T}T^{-1}(p-a)-L_0$. The formula assumes $T$ symmetric, invertible and positive definite, and $L$ exactly quadratic in the velocities; the electromagnetic case is $T=m\mathbb I$, $a=e\vect A$, $L_0=-e\Phi$. The relativistic and velocity-nonquadratic cases lie outside its scope.
+\end{enumerate}
+
+\section{New material: Lectures 19--20}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L19, pp. 1--3: cyclic recap.} The definition, the conservation law and the central-force example repeat Sections~14.1--14.2. They are printed once, in Chapters~14 and 19.1, and the source's new emphasis---using $p_\theta$ to eliminate $\dot\theta$ algebraically---is retained. The source calls the angular-momentum constant $l$; this document writes $p_\theta$ because $\ell$ denotes a length.
+\item \textbf{L19, pp. 3--7: Routhian.} The source warns that direct substitution of $\dot\theta=p_\theta/(mr^2)$ into $L$ gives wrong signs. The document verifies this explicitly (both the centrifugal and the force term acquire the wrong sign) and then derives the Routhian $R=p_n\dot q_n-L$ as a partial Legendre transformation, with Eq.~(19.7) for the non-cyclic coordinates and Hamilton's equations for the cyclic pair.
+\item \textbf{L19, pp. 3--7: sign of $f$.} Lecture~13--14 wrote $V=-f(r)$; Lecture~19 writes $V=f(r)$. The two conventions give the same radial equation once $f$ is matched, and a clarification states the mapping. The symbol must not be carried across chapters without the sign change.
+\item \textbf{L19, pp. 7--9: hidden cyclic coordinates.} The two-dimensional example is not cyclic in the given coordinates but becomes cyclic in polars; the document adds the takeaway that conservation laws are coordinate independent while their computational usefulness depends on the coordinates.
+\item \textbf{L19, pp. 10--16: generating functions.} The all-cyclic ``dream'' motivates canonical transformations; the action principle in the two descriptions gives the master equation, and the type-1 rules follow by grouping the independent velocities. The source's derivation is reproduced; the document states that the transformation must preserve the canonical form, not merely relabel variables.
+\item \textbf{L20, pp. 1--4: type 2 and the four types.} The type-2 function is obtained from type~1 by a Legendre transformation $F=F_2-Q_iP_i$; the cancellation of the $P_i\dot Q_i$ terms is shown explicitly. The table of the four types is reproduced, and the identity transformation is checked.
+\item \textbf{L20, pp. 5--10: oscillator and action--angle variables.} The guessed polar transformation is converted into a type-1 generating function and checked; $K=\omega P$ and the solution follow. The document adds the identification of $P$ as the action (the ellipse area divided by $2\pi$) and notes the Bohr--Sommerfeld connection as a remark, not as a derivation of quantum mechanics.
+\item \textbf{L20, pp. 11--13: direct conditions.} The derivation is for time-independent transformations with $K=H$; the four conditions are stated with their fixed-variable subscripts and are local.
+\item \textbf{L20, pp. 14--16: symplectic condition.} The Jacobian $\mathcal M$ (the source's $M$) satisfies $\mathcal M J\mathcal M^{\mathsf T}=J$. The source prints the equivalent form $(\mathcal M^{\mathsf T})^{-1}J\mathcal M=J$; this is not equivalent in general: it fails for the squeeze $\operatorname{diag}(\lambda,\lambda^{-1})$ and also for the swap, where it gives $-J$. The clarification records the correct equivalents. The new state vector is written $\vect Z$ because the source's $\zeta$ is reserved for the scattering ratio.
+\item \textbf{L20, pp. 17--18: swap.} $F_1=qQ$ gives $Q=p$, $P=-q$; the Jacobian equals $J$ and the symplectic condition is verified. The physical reading---coordinates and momenta are interchangeable---is reproduced.
+\item \textbf{Provenance.} \texttt{Lecture19.pdf} has 16 pages and \texttt{Lecture20.pdf} 18, both with continuous printed numbering.
+\end{enumerate}
+
+\section{New material: Lecture 21}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L21, pp. 1--4: infinitesimal accuracy.} Replacing $P$ by $p$ in the displacement incurs $O(\epsilon^2)$ error. The truncated map is symplectic only through first order, illustrated by the oscillator Euler step with determinant $1+\epsilon^2$. The implicit type-2 map and the exact Hamiltonian flow are distinguished.
+\item \textbf{L21, pp. 4--5: group and composition.} $\operatorname{Sp}(2n,\mathbb R)$ is the linear matrix group; general canonical maps are symplectic diffeomorphisms. With column vectors, applying map 1 then map 2 gives $\mathcal M_2\mathcal M_1$, with nonlinear Jacobians evaluated at the appropriate points. Associativity does not mean commutativity.
+\item \textbf{L21, pp. 6--9: brackets.} Curly braces replace the source's square brackets to distinguish Poisson brackets from commutators. Canonical invariance is proved by the gradient chain rule, and the fundamental-bracket test is stated as a local converse.
+\item \textbf{L21, pp. 9--10: quantization.} The commutator correspondence is an additional quantum prescription. Classical symplectic geometry alone does not derive the uncertainty principle or an exact quantization rule for arbitrary observables.
+\item \textbf{L21, pp. 11--14: determinant and density.} All real symplectic matrices have determinant $+1$, not an optional $-1$ branch. A proof uses the top exterior power of the preserved two-form. Momentum reflection is anti-symplectic; inverse time evolution is canonical. Liouville density is constant along trajectories, which does not mean time independence at a fixed point. The two regions in the volume integral are related by the map.
+\end{enumerate}
+
+\section{New material: Lecture 22}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L22, pp. 1--4: evolution and conservation.} The term $\partial_tu$ is retained for explicit time dependence. Conservation of $H$ is distinguished from its equality to mechanical energy. Poisson's theorem produces a conserved bracket, which can vanish or be functionally dependent; the extension to explicitly time-dependent constants is labelled supplementary.
+\item \textbf{L22, pp. 5--8: finite flows.} The ordinary exponential represents the flow of a fixed generator, not every arbitrary finite canonical map. Explicit time or parameter dependence requires ordered evolution; Taylor convergence is distinguished from a formal bracket series. An explicit $\{q,\partial_tH\}$ term in $\ddot q$ diagnoses the missing contribution.
+\item \textbf{L22, pp. 8--15: examples.} The constant-force series terminates exactly, whereas the oscillator series resums to sine and cosine. Position and momentum satisfy independent checks against Hamilton's equations and the initial data. The symbol $a_0$ denotes acceleration, to distinguish it from the finite flow parameter.
+\item \textbf{L22, pp. 16--19: active and passive.} The passive scalar rule contains the inverse map; at the same numerical argument its infinitesimal change has the opposite sign from the active pullback. A moving state and changing coordinate labels are distinguished.
+\end{enumerate}
+
+\section{New material: Lecture 23}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L23, pp. 1--7: complete integral.} $K=0$ is an identity in the transformed chart. The complete integral has $n$ essential parameters and a nonzero mixed Hessian determinant in the local patch; it is not any particular solution of the PDE. Initial data determine both sets of constants. $S$ as a scalar function is distinguished from the action functional and from its value along one solution.
+\item \textbf{L23, pp. 7--10: time separation.} $E$ is the conserved Hamiltonian value under the energy qualifications of Chapter~18. The characteristic function is a local momentum integral, potentially multivalued globally. Conservation of all $\partial_{\alpha_i}S$ is derived by differentiating the PDE, extending the source's one-dimensional energy argument.
+\item \textbf{L23, pp. 11--15: oscillator branches.} The fixed lower limit is retained. The positive root and principal arcsine are only local; the signed momentum and a continuous angle give the full orbit. $\beta_E$ has time units and $\theta_0=\omega\beta_E$ is dimensionless. The zero-energy equilibrium is outside the regular energy--phase chart. The explicit integral evaluation is marked supplementary and checked by differentiation.
+\end{enumerate}
+
+\section{New material: Lecture 24}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L24, pp. 1--4: constants and separation.} The independent parameter set has size $n$, including energy or parameters that determine it. The source's shifting $\alpha_1,\alpha_2$ labels are replaced by consistent notation. Separability is established by substitution, not assumed for a general Hamiltonian.
+\item \textbf{L24, p. 5: oscillator geometry.} The source's line/circle statement is corrected: line motion occurs at relative phase $0$ or $\pi$ for any amplitude ratio; a circle requires equal amplitudes and a relative phase $\pm\pi/2$. The eliminated-time equation verifies the distinction.
+\item \textbf{L24, pp. 6, 9--10: classification remarks.} Coordinate dependence is retained; St\"ackel and coordinate-family classifications are recorded as unproved remarks requiring additional metric and potential hypotheses. They are not presented as universal separability tests. The characteristics alternative is stated without claiming it makes a general system integrable.
+\item \textbf{L24, pp. 7--9: cyclic reduction.} A cyclic momentum contributes $\alpha_jq_j$ to $W$ and no separate $-\alpha_jt$. The single total $-Et$ is explicit. The radial quadrature is linked to Routh reduction, with supplementary time and orbit derivatives checked against Hamilton's equations.
+\item \textbf{L24, pp. 11--16: action and angle.} The source's action $J$ is renamed $I$ because $J$ is the symplectic matrix. Rotation is periodic on a cylinder; separatrices and equilibria are excluded from the regular action--angle chart. Both momentum branches contribute positively to the libration action in the physical orientation. $I=E/\omega$, $\{q,p\}_{\phi,I}=1$ and the supplementary period identity are verified. The arcsine is continued across branches as in Lecture~23.
+\item \textbf{L24, p. 17: quantum connection.} Planck's constant is $h_{\rm P}$, distinct from the Jacobi integral. The historical rule misses the zero-point energy; the half-integer WKB rule requires two smooth simple turning points and is generally approximate. The harmonic oscillator is an exact special case. Quantization is additional quantum input; see [R4].
+\item \textbf{Provenance.} Lectures~21--24 have 14, 19, 15 and 17 PDF pages respectively, with continuous printed page numbering. All 65 added pages have separate coverage records.
 \end{enumerate}
 
 \section{Verification and physical continuity}
-The accompanying scripts check selected exact identities and numerical examples from all fifteen lectures, including the original checks of the later chapters. The coverage file contains exactly 175 distinct source-page records; \texttt{verify\_13\_15.py} audits the new chapters separately. Numerical examples state their unit choices; natural-unit calculations set $c=1$ explicitly. The audit also verifies the field-tensor signs, SI normalization, Born-rigid line element and acceleration, the system-mass and two-body formulas, and the relativistic action supplement.
+The accompanying scripts check selected exact identities and numerical examples from all twenty-four lectures, including the original checks of the later chapters. The coverage file contains exactly 320 distinct source-page records; \texttt{verify\_13\_15.py}, \texttt{verify\_16.py}, \texttt{verify\_17.py}, \texttt{verify\_18.py}, \texttt{verify\_19.py} and \texttt{verify\_20.py} audit the earlier Hamiltonian chapters separately; \texttt{verify\_21\_24.py} checks the new Poisson, Lie-series, Hamilton--Jacobi, separation and action--angle material. Numerical examples state their unit choices; natural-unit calculations set $c=1$ explicitly. The audit also verifies the field-tensor signs, SI normalization, Born-rigid line element and acceleration, the system-mass and two-body formulas, and the relativistic action supplement.
 
 Across the document, $V$ describes a frame speed, $\vect v$ a particle velocity, $m$ invariant mass, $\gamma_V$ a boost factor, and $\gamma_v$ a particle factor. The scattering ratio is $\zeta$, while $\eta_i$ denotes a path-variation direction. The $+---$ metric, Cartesian four-gradient and SI electromagnetic normalization are common to all relativistic chapters. The Newtonian regime is explicitly reintroduced at Lecture~10, and Section~\ref{sec:relativistic-action} closes the connection from stationary action back to relativistic momentum and electromagnetism.
 
 \chapter{External convention checks}
 \label{app:references}
-The supplied handwritten PDFs remain the primary sources. The following primary-author references were consulted for specific qualifications; their notation may differ, so the conventions used here are always derived or stated explicitly.
+The supplied lecture PDFs remain the primary sources. The following primary-author references were consulted for specific qualifications; their notation may differ, so the conventions used here are always derived or stated explicitly.
 
 \textbf{[R1]} David Tong, \emph{Electromagnetism and Relativity}, University of Cambridge lecture notes, Sections 5.3--5.5. Used to check SI source normalization and covariance of the electromagnetic force. \url{https://www.damtp.cam.ac.uk/user/tong/em/el4.pdf}
 
 \textbf{[R2]} Ziyang Hu, \emph{A modern view of the classical Herglotz--Noether theorem}, arXiv:1004.1935v3 (2010). The theorem states that rotational Born-rigid flows in Minkowski spacetime are generated by Killing fields. Its full proof is not reproduced in these notes. \url{https://arxiv.org/abs/1004.1935}
+
+\textbf{[R3]} David Tong, \emph{Classical Dynamics}, University of Cambridge lecture notes, Sections~4.4--4.5 and 4.7. Used to cross-check Poisson invariance, active/passive canonical flows and the Hamilton--Jacobi connection to action--angle variables. Tong's names and symbols for the principal and characteristic functions differ from the supplied lectures; these notes retain the supplied convention $S=W-Et$. \url{https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S4.html}
+
+\textbf{[R4]} David Tong, \emph{Applications of Quantum Mechanics}, University of Cambridge lecture notes (2017), Sections~6.2.3--6.2.4, printed pp.~163--165. Used to qualify the two-turning-point WKB condition and its exact oscillator special case; no WKB matching derivation is reproduced. \url{https://www.damtp.cam.ac.uk/user/tong/aqm/aqm.pdf}
+
 \end{document}

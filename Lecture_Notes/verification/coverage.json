@@ -1048,5 +1048,875 @@
     "page": 9,
     "topic": "Introduction: Newton, Lagrange and Hamilton compared; p_j, H(q,p,t), H = T + V, Boltzmann weight",
     "location": "15.5"
+  },
+  {
+    "lecture": 16,
+    "page": 1,
+    "topic": "Title slide: Hamilton's equations",
+    "location": "Lecture 16 title"
+  },
+  {
+    "lecture": 16,
+    "page": 2,
+    "topic": "Introduction: Newton, Lagrange and Hamilton compared; statistical weight",
+    "location": "15.5, 16.1"
+  },
+  {
+    "lecture": 16,
+    "page": 3,
+    "topic": "Legendre transformation: definition, gradient map, invertibility",
+    "location": "16.2"
+  },
+  {
+    "lecture": 16,
+    "page": 4,
+    "topic": "Inverse-gradient condition; definition g(v)=v.u-f(u)",
+    "location": "16.2"
+  },
+  {
+    "lecture": 16,
+    "page": 5,
+    "topic": "Involution; quadratic example",
+    "location": "16.2"
+  },
+  {
+    "lecture": 16,
+    "page": 6,
+    "topic": "Involution check; recovery of the original function",
+    "location": "16.2"
+  },
+  {
+    "lecture": 16,
+    "page": 7,
+    "topic": "Active and passive variables; derivative rule for passive variables",
+    "location": "16.2.1"
+  },
+  {
+    "lecture": 16,
+    "page": 8,
+    "topic": "Geometric interpretation: tangents, intercept, g = -I",
+    "location": "16.2.2"
+  },
+  {
+    "lecture": 16,
+    "page": 9,
+    "topic": "Lagrange equations; state (q,qdot); conjugate momenta; change of variables",
+    "location": "16.3"
+  },
+  {
+    "lecture": 16,
+    "page": 10,
+    "topic": "Definition of H; differential of L and of H",
+    "location": "16.3"
+  },
+  {
+    "lecture": 16,
+    "page": 11,
+    "topic": "Comparison of differentials; canonical equations; elimination of velocities",
+    "location": "16.3"
+  },
+  {
+    "lecture": 16,
+    "page": 12,
+    "topic": "Six-step procedure for constructing H",
+    "location": "16.3.1"
+  },
+  {
+    "lecture": 17,
+    "page": 1,
+    "topic": "Phase-space action; variation of q and p; integration by parts",
+    "location": "17.1"
+  },
+  {
+    "lecture": 17,
+    "page": 2,
+    "topic": "Boundary conditions; independent variations; canonical equations",
+    "location": "17.1"
+  },
+  {
+    "lecture": 17,
+    "page": 3,
+    "topic": "Harmonic oscillator: Lagrangian, momentum, inversion, Hamiltonian",
+    "location": "17.2"
+  },
+  {
+    "lecture": 17,
+    "page": 4,
+    "topic": "Oscillator Hamiltonian; canonical equations; Newton recovery",
+    "location": "17.2"
+  },
+  {
+    "lecture": 17,
+    "page": 5,
+    "topic": "Oscillator equation; charged particle: Lorentz force and Lagrangian",
+    "location": "17.2-17.3"
+  },
+  {
+    "lecture": 17,
+    "page": 6,
+    "topic": "Canonical momentum with vector potential; construction of H",
+    "location": "17.3"
+  },
+  {
+    "lecture": 17,
+    "page": 7,
+    "topic": "Electromagnetic Hamiltonian; velocity equation",
+    "location": "17.3"
+  },
+  {
+    "lecture": 17,
+    "page": 8,
+    "topic": "Coordinate equation; chain rule for the vector potential",
+    "location": "17.3"
+  },
+  {
+    "lecture": 17,
+    "page": 9,
+    "topic": "Equating canonical-momentum rates; electric and magnetic terms",
+    "location": "17.3"
+  },
+  {
+    "lecture": 17,
+    "page": 10,
+    "topic": "Matrix-exponential title; phase-space state vector",
+    "location": "17.4"
+  },
+  {
+    "lecture": 17,
+    "page": 11,
+    "topic": "Linear system, evolution matrix, formal solution, Taylor series",
+    "location": "17.4"
+  },
+  {
+    "lecture": 17,
+    "page": 12,
+    "topic": "A^2 = -omega^2 I; powers; grouping into cos and sin",
+    "location": "17.4"
+  },
+  {
+    "lecture": 17,
+    "page": 13,
+    "topic": "Explicit propagator and solution; rotation with scaling",
+    "location": "17.4"
+  },
+  {
+    "lecture": 17,
+    "page": 14,
+    "topic": "Geometric interpretation: gradient of H and level sets",
+    "location": "17.5"
+  },
+  {
+    "lecture": 17,
+    "page": 15,
+    "topic": "Phase-space velocity orthogonal to the gradient; tangent flow",
+    "location": "17.5"
+  },
+  {
+    "lecture": 18,
+    "page": 1,
+    "topic": "Gradient and velocity vectors; level sets (repeat of L17 pp. 14-15)",
+    "location": "17.5, 18.1"
+  },
+  {
+    "lecture": 18,
+    "page": 2,
+    "topic": "Velocity-gradient orthogonality; start of energy-conservation derivation",
+    "location": "17.5, 18.1"
+  },
+  {
+    "lecture": 18,
+    "page": 3,
+    "topic": "Cancellation; dH/dt = dH/dt partial; conservation; H versus E; cart setup",
+    "location": "18.1-18.2"
+  },
+  {
+    "lecture": 18,
+    "page": 4,
+    "topic": "Lab frame: Lagrangian, momentum, Hamiltonian",
+    "location": "18.2.1"
+  },
+  {
+    "lecture": 18,
+    "page": 5,
+    "topic": "Lab H not conserved; physical reason; co-moving transformation",
+    "location": "18.2.2"
+  },
+  {
+    "lecture": 18,
+    "page": 6,
+    "topic": "Co-moving Hamiltonian; conservation",
+    "location": "18.2.2"
+  },
+  {
+    "lecture": 18,
+    "page": 7,
+    "topic": "H' versus E; Hamiltonian is not total energy",
+    "location": "18.2.3"
+  },
+  {
+    "lecture": 18,
+    "page": 8,
+    "topic": "Symplectic form in 1D: state, velocity, gradient, J",
+    "location": "18.3"
+  },
+  {
+    "lecture": 18,
+    "page": 9,
+    "topic": "xdot = J grad H; 90-degree rotation; J^2 = -I; complex analogy",
+    "location": "18.3"
+  },
+  {
+    "lecture": 18,
+    "page": 10,
+    "topic": "General 2n phase space; stacked state vector",
+    "location": "18.3"
+  },
+  {
+    "lecture": 18,
+    "page": 11,
+    "topic": "Velocity and gradient; block matrix",
+    "location": "18.3"
+  },
+  {
+    "lecture": 18,
+    "page": 12,
+    "topic": "General symplectic matrix; skew symmetry; fluid motivation",
+    "location": "18.3-18.4"
+  },
+  {
+    "lecture": 18,
+    "page": 13,
+    "topic": "Phase-space velocity field; divergence in 1D",
+    "location": "18.4"
+  },
+  {
+    "lecture": 18,
+    "page": 14,
+    "topic": "Vanishing divergence in 2n; incompressible flow; recurrence introduction",
+    "location": "18.4-18.5"
+  },
+  {
+    "lecture": 18,
+    "page": 15,
+    "topic": "Poincare recurrence conditions; time reversibility",
+    "location": "18.5"
+  },
+  {
+    "lecture": 18,
+    "page": 16,
+    "topic": "Symplectic two-form; area interpretation; invariance",
+    "location": "18.6"
+  },
+  {
+    "lecture": 18,
+    "page": 17,
+    "topic": "Quadratic Lagrangian; inertia matrix; velocity coupling; momentum",
+    "location": "18.7"
+  },
+  {
+    "lecture": 18,
+    "page": 18,
+    "topic": "Inverting for velocity; constructing H",
+    "location": "18.7"
+  },
+  {
+    "lecture": 18,
+    "page": 19,
+    "topic": "Conclusion; electromagnetic identification of T, a, L0",
+    "location": "18.7"
+  },
+  {
+    "lecture": 19,
+    "page": 1,
+    "topic": "Cyclic coordinates: definition and conservation law",
+    "location": "14.1, 19.1"
+  },
+  {
+    "lecture": 19,
+    "page": 2,
+    "topic": "Conserved momentum; central-force Lagrangian; theta cyclic",
+    "location": "14.2, 19.1"
+  },
+  {
+    "lecture": 19,
+    "page": 3,
+    "topic": "p_theta = m r^2 theta-dot; eliminating the angular velocity; Routh introduction",
+    "location": "19.1-19.2"
+  },
+  {
+    "lecture": 19,
+    "page": 4,
+    "topic": "Failure of direct substitution; partial Legendre transformation; Routhian",
+    "location": "19.2"
+  },
+  {
+    "lecture": 19,
+    "page": 5,
+    "topic": "Routh equations for the cyclic pair; central-force Routhian",
+    "location": "19.2"
+  },
+  {
+    "lecture": 19,
+    "page": 6,
+    "topic": "Simplification of the Routhian; radial equation; Newton recovered",
+    "location": "19.2"
+  },
+  {
+    "lecture": 19,
+    "page": 7,
+    "topic": "Centrifugal term; hidden-cyclic-coordinate example",
+    "location": "19.2-19.3"
+  },
+  {
+    "lecture": 19,
+    "page": 8,
+    "topic": "Non-cyclic Cartesian derivatives; polar transformation",
+    "location": "19.3"
+  },
+  {
+    "lecture": 19,
+    "page": 9,
+    "topic": "Polar Lagrangian; theta cyclic; p_theta; coordinate-independent conservation",
+    "location": "19.3"
+  },
+  {
+    "lecture": 19,
+    "page": 10,
+    "topic": "Canonical transformations: the all-cyclic dream",
+    "location": "19.4"
+  },
+  {
+    "lecture": 19,
+    "page": 11,
+    "topic": "Linear motion in the dream; coordinate change in phase space",
+    "location": "19.4"
+  },
+  {
+    "lecture": 19,
+    "page": 12,
+    "topic": "Transformation (q,p) to (Q,P); rule for validity",
+    "location": "19.4"
+  },
+  {
+    "lecture": 19,
+    "page": 13,
+    "topic": "Generating function: old and new actions; total derivative",
+    "location": "19.5"
+  },
+  {
+    "lecture": 19,
+    "page": 14,
+    "topic": "Master equation; type-1 function; expansion",
+    "location": "19.5"
+  },
+  {
+    "lecture": 19,
+    "page": 15,
+    "topic": "Grouping velocities; type-1 rules for p_i and P_i",
+    "location": "19.5"
+  },
+  {
+    "lecture": 19,
+    "page": 16,
+    "topic": "Rule for the new Hamiltonian; payoff",
+    "location": "19.5"
+  },
+  {
+    "lecture": 20,
+    "page": 1,
+    "topic": "Type-2 generating function; Legendre motivation",
+    "location": "20.1"
+  },
+  {
+    "lecture": 20,
+    "page": 2,
+    "topic": "Expansion; cancellation; type-2 rules",
+    "location": "20.1"
+  },
+  {
+    "lecture": 20,
+    "page": 3,
+    "topic": "Summary of the four types; mixed types",
+    "location": "20.2"
+  },
+  {
+    "lecture": 20,
+    "page": 4,
+    "topic": "Identity transformation",
+    "location": "20.3"
+  },
+  {
+    "lecture": 20,
+    "page": 5,
+    "topic": "Oscillator Hamiltonian; goal; polar guess",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 6,
+    "topic": "Guess inverted; p/q ratio; type-1 function",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 7,
+    "topic": "F1 = m omega q^2 cot Q /2; new momentum; inversion",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 8,
+    "topic": "K = omega P; cyclic coordinate; P = E/omega; Q = omega t + beta",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 9,
+    "topic": "Physical solution; phase-space figure",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 10,
+    "topic": "Horizontal line in action-angle space; interpretation",
+    "location": "20.4"
+  },
+  {
+    "lecture": 20,
+    "page": 11,
+    "topic": "Direct conditions: chain rule for Qdot",
+    "location": "20.5"
+  },
+  {
+    "lecture": 20,
+    "page": 12,
+    "topic": "Hamilton equations in new variables; coordinate conditions",
+    "location": "20.5"
+  },
+  {
+    "lecture": 20,
+    "page": 13,
+    "topic": "Momentum conditions; four direct conditions",
+    "location": "20.5"
+  },
+  {
+    "lecture": 20,
+    "page": 14,
+    "topic": "Symplectic approach: state vector, gradient, J; new state",
+    "location": "20.6"
+  },
+  {
+    "lecture": 20,
+    "page": 15,
+    "topic": "Jacobian; velocity transformation; gradient chain rule",
+    "location": "20.6"
+  },
+  {
+    "lecture": 20,
+    "page": 16,
+    "topic": "Symplectic condition; properties",
+    "location": "20.6"
+  },
+  {
+    "lecture": 20,
+    "page": 17,
+    "topic": "Phase-space swap; Jacobian; verification",
+    "location": "20.7"
+  },
+  {
+    "lecture": 20,
+    "page": 18,
+    "topic": "Condition holds; physical significance",
+    "location": "20.7"
+  },
+  {
+    "lecture": 21,
+    "page": 1,
+    "topic": "Near-identity shifts and the perturbed type-2 generator",
+    "location": "21.1"
+  },
+  {
+    "lecture": 21,
+    "page": 2,
+    "topic": "Type-2 displacement rules; replacement of P by p to first order",
+    "location": "21.1"
+  },
+  {
+    "lecture": 21,
+    "page": 3,
+    "topic": "Hamiltonian time step; gradient, Hessian and Jacobian",
+    "location": "21.1--21.2"
+  },
+  {
+    "lecture": 21,
+    "page": 4,
+    "topic": "First-order symplectic cancellation; identity and group introduction",
+    "location": "21.2--21.3"
+  },
+  {
+    "lecture": 21,
+    "page": 5,
+    "topic": "Inverse, closure and associativity; composition order",
+    "location": "21.3"
+  },
+  {
+    "lecture": 21,
+    "page": 6,
+    "topic": "Poisson bracket definition, matrix form and fundamental brackets",
+    "location": "21.4"
+  },
+  {
+    "lecture": 21,
+    "page": 7,
+    "topic": "Fundamental-bracket matrix; gradient chain rule for invariance",
+    "location": "21.4"
+  },
+  {
+    "lecture": 21,
+    "page": 8,
+    "topic": "Canonical invariance; antisymmetry, linearity and product rule",
+    "location": "21.4--21.5"
+  },
+  {
+    "lecture": 21,
+    "page": 9,
+    "topic": "Jacobi identity; classical-quantum correspondence and its limits",
+    "location": "21.5"
+  },
+  {
+    "lecture": 21,
+    "page": 10,
+    "topic": "Quantum uncertainty claim qualified as additional quantum input",
+    "location": "21.5"
+  },
+  {
+    "lecture": 21,
+    "page": 11,
+    "topic": "Phase-volume element and Jacobian determinant",
+    "location": "21.6"
+  },
+  {
+    "lecture": 21,
+    "page": 12,
+    "topic": "Determinant argument; positive orientation of symplectic maps",
+    "location": "21.6"
+  },
+  {
+    "lecture": 21,
+    "page": 13,
+    "topic": "Anti-symplectic reflections distinguished from canonical inverse evolution",
+    "location": "21.6"
+  },
+  {
+    "lecture": 21,
+    "page": 14,
+    "topic": "Liouville transport, ensemble-volume sketch and density interpretation",
+    "location": "21.6"
+  },
+  {
+    "lecture": 22,
+    "page": 1,
+    "topic": "Chain rule and the bracket evolution equation for an observable",
+    "location": "22.1"
+  },
+  {
+    "lecture": 22,
+    "page": 2,
+    "topic": "Hamilton equations, dH/dt and the definition of a constant of motion",
+    "location": "22.1"
+  },
+  {
+    "lecture": 22,
+    "page": 3,
+    "topic": "Bracket criterion for conservation; Jacobi proof of Poisson theorem",
+    "location": "22.1--22.2"
+  },
+  {
+    "lecture": 22,
+    "page": 4,
+    "topic": "Poisson theorem and the angular-momentum bracket example",
+    "location": "22.2"
+  },
+  {
+    "lecture": 22,
+    "page": 5,
+    "topic": "Infinitesimal changes written as brackets with a generator",
+    "location": "22.3"
+  },
+  {
+    "lecture": 22,
+    "page": 6,
+    "topic": "Flow parameter and Taylor derivatives as nested brackets",
+    "location": "22.3"
+  },
+  {
+    "lecture": 22,
+    "page": 7,
+    "topic": "Lie series and exponential notation; scope of a fixed generator",
+    "location": "22.3"
+  },
+  {
+    "lecture": 22,
+    "page": 8,
+    "topic": "Hamiltonian as time-evolution generator; constant-force setup",
+    "location": "22.3--22.4"
+  },
+  {
+    "lecture": 22,
+    "page": 9,
+    "topic": "Constant-force Hamiltonian and first nested bracket",
+    "location": "22.4"
+  },
+  {
+    "lecture": 22,
+    "page": 10,
+    "topic": "Constant-force second bracket and exact truncation",
+    "location": "22.4"
+  },
+  {
+    "lecture": 22,
+    "page": 11,
+    "topic": "Constant-acceleration solution and Newtonian verification",
+    "location": "22.4"
+  },
+  {
+    "lecture": 22,
+    "page": 12,
+    "topic": "Transition from a terminating series to the oscillator Hamiltonian",
+    "location": "22.4--22.5"
+  },
+  {
+    "lecture": 22,
+    "page": 13,
+    "topic": "First three oscillator brackets and the fourth-bracket recurrence",
+    "location": "22.5"
+  },
+  {
+    "lecture": 22,
+    "page": 14,
+    "topic": "Oscillator bracket pattern; even and odd powers in the series",
+    "location": "22.5"
+  },
+  {
+    "lecture": 22,
+    "page": 15,
+    "topic": "Sine and cosine resummation; exact oscillator solution",
+    "location": "22.5"
+  },
+  {
+    "lecture": 22,
+    "page": 16,
+    "topic": "Passive-view diagram and fixed physical point",
+    "location": "22.6"
+  },
+  {
+    "lecture": 22,
+    "page": 17,
+    "topic": "Passive scalar transformation rule; active-view introduction",
+    "location": "22.6"
+  },
+  {
+    "lecture": 22,
+    "page": 18,
+    "topic": "Active-state diagram and time evolution on a fixed chart",
+    "location": "22.6"
+  },
+  {
+    "lecture": 22,
+    "page": 19,
+    "topic": "Relation between the two interpretations and the Hamiltonian generator",
+    "location": "22.6"
+  },
+  {
+    "lecture": 23,
+    "page": 1,
+    "topic": "Canonical transformation framework and the goal of simple dynamics",
+    "location": "23.1"
+  },
+  {
+    "lecture": 23,
+    "page": 2,
+    "topic": "Zero new Hamiltonian; action master equation",
+    "location": "23.1"
+  },
+  {
+    "lecture": 23,
+    "page": 3,
+    "topic": "Type-2 relations and the Hamilton-Jacobi equation",
+    "location": "23.1"
+  },
+  {
+    "lecture": 23,
+    "page": 4,
+    "topic": "Constant new variables; principal function and essential parameters",
+    "location": "23.1--23.2"
+  },
+  {
+    "lecture": 23,
+    "page": 5,
+    "topic": "Total derivative of S and its identification with the on-shell action",
+    "location": "23.3"
+  },
+  {
+    "lecture": 23,
+    "page": 6,
+    "topic": "Trajectory reconstruction by parameter and coordinate derivatives",
+    "location": "23.2--23.3"
+  },
+  {
+    "lecture": 23,
+    "page": 7,
+    "topic": "Solution procedure; separating time for an autonomous Hamiltonian",
+    "location": "23.2, 23.4"
+  },
+  {
+    "lecture": 23,
+    "page": 8,
+    "topic": "Characteristic function and the momentum line integral",
+    "location": "23.4"
+  },
+  {
+    "lecture": 23,
+    "page": 9,
+    "topic": "Conservation of the energy derivative of S",
+    "location": "23.4"
+  },
+  {
+    "lecture": 23,
+    "page": 10,
+    "topic": "Recovering time from the energy derivative of W",
+    "location": "23.4"
+  },
+  {
+    "lecture": 23,
+    "page": 11,
+    "topic": "Oscillator Hamilton-Jacobi PDE and complete-integral parameter",
+    "location": "23.5"
+  },
+  {
+    "lecture": 23,
+    "page": 12,
+    "topic": "Energy separation, turning points and positive-branch quadrature",
+    "location": "23.5"
+  },
+  {
+    "lecture": 23,
+    "page": 13,
+    "topic": "Differentiation with respect to energy and the time integral",
+    "location": "23.5"
+  },
+  {
+    "lecture": 23,
+    "page": 14,
+    "topic": "Arcsine inversion; branch continuation; position, momentum and initial data",
+    "location": "23.5"
+  },
+  {
+    "lecture": 23,
+    "page": 15,
+    "topic": "Initial phase; oscillator Lagrangian and action evaluated along one orbit",
+    "location": "23.5--23.6"
+  },
+  {
+    "lecture": 24,
+    "page": 1,
+    "topic": "Separation motivation and one-coordinate additive ansatz",
+    "location": "24.1"
+  },
+  {
+    "lecture": 24,
+    "page": 2,
+    "topic": "Complete separation; essential constants; the single total time term",
+    "location": "24.1"
+  },
+  {
+    "lecture": 24,
+    "page": 3,
+    "topic": "Reduced Hamilton-Jacobi equation; equality of independent variable functions",
+    "location": "24.1"
+  },
+  {
+    "lecture": 24,
+    "page": 4,
+    "topic": "Successive separation and quadratures; consistent constant counting",
+    "location": "24.1"
+  },
+  {
+    "lecture": 24,
+    "page": 5,
+    "topic": "Two-dimensional isotropic oscillator; amplitudes, phases and orbit shape",
+    "location": "24.2"
+  },
+  {
+    "lecture": 24,
+    "page": 6,
+    "topic": "Coordinate dependence; qualifications of the Stackel classification remark",
+    "location": "24.3"
+  },
+  {
+    "lecture": 24,
+    "page": 7,
+    "topic": "Linear characteristic-function terms for cyclic coordinates",
+    "location": "24.4"
+  },
+  {
+    "lecture": 24,
+    "page": 8,
+    "topic": "Reduced PDE with cyclic momenta as parameters; central-force setup",
+    "location": "24.4"
+  },
+  {
+    "lecture": 24,
+    "page": 9,
+    "topic": "Radial quadrature and centrifugal barrier; additive Cartesian example",
+    "location": "24.1, 24.4"
+  },
+  {
+    "lecture": 24,
+    "page": 10,
+    "topic": "Coordinate-adapted separability and limits of classification statements",
+    "location": "24.3"
+  },
+  {
+    "lecture": 24,
+    "page": 11,
+    "topic": "Libration and rotation; phase-plane and phase-cylinder interpretation",
+    "location": "24.5"
+  },
+  {
+    "lecture": 24,
+    "page": 12,
+    "topic": "Characteristic generator and action-angle evolution equations",
+    "location": "24.5"
+  },
+  {
+    "lecture": 24,
+    "page": 13,
+    "topic": "Angle normalization and the cycle-integral definition of action",
+    "location": "24.5"
+  },
+  {
+    "lecture": 24,
+    "page": 14,
+    "topic": "Action inversion; oscillator momentum and turning points",
+    "location": "24.5--24.6"
+  },
+  {
+    "lecture": 24,
+    "page": 15,
+    "topic": "Oscillator action integral, H(I) and uniform angle evolution",
+    "location": "24.6"
+  },
+  {
+    "lecture": 24,
+    "page": 16,
+    "topic": "Angle from W; signed momentum and full oscillator trajectory",
+    "location": "24.6"
+  },
+  {
+    "lecture": 24,
+    "page": 17,
+    "topic": "Bohr-Sommerfeld and WKB rules; zero-point energy and quantum scope",
+    "location": "24.7"
   }
 ]

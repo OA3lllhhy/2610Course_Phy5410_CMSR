@@ -1,0 +1,316 @@
+\chapter{From the variational principle to Hamilton's equations}
+\label{ch:17}
+\source{Lecture17, pp. 1--15}
+Chapter~16 obtained the canonical equations by differentiating the Legendre transform. The present lecture obtains the same equations a second time, from a variational principle formulated directly in phase space. The two routes are logically independent: the Legendre route starts from $L(q,\dot q,t)$ and inverts the momentum map, while the phase-space route treats $q$ and $p$ as independent functions from the outset. The lecture then works two examples---the harmonic oscillator and a charged particle in an electromagnetic field---solves the oscillator by a matrix exponential, and interprets the canonical equations geometrically. The printed page numbers of the source skip 10 and 11: the file has fifteen PDF pages, whose footers run 1--9 and 12--17.
+\section{The action in phase space}
+\source{Lecture17, pp. 1--2}
+The Legendre transformation relates the Hamiltonian and the Lagrangian in both directions,
+\begin{equation}\label{eq:legendre-pair}
+ H(q,p,t)=\sum_i p_i\dot q_i-L(q,\dot q,t),
+ \qquad
+ L(q,\dot q,t)=\sum_i p_i\dot q_i-H(q,p,t).
+\end{equation}
+The second form suggests treating $q$ and $p$ as the basic variables and writing the action as the time integral of the phase-space Lagrangian:
+\begin{equation}\label{eq:phase-action}
+ A[q,p]=\int_{t_1}^{t_2}\Bigl(\sum_i p_i\dot q_i-H(q,p,t)\Bigr)\dd t .
+\end{equation}
+This is a functional of the $2n$ independent functions $q_i(t)$ and $p_i(t)$, not of the $n$ functions $q_i(t)$ alone.
+
+Hamilton's principle is again $\delta A=0$, and now the variation is taken with respect to both $q$ and $p$. Varying the integrand,
+\begin{equation}\label{eq:phase-variation}
+ \delta A=\int_{t_1}^{t_2}\sum_i\Bigl(\delta p_i\,\dot q_i+p_i\,\delta\dot q_i
+ -\pd{H}{q_i}\delta q_i-\pd{H}{p_i}\delta p_i\Bigr)\dd t .
+\end{equation}
+The term $p_i\,\delta\dot q_i$ is integrated by parts, as in the configuration-space derivation:
+\begin{equation}\label{eq:phase-parts}
+ \int_{t_1}^{t_2}p_i\,\delta\dot q_i\,\dd t
+ =\Bigl[p_i\,\delta q_i\Bigr]_{t_1}^{t_2}-\int_{t_1}^{t_2}\dot p_i\,\delta q_i\,\dd t .
+\end{equation}
+The endpoints of the configuration are fixed, $\delta q_i(t_1)=\delta q_i(t_2)=0$, so the boundary term vanishes. No boundary condition is imposed on $\delta p_i$: the action~\eqref{eq:phase-action} contains no time derivative of $p$, so the variation never integrates $p$ by parts and the endpoints of the momentum are free. This asymmetry is the phase-space counterpart of the fact that $q$ and $p$ play different roles in the symplectic structure.
+
+Substituting Eq.~\eqref{eq:phase-parts} into Eq.~\eqref{eq:phase-variation} and collecting the coefficients of $\delta q_i$ and $\delta p_i$,
+\begin{equation}\label{eq:phase-stationary}
+ \delta A=\int_{t_1}^{t_2}\sum_i\left[
+ \Bigl(\dot q_i-\pd{H}{p_i}\Bigr)\delta p_i
+ -\Bigl(\dot p_i+\pd{H}{q_i}\Bigr)\delta q_i
+ \right]\dd t=0 .
+\end{equation}
+In the Hamiltonian formulation $q_i$ and $p_i$ are independent variables, so $\delta q_i$ and $\delta p_i$ are arbitrary and independent. For the integral to vanish for every such variation, each bracket must vanish separately:
+\begin{keyresult}{Hamilton's equations from the phase-space action}
+\begin{equation}\label{eq:phase-hamilton}
+ \dot q_i=\pd{H}{p_i},
+ \qquad
+ \dot p_i=-\pd{H}{q_i}.
+\end{equation}
+The stationarity of $A[q,p]$ in Eq.~\eqref{eq:phase-action} is equivalent to the canonical equations.
+\end{keyresult}
+
+\begin{clarification}{The phase-space Lagrangian is not the original Lagrangian}
+The integrand $p_i\dot q_i-H$ of Eq.~\eqref{eq:phase-action} equals $L(q,\dot q,t)$ only when $p_i=\partial L/\partial\dot q_i$. In the action it is a function of the independent variables $(q,p,\dot q,t)$, and the stationarity condition $\delta A/\delta p_i=0$ is precisely the equation $\dot q_i=\partial H/\partial p_i$ that restores the Legendre relation. The configuration-space action of Lecture~12 varied over $n$ functions and produced $n$ second-order equations; the phase-space action varies over $2n$ functions and produces $2n$ first-order equations, with the momentum treated as an independent field.
+\end{clarification}
+
+\begin{connection}
+The two derivations of Hamilton's equations are complementary. The Legendre route of Chapter~\ref{ch:16} begins with $L$ and requires the velocity Hessian to be invertible; the variational route begins with $H$ and requires no inversion, because $p$ is an independent variable from the start. When both are available they must agree, and Eq.~\eqref{eq:phase-hamilton} shows that they do. The phase-space action is also the natural starting point for canonical transformations and for the path-integral formulation of quantum mechanics, where $p$ and $q$ are integrated over independently.
+\end{connection}
+
+\section{The harmonic oscillator}
+\label{sec:oscillator}
+\source{Lecture17, pp. 3--5}
+For a one-dimensional oscillator of mass $m$ and natural frequency $\omega$,
+\begin{equation}
+ T=\tfrac12m\dot q^2,\qquad V=\tfrac12m\omega^2q^2,\qquad
+ L=T-V=\tfrac12m\dot q^2-\tfrac12m\omega^2q^2 .
+\end{equation}
+The conjugate momentum is
+\begin{equation}
+ p=\pd{L}{\dot q}=m\dot q .
+\end{equation}
+Unlike the electromagnetic example below, the Lagrangian has no term linear in the velocity, so the canonical momentum is the familiar mechanical momentum. Inverting the relation gives $\dot q=p/m$, and the Hamiltonian is
+\begin{equation}\label{eq:osc-hamiltonian}
+ H=p\dot q-L=p\Bigl(\frac pm\Bigr)
+ -\left[\tfrac12m\Bigl(\frac pm\Bigr)^2-\tfrac12m\omega^2q^2\right]
+ =\frac{p^2}{2m}+\tfrac12m\omega^2q^2 .
+\end{equation}
+This is exactly $H=T+V$. The coordinate transformation does not depend explicitly on time and the potential has no velocity dependence, so the standard identification applies and $H$ is the conserved total energy.
+
+Hamilton's equations are
+\begin{equation}\label{eq:osc-canonical}
+ \dot q=\pd{H}{p}=\frac pm,
+ \qquad
+ \dot p=-\pd{H}{q}=-m\omega^2q .
+\end{equation}
+These are two coupled first-order equations. Differentiating the first and substituting the second,
+\begin{equation}
+ m\ddot q=\dot p=-m\omega^2q
+ \quad\Longrightarrow\quad
+ \ddot q=-\omega^2q,
+\end{equation}
+which is Newton's second law for the oscillator. \checked The same second-order equation was obtained from the Euler--Lagrange equation; the two first-order equations are equivalent to it, and the energy $H$ is constant along their solutions because $\partial H/\partial t=0$.
+
+\section{A charged particle in an electromagnetic field}
+\source{Lecture17, pp. 5--9}
+A particle of mass $m$ and charge $e$ in prescribed fields experiences the Lorentz force
+\begin{equation}\label{eq:lorentz-force-17}
+ \vect F=e\vect E+e\,\vect v\times\vect B .
+\end{equation}
+The dynamics follows from the Lagrangian
+\begin{equation}\label{eq:charged-L17}
+ L=\tfrac12m\vect v^2-e\Phi(\vect r,t)+e\vect A(\vect r,t)\cdot\vect v,
+\end{equation}
+written in terms of the scalar potential $\Phi$ and the vector potential $\vect A$, with
+\begin{equation}
+ \vect B=\nabla\times\vect A,\qquad
+ \vect E=-\nabla\Phi-\pd{\vect A}{t}.
+\end{equation}
+The source writes the charge as $e$ and the scalar potential as $\phi$; this document uses $\Phi$ for the potential throughout and writes the charge as $e$ in this chapter, where $q$ denotes the coordinate. Chapters~5--6 and 12--13 write the same charge as $q$ in contexts where no coordinate conflict arises.
+
+In Cartesian coordinates, where $\vect A\cdot\vect v=A_i\dot x_i$,
+\begin{equation}
+ L=\tfrac12m\dot x_i^2-e\Phi(x_i)+eA_i(x_i)\dot x_i .
+\end{equation}
+The conjugate momentum is
+\begin{equation}\label{eq:em-canonical-momentum}
+ p_i=\pd{L}{\dot x_i}=m\dot x_i+eA_i(x_i).
+\end{equation}
+This is the lecture's critical result: the canonical momentum is not the mechanical momentum $m\dot x_i$. The vector potential shifts it by $eA_i$, so two particles with the same velocity but in different gauges have different canonical momenta.
+
+\subsection{The Hamiltonian and the Lorentz force}
+Constructing $H=p_i\dot x_i-L$ and substituting the definition of $p_i$,
+\begin{equation}
+ H=(m\dot x_i+eA_i)\dot x_i-\tfrac12m\dot x_i^2+e\Phi-eA_i\dot x_i
+ =\tfrac12m\dot x_i^2+e\Phi .
+\end{equation}
+The terms containing the vector potential cancel. This expression still contains the velocity, so it must be rewritten in phase-space variables. Inverting Eq.~\eqref{eq:em-canonical-momentum},
+\begin{equation}
+ \dot x_i=\frac{p_i-eA_i}{m},
+\end{equation}
+and substituting,
+\begin{equation}\label{eq:em-hamiltonian}
+ H(x,p)=\frac{1}{2}m\left(\frac{p_i-eA_i}{m}\right)^2+e\Phi
+ =\frac{(p_i-eA_i)^2}{2m}+e\Phi .
+\end{equation}
+
+The first canonical equation,
+\begin{equation}
+ \dot x_i=\pd{H}{p_i}=\frac{1}{m}(p_i-eA_i),
+\end{equation}
+simply recovers $p_i=m\dot x_i+eA_i$. The second is more involved because both potentials depend on position:
+\begin{equation}
+ \dot p_i=-\pd{H}{x_i}
+ =e\sum_j\dot x_j\pd{A_j}{x_i}-e\pd{\Phi}{x_i},
+\end{equation}
+where the chain rule has been applied to the square and $\dot x_j=(p_j-eA_j)/m$ used in the first term. This is the rate of change of the canonical momentum.
+
+To compare with Newton's law, differentiate Eq.~\eqref{eq:em-canonical-momentum} along the trajectory. Since $A_i$ depends on time explicitly and implicitly through the motion,
+\begin{equation}
+ \dot p_i=m\ddot x_i+e\pd{A_i}{t}+e\sum_j\dot x_j\pd{A_i}{x_j}.
+\end{equation}
+Equating the two expressions for $\dot p_i$ and rearranging,
+\begin{equation}\label{eq:em-newton}
+ m\ddot x_i=e\left(-\pd{\Phi}{x_i}-\pd{A_i}{t}\right)
+ +e\sum_j\dot x_j\left(\pd{A_j}{x_i}-\pd{A_i}{x_j}\right).
+\end{equation}
+The first bracket is the electric field,
+\begin{equation}
+ E_i=-\pd{\Phi}{x_i}-\pd{A_i}{t},
+\end{equation}
+and the second sum is the $i$-component of $\vect v\times\vect B$. Indeed, with $B_k=\epsilon_{klm}\partial A_m/\partial x_l$,
+\begin{equation}
+ (\vect v\times\vect B)_i
+ =\epsilon_{ijk}\dot x_j\epsilon_{klm}\pd{A_m}{x_l}
+ =\dot x_j\left(\pd{A_j}{x_i}-\pd{A_i}{x_j}\right),
+\end{equation}
+using $\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$. Equation~\eqref{eq:em-newton} is therefore
+\begin{equation}
+ m\ddot x_i=eE_i+e(\vect v\times\vect B)_i,
+\end{equation}
+which is the Lorentz force~\eqref{eq:lorentz-force-17} in components. \checked Hamilton's equations have recovered Newton's law with the correct electric and magnetic terms.
+
+\begin{clarification}{The canonical momentum and the Hamiltonian are gauge dependent}
+Equation~\eqref{eq:em-canonical-momentum} shows that $p_i$ depends on the choice of gauge. Under the transformation $\vect A\to\vect A+\nabla\chi$, $\Phi\to\Phi-\partial\chi/\partial t$ of Chapter~12, the canonical momentum shifts, $p_i\to p_i+e\partial\chi/\partial x_i$, and the Hamiltonian evaluated at the shifted momentum changes by $-e\partial\chi/\partial t$. The combination $p_i-eA_i$, and therefore the equations of motion, are unchanged. The Hamiltonian is not a gauge-invariant function of $(x,p)$, even though the energy $\tfrac12m\vect v^2+e\Phi$ is gauge invariant. The Jacobi integral of Chapter~\ref{ch:13} is the same function: for this velocity-dependent Lagrangian $h=\tfrac12m\vect v^2+e\Phi$, which is $H$ expressed in velocities, not $T+V$ in the Newtonian sense.
+\end{clarification}
+
+\section{Matrix exponential solution for the oscillator}
+\source{Lecture17, pp. 10--13}
+The two first-order equations~\eqref{eq:osc-canonical} can be written as a single linear system. Define the phase-space state vector
+\begin{equation}
+ \vect X=\begin{pmatrix}q\\ p\end{pmatrix}.
+\end{equation}
+Then $\dot{\vect X}=A\vect X$ with the constant evolution matrix
+\begin{equation}\label{eq:osc-matrix}
+ A=\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ \begin{pmatrix}q\\ p\end{pmatrix}.
+\end{equation}
+For any constant matrix $A$ the formal solution is the matrix exponential,
+\begin{equation}
+ \vect X(t)=\mathrm e^{At}\vect X(0),
+ \qquad
+ \vect X(0)=\begin{pmatrix}q_0\\ p_0\end{pmatrix},
+\end{equation}
+defined by the Taylor series
+\begin{equation}
+ \mathrm e^{At}=\mathbb I+At+\frac{1}{2!}A^2t^2+\frac{1}{3!}A^3t^3+\cdots,
+ \qquad
+ \mathbb I=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{equation}
+
+The series can be summed because $A$ has a special property. Squaring Eq.~\eqref{eq:osc-matrix},
+\begin{equation}
+ A^2=\begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ \begin{pmatrix}0&1/m\\ -m\omega^2&0\end{pmatrix}
+ =\begin{pmatrix}-\omega^2&0\\ 0&-\omega^2\end{pmatrix}
+ =-\omega^2\,\mathbb I .
+\end{equation}
+Consequently
+\begin{equation}
+ A^3=-\omega^2A,\qquad A^4=\omega^4\mathbb I,\qquad A^5=\omega^4A,
+\end{equation}
+and the series separates into even and odd powers:
+\begin{equation}
+ \mathrm e^{At}
+ =\mathbb I\left(1-\frac{\omega^2t^2}{2!}+\frac{\omega^4t^4}{4!}-\cdots\right)
+ +\frac{A}{\omega}\left(\omega t-\frac{\omega^3t^3}{3!}+\frac{\omega^5t^5}{5!}-\cdots\right).
+\end{equation}
+The two brackets are the Taylor series of $\cos\omega t$ and $\sin\omega t$, so
+\begin{equation}\label{eq:osc-exponential}
+ \mathrm e^{At}=\cos(\omega t)\,\mathbb I+\sin(\omega t)\,\frac{A}{\omega}.
+\end{equation}
+Inserting Eq.~\eqref{eq:osc-matrix},
+\begin{equation}\label{eq:osc-propagator}
+ \mathrm e^{At}=
+ \begin{pmatrix}
+ \cos\omega t & \dfrac{1}{m\omega}\sin\omega t\\[6pt]
+ -m\omega\sin\omega t & \cos\omega t
+ \end{pmatrix},
+\end{equation}
+and the solution for arbitrary initial data is
+\begin{equation}\label{eq:osc-solution}
+ \begin{pmatrix}q(t)\\ p(t)\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \cos\omega t & \dfrac{1}{m\omega}\sin\omega t\\[6pt]
+ -m\omega\sin\omega t & \cos\omega t
+ \end{pmatrix}
+ \begin{pmatrix}q_0\\ p_0\end{pmatrix}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\draw[->,navy] (-3.1,0)--(3.4,0) node[right]{$q=X_1$};
+\draw[->,navy] (0,-2.35)--(0,2.5) node[above]{$p=X_2$};
+\draw[gray!55,dashed] (0,0) ellipse (2.35 and 1.6);
+\foreach \a in {45,135,225,315}{
+  \draw[teal,thick,->] (\a:2.35 and 1.6) -- ++({sin(\a)*0.42},{-cos(\a)*0.42*1.6/2.35});
+}
+\fill[navy] (0,0) circle (1.6pt);
+\draw[warm,very thick,->] (0,0)--(2.035,0.80) node[above right,font=\scriptsize]{$\vect X(0)$};
+\draw[warm,very thick,->] (0,0)--(1.30,-1.333) node[below right,font=\scriptsize]{$\vect X(t)$};
+\end{tikzpicture}
+\caption{Phase-space orbit of the harmonic oscillator, Eq.~\eqref{eq:osc-solution}. The orbit is an ellipse centred on the origin, with semi-axis ratio $1/(m\omega)$; it is a circle when $m\omega=1$. The state vector is carried around it by the linear map $\mathrm e^{At}$, in the clockwise sense. In the rescaled coordinates $(q,p/(m\omega))$ the same map is an ordinary rotation by $\omega t$.}
+\end{figure}
+
+The matrix $\mathrm e^{At}$ is a rotation with scaling. If the momentum is measured in units of $m\omega$, that is $P=p/(m\omega)$, then Eq.~\eqref{eq:osc-solution} becomes
+\begin{equation}
+ \begin{pmatrix}q(t)\\ P(t)\end{pmatrix}
+ =\begin{pmatrix}\cos\omega t & \sin\omega t\\ -\sin\omega t & \cos\omega t\end{pmatrix}
+ \begin{pmatrix}q_0\\ P_0\end{pmatrix},
+\end{equation}
+an orthogonal rotation by $\omega t$. The orbit is therefore a circle in $(q,P)$ and an ellipse in $(q,p)$; in either case the system orbits the origin, and the motion is periodic with period $2\pi/\omega$. The source calls the map a rotation with scaling factors, which is exactly this statement.
+
+\section{Geometric interpretation of Hamilton's equations}
+\label{sec:phase-geometry}
+\source{Lecture17, pp. 14--15}
+Recall the canonical equations in two dimensions,
+\begin{equation}
+ \dot q=\pd{H}{p},\qquad \dot p=-\pd{H}{q}.
+\end{equation}
+The gradient of the Hamiltonian in phase space is
+\begin{equation}
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+\end{equation}
+and it points in the direction of steepest increase of the energy landscape. The velocity of the system as it moves through phase space is the vector
+\begin{equation}\label{eq:phase-velocity}
+ \vect v_{\rm ph}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}\partial H/\partial p\\ -\partial H/\partial q\end{pmatrix}.
+\end{equation}
+Taking the dot product with the gradient,
+\begin{equation}\label{eq:phase-orthogonal}
+ \vect v_{\rm ph}\cdot\nabla H
+ =\pd{H}{p}\pd{H}{q}-\pd{H}{q}\pd{H}{p}=0 .
+\end{equation}
+The phase-space velocity is therefore perpendicular to the gradient of $H$, and hence tangent to the level sets of $H$. This is the geometric content of energy conservation: the flow never crosses a level set, and $H$ is constant along a trajectory. In two dimensions the level sets are curves, and the flow circulates along them; for the oscillator the circulation at a point with $q>0$, $p=0$ is downward, that is, clockwise.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\draw[->,navy] (-2.6,0)--(2.8,0) node[right]{$q$};
+\draw[->,navy] (0,-2.3)--(0,2.5) node[above]{$p$};
+\draw[navy,very thick] (0,0) circle (1.9);
+\draw[gray!60,dashed] (0,0) circle (1.05);
+\coordinate (P) at (1.34,1.35);
+\fill (P) circle (2pt);
+\node[font=\scriptsize,anchor=south west] at (1.35,1.37) {$P$};
+\draw[warm,very thick,->] (P)--($(P)+(0.55,0.55)$) node[above right,font=\scriptsize]{$\nabla H$};
+\draw[teal,very thick,->] (P)--($(P)+(0.55,-0.55)$) node[right,font=\scriptsize]{$\vect v_{\rm ph}$};
+\node[font=\scriptsize,anchor=west] at (1.45,-1.35) {$H=\text{const}$};
+\end{tikzpicture}
+\caption{The geometric interpretation for $m=\omega=1$, whose level sets are circles. The phase-space velocity $\vect v_{\rm ph}$ is everywhere perpendicular to $\nabla H$, so trajectories lie along level sets of the Hamiltonian. The direction shown is the clockwise sense of the oscillator.}
+\end{figure}
+
+\Needspace{9\baselineskip}
+\begin{clarification}{Orthogonality is a property of the symplectic structure}
+Equation~\eqref{eq:phase-orthogonal} is not a coincidence of the oscillator. Writing $\vect v_{\rm ph}=J\nabla H$ with the constant matrix
+\[
+ J=\begin{pmatrix}0&1\\ -1&0\end{pmatrix},
+ \qquad J^{\mathsf T}=-J,
+\]
+the vanishing dot product is the statement $J^{\mathsf T}J=\mathbb I$, i.e. $J$ is orthogonal. For a damped system the equations are not of the form $J\nabla H$ with a single scalar $H$; the energy decreases and the flow crosses the level sets, as in Section~15.4. The tangent flow therefore encodes conservation of energy, and it fails precisely when energy is not conserved.
+\end{clarification}
+
+\begin{connection}
+This chapter closes the Hamiltonian arc. Chapter~\ref{ch:13} turned invariance of the configuration-space action into conservation laws; Chapter~\ref{ch:16} obtained Hamilton's equations by the Legendre transform; the present chapter obtains them again from the phase-space action and interprets the result as a flow along the level sets of $H$. The three statements are different faces of one structure: the action principle, the Legendre duality between $L$ and $H$, and the symplectic form $J$ that rotates the gradient into the velocity. The matrix exponential of Section~17.4 is the exactly solvable illustration of all three at once.
+\end{connection}

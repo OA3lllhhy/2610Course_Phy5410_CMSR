@@ -1,0 +1,301 @@
+\chapter{Canonical transformations and the symplectic condition}
+\label{ch:20}
+\source{Lecture20, pp. 1--18}
+The previous chapter introduced canonical transformations and constructed the type-1 generating function from the equality of the two action principles. The present lecture continues the construction. It derives the type-2 generating function by a Legendre transformation, summarizes the four standard types, applies the machinery to the identity transformation and to the harmonic oscillator---where the canonical transformation produces the action-angle variables and turns the dynamics into uniform motion---and then characterizes canonical transformations directly, first through four partial-derivative conditions and finally through the symplectic condition on the Jacobian matrix. The lecture closes with the phase-space swap, the simplest transformation that is canonical without being a coordinate relabelling.
+\section{The type-2 generating function}
+\source{Lecture20, pp. 1--2}
+The type-1 function $F_1(q,Q,t)$ uses the old coordinates and the new coordinates as independent variables. For some problems it is more convenient to use the old coordinates and the new momenta, $F_2(q,P,t)$. The change is again a Legendre transformation, the same device that converted $L$ into $H$: define
+\begin{equation}\label{eq:f2-def}
+ F=F_2(q,P,t)-\sum_i Q_iP_i .
+\end{equation}
+Substituting into the master equation~\eqref{eq:master-equation} and expanding the total derivative with the product rule,
+\begin{equation}
+ \sum_i p_i\dot q_i-H
+ =\sum_i P_i\dot Q_i-K
+ +\sum_i\pd{F_2}{q_i}\dot q_i
+ +\sum_i\pd{F_2}{P_i}\dot P_i
+ +\pd{F_2}{t}
+ -\sum_i\dot Q_iP_i-\sum_iQ_i\dot P_i .
+\end{equation}
+The terms $\sum_iP_i\dot Q_i$ and $-\sum_i\dot Q_iP_i$ cancel identically. Regrouping the remaining terms,
+\begin{equation}
+ \sum_i\Bigl(p_i-\pd{F_2}{q_i}\Bigr)\dot q_i
+ +\sum_i\Bigl(Q_i-\pd{F_2}{P_i}\Bigr)\dot P_i
+ +\Bigl(K-H-\pd{F_2}{t}\Bigr)=0 .
+\end{equation}
+Independence of the velocities gives the type-2 rules:
+\begin{keyresult}{Type 2 generating function}
+\begin{equation}\label{eq:f2-rules}
+ p_i=\pd{F_2}{q_i},
+ \qquad
+ Q_i=\pd{F_2}{P_i},
+ \qquad
+ K=H+\pd{F_2}{t}.
+\end{equation}
+Compared with Eq.~\eqref{eq:f1-rules}, the rule for the new coordinate has changed sign and now involves the new momentum.
+\end{keyresult}
+
+\section{The four standard types}
+\source{Lecture20, p. 3}
+Continuing the Legendre transformations through the remaining combinations of old and new variables gives four standard types. Each is a function of $n$ old and $n$ new variables, which is the right number for $2n$-dimensional phase space.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type & Generating function & Variables & Transformation rules\\
+\midrule
+1 & $F_1(q,Q,t)$ & $(q,Q)$ & $p_i=\partial F_1/\partial q_i$, $P_i=-\partial F_1/\partial Q_i$\\
+2 & $F_2(q,P,t)-Q_iP_i$ & $(q,P)$ & $p_i=\partial F_2/\partial q_i$, $Q_i=\partial F_2/\partial P_i$\\
+3 & $F_3(p,Q,t)+q_ip_i$ & $(p,Q)$ & $q_i=-\partial F_3/\partial p_i$, $P_i=-\partial F_3/\partial Q_i$\\
+4 & $F_4(p,P,t)+q_ip_i-Q_iP_i$ & $(p,P)$ & $q_i=-\partial F_4/\partial p_i$, $Q_i=\partial F_4/\partial P_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case the new Hamiltonian is $K=H+\partial F_k/\partial t$. The types are related by Legendre transformations, exactly as the Hamiltonian is related to the Lagrangian. For a system with many degrees of freedom one may use a different type for each coordinate pair; the table is a menu, not a restriction.
+
+\section{The identity transformation}
+\source{Lecture20, p. 4}
+The simplest type-2 function is
+\begin{equation}
+ F_2(q,P)=\sum_iq_iP_i .
+\end{equation}
+The rules~\eqref{eq:f2-rules} give
+\[
+ p_i=\pd{F_2}{q_i}=P_i,
+ \qquad
+ Q_i=\pd{F_2}{P_i}=q_i,
+ \qquad
+ \pd{F_2}{t}=0\ \Longrightarrow\ K=H .
+\]
+The new variables coincide with the old ones. This is the identity transformation, and it confirms that the type-2 rules reduce to the trivial case in the expected limit.
+
+\section{The harmonic oscillator and action-angle variables}
+\label{sec:oscillator-ct}
+\source{Lecture20, pp. 5--10}
+For the one-dimensional oscillator,
+\begin{equation}
+ H=\frac{p^2}{2m}+\tfrac12m\omega^2q^2=\frac{1}{2m}\bigl(p^2+m^2\omega^2q^2\bigr).
+\end{equation}
+Solving Hamilton's equations directly gives coupled first-order equations. A canonical transformation can do better: choose $(Q,P)$ so that the new Hamiltonian depends only on $P$. Then
+\begin{equation}
+ \dot P=-\pd{K}{Q}=0
+ \quad\Longrightarrow\quad
+ P=\text{constant},
+ \qquad
+ \dot Q=\pd{K}{P}=\text{constant},
+ \quad\Longrightarrow\quad
+ Q(t)=\omega t+\beta .
+\end{equation}
+
+The combination $p^2+m^2\omega^2q^2$ resembles the equation of a circle. The lecture therefore guesses a transformation of polar type,
+\begin{equation}\label{eq:osc-guess}
+ p=f(P)\cos Q,
+ \qquad
+ q=\frac{f(P)}{m\omega}\sin Q,
+\end{equation}
+where $f(P)$ is to be determined. Substituting the guess into $H$, the terms $\sin^2Q$ and $\cos^2Q$ add to one, so $Q$ disappears from the Hamiltonian; the guess is structurally right. To prove that it is canonical, find a generating function that produces it.
+
+Divide the two equations of Eq.~\eqref{eq:osc-guess} to eliminate $f(P)$:
+\begin{equation}
+ \frac{p}{q}=m\omega\cot Q
+ \quad\Longrightarrow\quad
+ p=m\omega q\cot Q .
+\end{equation}
+For a type-1 function, $p=\partial F_1/\partial q$, so integrate with respect to $q$ at fixed $Q$:
+\begin{equation}
+ F_1(q,Q)=\int m\omega q\cot Q\,\dd q=\tfrac12m\omega q^2\cot Q .
+\end{equation}
+The second type-1 rule gives the new momentum:
+\begin{equation}\label{eq:osc-new-momentum}
+ P=-\pd{F_1}{Q}
+ =-\tfrac12m\omega q^2\left(-\csc^2Q\right)
+ =\frac{m\omega q^2}{2\sin^2Q}.
+\end{equation}
+Inverting this relation,
+\begin{equation}
+ q^2=\frac{2P}{m\omega}\sin^2Q
+ \quad\Longrightarrow\quad
+ q=\sqrt{\frac{2P}{m\omega}}\,\sin Q,
+\end{equation}
+and substituting into $p=m\omega q\cot Q$,
+\begin{equation}
+ p=m\omega\sqrt{\frac{2P}{m\omega}}\,\sin Q\,\frac{\cos Q}{\sin Q}
+ =\sqrt{2m\omega P}\,\cos Q .
+\end{equation}
+The guess~\eqref{eq:osc-guess} is recovered with $f(P)=\sqrt{2m\omega P}$, so the transformation is canonical by construction.
+
+Because $F_1$ has no explicit time dependence, $K=H$. Substituting the new variables,
+\begin{equation}
+ K=\frac{1}{2m}\Bigl(2m\omega P\cos^2Q+2m\omega P\sin^2Q\Bigr)=\omega P .
+\end{equation}
+The new coordinate $Q$ is absent: it is cyclic. Hamilton's equations in the new system are
+\begin{equation}
+ \dot P=-\pd{K}{Q}=0,
+ \qquad
+ \dot Q=\pd{K}{P}=\omega .
+\end{equation}
+Thus $P$ is constant and $Q$ grows uniformly. Since $K=\omega P$ is the energy, $P=E/\omega$, and with $Q(0)=\beta$,
+\begin{equation}
+ Q(t)=\omega t+\beta .
+\end{equation}
+Transforming back gives the familiar solution
+\begin{equation}\label{eq:osc-ct-solution}
+ q(t)=\sqrt{\frac{2E}{m\omega^2}}\,\sin(\omega t+\beta),
+ \qquad
+ p(t)=\sqrt{2mE}\,\cos(\omega t+\beta).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+% left panel: original phase space
+\draw[->,navy] (-1.8,0)--(1.9,0) node[right]{$q$};
+\draw[->,navy] (0,-2.6)--(0,2.7) node[above]{$p$};
+\draw[navy,very thick] (0,0) ellipse (1 and 2);
+\foreach \a in {45,135,225,315}{
+  \draw[teal,thick,->] (\a:1 and 2) -- ++({sin(\a)*0.30},{-cos(\a)*0.60});
+}
+\node[font=\scriptsize,anchor=south west] at (1.05,0.05) {$\sqrt{\dfrac{2E}{m\omega^2}}$};
+\node[font=\scriptsize,anchor=south west] at (0.08,2.02) {$\sqrt{2mE}$};
+% right panel: action-angle space
+\begin{scope}[xshift=7.2cm]
+\draw[->,navy] (0,0)--(6.9,0) node[right]{$Q$};
+\draw[->,navy] (0,-0.3)--(0,2.7) node[above]{$P$};
+\draw[warm,very thick] (0,1)--(6.283,1);
+\draw[teal,thick,->] (1.1,1)--(1.9,1);
+\node[font=\scriptsize,anchor=north] at (3.1416,-0.05) {$\pi$};
+\node[font=\scriptsize,anchor=north] at (6.283,-0.05) {$2\pi$};
+\node[font=\scriptsize,warm,anchor=west] at (6.35,1) {$P=E/\omega$};
+\end{scope}
+\end{tikzpicture}
+\caption{The same oscillator in two canonical descriptions. Left: in the original $(q,p)$ phase space the orbit is the ellipse with semi-axes $\sqrt{2E/(m\omega^2)}$ and $\sqrt{2mE}$. Right: in the action--angle variables $(Q,P)$ the momentum $P=E/\omega$ is constant and the angle $Q$ increases uniformly, so the orbit is a horizontal line on the cylinder $Q\bmod 2\pi$.}
+\end{figure}
+
+\begin{connection}
+The variables $P$ and $Q$ just constructed are the \emph{action--angle} variables. The momentum $P$ is the action, equal to $E/\omega$ and to the area of the ellipse divided by $2\pi$; the coordinate $Q$ is the angle that tracks the phase of the oscillation. For the oscillator the canonical transformation turns the two coupled equations into two trivial ones. For a general integrable system the same procedure, applied one degree of freedom at a time, produces a set of actions that label the invariant tori; this is the classical starting point of the Bohr--Sommerfeld quantization rule.
+\end{connection}
+
+\section{Direct conditions for a canonical transformation}
+\label{sec:direct-conditions}
+\source{Lecture20, pp. 11--13}
+Generating functions construct canonical transformations, but one may also be handed a transformation $Q_i(q,p)$, $P_i(q,p)$ and asked whether it is canonical. The direct conditions answer the question without searching for a generating function. The lecture treats restricted, time-independent transformations, for which $K=H$.
+
+For the new coordinate, the chain rule gives
+\begin{equation}\label{eq:direct-q1}
+ \dot Q_i=\sum_j\left(\pd{Q_i}{q_j}\dot q_j+\pd{Q_i}{p_j}\dot p_j\right)
+ =\sum_j\left(\pd{Q_i}{q_j}\pd{H}{p_j}-\pd{Q_i}{p_j}\pd{H}{q_j}\right),
+\end{equation}
+where Hamilton's equations have been used in the second equality. If the transformation is canonical, $Q_i$ must also obey Hamilton's equations in the new variables, so
+\begin{equation}\label{eq:direct-q2}
+ \dot Q_i=\pd{H}{P_i}
+ =\sum_j\left(\pd{H}{q_j}\pd{q_j}{P_i}+\pd{H}{p_j}\pd{p_j}{P_i}\right),
+\end{equation}
+where the chain rule has been applied to the inverse transformation $q_j(Q,P)$, $p_j(Q,P)$. Comparing Eqs.~\eqref{eq:direct-q1} and~\eqref{eq:direct-q2} for arbitrary $H$, the coefficients of $\partial H/\partial p_j$ and $\partial H/\partial q_j$ must agree:
+\begin{equation}
+ \pd{Q_i}{q_j}=\pd{p_j}{P_i},
+ \qquad
+ -\pd{Q_i}{p_j}=\pd{q_j}{P_i}.
+\end{equation}
+
+Repeating the argument for the new momentum,
+\begin{equation}
+ \dot P_i=\sum_j\left(\pd{P_i}{q_j}\pd{H}{p_j}-\pd{P_i}{p_j}\pd{H}{q_j}\right)
+ \quad\text{and}\quad
+ \dot P_i=-\pd{H}{Q_i}
+ =-\sum_j\left(\pd{H}{q_j}\pd{q_j}{Q_i}+\pd{H}{p_j}\pd{p_j}{Q_i}\right),
+\end{equation}
+and comparing coefficients gives the remaining two relations. The four \emph{direct conditions} are, for all $i,j$,
+\begin{keyresult}{Direct conditions for a time-independent canonical transformation}
+\begin{equation}\label{eq:direct-conditions}
+ \left(\pd{Q_i}{q_j}\right)_p=\left(\pd{p_j}{P_i}\right)_Q,
+ \qquad
+ \left(\pd{Q_i}{p_j}\right)_q=-\left(\pd{q_j}{P_i}\right)_Q,
+\end{equation}
+\begin{equation}
+ \left(\pd{P_i}{q_j}\right)_p=-\left(\pd{p_j}{Q_i}\right)_P,
+ \qquad
+ \left(\pd{P_i}{p_j}\right)_q=\left(\pd{q_j}{Q_i}\right)_P .
+\end{equation}
+A time-independent transformation is canonical if and only if all four hold. The subscripts indicate which variables are held fixed in the partial derivative.
+\end{keyresult}
+For example, the identity $Q_i=q_i$, $P_i=p_i$ satisfies all four trivially, and the swap $Q=p$, $P=-q$ of Section~\ref{sec:swap} satisfies all four with the signs shown. The conditions are local: they must hold on the region where the transformation is defined, and they require the inverse transformation to exist.
+
+\section{The symplectic condition}
+\label{sec:symplectic-condition}
+\source{Lecture20, pp. 14--16}
+The four conditions can be compressed into a single matrix equation. Stack the old variables into the $2n$-component vector $\vect X=(q_1,\dots,q_n,p_1,\dots,p_n)^{\mathsf T}$ and write $\nabla_X H$ for the gradient with respect to it. Hamilton's equations are
+\begin{equation}
+ \dot{\vect X}=J\nabla_XH,
+\end{equation}
+with the symplectic matrix $J$ of Section~\ref{sec:symplectic}. Let
+\begin{equation}
+ \vect Z=\begin{pmatrix}Q\\ P\end{pmatrix}=\vect Z(\vect X)
+\end{equation}
+be the new state vector. (The source writes $\zeta$; this document reserves $\zeta$ for the scattering ratio and uses $\vect Z$ here.) The chain rule in matrix form gives
+\begin{equation}
+ \dot{\vect Z}=\mathcal M\dot{\vect X},
+ \qquad
+ \mathcal M_{ij}=\pd{Z_i}{X_j},
+\end{equation}
+where $\mathcal M$ is the Jacobian matrix of the transformation. (The source writes $M$; this document uses $\mathcal M$ because $M$ denotes the system invariant mass in the scattering chapters.) Substituting $\dot{\vect X}=J\nabla_XH$,
+\begin{equation}\label{eq:symplectic-step1}
+ \dot{\vect Z}=\mathcal M J\,\nabla_XH .
+\end{equation}
+The gradient with respect to the old variables must be rewritten in the new ones. The chain rule gives
+\begin{equation}
+ \pd{H}{X_i}=\sum_j\pd{H}{Z_j}\pd{Z_j}{X_i}
+ \quad\Longrightarrow\quad
+ \nabla_XH=\mathcal M^{\mathsf T}\nabla_ZH,
+\end{equation}
+because $\partial Z_j/\partial X_i$ is the $(j,i)$ entry of $\mathcal M$, i.e. the $(i,j)$ entry of $\mathcal M^{\mathsf T}$. Substituting into Eq.~\eqref{eq:symplectic-step1},
+\begin{equation}
+ \dot{\vect Z}=\mathcal M J\mathcal M^{\mathsf T}\nabla_ZH .
+\end{equation}
+For the transformation to be canonical, $\vect Z$ must obey Hamilton's equations in the new variables, $\dot{\vect Z}=J\nabla_ZH$. Since the gradient is arbitrary, the two expressions agree for every $H$ if and only if
+\begin{keyresult}{Symplectic condition}
+\begin{equation}\label{eq:symplectic-condition}
+ \mathcal M J\mathcal M^{\mathsf T}=J .
+\end{equation}
+A transformation is canonical if and only if its Jacobian matrix is symplectic in this sense.
+\end{keyresult}
+The condition is the matrix form of the direct conditions~\eqref{eq:direct-conditions}: carrying out the block multiplication reproduces the four partial-derivative relations.
+
+\begin{clarification}{Equivalent forms of the symplectic condition}
+Because $J^{-1}=-J$ and $J^2=-\mathbb I$, Eq.~\eqref{eq:symplectic-condition} can be rewritten in several ways. Multiplying on the right by $(\mathcal M^{\mathsf T})^{-1}$ gives the equivalent form $\mathcal M J=J(\mathcal M^{\mathsf T})^{-1}$; transposing the condition gives $\mathcal M J^{\mathsf T}\mathcal M^{\mathsf T}=J^{\mathsf T}$, which is the same equation; and a further rearrangement gives $\mathcal M^{-1}J(\mathcal M^{\mathsf T})^{-1}=J$. The source also prints the form $(\mathcal M^{\mathsf T})^{-1}J\mathcal M=J$. That form is not equivalent to Eq.~\eqref{eq:symplectic-condition} in general: it fails for the squeeze $\mathcal M=\operatorname{diag}(\lambda,\lambda^{-1})$, which satisfies Eq.~\eqref{eq:symplectic-condition} but for which $(\mathcal M^{\mathsf T})^{-1}J\mathcal M=\bigl(\begin{smallmatrix}0&\lambda^{-2}\\-\lambda^{2}&0\end{smallmatrix}\bigr)$, not $J$. It also fails for the swap of Section~\ref{sec:swap}: with $\mathcal M=J$ the left-hand side is $-J$, not $J$. The condition to use is Eq.~\eqref{eq:symplectic-condition}.
+\end{clarification}
+
+\section{The phase-space swap}
+\label{sec:swap}
+\source{Lecture20, pp. 17--18}
+The canonical transformation generated by
+\begin{equation}
+ F_1(q,Q)=qQ
+\end{equation}
+has, by the type-1 rules,
+\begin{equation}
+ p=\pd{F_1}{q}=Q,
+ \qquad
+ P=-\pd{F_1}{Q}=-q .
+\end{equation}
+The new coordinate is the old momentum and the new momentum is minus the old coordinate. The Jacobian is
+\begin{equation}
+ \mathcal M=
+ \begin{pmatrix}
+ \dfrac{\partial Q}{\partial q} & \dfrac{\partial Q}{\partial p}\\[6pt]
+ \dfrac{\partial P}{\partial q} & \dfrac{\partial P}{\partial p}
+ \end{pmatrix}
+ =
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}=J .
+\end{equation}
+Since $\mathcal M=J$ and $J^{\mathsf T}=-J$, the symplectic condition reads
+\begin{equation}
+ \mathcal M J\mathcal M^{\mathsf T}=J\,J\,(-J)=(-\,\mathbb I)(-J)=J,
+\end{equation}
+so the transformation is canonical.
+
+The swap shows that coordinates and momenta are interchangeable: one may rename the momentum as the position and the position as minus the momentum, and the laws of physics keep the same form. Phase space has no intrinsic ``up'' or ``down'' between $q$ and $p$; the roles are fixed only by the Hamiltonian.
+
+\begin{connection}
+The four types generate canonical transformations by differentiation; the direct conditions test a transformation when no generating function is given; and the symplectic condition~\eqref{eq:symplectic-condition} packages the test into one matrix equation, the statement that the transformation preserves $\omega$. The oscillator example shows the payoff: a well-chosen canonical transformation turns a coupled problem into uniform motion.
+\end{connection}

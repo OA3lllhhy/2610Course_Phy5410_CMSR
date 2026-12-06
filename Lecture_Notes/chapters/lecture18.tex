@@ -1,0 +1,317 @@
+\chapter{Phase-space geometry and the quadratic Lagrangian}
+\label{ch:18}
+\source{Lecture18, pp. 1--19}
+The previous chapter interpreted Hamilton's equations as a flow along the level sets of $H$. The present lecture develops that picture. It derives energy conservation from the chain rule, shows with an explicit moving-cart example that the Hamiltonian and the mechanical energy are different notions, writes the canonical equations as $\dot{\vect x}=J\nabla H$ with the symplectic matrix $J$, interprets the phase-space flow as an incompressible fluid and states Liouville's theorem and the Poincar\'e recurrence theorem, introduces the symplectic two-form, and finally treats the general quadratic Lagrangian in matrix form, recovering the electromagnetic Hamiltonian as a special case. The first two pages repeat the geometric discussion of Section~\ref{sec:phase-geometry} without change; they are consolidated by reference.
+\section{Energy conservation from the geometry}
+\source{Lecture18, pp. 1--3}
+The gradient and velocity vectors of Section~\ref{sec:phase-geometry} are recalled on the source's first two pages: for a one-degree-of-freedom system,
+\begin{equation}
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+ \qquad
+ \vect v=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}\partial H/\partial p\\ -\partial H/\partial q\end{pmatrix},
+ \qquad
+ \vect v\cdot\nabla H=0 .
+\end{equation}
+The repetition introduces no new statement, so the derivation is not repeated here.
+
+The new content is the dynamical consequence. Differentiate $H(q,p,t)$ along a trajectory with the chain rule:
+\begin{equation}\label{eq:dH-chain}
+ \td{H}{t}=\pd{H}{q}\dot q+\pd{H}{p}\dot p+\pd{H}{t}.
+\end{equation}
+Substituting Hamilton's equations in the first two terms,
+\begin{equation}\label{eq:dH-cancel}
+ \td{H}{t}
+ =\pd{H}{q}\pd{H}{p}+\pd{H}{p}\left(-\pd{H}{q}\right)+\pd{H}{t}
+ =\pd{H}{t}.
+\end{equation}
+The two terms cancel because they are the same product with opposite signs. Hence
+\begin{keyresult}{Energy conservation}
+\begin{equation}
+ \pd{H}{t}=0\quad\Longrightarrow\quad \td{H}{t}=0 .
+\end{equation}
+A Hamiltonian with no explicit time dependence is constant along every trajectory; in one degree of freedom the level sets are the trajectories themselves.
+\end{keyresult}
+Geometrically, the system cannot move ``up'' or ``down'' the energy gradient: the flow is tangent to the level sets of $H$, and it is trapped on the level set on which it started. Equation~\eqref{eq:dH-cancel} is the same statement in coordinates, and it agrees with the Legendre identity $\partial H/\partial t=-\partial L/\partial t$ of Section~\ref{sec:legendre-hamilton}: $\partial L/\partial t=0$ and $\partial H/\partial t=0$ are the same condition.
+
+\section{Hamiltonian versus total energy: a moving cart}
+\label{sec:cart}
+\source{Lecture18, pp. 3--7}
+The identity $H=T+V$ is not universal, and even when it holds the conservation of $H$ is a separate question. The lecture makes both points with one system: a mass $m$ on a spring of stiffness $k$ whose other end is attached to a cart that is pulled at a constant velocity $v_0$. The same physical system is described by a stationary observer on the ground and by an observer riding on the cart.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.95]
+% ground
+\draw[gray!70,thick] (-0.4,0)--(6.0,0);
+% wheels
+\draw[navy,thick,fill=navy!10] (2.35,0.22) circle (0.22);
+\draw[navy,thick,fill=navy!10] (3.25,0.22) circle (0.22);
+% cart body
+\draw[navy,thick,fill=navy!8] (2.05,0.44) rectangle (3.55,1.10);
+% spring and mass
+\draw[warm,thick,decorate,decoration={coil,aspect=0.5,segment length=4pt,amplitude=4pt}] (2.05,0.80)--(1.15,0.80);
+\fill[warm] (1.00,0.80) circle (0.09);
+\node[font=\scriptsize,warm,above] at (1.00,0.92) {$m$};
+\fill[navy] (2.05,0.80) circle (1.6pt);
+% cart velocity
+\draw[->,thick,navy] (3.62,0.88)--(4.45,0.88) node[right,font=\scriptsize]{$v_0$};
+% coordinate x
+\draw[<->,teal] (1.00,-0.32)--(3.55,-0.32);
+\draw[teal] (1.00,-0.18)--(1.00,-0.46);
+\draw[teal] (3.55,-0.18)--(3.55,-0.46);
+\node[font=\scriptsize,teal,below] at (2.28,-0.34) {$x$};
+\end{tikzpicture}
+\caption{Schematic of the moving-cart system. The cart moves at the constant velocity $v_0$; the mass $m$ is attached to the cart by a spring of stiffness $k$. In the lab frame the anchor is at $v_0t$; in the co-moving frame it is at rest.}
+\end{figure}
+
+\subsection{The lab frame}
+Let $x$ be the position of the mass measured from a fixed point on the ground, and let the anchor point of the spring on the cart be at $v_0t$. The kinetic energy is $T=\tfrac12m\dot x^2$ and the spring extension is $x-v_0t$, so
+\begin{equation}
+ V=\tfrac12k(x-v_0t)^2,
+ \qquad
+ L=\tfrac12m\dot x^2-\tfrac12k(x-v_0t)^2 .
+\end{equation}
+The conjugate momentum is $p=m\dot x$, hence $\dot x=p/m$, and
+\begin{equation}\label{eq:cart-lab-H}
+ H(x,p,t)=p\dot x-L=\frac{p^2}{2m}+\tfrac12k(x-v_0t)^2 .
+\end{equation}
+This is the lab-frame mechanical energy, $H=T+V$. It is not conserved:
+\begin{equation}\label{eq:cart-lab-dH}
+ \td{H}{t}=\pd{H}{t}=k(x-v_0t)(-v_0)=-kv_0(x-v_0t)\neq0 .
+\end{equation}
+The reason is physical rather than mathematical. To keep the cart moving at a strictly constant velocity while the spring pulls it back and forth, an external motor must apply a varying force, and that agent does work on the system. Energy is pumped in and out.
+
+\subsection{The co-moving frame}
+Let $x'$ be the position of the mass relative to the cart. Then
+\begin{equation}
+ x'=x-v_0t,\qquad x=x'+v_0t,\qquad \dot x=\dot x'+v_0 .
+\end{equation}
+Substituting into $T$ and $V$ gives the new Lagrangian
+\begin{equation}
+ L'(x',\dot x',t)=\tfrac12m(\dot x'+v_0)^2-\tfrac12kx'^2 .
+\end{equation}
+The new conjugate momentum is
+\begin{equation}\label{eq:cart-comoving-p}
+ p'=\pd{L'}{\dot x'}=m(\dot x'+v_0),
+\end{equation}
+which is not the same function of the velocity as in the lab frame: momentum is frame dependent. Inverting,
+\begin{equation}
+ \dot x'=\frac{p'}{m}-v_0,
+\end{equation}
+and constructing $H'=p'\dot x'-L'$,
+\begin{align}
+ H'&=p'\Bigl(\frac{p'}{m}-v_0\Bigr)
+ -\left[\tfrac12m\Bigl(\frac{p'}{m}\Bigr)^2-\tfrac12kx'^2\right]
+ \notag\\
+ &=\frac{p'^2}{2m}-p'v_0+\tfrac12kx'^2 .
+ \label{eq:cart-comoving-H}
+\end{align}
+Equivalently, in terms of the velocity,
+\begin{equation}\label{eq:cart-comoving-velocity}
+ H'=\tfrac12m\dot x'^2+\tfrac12kx'^2-\tfrac12mv_0^2 .
+\end{equation}
+This Hamiltonian has no explicit time dependence, so it is conserved:
+\begin{equation}
+ \td{H'}{t}=\pd{H'}{t}=0 .
+\end{equation}
+
+\subsection{What the example shows}
+The two frames exhibit two different properties, and they should not be conflated.
+
+\emph{Is $H$ the mechanical energy?} In the lab frame, yes: Eq.~\eqref{eq:cart-lab-H} is $T+V$ at every instant. In the co-moving frame, no: Eq.~\eqref{eq:cart-comoving-H} differs from the lab-frame energy
+\begin{equation}
+ E=\tfrac12m(\dot x'+v_0)^2+\tfrac12kx'^2
+\end{equation}
+by the cross term and the constant,
+\begin{equation}
+ H'-E=-mv_0\dot x'-mv_0^2 .
+\end{equation}
+
+\emph{Is $H$ conserved?} In the lab frame, no: Eq.~\eqref{eq:cart-lab-dH} is nonzero. In the co-moving frame, yes: $H'$ is constant.
+
+\begin{clarification}{When $H$ equals the mechanical energy, and when it is conserved}
+The two questions have different answers and different criteria. The identity $H=T+V$ requires the kinetic energy to be a homogeneous quadratic function of the velocities and the potential to be velocity independent; it does not require the potential to be time independent. The conservation of $H$ requires $\partial H/\partial t=0$, which fails in the lab frame because the moving anchor makes $V$ explicitly time dependent. Conversely, in the co-moving frame the coordinate map $x=x'+v_0t$ is time dependent, so $T$ acquires the linear term $mv_0\dot x'$ and the constant $\tfrac12mv_0^2$; the Legendre transform removes them, and $H'$ is conserved but is not the mechanical energy. The source's parenthetical that $H$ equals the total energy only for a time-independent transformation to Cartesian coordinates is correct, provided it is understood as the condition on the map from the generalized coordinates to an inertial Cartesian frame. In the lab frame $x$ is already Cartesian, so $H=T+V$; the failure there is conservation, not the energy identity.
+\end{clarification}
+
+\begin{connection}
+The example is the Hamiltonian counterpart of the Jacobi-integral discussion of Chapter~\ref{ch:13}. There, $h=\sum_i\dot q_i\,\partial L/\partial\dot q_i-L$ differed from $T+V$ when the kinetic energy was not homogeneous quadratic; here, the same function equals $H$ and differs from $T+V$ in the co-moving frame, where the coordinate map carries explicit time dependence. Section~15.5 already recorded that $H=T+V$ is a special case. The new point is that conservation is a separate question, decided by $\partial H/\partial t$, and that a change of frame can trade one property for the other.
+\end{connection}
+
+\section{The symplectic matrix}
+\label{sec:symplectic}
+\source{Lecture18, pp. 8--12}
+For one degree of freedom, write the state as a column vector and Hamilton's equations as a single matrix equation. With
+\begin{equation}
+ \vect x=\begin{pmatrix}q\\ p\end{pmatrix},
+ \qquad
+ \nabla H=\begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix},
+\end{equation}
+the two canonical equations are
+\begin{equation}\label{eq:symplectic-1d}
+ \dot{\vect x}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+ =\begin{pmatrix}0&1\\ -1&0\end{pmatrix}
+ \begin{pmatrix}\partial H/\partial q\\ \partial H/\partial p\end{pmatrix}
+ =J\nabla H(\vect x).
+\end{equation}
+The matrix
+\begin{equation}\label{eq:J-1d}
+ J=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}
+\end{equation}
+is called the \emph{symplectic matrix}. Its action is a rotation by $90^\circ$ clockwise: $J(1,0)^{\mathsf T}=(0,-1)^{\mathsf T}$ and $J(0,1)^{\mathsf T}=(1,0)^{\mathsf T}$. This is the algebraic form of the orthogonality of Section~\ref{sec:phase-geometry}: the gradient, which points uphill, is turned by $J$ into the velocity, which is tangent to the level curves.
+
+Two algebraic identities follow immediately:
+\begin{equation}\label{eq:J-properties}
+ J^{\mathsf T}=-J,\qquad J^2=-\mathbb I .
+\end{equation}
+The first says that $J$ is skew-symmetric; the second identifies its square with minus the identity. The second identity is the algebraic reason the matrix behaves like the imaginary unit $\mathrm i$, for which $\mathrm i^2=-1$. The analogy is exact at the level of the two-dimensional algebra and underlies the complex-coordinate description of phase space; it is a structural observation, not a derivation of quantum mechanics.
+
+For $n$ degrees of freedom the state vector stacks all coordinates followed by all momenta,
+\begin{equation}
+ \vect X=(q_1,\dots,q_n,p_1,\dots,p_n)^{\mathsf T},
+\end{equation}
+and the canonical equations become the single equation
+\begin{equation}\label{eq:symplectic-2n}
+ \dot{\vect X}=J\nabla H(\vect X),
+ \qquad
+ J=\begin{pmatrix}O_{n\times n}&\mathbb I_{n\times n}\\ -\mathbb I_{n\times n}&O_{n\times n}\end{pmatrix},
+\end{equation}
+where $O_{n\times n}$ is the zero matrix and $\mathbb I_{n\times n}$ the identity. The block matrix inherits the algebraic properties of Eq.~\eqref{eq:J-properties},
+\begin{equation}
+ J^{\mathsf T}=-J,\qquad J^2=-\mathbb I_{2n\times2n},
+\end{equation}
+so the geometric statement---the velocity is obtained from the gradient by a symplectic rotation---is independent of the number of degrees of freedom.
+
+\section{The phase-space fluid and Liouville's theorem}
+\label{sec:liouville}
+\source{Lecture18, pp. 12--14}
+Instead of one trajectory, consider an ensemble of initial conditions, each evolving under the same Hamiltonian. The phase-space velocity field
+\begin{equation}
+ \vect v(\vect x)=\dot{\vect X}=\begin{pmatrix}\dot q\\ \dot p\end{pmatrix}
+\end{equation}
+can be treated as the velocity field of a fluid filling phase space. In fluid mechanics the divergence measures how much a small volume expands or compresses. In one degree of freedom,
+\begin{equation}\label{eq:phase-divergence-1d}
+ \nabla\cdot\vect v=\pd{\dot q}{q}+\pd{\dot p}{p}.
+\end{equation}
+Substituting Hamilton's equations,
+\begin{equation}
+ \nabla\cdot\vect v
+ =\pd{}{q}\Bigl(\pd{H}{p}\Bigr)+\pd{}{p}\Bigl(-\pd{H}{q}\Bigr)
+ =\frac{\partial^2H}{\partial q\partial p}-\frac{\partial^2H}{\partial p\partial q}=0,
+\end{equation}
+because mixed partial derivatives commute. The same computation in $2n$ dimensions,
+\begin{equation}\label{eq:phase-divergence-2n}
+ \nabla\cdot\vect v
+ =\sum_{i=1}^n\left(\pd{\dot q_i}{q_i}+\pd{\dot p_i}{p_i}\right)
+ =\sum_{i=1}^n\left(\frac{\partial^2H}{\partial q_i\partial p_i}
+ -\frac{\partial^2H}{\partial p_i\partial q_i}\right)=0,
+\end{equation}
+gives the same result.
+
+\begin{keyresult}{Liouville's theorem}
+The Hamiltonian flow is divergence-free, $\nabla\cdot\vect v=0$. Phase space behaves as an incompressible fluid: a blob of initial conditions may stretch and fold, but its volume is conserved.
+\end{keyresult}
+The conservation of phase-space volume is the geometric content of Liouville's theorem, already stated in Section~\ref{sec:hamilton-summary} in the form of the divergence of the flow. The fluid picture adds the interpretation: the flow cannot accumulate or deplete trajectories in any region, because it has no sources or sinks.
+
+\begin{clarification}{Divergence-free flow is special to Hamiltonian dynamics}
+Equation~\eqref{eq:phase-divergence-2n} uses both the canonical form of the equations and the equality of mixed partials. A damped system does not have this property: for $\dot q=y$ and $\dot y=-V'(q)-by$, the divergence is $-b$, so a phase-space volume contracts at the rate $b$ and trajectories accumulate on attractors, as in Section~15.4. The incompressibility is therefore a statement about conservative Hamiltonian flow, not about phase-space flows in general.
+\end{clarification}
+
+\section{Poincar\'e recurrence and time reversibility}
+\source{Lecture18, pp. 14--15}
+Volume conservation has a striking consequence for bounded systems.
+
+\begin{keyresult}{Poincar\'e recurrence theorem}
+If the accessible phase space has finite volume and the flow preserves that volume, then a trajectory returns arbitrarily close to its initial state, given enough time.
+\end{keyresult}
+The source states the theorem with its three conditions. \emph{Bounded phase space:} the system must have finite energy and be confined to a finite region, as a gas in a sealed box; in an infinite phase space a trajectory may simply drift away. \emph{Arbitrarily close:} the return is almost never to the identical mathematical point, but the trajectory enters every neighbourhood of the starting point, however small. \emph{Why it happens:} with finite available volume and volume-preserving flow, the trajectories cannot keep exploring new territory forever; they must eventually revisit where they have been.
+
+The recurrence theorem is often contrasted with time reversibility, and the two are different. Hamiltonian flow is time reversible: reversing all momenta and the direction of time retraces the trajectory exactly. Recurrence is stronger in one sense and weaker in another: it does not require reversing anything, but it only asserts an eventual return to a neighbourhood, not an exact return and not a bound on the waiting time.
+
+\begin{clarification}{What the recurrence theorem does and does not assert}
+Recurrence is a measure-theoretic statement. It requires a finite invariant volume and does not provide a quantitative recurrence time; for macroscopic systems that time can exceed the age of the universe by an enormous factor. It also concerns a neighbourhood, not the exact state. The theorem is therefore not in conflict with the observed irreversibility of macroscopic systems, and it does not by itself establish that a particular trajectory returns. The source's wording ``will eventually return'' is to be read with these qualifications.
+\end{clarification}
+
+\section{The symplectic two-form}
+\source{Lecture18, p. 16}
+The matrix $J$ has a coordinate-free counterpart. Define the differential two-form
+\begin{equation}\label{eq:symplectic-form}
+ \omega=\sum_{i=1}^n\dd p_i\wedge\dd q_i .
+\end{equation}
+The wedge product $\dd p_i\wedge\dd q_i$ is an oriented element of area in the $(q_i,p_i)$ plane, so $\omega$ is the object that measures oriented areas and volumes in the $2n$-dimensional phase space. The source records three properties: $\omega$ is a differential two-form on phase space; it is invariant under the Hamiltonian flow; and this invariance leads directly to Liouville's theorem.
+
+\supplement The two-form is closed, $\dd\omega=0$, because its coefficients are constant. With $\omega$, Hamilton's equations can be written without coordinates: for every vector $\vect w$,
+\[
+ \omega(\dot{\vect X},\vect w)=-\dd H(\vect w),
+\]
+which is the coordinate-free form of $\dot{\vect X}=J\nabla H$. In the canonical coordinates used here the two descriptions are equivalent; the advantage of $\omega$ is that it makes the invariance under canonical transformations manifest.
+
+\section{The quadratic Lagrangian in matrix form}
+\label{sec:quadratic}
+\source{Lecture18, pp. 17--19}
+The electromagnetic example of Chapter~\ref{ch:17} is a special case of a general structure. Let $q$ be the column vector of coordinates and $\dot q$ the column vector of velocities. The most general Lagrangian quadratic in the velocities is
+\begin{equation}\label{eq:quadratic-L}
+ L(q,\dot q,t)=\tfrac12\dot q^{\mathsf T}T(q,t)\dot q+\dot q^{\mathsf T}a(q,t)+L_0(q,t),
+\end{equation}
+where $T$ is a symmetric matrix (the kinetic-energy inertia tensor), $a$ is a vector of linear velocity couplings, and $L_0$ is the velocity-independent part. In three Cartesian dimensions with a single mass $m$,
+\[
+ \tfrac12\dot q^{\mathsf T}T\dot q
+ =\tfrac12(\dot x\ \dot y\ \dot z)
+ \begin{pmatrix}m&0&0\\0&m&0\\0&0&m\end{pmatrix}
+ \begin{pmatrix}\dot x\\ \dot y\\ \dot z\end{pmatrix}
+ =\tfrac12m(\dot x^2+\dot y^2+\dot z^2),
+\]
+and $\dot q^{\mathsf T}a=\dot xa_x+\dot ya_y+\dot za_z$.
+
+The conjugate momentum vector is the gradient with respect to the velocity vector:
+\begin{equation}\label{eq:quadratic-momentum}
+ p=\pd{L}{\dot q}=T\dot q+a .
+\end{equation}
+To construct the Hamiltonian, invert this relation. Multiplying by $T^{-1}$,
+\begin{equation}
+ \dot q=T^{-1}(p-a),\qquad
+ \dot q^{\mathsf T}=(p-a)^{\mathsf T}T^{-1},
+\end{equation}
+where the second form uses the symmetry of $T$, which makes $T^{-1}$ symmetric as well. Then
+\begin{align}
+ H&=p^{\mathsf T}\dot q-L \notag\\
+ &=(p-a)^{\mathsf T}T^{-1}(p-a)
+ -\tfrac12(p-a)^{\mathsf T}T^{-1}T\,T^{-1}(p-a)-L_0 \notag\\
+ &=\tfrac12(p-a)^{\mathsf T}T^{-1}(p-a)-L_0(q,t).
+ \label{eq:quadratic-H}
+\end{align}
+In the middle term $T^{-1}T=\mathbb I$, so the two quadratic forms are identical and their difference leaves exactly one half.
+
+\begin{keyresult}{Quadratic Lagrangian and its Hamiltonian}
+\begin{equation}
+ L=\tfrac12\dot q^{\mathsf T}T\dot q+\dot q^{\mathsf T}a+L_0
+ \quad\Longrightarrow\quad
+ H=\tfrac12(p-a)^{\mathsf T}T^{-1}(p-a)-L_0 .
+\end{equation}
+Any linear velocity coupling $a(q,t)$ simply shifts the momentum in the Hamiltonian from $p$ to $p-a$.
+\end{keyresult}
+The electromagnetic case is recovered by the identifications
+\begin{equation}
+ T=m\,\mathbb I,\qquad a=e\vect A,\qquad L_0=-e\Phi,
+\end{equation}
+for which Eq.~\eqref{eq:quadratic-H} becomes
+\begin{equation}
+ H=\frac{(\vect p-e\vect A)^2}{2m}+e\Phi,
+\end{equation}
+exactly Eq.~\eqref{eq:em-hamiltonian} of Chapter~\ref{ch:17}. The shift $p\to p-e\vect A$ is the general phenomenon of which the electromagnetic canonical momentum is the familiar example.
+
+\begin{example}{The one-dimensional oscillator in matrix form (supplement)}
+For $T=m$, $a=0$, $L_0=-\tfrac12kx^2$, Eq.~\eqref{eq:quadratic-H} gives
+\[
+ H=\frac{p^2}{2m}+\tfrac12kx^2,
+\]
+which is the oscillator Hamiltonian of Eq.~\eqref{eq:osc-hamiltonian}. The matrix formulation reduces to the scalar Legendre transform of Section~16.2.
+\end{example}
+
+\begin{clarification}{The inertia matrix must be invertible and positive}
+Equation~\eqref{eq:quadratic-H} uses $T^{-1}$ and therefore assumes that the kinetic-energy matrix is invertible; for a physical kinetic energy it is positive definite, so this holds. The formula also assumes that $L$ is exactly quadratic in the velocities. For a relativistic particle $T$ depends on the velocity and is not a fixed matrix, and the inversion of the momentum map is nonlinear. The formula is therefore the nonrelativistic, velocity-quadratic case, not a statement about all Lagrangians.
+\end{clarification}
+
+\begin{connection}
+Hamilton's equations are a divergence-free flow generated by rotating the energy gradient with $J$; the flow preserves the symplectic two-form and the phase-space volume; and the quadratic Lagrangian shows that the electromagnetic momentum shift is the general effect of a linear velocity coupling. Matrix, fluid and differential form are the same structure in three languages.
+\end{connection}

@@ -1,0 +1,214 @@
+\chapter{Separation of variables and action--angle variables}
+\label{ch:24}
+\source{Lecture24, pp. 1--17}
+The Hamilton--Jacobi equation is compact but need not be easy to solve. In suitable coordinates, additive separation reduces it to ordinary differential equations and quadratures. Cyclic coordinates give particularly simple separated terms. For regular periodic motion, the characteristic function also generates action--angle variables, in which the action stays fixed and the angle advances uniformly.
+
+\section{Additive separation of the Hamilton--Jacobi equation}
+\label{sec:hj-separation}
+\source{Lecture24, pp. 1--4}
+For an autonomous system, first separate time once:
+\[
+ S(q,\alpha,t)=W(q,\alpha)-E(\alpha)t,\qquad
+ H(q,\partial_qW)=E(\alpha).
+\]
+Complete additive separation means that in the chosen coordinates there is a complete integral of the form
+\begin{equation}\label{eq:separated-w}
+ W(q,\alpha)=\sum_{i=1}^nW_i(q_i;\alpha_1,\ldots,\alpha_n).
+\end{equation}
+Then $p_i=\partial W_i/\partial q_i$ depends only on its own coordinate and on the shared constants. These constants need not be individual energy shares. One may choose them as $(E,\alpha_2,\ldots,\alpha_n)$ or choose another independent set with $E=E(\alpha)$.
+
+The elementary separation argument is an equality of the form
+\[
+ f_1(q_1,W_1';E)=g_1(q_2,\ldots,q_n,W_2',\ldots,W_n';E).
+\]
+If this holds throughout a coordinate patch with independent coordinates, both sides are independent of $q_1$ and of the remaining coordinates separately, and equal a separation constant. The first side supplies an ODE for $W_1$; repeat on the reduced equation when further separation is possible. Ultimately one obtains $n$ first-order ODEs whose solutions are quadratures. Together with the energy value there are $n$ independent constants, not $n$ extra constants in addition to energy.
+
+\begin{example}{An additive Cartesian potential}
+\source{Lecture24, p. 9}
+If $H=(p_1^2+p_2^2)/(2m)+V_1(q_1)+V_2(q_2)$, substitute $W=W_1+W_2$ and rearrange:
+\[
+ \frac{(W_1')^2}{2m}+V_1(q_1)
+ =E-\frac{(W_2')^2}{2m}-V_2(q_2)=\alpha.
+\]
+Therefore
+\[
+ W_1=\int^{q_1}\!\sigma_1\sqrt{2m[\alpha-V_1(s)]}\,\dd s,\qquad
+ W_2=\int^{q_2}\!\sigma_2\sqrt{2m[E-\alpha-V_2(s)]}\,\dd s,
+\]
+where $\sigma_i=\pm1$ selects a momentum branch. Two independent parameters are $E$ and $\alpha$; the second energy share is $E-\alpha$.
+\end{example}
+
+\section{The two-dimensional isotropic oscillator}
+\source{Lecture24, p. 5}
+For $H=H_1+H_2$, $H_i=p_i^2/(2m)+m\omega^2q_i^2/2$, choose the two independent parameters $E_1,E_2>0$. The total energy is $E=E_1+E_2$, and
+\[
+ S=\sum_{i=1}^2\left[W_i(q_i,E_i)-E_it\right],\qquad
+ W_i=\int_0^{q_i}\sqrt{2mE_i-m^2\omega^2s^2}\,\dd s.
+\]
+There is still just one total time term, $-(E_1+E_2)t$. Following the one-dimensional calculation gives, with local branches continued as needed,
+\[
+ \beta_i=\pd{S}{E_i}=\frac1\omega\arcsin(q_i/A_i)-t,\qquad
+ q_i=A_i\sin(\omega t+\theta_{i0}),\quad
+ A_i=\sqrt{\frac{2E_i}{m\omega^2}},\quad \theta_{i0}=\omega\beta_i.
+\]
+Equal frequencies make the configuration-space orbit closed. If $\delta=\theta_{20}-\theta_{10}$, eliminating time gives
+\begin{equation}\label{eq:isotropic-orbit}
+ \left(\frac{q_1}{A_1}\right)^2+
+ \left(\frac{q_2}{A_2}\right)^2-
+ 2\frac{q_1q_2}{A_1A_2}\cos\delta=\sin^2\delta.
+\end{equation}
+\begin{clarification}{Energy shares alone do not determine the orbit shape}
+The source associates line or circle limits with $E_1=E_2$. The relative phase also matters. A line occurs for $\delta=0$ or $\pi$ for any amplitude ratio. A nontrivial circle requires $A_1=A_2$ and $\delta=\pm\pi/2$. Other nondegenerate choices give ellipses. The constants $E_1/E_2$ and $\delta$ together determine the shape and orientation.
+\end{clarification}
+
+\section{Coordinate choice and the limits of separation}
+\source{Lecture24, pp. 6, 9--10}
+Separability is a property of a Hamiltonian \emph{in a coordinate system}. A potential that couples two Cartesian coordinates may simplify in coordinates adapted to its symmetry. A cyclic coordinate is the simplest example. Conversely, writing a sum ansatz for $W$ does not prove that it solves the equation; substitution must actually isolate the coordinate dependence.
+
+\begin{clarification}{Separation is a method with hypotheses}
+The source's claim that separation is the only general method is too strong: characteristic curves also construct local solutions, though solving them returns to Hamilton's equations. Its St\"ackel and coordinate-classification remarks require a specified metric, potential and coordinate family. They are not universal tests for arbitrary Hamiltonians. Here separability is verified by explicit substitution, as in Sections~24.1 and 24.4; those classifications are not used.
+\end{clarification}
+
+\Needspace{8\baselineskip}
+\section{Cyclic coordinates and the central-force reduction}
+\label{sec:cyclic-hj}
+\source{Lecture24, pp. 7--9}
+If $q_j$ is absent from an autonomous Hamiltonian, its conjugate momentum is constant, $p_j=\alpha_j$. Since $p_j=\partial W/\partial q_j$,
+\[
+ W=\alpha_jq_j+W_{\rm non}(q_{i\ne j};\alpha).
+\]
+With $s$ cyclic coordinates, sum the corresponding $s$ linear terms. Substituting into $H(q,\partial_qW)=E$ removes these coordinate arguments and leaves their momenta as parameters. The remaining equation involves $n-s$ coordinates; further additive separation still needs to be established.
+
+For planar central-force motion,
+\[
+ H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r),\qquad
+ W=p_\theta\theta+W_r(r;E,p_\theta).
+\]
+The radial Hamilton--Jacobi equation is
+\[
+ \frac{(W_r')^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r)=E,
+\]
+so, on a selected branch,
+\begin{equation}\label{eq:radial-hj}
+ W_r=\int^r\sigma_r\sqrt{2m[E-V(s)]-\frac{p_\theta^2}{s^2}}\,\dd s.
+\end{equation}
+The centrifugal barrier is exactly the term found by Routh reduction in Chapter~\ref{ch:19}. Hamilton--Jacobi theory additionally obtains time and the angular orbit by differentiating the same function:
+\begin{align}
+ \beta_E&=\pd{S}{E}=\int^r\frac{m}{p_r(s)}\,\dd s-t,\\
+ \beta_\theta&=\pd{S}{p_\theta}
+ =\theta-\int^r\frac{p_\theta}{s^2p_r(s)}\,\dd s.
+\end{align}
+These imply $\dot r=p_r/m$ and $\dd\theta/\dd r=p_\theta/(r^2p_r)$, agreeing with Hamilton's equations. The lower limits are fixed within the local patch; their choices shift the constants.
+
+\begin{clarification}{A cyclic momentum is not an energy share}
+The principal function contains the single term $-Et$. A term $\alpha_jq_j$ from a cyclic coordinate contributes no additional $-\alpha_jt$. Angular momentum, for example, has different dimensions from energy. The oscillator's expression $-\sum_iE_it$ is valid because those particular separation parameters are additive energy shares.
+\end{clarification}
+
+\section{Periodic motion and the action integral}
+\label{sec:action-definition}
+\source{Lecture24, pp. 11--14}
+For one autonomous degree of freedom, a regular periodic trajectory may be a libration, a closed loop with two turning points in the $(q,p)$ plane, or a rotation, a closed loop on a cylinder after identifying $q$ with $q+q_{\rm per}$. In the covering plane a rotating coordinate need not be bounded. A separatrix and an equilibrium are not regular periodic loops of this kind.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.9]
+\draw[->,navy] (-2.5,0)--(2.7,0) node[right]{$q$};
+\draw[->,navy] (0,-1.7)--(0,2.2) node[above]{$p$};
+\draw[teal,very thick] (0,0) ellipse (1.9 and 1.2);
+\draw[teal,thick,->] (0,1.2)--(0.6,1.14);
+\node[font=\small,navy] at (0,-2.1) {Libration: a loop in the plane};
+\begin{scope}[xshift=6.6cm]
+\draw[->,navy] (-0.5,0)--(5.4,0) node[right]{$q$};
+\draw[->,navy] (0,-0.35)--(0,2.2) node[above]{$p$};
+\draw[warm,very thick,domain=0:4.6,samples=70] plot (\x,{1.2+0.35*cos(360*\x/4.6)});
+\draw[warm,thick,->] (2.3,0.85)--(2.8,0.93);
+\draw[dashed,navy!45] (4.6,-0.15)--(4.6,1.9);
+\node[below,font=\small] at (4.6,-0.15) {$q_{\rm per}$};
+\node[font=\small,navy] at (2.3,-2.1) {Rotation: identify the two ends};
+\end{scope}
+\end{tikzpicture}
+\caption{Periodic motion, redrawn from Lecture24, p.~11: libration closes in the plane; rotation closes on the cylinder. The action follows one complete cycle.}
+\end{figure}
+
+Choose a consistent orientation for the cycle and define the normalized action
+\begin{equation}\label{eq:action-integral}
+ I(E)=\frac1{2\pi}\oint p(q,E)\,\dd q.
+\end{equation}
+The source calls this quantity $J$; here $I$ avoids confusion with the symplectic matrix $J$. The factor $1/(2\pi)$ makes its conjugate angle have period $2\pi$. For a libration followed in the physical direction, the integral is the positive enclosed area. With $p_\pm=\pm\sqrt{2m[E-V(q)]}$,
+\[
+ I=\frac1\pi\int_{q_-}^{q_+}\sqrt{2m[E-V(q)]}\,\dd q.
+\]
+The return leg uses $p_-$ and decreasing $q$, so its contribution adds rather than cancels. This branch orientation matters when converting a loop integral to an ordinary integral.
+
+If $E=E(I)$ is locally invertible, use a time-independent type-2 generator $W(q,I)$. Then
+\begin{equation}\label{eq:action-angle-rules}
+ p=\pd{W}{q},\qquad \phi=\pd{W}{I},\qquad K=H(I),\qquad
+ \dot I=0,\quad \dot\phi=\frac{\dd H}{\dd I}.
+\end{equation}
+Around one cycle, $\Delta\phi=2\pi$. Since
+\[
+ \Delta\phi=\oint\pd{}{q}\left(\pd{W}{I}\right)\dd q
+ =\frac{\partial}{\partial I}\oint p\,\dd q,
+\]
+integration gives $\oint p\,\dd q=2\pi I+\text{constant}$. Equation~\eqref{eq:action-integral} fixes the zero of action; for librations it naturally tends to zero as the loop shrinks. The multivalued increment of $W$ makes the angle advance rather than return to a single real-valued branch.
+
+\supplement A useful relation to the physical period $T(E)$ follows by differentiating $H(q,p(q,E))=E$ at fixed $q$:
+\[
+ \pd{p}{E}=\frac{1}{\partial_pH}=\frac1{\dot q},\qquad
+ \frac{\dd I}{\dd E}=\frac1{2\pi}\oint\frac{\dd q}{\dot q}=\frac{T(E)}{2\pi}.
+\]
+Thus $\dot\phi=\dd E/\dd I=2\pi/T$. For simple turning points the limiting integrals are well defined and the endpoint terms vanish in differentiating the action; the relation can fail as a regular chart at a separatrix, where the period may diverge.
+
+\section{The oscillator action and its angle}
+\source{Lecture24, pp. 14--16}
+For the oscillator, $A=\sqrt{2E/(m\omega^2)}$. Substituting $q=Au$ into the action integral gives
+\begin{align}
+ I&=\frac1\pi\int_{-A}^{A}\sqrt{2mE-m^2\omega^2q^2}\,\dd q\\
+ &=\frac{2E}{\pi\omega}\int_{-1}^{1}\sqrt{1-u^2}\,\dd u
+ =\frac{2E}{\pi\omega}\frac\pi2=\frac E\omega.
+\end{align}
+Consequently $H(I)=\omega I$ and $\phi(t)=\omega t+\phi_0$.
+On the positive-momentum branch, choose
+\[
+ W_+(q,I)=\int_0^q\sqrt{2m\omega I-m^2\omega^2s^2}\,\dd s.
+\]
+Differentiating at fixed $q$ gives
+\[
+ \phi=\pd{W_+}{I}=\int_0^q\frac{m\omega\,\dd s}{\sqrt{2m\omega I-m^2\omega^2s^2}}
+ =\arcsin\left(q\sqrt{\frac{m\omega}{2I}}\right).
+\]
+Continuing the angle across turning points yields
+\begin{keyresult}{Oscillator action--angle variables}
+\begin{equation}\label{eq:oscillator-action-angle}
+ q=\sqrt{\frac{2I}{m\omega}}\sin\phi,\qquad
+ p=\sqrt{2m\omega I}\cos\phi,\qquad
+ H=\omega I.
+\end{equation}
+Here $I>0$ and $\phi$ is defined modulo $2\pi$. These are the variables $P=I$, $Q=\phi$ obtained in Section~\ref{sec:oscillator-ct}, now derived from the cycle integral rather than guessed.
+\end{keyresult}
+\checked Differentiation verifies $\{q,p\}_{\phi,I}=1$ and $p=m\dot q$. The ellipse has semiaxes $\sqrt{2I/(m\omega)}$ and $\sqrt{2m\omega I}$, so its area is $2\pi I$. Also $\dd I/\dd E=1/\omega=T/(2\pi)$, independently checking the normalization.
+
+\begin{connection}
+Using $S=W(q,E)-Et$ gives a zero new Hamiltonian and the constant coordinate $\beta_E=\partial_ES$. Using $W(q,I)$ alone gives $K=H(I)$ and a moving angle. For the oscillator,
+\[
+ \phi=\partial_IW=\omega\partial_EW=\omega(t+\beta_E).
+\]
+The two constructions therefore differ by whether the known uniform motion is included in the coordinate transformation. They describe the same trajectories.
+\end{connection}
+
+\section{The semiclassical connection and its limits}
+\source{Lecture24, p. 17}
+The source ends with the historical Bohr--Sommerfeld prescription
+\[
+ \oint p\,\dd q=n h_{\rm P},\qquad I=n\hbar,\qquad h_{\rm P}=2\pi\hbar.
+\]
+Here $h_{\rm P}$ is Planck's constant, distinct from the Jacobi integral $h$ used earlier. This is a quantum prescription added to classical mechanics. Classical periodic motion itself permits a continuous range of action values.
+
+\begin{clarification}{Zero-point energy and the range of the WKB rule}
+The historical rule misses the oscillator's zero-point energy. For a one-dimensional bound state with two smooth simple turning points, leading WKB gives
+\[
+ \oint p\,\dd q=2\pi\hbar\left(n+\frac12\right),\qquad n=0,1,2,\ldots.
+\]
+Using $I=E/\omega$ gives $E_n=\hbar\omega(n+1/2)$, exact for the oscillator. WKB is generally approximate; other boundary structures need different phase corrections. These quantization rules require additional quantum input [R4].
+\end{clarification}
+

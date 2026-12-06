@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.13)  23 OCT 2026 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.10.13)  6 DEC 2026 10:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1421,47 +1421,51 @@ File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 al/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec.enc}{/usr/local/texliv
 e/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc}{/usr/local/texlive/2024
 /texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
-Package hyperref Info: Option `pageanchor' set `true' on input line 83.
+Package hyperref Info: Option `pageanchor' set `true' on input line 84.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.95pt on input line 84.
+(Font)              scaled to size 10.95pt on input line 85.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 20.74pt on input line 84.
+(Font)              scaled to size 20.74pt on input line 85.
 LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 
-88.
+87.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 File: t1ntxtt.fd 2012/04/20 v3.1
 )
 LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
-(Font)              scaled to size 10.95pt on input line 88.
+(Font)              scaled to size 10.95pt on input line 87.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ntxtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 10.95pt on input line 92.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 14.4pt on input line 96.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 14.4pt on input line 96.
+(Font)              scaled to size 10.95pt on input line 91.
  [1
 
 ]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 133.
- [2]
-(build/PHY5110_Notes.toc [3
+(Font)              scaled to size 14.4pt on input line 96.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 14.4pt on input line 96.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 9.0pt on input line 100.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 147.
+ [2
 
-] [4])
+]
+[3] (build/PHY5110_Notes.toc [4
+
+] [5] [6] [7] [8])
 \tf@toc=\write5
 \openout5 = `PHY5110_Notes.toc'.
 
- [5]
+ [9]
 Lecture 1.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 8.0pt on input line 153.
+(Font)              scaled to size 8.0pt on input line 168.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.1pt on input line 153.
+(Font)              scaled to size 6.1pt on input line 168.
 [1
 
 
@@ -1472,7 +1476,7 @@ Lecture 2.
 ] [4] [5]
 Lecture 3.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 366.
+(Font)              scaled to size 12.0pt on input line 373.
 [6
 
 ] [7] [8]
@@ -1485,7 +1489,7 @@ Lecture 5.
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+qhv on input line 6
-28.
+27.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/tex-gyre/ot1qhv.fd
 File: ot1qhv.fd 2009/09/25 v1.2 font definition file for OT1/qhv
 )
@@ -1505,12 +1509,12 @@ Lecture 7.
 ] [19] [20]
 Lecture 8.
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input lin
-e 946.
+e 931.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 946.
+(Font)              scaled to size 10.95pt on input line 931.
  [21
 
 {/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ts1.enc}] [22] [
@@ -1534,16 +1538,69 @@ Lecture 12.
 [43
 
 ] [44] [45] [46] [47] [48]
-Appendix A.
+Lecture 13.
 [49
 
 ] [50] [51] [52]
-Appendix B.
+Lecture 14.
 [53
 
-] [54] [55]
+] [54] [55] [56]
+Lecture 15.
+[57
+
+] [58] [59] [60] [61] [62]
+Lecture 16.
+[63
+
+] [64] [65] [66] [67] [68]
+Lecture 17.
+[69
+
+] [70] [71] [72] [73]
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.2pt on input line 3238.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 5.5pt on input line 3238.
+ [74] [75]
+Lecture 18.
+[76
+
+] [77] [78] [79] [80] [81] [82]
+Lecture 19.
+[83
+
+] [84] [85] [86] [87]
+Lecture 20.
+[88
+
+] [89] [90] [91] [92] [93]
+Lecture 21.
+[94
+
+] [95] [96] [97]
+Lecture 22.
+[98
+
+] [99] [100] [101]
+Lecture 23.
+[102
+
+] [103] [104] [105]
+Lecture 24.
+[106
+
+] [107] [108] [109] [110]
+Appendix A.
+[111
+
+] [112] [113] [114] [115] [116] [117] [118]
+Appendix B.
+[119
+
+] [120] [121] [122] [123] [124] [125] [126] [127]
 Appendix C.
-[56
+[128
 
 ] (build/PHY5110_Notes.aux)
  ***********
@@ -1551,16 +1608,16 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `PHY5110_Notes.out' has not changed.
-(rerunfilecheck)             Checksum: D491E52A0EB9EEAB0E0788088809C6F5;24449.
+(rerunfilecheck)             Checksum: 35DC9BF52793878CA815E50D54DC06D2;47663.
  ) 
 Here is how much of TeX's memory you used:
- 46893 strings out of 474116
- 1051598 string characters out of 5743681
- 2034187 words of memory out of 5000000
- 67782 multiletter control sequences out of 15000+600000
- 729799 words of font info for 365 fonts, out of 8000000 for 9000
+ 48702 strings out of 474116
+ 1082541 string characters out of 5743681
+ 2242491 words of memory out of 5000000
+ 68942 multiletter control sequences out of 15000+600000
+ 766804 words of font info for 469 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 93i,14n,99p,1010b,2137s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,14n,99p,1736b,2171s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXBMI.pfb></u
 sr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXBMI7.pfb></usr/l
 ocal/texlive/2024/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/local/t
@@ -1577,10 +1634,10 @@ b></usr/local/texlive/2024/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/
 local/texlive/2024/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/local/tex
 live/2024/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/local/texlive/2024
 /texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on build/PHY5110_Notes.pdf (62 pages, 519834 bytes).
+Output written on build/PHY5110_Notes.pdf (138 pages, 936466 bytes).
 PDF statistics:
- 1273 PDF objects out of 1440 (max. 8388607)
- 1136 compressed objects within 12 object streams
- 419 named destinations out of 1000 (max. 500000)
- 65893 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 2697 PDF objects out of 2984 (max. 8388607)
+ 2467 compressed objects within 25 object streams
+ 933 named destinations out of 1000 (max. 500000)
+ 76877 words of extra memory for PDF output out of 89155 (max. 10000000)
 

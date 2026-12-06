@@ -1,0 +1,652 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array}
+\usepackage{xcolor,enumitem,fancyhdr,needspace,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=teal!70!black,bookmarksnumbered]{hyperref}
+
+\definecolor{navy}{HTML}{19354B}
+\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{F0F5F8}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=2.4em,topsep=5pt}
+\allowdisplaybreaks[2]
+
+\ctexset{
+  section={format=\Large\bfseries\color{navy}},
+  subsection={format=\large\bfseries\color{navy}}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PHY5110\qquad 作业六\, 参考答案}
+\fancyhead[R]{\small 拉格朗日--哈密顿力学}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\td}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\EL}[2]{\frac{\dd}{\dd t}\pd{#1}{#2}-\pd{#1}{#2}}
+\newcommand{\ex}{\vct e_x}
+\newcommand{\ez}{\vct e_z}
+
+\tcbset{enhanced,breakable,boxrule=.5pt,arc=1mm,left=8pt,right=8pt,
+  top=6pt,bottom=6pt,before skip=9pt,after skip=9pt,fonttitle=\bfseries}
+\newtcolorbox{result}[1]{colback=pale,colframe=navy,title={#1}}
+\newtcolorbox{assume}[1]{colback=teal!3,colframe=teal,title={#1}}
+\newtcolorbox{remark}[1]{colback=orange!4,colframe=orange!60!black,title={#1}}
+
+\hypersetup{
+  pdftitle={PHY5110 作业六 参考答案},
+  pdfauthor={PHY5110},
+  pdfsubject={拉格朗日力学、哈密顿量、Legendre 变换、含时约束}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{navy} PHY5110\quad 作业六\quad 参考答案}\\[4pt]
+  {\large 拉格朗日方程、Legendre 变换与含时约束}
+\end{center}
+\vspace{-2pt}
+\hrule
+\vspace{8pt}
+
+\begin{assume}{符号、约定与假设}
+\begin{enumerate}
+  \item 题设螺旋节距常数记作 $c$，由 $h=c\theta$ 定义，量纲为长度。\textbf{本解答中的 $c$ 是几何长度参数，与相对论中的光速无关。}
+  \item 所有约束均为理想约束：无摩擦、无耗散，质点不脱离轨道（法向约束力可任意调节）。
+  \item 摆由不可伸长的轻质细杆与质点组成（理想单摆），长度为 $l$；质点在竖直平面内运动。
+  \item 圆柱为均匀实心圆柱，绕其几何对称轴转动，转动惯量 $I=\tfrac12 Ma^2$，转轴竖直。
+  \item 取竖直向上为 $+z$，重力加速度大小 $g$，势能零点均按题设图形所示取在 $z=0$ 处。
+  \item 角度均以弧度计，并取逆时针（自主轴看）为正方向；$\theta$ 的正方向在每题中另行注明。
+\end{enumerate}
+\end{assume}
+
+%======================================================================
+\section{题 1：抛物线上的滑块与单摆}
+
+\subsection*{(a) 拉格朗日量}
+
+取滑块的水平坐标 $x$ 与摆角 $\theta$ 为广义坐标（两个自由度）。滑块被约束在抛物线
+$z=ax^2$ 上，摆球悬挂于滑块下方。规定 $\theta$ 自\textbf{竖直向下方向}量起、
+向 $+x$ 一侧为正（与题图一致）。
+
+两质点的位置矢量（取 $\vct e_x,\vct e_z$ 为水平、竖直单位矢量）为
+\begin{align}
+  \vct r_M &= x\,\ex + ax^2\,\ez, \label{eq:1-rM}\\
+  \vct r_m &= \bigl(x+l\sin\theta\bigr)\ex
+            + \bigl(ax^2-l\cos\theta\bigr)\ez . \label{eq:1-rm}
+\end{align}
+对时间求导得速度
+\begin{align}
+  \dot{\vct r}_M &= \dot x\,\ex + 2ax\dot x\,\ez, \label{eq:1-vM}\\
+  \dot{\vct r}_m &= \bigl(\dot x+l\cos\theta\,\dot\theta\bigr)\ex
+                 + \bigl(2ax\dot x+l\sin\theta\,\dot\theta\bigr)\ez . \label{eq:1-vm}
+\end{align}
+于是
+\begin{align}
+  |\dot{\vct r}_M|^2 &= \bigl(1+4a^2x^2\bigr)\dot x^{\,2}, \label{eq:1-TM}\\
+  |\dot{\vct r}_m|^2 &= \bigl(1+4a^2x^2\bigr)\dot x^{\,2}
+    + l^2\dot\theta^{\,2}
+    + 2l\bigl(\cos\theta+2ax\sin\theta\bigr)\dot x\,\dot\theta . \label{eq:1-Tm}
+\end{align}
+
+\paragraph{动能.} 把 \eqref{eq:1-TM}、\eqref{eq:1-Tm} 代入
+$T=\tfrac12 M|\dot{\vct r}_M|^2+\tfrac12 m|\dot{\vct r}_m|^2$：
+\begin{equation}
+  T=\tfrac12(M+m)\bigl(1+4a^2x^2\bigr)\dot x^{\,2}
+   +\tfrac12 ml^2\dot\theta^{\,2}
+   + ml\bigl(\cos\theta+2ax\sin\theta\bigr)\dot x\,\dot\theta .
+  \label{eq:1-T}
+\end{equation}
+
+\paragraph{势能.} 滑块与摆球的高度分别为 $ax^2$ 与 $ax^2-l\cos\theta$，故
+\begin{equation}
+  V=Mg\,ax^2+mg\bigl(ax^2-l\cos\theta\bigr)
+   =(M+m)g\,ax^2-mgl\cos\theta .
+  \label{eq:1-V}
+\end{equation}
+
+\begin{result}{题 1(a) 结果：拉格朗日量}
+\begin{equation}
+  \boxed{
+  \begin{aligned}
+  L=T-V={}&\tfrac12(M+m)\bigl(1+4a^2x^2\bigr)\dot x^{\,2}
+          +\tfrac12 ml^2\dot\theta^{\,2}
+          +ml\bigl(\cos\theta+2ax\sin\theta\bigr)\dot x\dot\theta \\[2pt]
+         &-(M+m)g\,ax^2+mgl\cos\theta .
+  \end{aligned}}
+  \label{eq:1-L}
+\end{equation}
+\end{result}
+
+\subsection*{(b) 欧拉--拉格朗日方程}
+
+记
+\begin{equation}
+  A(x)\equiv(M+m)\bigl(1+4a^2x^2\bigr),\qquad
+  B\equiv ml^2,\qquad
+  C(x,\theta)\equiv ml\bigl(\cos\theta+2ax\sin\theta\bigr),
+  \label{eq:1-ABC}
+\end{equation}
+则 $L=\tfrac12 A\dot x^2+\tfrac12 B\dot\theta^2+C\dot x\dot\theta-V$。
+
+\paragraph{对 $x$ 的方程.} 先算
+\begin{align}
+  \pd{L}{\dot x} &= A\dot x+C\dot\theta,
+  \label{eq:1-px}\\
+  \pd{L}{x} &= \tfrac12 A'(x)\dot x^2+C_x\dot x\dot\theta-V_x \notag\\
+  &= 2(M+m)a^2x\dot x^2
+     +2mla\sin\theta\,\dot x\dot\theta
+     -2(M+m)gax ,
+  \qquad A'(x)=4(M+m)a^2x . \label{eq:1-dLdx}
+\end{align}
+而
+\begin{equation}
+  \td{}{t}\pd{L}{\dot x}
+  = A\ddot x+A'\dot x^2
+  +ml\Bigl[\bigl(-\sin\theta+2ax\cos\theta\bigr)\dot\theta^{\,2}
+    +2a\sin\theta\,\dot x\dot\theta
+    +\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot\theta\Bigr].
+  \label{eq:1-ddtpx}
+\end{equation}
+将 \eqref{eq:1-ddtpx}、\eqref{eq:1-dLdx} 代入
+$\EL{L}{x}=0$。注意 $\dot x\dot\theta$ 项（即 $2mla\sin\theta\,\dot x\dot\theta$）精确相消，
+并且 $A'\dot x^2$ 与 $\tfrac12 A'\dot x^2$ 合并为 $\tfrac12 A'\dot x^2$，得到
+\begin{equation}
+  \begin{aligned}
+  &(M+m)\bigl(1+4a^2x^2\bigr)\ddot x
+  +4(M+m)a^2x\dot x^2 \\
+  &\qquad +ml\bigl(2ax\cos\theta-\sin\theta\bigr)\dot\theta^{\,2}
+  +ml\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot\theta
+  +2(M+m)gax=0 .
+  \end{aligned}
+  \label{eq:1-Ex}
+\end{equation}
+
+\paragraph{对 $\theta$ 的方程.} 类似地
+\begin{align}
+  \pd{L}{\dot\theta} &= B\dot\theta+C\dot x
+   = ml^2\dot\theta+ml\bigl(\cos\theta+2ax\sin\theta\bigr)\dot x,
+  \label{eq:1-ptheta}\\
+  \pd{L}{\theta} &= ml\bigl(-\sin\theta+2ax\cos\theta\bigr)\dot x\dot\theta
+                   -mgl\sin\theta .
+  \label{eq:1-dLdtheta}
+\end{align}
+并且
+\begin{equation}
+  \td{}{t}\pd{L}{\dot\theta}
+  =ml^2\ddot\theta
+  +ml\Bigl[\bigl(-\sin\theta+2ax\cos\theta\bigr)\dot x\dot\theta
+   +2a\sin\theta\,\dot x^2
+   +\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot x\Bigr].
+  \label{eq:1-ddtptheta}
+\end{equation}
+代入 $\EL{L}{\theta}=0$，其中 $\dot x\dot\theta$ 项再次精确相消，两边约去 $ml$ 得
+\begin{equation}
+  l\ddot\theta
+  +\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot x
+  +2a\sin\theta\,\dot x^2
+  +g\sin\theta=0 .
+  \label{eq:1-Etheta}
+\end{equation}
+
+\begin{result}{题 1(b) 结果：运动方程}
+\begin{align}
+  &(M+m)\bigl(1+4a^2x^2\bigr)\ddot x
+   +4(M+m)a^2x\dot x^2 \notag\\
+  &\qquad\qquad +ml\bigl(2ax\cos\theta-\sin\theta\bigr)\dot\theta^{\,2}
+   +ml\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot\theta
+   +2(M+m)gax=0, \label{eq:1-ELx}\\
+  &l\ddot\theta
+   +\bigl(\cos\theta+2ax\sin\theta\bigr)\ddot x
+   +2a\sin\theta\,\dot x^2
+   +g\sin\theta=0 . \label{eq:1-ELtheta}
+\end{align}
+\end{result}
+
+\begin{remark}{极限校验}
+\begin{enumerate}
+  \item 令 $m\to0$（撤去摆），\eqref{eq:1-ELx} 化为
+        $(1+4a^2x^2)\ddot x+4a^2x\dot x^2+2gax=0$，
+        正是单个滑块沿抛物线 $z=ax^2$ 滑动的标准方程。
+  \item 令 $M\to\infty$ 且 $x=0$（滑块固定于原点）、$a\to0$（抛物线退化为水平直线），
+        则 $\ddot x=0$，\eqref{eq:1-ELtheta} 化为单摆方程
+        $l\ddot\theta+g\sin\theta=0$。
+\end{enumerate}
+量纲：$a$ 具有长度的倒数这一量纲（$z=ax^2$），故 $a\dot x^2$ 与 $a^2x\dot x^2$
+均为加速度量纲，与 $l\ddot\theta$ 一致。
+\end{remark}
+
+\subsection*{(c) 哈密顿量（Legendre 变换）}
+
+由 \eqref{eq:1-ABC}，动能是关于 $(\dot x,\dot\theta)$ 的二次型，质量矩阵为
+\begin{equation}
+  \mathsf M(x,\theta)=
+  \begin{pmatrix} A & C\\ C & B\end{pmatrix},
+  \qquad
+  A=(M+m)(1+4a^2x^2),\quad B=ml^2,\quad C=ml(\cos\theta+2ax\sin\theta).
+  \label{eq:1-mass}
+\end{equation}
+广义动量
+\begin{equation}
+  p_x=\pd{L}{\dot x}=A\dot x+C\dot\theta,
+  \qquad
+  p_\theta=\pd{L}{\dot\theta}=C\dot x+B\dot\theta .
+  \label{eq:1-p}
+\end{equation}
+其行列式
+\begin{equation}
+  D\equiv AB-C^2
+  =ml^2\Bigl[(M+m)\bigl(1+4a^2x^2\bigr)-m\bigl(\cos\theta+2ax\sin\theta\bigr)^2\Bigr].
+  \label{eq:1-D}
+\end{equation}
+可以证明 $D>0$：把中括号看作 $x$ 的二次式，其判别式为 $-16a^2M(M+m)<0$，而首项系数
+$4a^2(M+m\cos^2\theta)>0$，故中括号恒正，质量矩阵正定，Legendre 变换可逆。
+
+由 \eqref{eq:1-p} 反解速度
+\begin{equation}
+  \dot x=\frac{Bp_x-Cp_\theta}{D},
+  \qquad
+  \dot\theta=\frac{Ap_\theta-Cp_x}{D}.
+  \label{eq:1-qdot}
+\end{equation}
+于是
+\begin{equation}
+  H=p_x\dot x+p_\theta\dot\theta-L
+  =\frac{1}{2}\bigl(p_x,p_\theta\bigr)\mathsf M^{-1}
+   \begin{pmatrix}p_x\\ p_\theta\end{pmatrix}+V
+  =\frac{Bp_x^2-2Cp_xp_\theta+Ap_\theta^2}{2D}+V .
+  \label{eq:1-Hgen}
+\end{equation}
+这里用到 $T$ 是速度的齐次二次型、$V$ 与速度无关，故 $p\cdot\dot q-L=T+V$。
+
+\begin{result}{题 1(c) 结果：哈密顿量}
+\begin{equation}
+  \boxed{
+  \begin{aligned}
+  H={}&\frac{ml^2p_x^2-2ml\bigl(\cos\theta+2ax\sin\theta\bigr)p_xp_\theta
+          +(M+m)(1+4a^2x^2)\,p_\theta^2}
+        {2ml^2\Bigl[(M+m)(1+4a^2x^2)-m\bigl(\cos\theta+2ax\sin\theta\bigr)^2\Bigr]}\\[3pt]
+  &+(M+m)g\,ax^2-mgl\cos\theta .
+  \end{aligned}}
+  \label{eq:1-H}
+\end{equation}
+\end{result}
+
+\begin{remark}{守恒性}
+$L$ 不显含时间 $t$，且 $T$ 为速度的齐次二次型、$V$ 不含速度，因此
+$H=T+V=E$ 就是系统的总机械能，沿真实运动守恒。
+\end{remark}
+
+%======================================================================
+\section{题 2：自由转动的圆柱与螺旋槽}
+
+\subsection*{(a) 拉格朗日量}
+
+设圆柱绕竖直轴的绝对转角为 $\phi$，质点相对圆柱的方位角为 $\theta$。
+则质点在实验室系中的绝对方位角为 $\phi+\theta$。取 $z=0$ 为圆柱顶端，
+螺旋槽满足「下降高度 $h=c\theta$」，即
+\begin{equation}
+  z=-c\,\theta .
+  \label{eq:2-z}
+\end{equation}
+质点在实验室系中的位置与速度（$a$ 为圆柱半径，$\dot z=-c\dot\theta$）：
+\begin{align}
+  \vct r &= a\cos(\phi+\theta)\,\vct e_X+a\sin(\phi+\theta)\,\vct e_Y-c\theta\,\ez,
+  \label{eq:2-r}\\
+  \dot{\vct r} &= -a(\dot\phi+\dot\theta)\sin(\phi+\theta)\,\vct e_X
+                 +a(\dot\phi+\dot\theta)\cos(\phi+\theta)\,\vct e_Y
+                 -c\dot\theta\,\ez, \label{eq:2-v}\\
+  |\dot{\vct r}|^2 &= a^2(\dot\phi+\dot\theta)^2+c^2\dot\theta^{\,2}.
+  \label{eq:2-v2}
+\end{align}
+圆柱为均匀实心圆柱，绕自身轴的转动惯量
+\begin{equation}
+  I=\tfrac12 Ma^2 .
+  \label{eq:2-I}
+\end{equation}
+系统动能为
+\begin{equation}
+  T=\tfrac12 I\dot\phi^{\,2}
+   +\tfrac12 m\Bigl[a^2(\dot\phi+\dot\theta)^2+c^2\dot\theta^{\,2}\Bigr],
+  \label{eq:2-T}
+\end{equation}
+势能（取顶端 $z=0$）为 $V=mgz=-mgc\theta$。
+
+\begin{result}{题 2(a) 结果：拉格朗日量}
+\begin{equation}
+  \boxed{
+  L=\tfrac12 I\dot\phi^{\,2}
+   +\tfrac12 m\Bigl[a^2(\dot\phi+\dot\theta)^2+c^2\dot\theta^{\,2}\Bigr]
+   +mgc\,\theta }
+  \label{eq:2-L}
+\end{equation}
+等价地，展开合并 $\dot\phi^{\,2}$ 与 $\dot\phi\dot\theta$ 项：
+\begin{equation}
+  L=\tfrac12\bigl(I+ma^2\bigr)\dot\phi^{\,2}
+   +ma^2\dot\phi\dot\theta
+   +\tfrac12 m\bigl(a^2+c^2\bigr)\dot\theta^{\,2}
+   +mgc\,\theta .
+  \label{eq:2-Lexp}
+\end{equation}
+\end{result}
+
+\subsection*{(b) 求解运动}
+
+\paragraph{循环坐标与角动量守恒.} $L$ 不显含 $\phi$，故
+\begin{equation}
+  p_\phi=\pd{L}{\dot\phi}
+   =\bigl(I+ma^2\bigr)\dot\phi+ma^2\dot\theta=\text{常量}.
+  \label{eq:2-pphi}
+\end{equation}
+由初始条件「从顶端由静止释放」$\dot\phi(0)=\dot\theta(0)=0$，得
+\begin{equation}
+  p_\phi=0
+  \quad\Longrightarrow\quad
+  \dot\phi=-\frac{ma^2}{I+ma^2}\,\dot\theta
+  \equiv-\lambda\,\dot\theta,
+  \qquad
+  \lambda\equiv\frac{ma^2}{I+ma^2}=\frac{2m}{M+2m}.
+  \label{eq:2-lambda}
+\end{equation}
+这正是绕竖直轴的总角动量守恒（无外力矩）。
+
+\paragraph{$\theta$ 的方程.} 对 $\theta$ 用欧拉--拉格朗日方程：
+\begin{align}
+  \pd{L}{\dot\theta}&=ma^2\dot\phi+m(a^2+c^2)\dot\theta,
+  \qquad
+  \pd{L}{\theta}=mgc,\\
+  &\Longrightarrow\quad
+  ma^2\ddot\phi+m(a^2+c^2)\ddot\theta=mgc .
+  \label{eq:2-Etheta}
+\end{align}
+\eqref{eq:2-pphi} 求导给出 $\bigl(I+ma^2\bigr)\ddot\phi+ma^2\ddot\theta=0$，
+即 $\ddot\phi=-\lambda\ddot\theta$。代入 \eqref{eq:2-Etheta}：
+\begin{equation}
+  \Bigl[m(a^2+c^2)-\frac{m^2a^4}{I+ma^2}\Bigr]\ddot\theta=mgc .
+  \label{eq:2-kin}
+\end{equation}
+记
+\begin{equation}
+  \alpha\equiv a^2+c^2-\frac{ma^4}{I+ma^2}
+        =c^2+\frac{a^2I}{I+ma^2}
+        =c^2+\frac{Ma^2}{M+2m}>0,
+  \label{eq:2-alpha}
+\end{equation}
+则
+\begin{equation}
+  \ddot\theta=\frac{gc}{\alpha}\equiv\kappa=\text{常量}.
+  \label{eq:2-kappa}
+\end{equation}
+即 $\theta$ 作匀角加速运动。结合 $\ddot\phi=-\lambda\kappa$ 与初始条件
+$\theta(0)=0,\ \dot\theta(0)=0,\ \phi(0)=0,\ \dot\phi(0)=0$，积分得
+\begin{result}{题 2(b) 结果：运动解}
+\begin{align}
+  \theta(t)&=\tfrac12\kappa t^2,
+  \qquad
+  \dot\theta(t)=\kappa t,
+  \qquad
+  \kappa=\frac{gc}{c^2+\dfrac{Ma^2}{M+2m}},\label{eq:2-theta}\\[3pt]
+  \phi(t)&=-\lambda\,\theta(t)
+   =-\frac{m}{M/2+m}\,\theta(t)
+   =-\frac{2m}{M+2m}\,\theta(t),
+  \qquad
+  \lambda=\frac{2m}{M+2m},\label{eq:2-phi}\\[3pt]
+  z(t)&=-c\,\theta(t)=-\tfrac12 c\kappa t^2 .
+  \label{eq:2-zt}
+\end{align}
+\end{result}
+
+\paragraph{两个守恒量的直接校验.}
+（i）总角动量 $L_z=I\dot\phi+ma^2(\dot\phi+\dot\theta)=(I+ma^2)\dot\phi+ma^2\dot\theta=0$，满足。
+（ii）总能量（初始为零）：
+\begin{equation}
+  E=\tfrac12 I\dot\phi^2+\tfrac12 m\bigl[a^2(\dot\phi+\dot\theta)^2+c^2\dot\theta^2\bigr]-mgc\theta
+   =\tfrac12 m\alpha\,\dot\theta^{\,2}-mgc\theta .
+  \label{eq:2-E}
+\end{equation}
+把 \eqref{eq:2-theta} 代入并用 $\dot\theta^{\,2}=2\kappa\theta$、$\alpha\kappa=gc$，
+得 $E=\tfrac12 m\alpha\cdot2\kappa\theta-mgc\theta=0$，与初值一致。
+
+\begin{remark}{物理解释}
+总动能可写成 $T=\tfrac12 m\alpha\dot\theta^{\,2}$，故 $\alpha$ 是 $\dot\theta$ 的有效惯量系数。
+圆柱可自由反向退让：给定 $\dot\theta$ 时，质点的实验室方位速度为
+$a(\dot\phi+\dot\theta)=a\dot\theta\,I/(I+ma^2)$，被抵消掉一部分，质点自身动能较小；
+要把同样的重力势能 $mgc\theta$ 转化为动能，就需要更大的 $\dot\theta$。
+当 $M\to\infty$（$I\to\infty$）时 $\alpha\to a^2+c^2$，退化为固定螺旋槽的结果。
+\end{remark}
+
+\subsection*{(c) 哈密顿量（Legendre 变换）}
+
+质量矩阵为
+\begin{equation}
+  \mathsf M=
+  \begin{pmatrix}
+    I+ma^2 & ma^2\\[2pt]
+    ma^2 & m(a^2+c^2)
+  \end{pmatrix},
+  \qquad
+  \Delta\equiv\det\mathsf M
+  =m\bigl[I(a^2+c^2)+ma^2c^2\bigr]>0 .
+  \label{eq:2-M}
+\end{equation}
+广义动量
+\begin{equation}
+  p_\phi=\bigl(I+ma^2\bigr)\dot\phi+ma^2\dot\theta,
+  \qquad
+  p_\theta=ma^2\dot\phi+m(a^2+c^2)\dot\theta .
+  \label{eq:2-p}
+\end{equation}
+反解
+\begin{equation}
+  \dot\phi=\frac{m(a^2+c^2)p_\phi-ma^2p_\theta}{\Delta},
+  \qquad
+  \dot\theta=\frac{-ma^2p_\phi+(I+ma^2)p_\theta}{\Delta}.
+  \label{eq:2-qdot}
+\end{equation}
+由于 $T$ 为速度的齐次二次型，$H=T+V$：
+\begin{result}{题 2(c) 结果：哈密顿量}
+\begin{equation}
+  \boxed{
+  H=\frac{m(a^2+c^2)\,p_\phi^2-2ma^2\,p_\phi p_\theta+(I+ma^2)\,p_\theta^2}
+          {2m\bigl[I(a^2+c^2)+ma^2c^2\bigr]}
+   -mgc\,\theta .}
+  \label{eq:2-H}
+\end{equation}
+利用 $p_\phi=0$ 可约化为
+\begin{equation}
+  H=\frac{(I+ma^2)\,p_\theta^2}{2m\bigl[I(a^2+c^2)+ma^2c^2\bigr]}-mgc\,\theta,
+  \qquad
+  p_\theta=m\alpha\,\dot\theta .
+  \label{eq:2-Hred}
+\end{equation}
+\end{result}
+
+\begin{remark}{守恒性}
+$L$ 不显含 $t$，$T$ 为速度齐次二次型，故 $H=T+V=E$，沿运动守恒；
+这也与 (b) 中 $E=0$ 的校验一致。$p_\phi$ 同样守恒。
+\end{remark}
+
+%======================================================================
+\section{题 3：圆柱被强制匀速转动}
+
+\noindent
+现令圆柱的转角被外力矩强制为 $\phi(t)=\omega t$（$\omega$ 为常量），
+质点仍沿同一螺旋槽无摩擦滑动。此时系统只剩一个自由度，但\textbf{约束含时}，
+因此不同参考系中的哈密顿量须分别构造。
+
+\subsection*{(a) 惯性系中的哈密顿量}
+
+在惯性系中取质点的\textbf{绝对方位角} $\Phi$ 为广义坐标（$\Phi$ 为惯性坐标）。
+由螺旋槽约束，$\theta=\Phi-\phi=\Phi-\omega t$，故
+\begin{equation}
+  z=-c\theta=-c(\Phi-\omega t).
+  \label{eq:3-z}
+\end{equation}
+质点在惯性系中的位置与速度：
+\begin{align}
+  \vct r&=a\cos\Phi\,\vct e_X+a\sin\Phi\,\vct e_Y-c(\Phi-\omega t)\,\ez,
+  \label{eq:3-r}\\
+  \dot{\vct r}&=-a\dot\Phi\sin\Phi\,\vct e_X+a\dot\Phi\cos\Phi\,\vct e_Y
+                -c(\dot\Phi-\omega)\,\ez,\\
+  |\dot{\vct r}|^2&=a^2\dot\Phi^{\,2}+c^2(\dot\Phi-\omega)^2 .
+  \label{eq:3-v2}
+\end{align}
+势能 $V=mgz=-mgc(\Phi-\omega t)$，于是
+\begin{result}{题 3(a) 结果：惯性系}
+\begin{equation}
+  \boxed{
+  L_{\rm in}=\tfrac12 m\Bigl[a^2\dot\Phi^{\,2}+c^2(\dot\Phi-\omega)^2\Bigr]
+  +mgc\,(\Phi-\omega t) .}
+  \label{eq:3-Lin}
+\end{equation}
+\end{result}
+
+由 \eqref{eq:3-Lin} 得广义动量与哈密顿量：
+\begin{align}
+  p_\Phi&=\pd{L_{\rm in}}{\dot\Phi}=m\bigl(a^2+c^2\bigr)\dot\Phi-mc^2\omega,
+  \label{eq:3-pPhi}\\
+  H_{\rm in}&=p_\Phi\dot\Phi-L_{\rm in}
+  =\boxed{\frac{\bigl(p_\Phi+mc^2\omega\bigr)^2}{2m(a^2+c^2)}
+  -\tfrac12 mc^2\omega^2-mgc\,\Phi+mgc\,\omega t .}
+  \label{eq:3-Hin}
+\end{align}
+
+\subsection*{(b) 随圆柱转动系中的哈密顿量}
+
+在随圆柱以角速度 $\omega$ 转动的参考系中，螺旋槽静止，取\textbf{相对角} $\theta$
+为广义坐标。质点在转动系中的位置为
+$\vct r'=a\cos\theta\,\vct e_{X'}+a\sin\theta\,\vct e_{Y'}-c\theta\,\ez$。
+转动系的基矢以 $\vct\Omega=\omega\ez$ 转动，故质点在惯性系中的速度为
+$\dot{\vct r}=\dot{\vct r}'+\vct\Omega\times\vct r'$，其模平方为
+\begin{equation}
+  |\dot{\vct r}|^2=a^2(\omega+\dot\theta)^2+c^2\dot\theta^{\,2}.
+  \label{eq:3-v2rot}
+\end{equation}
+于是
+\begin{result}{题 3(b) 结果：转动系}
+\begin{equation}
+  \boxed{
+  L_{\rm rot}=\tfrac12 m\Bigl[a^2(\omega+\dot\theta)^2+c^2\dot\theta^{\,2}\Bigr]
+  +mgc\,\theta .}
+  \label{eq:3-Lrot}
+\end{equation}
+广义动量与哈密顿量：
+\begin{align}
+  p_\theta&=\pd{L_{\rm rot}}{\dot\theta}=m\bigl(a^2+c^2\bigr)\dot\theta+ma^2\omega,
+  \label{eq:3-ptheta}\\
+  H_{\rm rot}&=p_\theta\dot\theta-L_{\rm rot}
+  =\boxed{\frac{\bigl(p_\theta-ma^2\omega\bigr)^2}{2m(a^2+c^2)}
+  -\tfrac12 ma^2\omega^2-mgc\,\theta .}
+  \label{eq:3-Hrot}
+\end{align}
+\end{result}
+
+\begin{remark}{两种描述的代换关系}
+两式给出的是同一个物理系统在同一轨迹上的拉格朗日量：把
+$\Phi=\theta+\omega t,\ \dot\Phi=\dot\theta+\omega$ 代入 \eqref{eq:3-Lin}
+即得 \eqref{eq:3-Lrot}。相应地 $p_\Phi=p_\theta\equiv p$，且
+\begin{equation}
+  H_{\rm in}=H_{\rm rot}+\omega p .
+  \label{eq:3-rel}
+\end{equation}
+这是因为坐标变换 $\Phi=\theta+\omega t$ 含时，哈密顿量在含时正则变换下不保持形式不变。
+\end{remark}
+
+\subsection*{(c) 哈密顿量的物理性质与守恒性}
+
+\paragraph{惯性系 \eqref{eq:3-Hin}.}
+$H_{\rm in}$ \textbf{显含时间} $t$（通过项 $+mgc\,\omega t$），所以
+\begin{equation}
+  \frac{\dd H_{\rm in}}{\dd t}
+  =\pd{H_{\rm in}}{t}
+  =mgc\,\omega
+  =-\pd{L_{\rm in}}{t}\neq 0 .
+  \label{eq:3-dHin}
+\end{equation}
+故 $H_{\rm in}$ \textbf{不守恒}。
+
+它\textbf{不是}质点的机械能：因约束含时（rheonomic），
+\begin{equation}
+  E=T+V=\tfrac12 m\Bigl[a^2\dot\Phi^{\,2}+c^2(\dot\Phi-\omega)^2\Bigr]
+   -mgc(\Phi-\omega t),
+  \label{eq:3-Ein}
+\end{equation}
+而 $H_{\rm in}=p_\Phi\dot\Phi-L_{\rm in}$ 中含线性于 $\dot\Phi$ 的项，
+$T$ 不是 $\dot\Phi$ 的齐次二次型，故 $H_{\rm in}\neq E$。物理上，旋转的螺旋槽对质点施加法向力，
+该力在惯性系中对质点做功率 $P=mgc\,\omega a^2/(a^2+c^2)\neq0$，
+质点机械能本身也不守恒：
+\begin{equation}
+  \frac{\dd E}{\dd t}
+  =\frac{mgc\,\omega\,a^2}{a^2+c^2}\neq 0 .
+  \label{eq:3-dE}
+\end{equation}
+（推导：$\ddot\Phi=gc/(a^2+c^2)$，直接对 \eqref{eq:3-Ein} 求导即得。）
+因此 $H_{\rm in}$ 只是含时约束下的 Legendre 变换结果，
+既不等于能量，也不是运动常数。
+
+\paragraph{转动系 \eqref{eq:3-Hrot}.}
+$H_{\rm rot}$ \textbf{不显含时间}（$\partial L_{\rm rot}/\partial t=0$），故
+\begin{equation}
+  \frac{\dd H_{\rm rot}}{\dd t}=0,
+  \label{eq:3-dHrot}
+\end{equation}
+即 $H_{\rm rot}$ \textbf{守恒}。它是旋转系中的哈密顿量，等价于
+雅可比积分（Jacobi integral）：
+\begin{equation}
+  H_{\rm rot}=E-\omega L_z,
+  \qquad
+  L_z=ma^2(\omega+\dot\theta),
+  \label{eq:3-jacobi}
+\end{equation}
+其中 $E=\tfrac12 m[a^2(\omega+\dot\theta)^2+c^2\dot\theta^2]-mgc\theta$ 为机械能。
+又因径向坐标 $r=a$ 固定，离心势为常数，故
+\begin{equation}
+  \begin{aligned}
+  H_{\rm rot}&=T_{\rm rot}+V-\tfrac12 ma^2\omega^2,\\
+  T_{\rm rot}&=\tfrac12 m(a^2+c^2)\dot\theta^{\,2},
+  \end{aligned}
+  \label{eq:3-HrotE}
+\end{equation}
+即旋转系中的「能量」。圆柱被强制转动时，只有扣除 $\omega L_z$ 的组合才守恒。
+这里的常数 $-\tfrac12 ma^2\omega^2$ 可并入势能零点，不影响 $\theta$ 的动力学。
+
+\paragraph{两系的运动方程一致.}
+由 \eqref{eq:3-Hrot} 的哈密顿方程或直接在 \eqref{eq:3-Lrot} 上写 E-L 方程：
+\begin{equation}
+  m(a^2+c^2)\ddot\theta=mgc
+  \quad\Longrightarrow\quad
+  \ddot\theta=\frac{gc}{a^2+c^2},
+  \label{eq:3-EOM}
+\end{equation}
+即质点沿槽作匀角加速下滑，$\theta(t)=\tfrac12\dfrac{gc}{a^2+c^2}t^2$（自顶端静止释放）。
+惯性系中 $\ddot\Phi=\ddot\theta$，故 $\Phi(t)=\omega t+\theta(t)$；两系给出同一条世界线。
+
+\begin{result}{题 3(c) 结论}
+\begin{enumerate}
+  \item \textbf{惯性系} $H_{\rm in}$：显含 $t$，$\dd H_{\rm in}/\dd t=mgc\omega\neq0$，
+        \textbf{不守恒}；且 $H_{\rm in}\neq E$，不是机械能。
+  \item \textbf{转动系} $H_{\rm rot}$：不显含 $t$，$\dd H_{\rm rot}/\dd t=0$，
+        \textbf{守恒}；它是雅可比积分 $H_{\rm rot}=E-\omega L_z$，
+        即旋转系中的能量（相差常数 $\tfrac12 ma^2\omega^2$）。
+  \item 两者关系 $H_{\rm in}=H_{\rm rot}+\omega p$，差异纯粹来自含时坐标变换
+        $\Phi=\theta+\omega t$，并非物理矛盾。
+  \item 当 $\omega=0$ 时 $H_{\rm in}=H_{\rm rot}$ 且都等于守恒的机械能，
+        回到定常约束的通常结论。
+\end{enumerate}
+\end{result}
+
+\begin{remark}{与题 2 的对照}
+题 2 中圆柱自由转动，$\theta$ 的有效加速度为 $gc/\alpha$，其中
+$\alpha=c^2+Ma^2/(M+2m)$，显然 $\alpha<a^2+c^2$；题 3 中圆柱被强制匀速转动，
+$\theta$ 的加速度为 $gc/(a^2+c^2)$，比题 2 小。这不是矛盾：
+题 2 的圆柱会反向退让，使质点能以更大的 $\dot\theta$ 下滑；
+题 3 的圆柱转速被外部锁定，螺旋槽对质点做功的功率被外部机构吸收/提供。
+\end{remark}
+
+\end{document}
