@@ -1,0 +1,61 @@
+PASS log bracket
+PASS boundary q
+PASS boundary p
+PASS F3 q
+PASS F3 P
+PASS rotation F1 p
+PASS rotation F1 P
+PASS rotation F2 p
+PASS rotation F2 Q
+PASS bead kinetic form
+PASS bead x equation
+PASS bead angle equation
+PASS bead determinant
+PASS quadratic inversion
+PASS sphere theta
+PASS sphere azimuth
+PASS central orbit curvature
+PASS double pendulum 1
+PASS double pendulum 2
+PASS driven pivot
+PASS pivot energy correction
+PASS free helix inertia
+PASS helix frame shift
+PASS helix Jacobi integral
+PASS oscillator propagator
+PASS oscillator log
+PASS Lie second derivative
+PASS constant acceleration
+PASS Jacobi identity
+PASS product identity
+PASS nonlinear bracket
+PASS nonlinear oscillator
+PASS HJ oscillator
+PASS HJ beta
+PASS HJ y derivative
+PASS HJ energy derivative
+PASS HJ horizontal derivative
+PASS separated polar HJ
+PASS boost interval
+PASS Doppler ratio squared
+PASS stick collision mass
+PASS electric orbit
+PASS electric vertical trajectory
+PASS turning point inner
+PASS turning point outer
+PASS mock bead accelerations
+PASS mock bead potential
+PASS mock cone momentum
+PASS mock radial frequency
+PASS mock oscillator energy
+PASS mock Doppler
+PASS mock projectile range
+PASS Lorentz force all four components
+PASS four-force orthogonality
+PASS numerical mock oscillator
+PASS mock centrifugal force
+PASS mock constant acceleration
+PASS mock cone tension
+PASS mock apex
+PASS van der Pol average
+60 checks passed

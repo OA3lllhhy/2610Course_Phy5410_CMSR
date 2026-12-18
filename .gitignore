@@ -1,1 +1,7 @@
 *tmp
+.DS_Store
+.venv/
+__pycache__/
+*.synctex.gz
+/Exam_Review/Final/build/
+/Hamiltonian_Supplement/build/

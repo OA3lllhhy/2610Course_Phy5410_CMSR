@@ -1,0 +1,43 @@
+PASS P1 derivative with respect to q
+PASS P1 derivative with respect to t
+PASS P1 derivative with respect to alpha
+PASS P1 time-dependent HJ residual
+PASS P1 mixed Hessian is nonzero on sin(omega t) != 0
+PASS P1 parameter equation produces the trajectory
+PASS P1 momentum from S_q
+PASS P1 Hamilton coordinate equation
+PASS P1 Hamilton momentum equation
+PASS P1 initial-position limit
+PASS P1 initial-momentum limit
+PASS P1 conserved energy
+PASS P2 vertical quadrature derivative
+PASS P2 quadrature energy derivative
+PASS P2 quadrature horizontal-momentum derivative
+PASS P2 separated HJ residual
+PASS P2 mixed Hessian on the positive branch
+PASS P2 beta_E has the required constant value
+PASS P2 beta_a has the required constant value
+PASS P2 trajectory recovers the vertical energy equation
+PASS P2 horizontal Hamilton equation
+PASS P2 vertical Hamilton equation
+PASS P2 gravity force equation
+PASS P2 global time-dependent complete integral
+PASS P2 global generator constant a relation
+PASS P2 global generator constant b relation
+PASS P2 global mixed Hessian remains identity at the apex
+PASS P2 elimination of time gives the orbit
+PASS P3 multiply-and-rearrange separation identity
+PASS P3 separated squared momenta solve HJ for arbitrary real k
+PASS P3 separation constant is conserved
+PASS P3 theta momentum is generally not conserved
+PASS P3 radial energy derivative
+PASS P3 radial separation-constant derivative
+PASS P3 angular separation-constant derivative
+PASS P3 complete-integral mixed Hessian
+PASS P3 radial quadratic completes the square
+PASS P3 radial rational decomposition
+PASS P3 explicit angular primitive after cosine-sine substitution
+PASS P3 explicit radial primitive on the stated real branch
+
+40 HW10 symbolic checks passed.
+Scope: stated local branches; no assertion about marking policy or global single-valuedness.

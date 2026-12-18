@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796525608.25208 "main.tex" "build/main.pdf" "main" 1796525615.66788 0
+["pdflatex"] 1797303468.71215 "main.tex" "build/main.pdf" "main" 1797303477.90663 0
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec.enc" 1529098226 2457 aaabbccba4df2a7f7371410ee4e075a3 ""
@@ -332,10 +332,10 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1728813573.89548 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1728813562 8221433 768bdecc86f1784899c6dd26cb770f40 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "build/main.aux" 1796525615.50636 63837 870167bf5bfc97102e06c7f33c1c1fb1 "pdflatex"
-  "build/main.out" 1796525615.51008 47663 35dc9bf52793878ca815e50d54dc06d2 "pdflatex"
-  "build/main.toc" 1796525615.5105 18495 d00c1d34cb2a623c9a18670876fb8f07 "pdflatex"
-  "chapters/appendices.tex" 1796525190.01075 58295 5475a44874f8dda912516577eff03f6b ""
+  "build/main.aux" 1797303477.73044 67271 0ee01bdb20150a1ffb750aa025bbb98a "pdflatex"
+  "build/main.out" 1797303477.7367 49975 17acbb74607cb6684a3ffb8c3de85933 "pdflatex"
+  "build/main.toc" 1797303477.73713 19457 47b6d60b721aa3f7f8c21d9cba77f3e2 "pdflatex"
+  "chapters/appendices.tex" 1797303468.5295 62205 533e2ee9375374ca0e9da1c3896f3477 ""
   "chapters/lecture01.tex" 1792745587.14954 5047 9d75691c4b721e28124a8a49aac7a023 ""
   "chapters/lecture02.tex" 1792746909.72323 8577 fd813c4adafd82e45b08f4ee56931da8 ""
   "chapters/lecture03.tex" 1792745752.27064 8361 78013da789bdd533e66d1e17cd206bfd ""
@@ -360,8 +360,9 @@
   "chapters/lecture22.tex" 1796524855.47707 8756 f44d5005a58292f15b36a375f181454c ""
   "chapters/lecture23.tex" 1796525014.11053 9739 f35f1aa10d0e32828607d69d53e7df1c ""
   "chapters/lecture24.tex" 1796525600.7045 13017 fb4840d0d8615f34b7f4ee7696b513c9 ""
-  "chapters/preface.tex" 1796525600.68668 10880 a2db3389ef610880e5f7c6a1683212c0 ""
-  "main.tex" 1796525086.99757 4982 b161f25a0a26694d959458eff94d7702 ""
+  "chapters/lecture25.tex" 1797303468.6038 59800 a5ff1c578ffadc4c016e76d610f96cb8 ""
+  "chapters/preface.tex" 1797303468.52916 11663 53d980294eb2c14a6fc0a56606982844 ""
+  "main.tex" 1797303230.26862 5034 52ea1574a2a8a236dcdfb1b9c8b345ad ""
   (generated)
   "build/main.aux"
   "build/main.log"

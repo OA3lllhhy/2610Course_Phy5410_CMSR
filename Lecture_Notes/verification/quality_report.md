@@ -1,24 +1,26 @@
-# Final validation record
+# Lecture notes validation, 15 December 2026
 
-Date: 6 December 2026
+## Scope and sources
 
-- Scope: one continuous English document covering Lectures 1-24, with the original chapter order and existing editorial conventions.
-- Sources: 23 supplied lecture PDFs, 320 PDF pages in total. The four added files, Lecture21.pdf through Lecture24.pdf, contain 14, 19, 15 and 17 pages respectively. All 65 added pages were read as rendered images and mapped individually. All 23 source-file SHA-256 fingerprints and page counts match source_manifest.json. Original PDFs were read only.
-- Coverage: coverage.json contains exactly 320 distinct source-page records and Appendix A reproduces them. The combined Lecture13-14.pdf remains indexed as lecture 13, pages 1-6; lecture 14 has no separate source-file records. Lecture17.pdf retains its PDF-order indexing despite the printed-footer gap documented in the previous edition.
-- Output: 138 A4 PDF pages, including the cover, nine Roman-numbered front-matter pages and 128 Arabic-numbered body/appendix pages. There are 182 navigable bookmarks and 17 embedded font subsets. Lectures 21, 22, 23 and 24 start on PDF pages 104, 108, 112 and 116 (printed pages 94, 98, 102 and 106).
-- Mathematical audit: verify.py has 151 successful checks; verify_13_15.py 30; verify_16.py 20; verify_17.py 22; verify_18.py 23; verify_19.py 13; verify_20.py 26; verify_21_24.py 63. Total: 348 exact, numerical and coverage assertions, zero failures. The new audit checks arbitrary-function Jacobi and product identities, Poisson conservation with explicit time dependence, nonlinear canonical bracket invariance, angular-momentum brackets, infinitesimal versus finite symplectic maps, constant-force and oscillator flows, the nonautonomous acceleration term, the oscillator complete integral and mixed Hessian, on-orbit action, additive and central-force separation, relative-phase orbit geometry, and the normalized action and angle transformation. Full output is in verification_results.txt.
-- Scope of verification: symbolic checks support the stated local algebra; they do not prove global completeness, Taylor-series convergence, the classification of separable coordinates, or quantum quantization. These qualifications are stated in the text.
-- New content: Chapter 21 derives infinitesimal generators, bracket invariance and canonical volume preservation; Chapter 22 develops observable dynamics, Poisson's theorem and Lie series; Chapter 23 derives the Hamilton-Jacobi equation, complete integral, characteristic function and oscillator solution; Chapter 24 covers separation, cyclic reduction and action-angle variables. One periodic-motion diagram is redrawn in TikZ from Lecture24, p. 11. Supplements and clarifications are labelled.
-- Corrections and notation: the truncated infinitesimal map is distinguished from its exact flow; nonlinear canonical maps from the linear symplectic group; determinant +1 from anti-symplectic reflections; Liouville transport from stationarity; a fixed-generator exponential from nonautonomous evolution; a complete integral from an arbitrary PDE solution; a local square-root/arcsine branch from the full orbit; and classical action variables from quantum prescriptions. The two-dimensional oscillator orbit includes relative phase. The action is I, keeping J for the symplectic matrix; Poisson brackets use curly braces, while S, W, the time-valued beta_E and Planck's constant h_P are explicitly defined. Appendix B mirrors all new clarification boxes.
-- Compilation: both main.tex and PHY5110_Notes.tex compiled with pdfLaTeX/latexmk from TeX Live 2024. Final logs contain zero warnings, unresolved-reference messages, overfull boxes or underfull boxes.
-- Standalone equivalence: make_standalone.py regenerates PHY5110_Notes.tex from main.tex and the chapter inputs. Both builds have identical extracted text on all 138 pages and byte-identical Ghostscript PNG renders at 110 dpi on every page.
-- Regression check: all 93 numbered body pages of Chapters 1-20 retain identical extracted text and logical pagination compared with the pre-update deliverable. Their rendered layouts were scanned with the full-document contact sheets.
-- Visual inspection: all 138 final pages were rendered and scanned in overview sheets. The front matter, new chapters and changed appendices were reviewed in detail. The sparse chapter-end spill pages found in the first build were removed, the notation table starts on its own page, and the cyclic-coordinate heading starts with its body text. No clipping, equation overlap, broken glyphs or table collisions were observed.
-- PDF checks: every page has text, every page has A4 dimensions, all fonts are embedded, and no unresolved-reference or replacement-character markers occur. Cover date, contents, chapter starts, page numbers and appendix navigation were checked.
-- External checks: Appendix C preserves the two earlier references and adds David Tong's Classical Dynamics for canonical and Hamilton-Jacobi conventions and Applications of Quantum Mechanics, Sections 6.2.3-6.2.4, for the two-turning-point WKB qualification. The supplied lecture PDFs remain the primary sources.
-- Delivery: output/pdf/PHY5110_Notes.pdf is copied from the final standalone build. PHY5110_Notes_Source.zip contains the current modular/standalone sources, README, final PDF, current audits, coverage and source manifests, this validation record and the full audit output. Legacy appendix/audit files, build intermediates and the Python environment are excluded.
+The continuous English edition covers Lectures 1–25. The 24 numbered source files contain 338 pages. All source page counts and SHA-256 values matched the manifest. Lecture13-14.pdf is indexed under 13 and Lecture17.pdf follows PDF order. The separate review lecture is outside this series. None of the source PDFs changed.
+
+The new chapter reconstructs all 18 rendered pages of Lecture25.pdf. The original coverage entries were preserved and 18 entries added to Appendix A and coverage.json. Appendix B records the qualifications. Appendix C adds references for Liouville–Arnold, analytic KAM and the Levinson–Smith theorem.
+
+## Mathematical checks
+
+All 388 checks passed. The per-suite counts in verification_results.txt are 151, 30, 20, 22, 23, 13, 26, 63 and 40. The last suite checks the saddle, torus flow, oscillator rescaling, resonance, linear damping, van der Pol energy and divergence, the weak-damping envelope and the slow and fast equations. The theorem statements depend on their stated hypotheses and references. These algebraic and numerical tests do not prove the theorems.
+
+For Figure 25.4, vdp_profiles.py integrates the scaled equation with fourth-order Runge–Kutta from (2, 0). It discards the first 100 units of dimensionless time and estimates consecutive maxima by interpolating positive-to-negative velocity crossings. For strengths 0.2 and 6 the periods are approximately 6.298877 and 13.061876. Halving the step from 0.002 to 0.001 changed each period and peak by less than 0.000002. The absolute integrated work over each cycle was below 0.000001. The audit also compared the plotted coordinates against regenerated ones.
+
+## Build and layout
+
+- Both modular and standalone builds completed with pdfLaTeX and latexmk (TeX Live 2024). Neither final log contained warnings, missing characters, overfull boxes or underfull boxes.
+- The final PDF has 145 A4 pages, including the cover, nine Roman-numbered pages and 135 Arabic-numbered pages. Lecture 25 spans PDF pages 121–127 (printed pages 111–117). Appendix A begins on PDF page 128.
+- All 192 bookmarks matched across builds. All 20 font resources were embedded. Every page contained text and no unresolved-reference or replacement-character markers were found.
+- PyMuPDF 1.26.7 produced identical text and pixel arrays at 110 dpi for corresponding pages of the two builds. All 110 body pages of Lectures 1–24 also matched the previous published PDF in text and pixels.
+- The overview sheets and detailed views of the new material, notation, contents, source table, corrections and references were reviewed. The chapter now occupies seven pages with the two earlier short spill pages eliminated.
 
 ## Deliverable fingerprints
 
-- PDF SHA-256: `527e123fd500f30f66cd5226b5ebddfb216d2921eddc2e5512114089b9a0ce6c`
-- Standalone LaTeX SHA-256: `47770913f0b9edbcc494bf64256b66d04567cb9f532d44653dabc2f00a15c01d`
+- PDF SHA-256 `059baf622f2fa51c15289f68df35f3353bae360bc3d90f9e69f1eeb0c2eb4a0b`
+- Standalone LaTeX SHA-256 `3fd8b89fd6ebacdd5f0d4147b33b978c354169cea9b3acf48aeb7382963bcca6`

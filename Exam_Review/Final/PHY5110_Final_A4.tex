@@ -1,0 +1,213 @@
+\documentclass[a4paper]{article}
+\usepackage[a4paper,margin=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,amsmath,mathtools,bm,xcolor,microtype}
+\usepackage[hidelinks,pdftitle={PHY5110 Final | One-sided A4}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\definecolor{ink}{HTML}{132F46}
+\definecolor{sea}{HTML}{006969}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bvec}[1]{\bm{#1}}
+\newcommand{\hh}[3]{\par\vspace{4.5pt}\colorbox{ink!9}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{\color{sea}\bfseries #1\quad\color{ink}#2\hfill\normalfont\color{sea}#3}}\par}
+\newcommand{\kword}[1]{\textcolor{ink}{\textbf{#1}}}
+\newsavebox{\leftsheet}\newsavebox{\rightsheet}
+\begin{document}
+\fontsize{8.2}{10.65}\selectfont
+\setlength{\abovedisplayskip}{1.4pt}\setlength{\belowdisplayskip}{1.4pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\setlength{\jot}{1pt}\setlength{\fboxsep}{2.4pt}
+{\fontsize{12}{13}\selectfont\bfseries\color{ink}PHY5110\quad Classical Mechanics \& Special Relativity}\hfill
+{\bfseries\color{sea}FINAL\quad / \quad R = Review page\quad / \quad HW 8.2 = Set 8, Problem 2}\par
+\vspace{1pt}{\color{ink}\hrule}\vspace{1pt}
+\begin{lrbox}{\leftsheet}\begin{minipage}[t]{.49\textwidth}\raggedright
+\hh{01}{Hamilton's equations, E--L and constraints}{R1, R3}
+\par\noindent\fcolorbox{sea}{sea!4}{\makebox[\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{%
+ $\displaystyle \dot q_i=\frac{\partial H}{\partial p_i}\qquad
+ \dot p_i=-\frac{\partial H}{\partial q_i}\qquad
+ \frac{\dd H}{\dd t}=\frac{\partial H}{\partial t}=-\frac{\partial L}{\partial t}$}}\par
+\kword{Legendre transform.} $p_i=\partial L/\partial\dot q_i$. Solve for $\dot q(q,p,t)$, then
+$H(q,p,t)=p^T\dot q-L$. On shell, $\dd H=\dot q^T\dd p-\dot p^T\dd q-L_t\dd t$.
+\par\kword{Constraints.}
+$N$ particles in 3D, $h$ independent $f(q,t)=0$: $n=3N-h$.
+$A\dot q+b=0$ of extra rank $s$ leaves $n-s$ free velocities.
+Check integrability first. Ideal constraints: $A\,\delta q=0$.
+\[
+ \frac{\dd}{\dd t}L_{\dot q_i}-L_{q_i}=Q_i^{\rm nc}+(A^T\lambda)_i,\quad
+ L_{q_i}=0\ \Rightarrow\ \dot p_i=0\ \text{(zero RHS)}.
+\]
+\kword{Quadratic form.} For a symmetric invertible mass matrix $M$,
+\[
+ L=\tfrac12\dot q^TM\dot q+b^T\dot q-U\ \Rightarrow\
+ H=\tfrac12(p-b)^TM^{-1}(p-b)+U .
+\]
+For $M=\bigl(\begin{smallmatrix}A&B\\B&C\end{smallmatrix}\bigr)$, $u=p-b$,
+$H=U+(Cu_1^2-2Bu_1u_2+Au_2^2)/[2(AC-B^2)]$.
+\par \kword{Inverse transforms (7.1--2).} $L=p\dot q-H$; $L'= -q\dot p-H$,
+$L'_{\dot p}=-q,\ L'_p=-\dot q$. $G=L-q\dot p$ after solving $L_q=\dot p$.
+$G_{\dot q}=p,\ G_{\dot p}=-q$; require local inversion in each step.
+\hh{02}{Bead on a parabola + pendulum}{HW 6.1}
+$z=f(x)$ up, $\theta$ from downward vertical. Bob $(x+l\sin\theta,f-l\cos\theta)$.
+$h=f'=2ax$, $d=f''=2a$, $N=M+m$, $D=\cos\theta+h\sin\theta$.
+\[
+ \begin{aligned}
+ A&=N(1+h^2),\quad B=mlD,\quad C=ml^2,\\
+ V&=Ng f-mgl\cos\theta,\quad 2T=A\dot x^2+2B\dot x\dot\theta+C\dot\theta^2,\\
+ 0&=A\ddot x+B\ddot\theta+Nhd\dot x^2+ml(h\cos\theta-\sin\theta)\dot\theta^2+Ngh,\\
+ 0&=B\ddot x+C\ddot\theta+ml(d\dot x^2+g)\sin\theta .
+ \end{aligned}
+\]
+$p_x=A\dot x+B\dot\theta,\ p_\theta=B\dot x+C\dot\theta$. Use 01 with $U=V$.
+\par Check: $B_x=mld\sin\theta$, $B_\theta=ml(h\cos\theta-\sin\theta)$.
+$\dot B\dot\theta-B_x\dot x\dot\theta=B_\theta\dot\theta^2$.
+\hh{03}{Spherical pendulum / moving pivot}{HW 4.1, 7.4}
+$\bvec r^2=l^2$ (holonomic, fixed, 2 DOF), $m\ddot{\bvec r}=-mg\hat z-T\bvec r/l$.
+$\bvec r\cdot\ddot{\bvec r}=-v^2\Rightarrow T=m(v^2-gz)/l$. $z=-l\cos\theta$.
+\[
+ L=\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta,\quad
+ p_\phi=ml^2\sin^2\theta\,\dot\phi=\text{const}.
+\]
+$\ddot\theta=\sin\theta\cos\theta\,\dot\phi^2-(g/l)\sin\theta$.
+Cone: $\cos\theta=g/(l\dot\phi^2)$.
+\par\kword{Planar pivot} $\bvec R=(X,Z)$, $\bvec t=(\cos\theta,\sin\theta)$ tangent.
+$b=ml\dot{\bvec R}\cdot\bvec t$, $p=ml^2\dot\theta+b$,
+$H=(p-b)^2/(2ml^2)+mg(Z-l\cos\theta)-m\dot{\bvec R}^2/2$.
+$l\ddot\theta+g\sin\theta=-\ddot{\bvec R}\cdot\bvec t$. Prescribed motion can do work.
+\par \kword{Double pendulum (4.2).} Both angles from downward vertical.
+$\Delta=\theta_1-\theta_2$, $N=m_1+m_2$, $b=m_2l_1l_2$, $B=b\cos\Delta$.
+\[
+\begin{aligned}
+ 0&=Nl_1^2\ddot\theta_1+B\ddot\theta_2+b\dot\theta_2^2\sin\Delta+Ngl_1\sin\theta_1,\\
+ 0&=B\ddot\theta_1+m_2l_2^2\ddot\theta_2-b\dot\theta_1^2\sin\Delta+m_2gl_2\sin\theta_2 .
+\end{aligned}
+\]
+\hh{04}{Central force / hidden cyclic angle}{HW 5.2}
+$x=r\cos\theta,\ y=r\sin\theta$, $L=m(\dot r^2+r^2\dot\theta^2)/2-V$.
+$\ell=mr^2\dot\theta$ fixed.
+$V_{\rm eff}=V+\ell^2/(2mr^2)$, $m\ddot r=-V'_{\rm eff}$.
+$E=m\dot r^2/2+V_{\rm eff}$; circular: $V'_{\rm eff}=0$, stable if $V''_{\rm eff}>0$.
+\par $V=-k/r,\ k=GMm$: $r_c=\ell^2/(mk)$; barrier needs $\ell\ne0$.
+$V=-V_0/r^5$ dominates barrier at small $r$ ($V_0>0$).
+Reduce with $L-\ell\dot\theta$, then eliminate $\dot\theta$.
+\hh{05}{Knife edge / rotating helix}{HW 5.1, 6.2--3}
+$\bvec n=(\cos\theta,\sin\theta)$, $\bvec t=\partial_\theta\bvec n$,
+$\bvec v_2=\bvec v_1+l\dot\theta\bvec t$.
+Both edges: $\bvec n\cdot\bvec v_1=0$ (one independent nonholonomic row).
+$2T=(m_1+m_2)v_1^2+2m_2l\dot\theta\,\bvec v_1\cdot\bvec t+m_2l^2\dot\theta^2$.
+\par $(m_1+m_2)\dot{\bvec v}_1+m_2l(\ddot\theta\bvec t-\dot\theta^2\bvec n)=\lambda\bvec n$,
+$l\ddot\theta+\dot{\bvec v}_1\cdot\bvec t=0$. Impose the constraint after varying.
+\par \kword{Helix} $z=-b\theta,\ \Phi=\phi+\theta$, $I=Ma^2/2$, $D=a^2+b^2$.
+$2T=I\dot\phi^2+ma^2\dot\Phi^2+mb^2\dot\theta^2$.
+Rest: $p_\phi=0$,
+$\dot\phi=-ma^2\dot\theta/(I+ma^2)$, $\ddot\theta=gb/[b^2+a^2 I/(I+ma^2)]$.
+\par Order $(\theta,\phi)$ in 01: $A=mD,\ B=ma^2,\ C=I+ma^2$, $U=-mgb\theta$.
+\par Driven $\phi=\Omega t$: $p=mD\dot\theta+ma^2\Omega$.
+$H_{\rm rot}=(p-ma^2\Omega)^2/(2mD)-ma^2\Omega^2/2-mgb\theta=E-\Omega L_z$.
+$H_{\rm lab}(\Phi,p,t)=H_{\rm rot}(\Phi-\Omega t,p)+\Omega p$; $\dot H_{\rm lab}=mgb\Omega$.
+\par \kword{Two springs (7.3).} $V=[k_1 x^2+k_2(x-a)^2]/2$,
+$x_* = k_2a/(k_1+k_2)$, $\omega^2=(k_1+k_2)/m$.
+\hh{06}{Charge in potentials / four-force}{R3, HW 2.3}
+$L=mv^2/2+e\bvec A\cdot\bvec v-e\Phi$,
+$\bvec p=m\bvec v+e\bvec A$, $H=(\bvec p-e\bvec A)^2/(2m)+e\Phi$.
+$\bvec E=-\nabla\Phi-\partial_t\bvec A$, $\bvec B=\nabla\times\bvec A$.
+\[
+ f_i=e[-\partial_i\Phi-\partial_t A_i+v_j(\partial_i A_j-\partial_j A_i)] .
+\]
+Here $i,j$ are Euclidean. SR: $\bvec f=\dd(\gamma m\bvec v)/\dd t=e(\bvec E+\bvec v\times\bvec B)$.
+$A^\mu=(\Phi/c,\bvec A)$, $\partial^\mu=(\partial_t/c,-\nabla)$, $U_\nu=\gamma(c,-\bvec v)$.
+$F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$, $F^{i0}=E_i/c$, $F^{12}=-B_z$.
+$K^\mu=eF^{\mu\nu}U_\nu=\gamma(\bvec f\cdot\bvec v/c,\bvec f)$; $K_i=-K^i$.
+\par \kword{Component check:} $K^i/\gamma=e[cF^{i0}-F^{ij}v_j]$.
+At rest $\bvec f=e\bvec E$. Pure magnetic field: $\dot E=0$, $R=p_\perp/|eB|$.
+\end{minipage}\end{lrbox}
+\begin{lrbox}{\rightsheet}\begin{minipage}[t]{.49\textwidth}\raggedright
+\hh{07}{Canonical tests and generators}{R2, HW 8.1, 9.5}
+$X=(q,p)^T$, $Z=(Q,P)^T$, $M=\partial Z/\partial X$,
+$J=\bigl(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\bigr)$.
+$MJM^T=J\ \Leftrightarrow\ M^TJM=J$;
+$\{Q_i,P_j\}=\delta_{ij}$, $\{Q_i,Q_j\}=\{P_i,P_j\}=0$.
+In one pair $\det M=1$ suffices.
+\[
+ \{u,v\}=\nabla u^TJ\nabla v=\sum_i(u_{q_i}v_{p_i}-u_{p_i}v_{q_i}).
+\]
+At fixed $t$, $\alpha=p\,\dd q-P\,\dd Q$; $\dd\alpha=\dd p\wedge\dd q-\dd P\wedge\dd Q=0$
+$\Rightarrow$ locally $\alpha=\dd F$. Along path add $(K-H)\dd t$; $K=H+F_{j,t}$.
+\[
+\begin{array}{c|cc|l}
+F_1(q,Q)&p=F_q&P=-F_Q&F\\
+F_2(q,P)&p=F_q&Q=F_P&F+PQ\\
+F_3(p,Q)&q=-F_p&P=-F_Q&F-pq\\
+F_4(p,P)&q=-F_p&Q=F_P&F-pq+PQ
+\end{array}
+\]
+Use independent arguments. Integrate one derivative, fix the leftover function with the other. A singular chart need not mean a bad map.
+\par Proof of PB invariance: $\nabla_X f=M^T\nabla_Z f$, then insert $MJM^T=J$.
+\hh{08}{Log map / direct differential}{HW 8.2 = 9.1}
+$u=\sqrt q\cos p,\ v=\sqrt q\sin p$, $\{u,v\}=1/2$. $q>0,\ 1+u>0$.
+$Q=\ln(1+u)$, $P=2(1+u)v$; $\{Q,P\}=2\{u,v\}=1$.
+\[
+ P\,\dd Q=2v\,\dd u=\sin p\cos p\,\dd q-2q\sin^2p\,\dd p .
+\]
+$p\,\dd q-P\,\dd Q=\dd[pq-q\sin p\cos p]$. $q=(e^Q-1)^2\sec^2p$.
+$F_3=-(e^Q-1)^2\tan p$ ($\cos p\ne0$). More generally
+$Q=f(u)\Rightarrow P=2v/f'(u)$ works for $f'\ne0$.
+\hh{09}{Rotation / nonlinear oscillator map}{HW 8.4, 8.3}
+$C=\cos\alpha,\ S=\sin\alpha$,
+$Q=Cq-Sp,\ P=Sq+Cp$. $\det M=C^2+S^2=1$.
+\[
+ F_1=\frac{C(q^2+Q^2)-2qQ}{2S},\qquad
+ F_2=\frac{qP-S(q^2+P^2)/2}{C}.
+\]
+$\alpha=0$: identity, $F_2=qP$. $\pi/2$: $(-p,q)$, $F_1=-qQ$.
+\par $Q=\alpha p/x,\ P=\beta x^2$: $-2\alpha\beta=1$, $F_1=x^2Q/(2\alpha)$.
+$K=-P[Q^2/(m\alpha)+m\alpha\omega^2]$, $Q=m\alpha\omega\cot(\omega t+\delta)$, $x=A\sin(\omega t+\delta)$; switch charts at $x=0$.
+\hh{10}{Flow, Poisson dynamics and Lie series}{R3--4, HW 9}
+$\dot X=J\nabla H$, $\nabla\cdot\dot X=\sum_i(H_{p_iq_i}-H_{q_ip_i})=0$.
+$\dot f=f_t+\{f,H\}$; $\{f,gh\}=\{f,g\}h+g\{f,h\}$.
+$\sum_{\rm cyc}\{f,\{g,h\}\}=0$ (symmetric Hessians cancel in pairs).
+\par Jacobi: in $\{f,\{g,h\}\}$ terms with $g''$ give
+$-(J\nabla f)^T g''(J\nabla h)$; the opposite term comes from $\{h,\{f,g\}\}$.
+\par For autonomous $H$ and $f_t=0$:
+$f(t)=f_0+t\{f,H\}_0+\tfrac12t^2\{\{f,H\},H\}_0+\cdots$.
+$H=p^2/(2m)-m a x$:
+$x=x_0+p_0t/m+at^2/2,\ p=p_0+mat$.
+\par SHO: $A=\bigl(\begin{smallmatrix}0&1/m\\-m\omega^2&0\end{smallmatrix}\bigr)$,
+$A^2=-\omega^2 I$, $e^{At}=I\cos\omega t+A\sin(\omega t)/\omega$.
+$q=q_0\cos\omega t+p_0\sin\omega t/(m\omega)$,
+$p=p_0\cos\omega t-m\omega q_0\sin\omega t$.
+$z=p+im\omega q,\ \{z,H\}=i\omega z$.
+$\ln z-i\omega t$ constant locally: $\ln|z|=\ln(2mE)/2$, initial phase.
+\par \kword{Symmetric top (9.4).} $I_1=I_2=I,\ I_3=C$, $s=\sin\theta,\ c=\cos\theta$.
+$\dot\phi=(p_\phi-cp_\psi)/(Is^2)$, $\dot\psi=p_\psi/C-c\dot\phi$. For $f(q)$,
+$\{\dot\phi,f\}=(cf_\psi-f_\phi)/(Is^2)$,
+$\{\dot\psi,f\}=-f_\psi/C-c\{\dot\phi,f\}$.
+\hh{11}{Hamilton--Jacobi and action}{HW 10}
+$H(q,S_q,t)+S_t=0$; $\det S_{q\alpha}\ne0$, $p=S_q,\ \beta=S_\alpha$.
+$S=W-Et$ for stationary $H$; $I=\oint p\,\dd q/(2\pi)$, $\dot\phi=H_I$.
+\par SHO: $u=\omega t$, $S=m\omega[(q^2+\alpha^2)\cot u-2q\alpha\csc u]/2$.
+$\beta=m\omega(\alpha\cot u-q\csc u)$, $q=\alpha\cos u-\beta\sin u/(m\omega)$.
+\par Gravity: $S=Px-Et+\int p_y\,\dd y$, $p_y^2=2m(E-mgy)-P^2$.
+$y=x\tan\alpha-gx^2/(2v_0^2\cos^2\alpha)$; flip $p_y$ at the apex.
+\par With $p_{y0}>0$: $W_y=-p_y^3/(3m^2g)$ up to constants,
+$\partial_E S=-p_y/(mg)-t$, $\partial_P S=x+Pp_y/(m^2g)$.
+\par Polar: multiply by $2mr^2$; $(W'_\theta)^2+2mk\csc^2\theta=\lambda$.
+$(W'_r)^2=2mE-m^2\omega^2r^2-\lambda/r^2$. Integrate signed roots.
+\par SHO $I=E/\omega$, $q=\sqrt{2I/(m\omega)}\sin\phi$, $p=\sqrt{2m\omega I}\cos\phi$.
+$H(I)$: $\dot I=0$; $\omega_2/\omega_1=r/s$ reduced $\Rightarrow T=2\pi s/\omega_1$.
+\hh{12}{Lorentz derivation / receding observer}{R4, HW 1.1, 2.1}
+$+---$, $S'$ moves at $+V$, $\beta=V/c$, $\gamma=(1-\beta^2)^{-1/2}$.
+$x'=D(x-Vt)$, $t'=Ax+Bt$. Match $c^2t'^2-x'^2=c^2t^2-x^2$:
+\[
+ c^2A^2-D^2=-1,\quad c^2AB+D^2V=0,\quad c^2B^2-D^2V^2=c^2 .
+\]
+$B=D=\gamma$, $A=-\gamma V/c^2$. Inverse: $V\to -V$.
+$t-x/c=nT_0=\gamma(1-\beta)(t'-x'/c)$; set $x'=0$.
+$f'_{\rm SR}/f_0=\gamma(1-\beta)=\sqrt{(1-\beta)/(1+\beta)}$,
+$f'_{\rm Gal}/f_0=1-\beta$. Approach: reverse sign of $V$.
+\par For $\beta=0.5$, $f'_{\rm SR}=f_0/\sqrt3$, $f'_{\rm Gal}=f_0/2$. Check $\beta\to0$.
+\end{minipage}\end{lrbox}
+\typeout{LEFT HEIGHT: \the\dimexpr\ht\leftsheet+\dp\leftsheet\relax}
+\typeout{RIGHT HEIGHT: \the\dimexpr\ht\rightsheet+\dp\rightsheet\relax}
+\noindent\usebox{\leftsheet}\hfill\usebox{\rightsheet}
+\end{document}

@@ -165,18 +165,28 @@
 \contentsline {section}{\numberline {24.5}Periodic motion and the action integral}{108}{section.24.5}%
 \contentsline {section}{\numberline {24.6}The oscillator action and its angle}{109}{section.24.6}%
 \contentsline {section}{\numberline {24.7}The semiclassical connection and its limits}{110}{section.24.7}%
-\contentsline {chapter}{\numberline {A}Source coverage map}{111}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Corrections, conventions, and verification}{119}{appendix.B}%
-\contentsline {section}{\numberline {B.1}New material: Lectures 1--8}{119}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Material retained and harmonized: Lectures 9--12}{120}{section.B.2}%
-\contentsline {section}{\numberline {B.3}New material: Lectures 13--15}{121}{section.B.3}%
-\contentsline {section}{\numberline {B.4}New material: Lecture 16}{122}{section.B.4}%
-\contentsline {section}{\numberline {B.5}New material: Lecture 17}{122}{section.B.5}%
-\contentsline {section}{\numberline {B.6}New material: Lecture 18}{123}{section.B.6}%
-\contentsline {section}{\numberline {B.7}New material: Lectures 19--20}{124}{section.B.7}%
-\contentsline {section}{\numberline {B.8}New material: Lecture 21}{125}{section.B.8}%
-\contentsline {section}{\numberline {B.9}New material: Lecture 22}{125}{section.B.9}%
-\contentsline {section}{\numberline {B.10}New material: Lecture 23}{126}{section.B.10}%
-\contentsline {section}{\numberline {B.11}New material: Lecture 24}{126}{section.B.11}%
-\contentsline {section}{\numberline {B.12}Verification and physical continuity}{127}{section.B.12}%
-\contentsline {chapter}{\numberline {C}External convention checks}{128}{appendix.C}%
+\contentsline {chapter}{\numberline {25}Classical chaos}{111}{chapter.25}%
+\contentsline {section}{\numberline {25.1}Regular, chaotic and stochastic motion}{111}{section.25.1}%
+\contentsline {section}{\numberline {25.2}From commuting integrals to uniform angles}{112}{section.25.2}%
+\contentsline {section}{\numberline {25.3}Two oscillators on a torus}{112}{section.25.3}%
+\contentsline {section}{\numberline {25.4}Weak perturbations, resonance and the KAM theorem}{114}{section.25.4}%
+\contentsline {section}{\numberline {25.5}Where resonances matter}{115}{section.25.5}%
+\contentsline {section}{\numberline {25.6}Attraction, dissipation and phase volume}{115}{section.25.6}%
+\contentsline {section}{\numberline {25.7}The van der Pol oscillator}{116}{section.25.7}%
+\contentsline {section}{\numberline {25.8}Weak damping and relaxation oscillations}{117}{section.25.8}%
+\contentsline {chapter}{\numberline {A}Source coverage map}{118}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Corrections, conventions, and verification}{126}{appendix.B}%
+\contentsline {section}{\numberline {B.1}New material: Lectures 1--8}{126}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Material retained and harmonized: Lectures 9--12}{127}{section.B.2}%
+\contentsline {section}{\numberline {B.3}New material: Lectures 13--15}{128}{section.B.3}%
+\contentsline {section}{\numberline {B.4}New material: Lecture 16}{129}{section.B.4}%
+\contentsline {section}{\numberline {B.5}New material: Lecture 17}{129}{section.B.5}%
+\contentsline {section}{\numberline {B.6}New material: Lecture 18}{130}{section.B.6}%
+\contentsline {section}{\numberline {B.7}New material: Lectures 19--20}{131}{section.B.7}%
+\contentsline {section}{\numberline {B.8}New material: Lecture 21}{132}{section.B.8}%
+\contentsline {section}{\numberline {B.9}New material: Lecture 22}{132}{section.B.9}%
+\contentsline {section}{\numberline {B.10}New material: Lecture 23}{133}{section.B.10}%
+\contentsline {section}{\numberline {B.11}New material: Lecture 24}{133}{section.B.11}%
+\contentsline {section}{\numberline {B.12}New material for Lecture 25}{134}{section.B.12}%
+\contentsline {section}{\numberline {B.13}Verification and physical continuity}{134}{section.B.13}%
+\contentsline {chapter}{\numberline {C}External convention checks}{135}{appendix.C}%

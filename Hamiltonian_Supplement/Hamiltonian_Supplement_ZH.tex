@@ -1,6 +1,11 @@
 % !TeX program = xelatex
 % Standalone supplement. No repository files or external figures are required.
-\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\documentclass[UTF8,11pt,a4paper,fontset=none]{ctexart}
+% Use fontspec fallback script selection for Fandol fonts without script tables.
+\setCJKmainfont{FandolSong-Regular.otf}[Script=CustomDefault,
+  BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=CustomDefault,BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=CustomDefault]
 \usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
 \usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,longtable}
 \usepackage{xcolor,enumitem,fancyhdr,needspace,tikz}
@@ -50,7 +55,7 @@
 \end{result}
 \vspace{5mm}
 \noindent 沿用原复习笔记的记号、配色及“条件-推导-检查”风格。\par
-\noindent 含 7 个完整例题、16 道自测题及逐题解答。\par
+\noindent 含 7 个基础完整例题、3 道 HW10 题型精讲、HJT 考场流程卡，以及 16 道自测题及逐题解答。\par
 \vfill
 \noindent\textbf{阅读起点}\par
 \noindent 已掌握 $L(q,\dot q,t)$、广义动量定义和 E--L 方程。\par
@@ -71,7 +76,7 @@
 中文复习笔记第 1、6、7 节：相对论 & 不展开相对论例题，避免范围重复。\\
 Lecture 15 第 1--4 节：速度相空间、平衡、阻尼 & 不重画相图；区分 $(q,\dot q)$ 与 $(q,p)$ 后继续。\\
 Lecture 15 第 5 节：Hamilton 形式的起点 & 展开固定变量、局部可逆性、相空间变分及含时变换。\\
-Poisson 括号至 Hamilton--Jacobi & 作为新的独立补充；不声称它们全部出现在 Lecture 15，亦不据此预测考试范围。\\
+Poisson 括号至 Hamilton--Jacobi & 作为新的独立补充；本次结合 HW10 第 1--3 题新增 HJT 考场解题流程。\\
 \bottomrule
 \end{longtable}
 
@@ -93,7 +98,7 @@ $L_x,L_y,L_z$；$\ell$ & 前者为角动量分量，$L$ 无下标仍为拉格朗
 
 全文采用有限维、足够光滑的正则系统，在局部坐标图内讨论。约束已消去，未另外加入非保守广义力。Legendre 变换需速度 Hessian 非奇异；正则变换需可逆；HJ 解需注明适用分支。奇异 Lagrangian 的 Dirac 约束理论不在本文范围。
 
-\noindent\textbf{建议顺序：}第 1--2 节理解变量替换，第 3--5 节掌握结构与生成函数，第 6--8 节理解 HJ 及积分，第 9--10 节闭卷自测。所有练习均为本讲义新编。
+\noindent\textbf{建议顺序：}第 1--2 节理解变量替换，第 3--5 节掌握结构与生成函数，第 6--8 节理解 HJ 及积分，第~\ref{sec:hjt-exam-workflow}~节结合 HW10 练考场流程，第 10--11 节闭卷自测。16 道自测题为本讲义新编，HW10 三题来自用户提供的原题。
 \tableofcontents
 \clearpage
 \pagenumbering{arabic}
@@ -906,6 +911,377 @@ x=1-e\cos\eta,\qquad r=a(1-e\cos\eta).
 
 \par\bigskip
 \Needspace{8\baselineskip}
+% BEGIN HJT_EXAM_GUIDE
+\clearpage
+\section{HJT 考场解题流程：从 HW10 提炼三种题型}
+\label{sec:hjt-exam-workflow}
+\noindent\textbf{依据：}\path{Question_sheet/HW-10.pdf}，第 1 页的 Problem 1--2 与第 2 页的 Problem 3。以下 HJT 指 Hamilton--Jacobi theory。先练会本节的判断和书写顺序，再用三题核对每一步。
+
+\begin{result}{一页流程卡：先判题，再走完整条链}
+\textbf{共同起点：}先把 Hamiltonian 中的每个 $p_i$ 换成 $S_{q_i}$：
+\[
+ \boxed{S_t+H(q,S_q,t)=0},\qquad
+ \boxed{p_i=S_{q_i},\quad \beta_j=S_{a_j}}.
+\]
+这里 $a_j$ 是所选的独立参数，$\beta_j$ 沿轨道不变。参数不一定是能量或实际动量；$S$ 有作用量量纲，所以 $\beta_j$ 的量纲是“作用量除以 $a_j$”。
+
+若 $H$ 不显含时间，可以尝试
+\[
+ S=W(q;a)-E(a)t,\qquad H(q,W_q)=E(a),\qquad
+ \beta_j=W_{a_j}-t\,E_{a_j}.
+\]
+只有当 $a_j$ 本身是独立总能量 $E$ 时，才直接写 $\beta_E=W_E-t$。
+\end{result}
+
+{\small
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+题面信号 & 第一件事 & 做到哪里算完成\\\midrule
+已经给出 $S$（HW10.1） & 求 $S_q,S_t,S_a$，回代 HJ & 验方程及完全性，再由 $S_a=\beta$ 反解运动\\
+给 $H$ 和初值（HW10.2） & 判断循环坐标，选独立常数，构造 $S$ & 求 $q(t),p(t)$；若要轨迹，再消去 $t$\\
+指定加法分离（HW10.3） & 写定态 HJ，乘掉耦合的坐标因子 & 分离两条 ODE，积分并相加；本题只要求 $W$\\
+\bottomrule
+\end{tabular}
+}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{判任务与坐标：}已给 $S$ 就验证；要求构造才考虑分离。记录坐标域、势能正负号及题目要 $W$ 还是轨道。
+\item \textbf{写 HJ：}动量全部替换为主函数或特征函数的坐标偏导，保留 $1/r^2$ 等度规因子。
+\item \textbf{选参数、分离：}$n$ 自由度用 $n$ 个有效独立参数；一旦选定，对它们求偏导时固定其余参数。
+\item \textbf{积分：}先从能量式解出 $p_i$，再积分 $W_i'=p_i$；写根号符号和实数域。
+\item \textbf{要运动才反解：}写 $\beta_j=S_{a_j}$，联立求 $q(t)$；初值确定常数，再求 $p=S_q$。
+\item \textbf{最后检查：}HJ 残差、初始条件、Hamilton 方程；若声称完全积分，再查混合 Hessian 非退化。
+\end{enumerate}
+
+\clearpage
+\subsection{类型一：给定主函数，验证后反解运动（HW10 第 1 题）}
+\label{sec:hjt-hw10-one}
+\begin{exam}{题目与破题点}
+\[
+ H=\frac{p^2}{2m}+\frac12m\omega^2q^2,\qquad
+ S=\frac{m\omega}{2}(q^2+\alpha^2)\cot\omega t
+       -m\omega q\alpha\csc\omega t.
+\]
+要证明它是完全积分，并从它产生 $q(t)=A\cos\omega t+B\sin\omega t$。\textbf{题目已给 $S$，无需重新求 $W$ 或计算根号积分。}取 $m,\omega>0$，先在 $\sin\omega t\ne0$ 的局部区间计算。
+\end{exam}
+
+\noindent\textbf{第 1 步：三个偏导一次算齐。}对 $q,t,\alpha$ 分别求导，其他独立变量固定：
+\begin{align}
+ S_q&=m\omega(q\cot\omega t-\alpha\csc\omega t),\label{eq:hjt-one-p}\\
+ S_t&=-\frac{m\omega^2}{2}(q^2+\alpha^2)\csc^2\omega t
+       +m\omega^2q\alpha\csc\omega t\cot\omega t,\label{eq:hjt-one-st}\\
+ S_\alpha&=m\omega(\alpha\cot\omega t-q\csc\omega t).
+ \label{eq:hjt-one-beta}
+\end{align}
+\textbf{时间求导要多带一个 $\omega$}，且 $\partial_t\cot\omega t=-\omega\csc^2\omega t$、$\partial_t\csc\omega t=-\omega\csc\omega t\cot\omega t$。
+
+\noindent\textbf{第 2 步：回代 HJ，按相同项配对抵消。}
+\begin{align}
+ \frac{S_q^2}{2m}+\frac12m\omega^2q^2
+ &=\frac{m\omega^2}{2}
+   \left[q^2(\cot^2\omega t+1)+\alpha^2\csc^2\omega t
+      -2q\alpha\cot\omega t\csc\omega t\right]\notag\\
+ &=\frac{m\omega^2}{2}(q^2+\alpha^2)\csc^2\omega t
+      -m\omega^2q\alpha\cot\omega t\csc\omega t=-S_t.
+\end{align}
+因此 $S_t+H(q,S_q)=0$。用到的唯一三角恒等式是 $1+\cot^2u=\csc^2u$。
+
+\noindent\textbf{第 3 步：“解”与“完全积分”分开交代。}一自由度有一个有效参数 $\alpha$，且
+\begin{equation}
+ S_{q\alpha}=-m\omega\csc\omega t\ne0.
+\end{equation}
+所以在上述局部域中可反解，$S$ 是完全积分。仅写“含一个任意常数”没有说明这个常数是否真的有效。
+
+\noindent\textbf{第 4 步：令 $S_\alpha=\beta$，先乘正弦再反解。}
+\[
+ \beta\sin\omega t=m\omega(\alpha\cos\omega t-q),
+\]
+\begin{equation}\label{eq:hjt-one-q}
+ \boxed{q(t)=\alpha\cos\omega t-\frac{\beta}{m\omega}\sin\omega t.}
+\end{equation}
+于是题目中的 $A=\alpha$、$B=-\beta/(m\omega)$。再把这个 $q(t)$ 代回 $p=S_q$，或用 $p=m\dot q$ 核对，得到
+\begin{equation}\label{eq:hjt-one-pt}
+ \boxed{p(t)=-m\omega\alpha\sin\omega t-\beta\cos\omega t.}
+\end{equation}
+
+\begin{caution}{本题最值得记住的两个细节}
+\textbf{先算常数的物理意义：}本题 $\alpha$ 为长度量纲，$\beta$ 为动量量纲。由光滑轨道在 $t\to0$ 的极限，$q_0=\alpha$、$p_0=-\beta$；不能看见字母就认作能量、动量或发射角。
+
+\textbf{生成函数的奇点不表示运动发散：}先由 $S_\alpha=\beta$ 解出式 \eqref{eq:hjt-one-q}--\eqref{eq:hjt-one-pt}，再取 $t\to0$，不能直接把 $t=0$ 代入含 $\cot,\csc$ 的原式。$\sin\omega t=0$ 处失效的是这套局部图，正弦／余弦轨道仍可连续延伸。
+\end{caution}
+\checkpoint{检查 $\dot q=p/m$、$\dot p=-m\omega^2q$；能量是 $m\omega^2\alpha^2/2+\beta^2/(2m)$。}
+
+\clearpage
+\subsection{类型二：从 Hamiltonian 构造主函数并代入初值（HW10 第 2 题）}
+\label{sec:hjt-hw10-two}
+\begin{exam}{题目与常数选择}
+\[
+ H=\frac{p_x^2+p_y^2}{2m}+mgy,\qquad y\text{ 轴向上},\quad g>0.
+\]
+初始条件为 $x_0=y_0=0$、初速度 $v_0$，发射角在原题记作 $\alpha$。本小节改记为 $\vartheta$，与第 1 题的长度参数分开。要求 $x(t),y(t)$ 及 $y(x)$。
+\end{exam}
+
+\noindent\textbf{第 1 步：两个观察，立刻确定分离形式。}
+$H$ 不显含 $t$，所以取 $S=W-Et$；$x$ 是循环坐标，所以 $p_x=a$ 为常数，$W$ 中的 $x$ 部分是 $ax$。选择两个独立参数 $(E,a)$：
+\begin{equation}\label{eq:hjt-gravity-S}
+ S=ax+Y(y;E,a)-Et.
+\end{equation}
+对 $E$ 求导时固定 $a$，对 $a$ 求导时固定 $E$。代入 HJ 得
+\[
+ -E+\frac{a^2+(Y')^2}{2m}+mgy=0,
+\qquad
+ p_y=Y'=\sigma\sqrt{2m(E-mgy)-a^2},\quad \sigma=\pm1.
+\]
+根号内是竖直动量的平方，\textbf{总能量要先扣去水平动能 $a^2/(2m)$}。
+
+\noindent\textbf{第 2 步：这次根号积分可以直接算。}记 $D(y)=2m(E-mgy)-a^2>0$，$D_y=-2m^2g$。选一套方便的积分常数约定：
+\begin{equation}
+ Y_\sigma=\int\sigma\sqrt{D(y)}\,\dd y
+ =-\frac{\sigma}{3m^2g}D(y)^{3/2}.
+\end{equation}
+可加任意 $C(E,a)$，它只重定义下面的 $\beta_E,\beta_a$。本题不需要为积分常数额外增加一个有效参数。
+
+\noindent\textbf{第 3 步：对两个参数各求一次导数。}用 $p_y=\sigma\sqrt D$ 简写结果：
+\begin{align}
+ \beta_E=S_E&=-\frac{p_y}{mg}-t,\label{eq:hjt-gravity-betaE}\\
+ \beta_a=S_a&=x+\frac{a\,p_y}{m^2g}.\label{eq:hjt-gravity-betaa}
+\end{align}
+这两式不是凭空加入的运动方程，而是完全积分生成的常数关系。读出第一式便有 $p_y=-mg(t+\beta_E)$，再用第二式得到 $x$，最后用 $p_y^2=D(y)$ 得到 $y$。
+
+\noindent\textbf{第 4 步：最后才代初值。}记 $b=p_{y0}$，则
+\[
+ a=mv_0\cos\vartheta,\quad b=mv_0\sin\vartheta,\quad
+ E=\frac12mv_0^2,\quad
+ \beta_E=-\frac b{mg},\quad \beta_a=\frac{ab}{m^2g}.
+\]
+因此
+\begin{align}
+ p_x&=a,\qquad p_y=b-mgt,\\
+ x&=\beta_a-\frac{a p_y}{m^2g}=\frac a m t,\\
+ y&=\frac{2mE-a^2-p_y^2}{2m^2g}
+   =\frac b m t-\frac12gt^2.
+\end{align}
+\begin{result}{由 HJT 得到的抛体运动}
+\begin{equation}\label{eq:hjt-projectile}
+ \boxed{x(t)=v_0\cos\vartheta\,t,\qquad
+ y(t)=v_0\sin\vartheta\,t-\frac12gt^2.}
+\end{equation}
+若 $v_0\cos\vartheta\ne0$，用 $t=x/(v_0\cos\vartheta)$ 消去时间：
+\begin{equation}\label{eq:hjt-projectile-orbit}
+ \boxed{y(x)=x\tan\vartheta-\frac{g x^2}{2v_0^2\cos^2\vartheta}.}
+\end{equation}
+竖直发射时 $x=0$，应给参数式；不能使用这个除以 $\cos\vartheta$ 的表达式。
+\end{result}
+
+\begin{caution}{上升、下降不是同一个正根分支}
+初始向上时先选 $\sigma=+1$，到顶点 $t=b/(mg)$ 有 $p_y=0$，之后须换为 $\sigma=-1$。若初始 $b\le0$，就按初始动量选择相应分支。最终的 $p_y=b-mgt$ 和抛物线可以跨过转向时刻连续延伸；单张 $Y_\sigma$ 图不能一直固定正根。
+\end{caution}
+\checkpoint{初值全部满足；$\dot x=p_x/m$、$\dot y=p_y/m$，$\dot p_y=-mg$。初始 $b=0$ 恰在定态动量图的转向点，可用下面的含时完全积分直接处理。}
+
+\subsubsection*{熟练后的快捷写法：仍然完整使用 HJT}
+因为 $p_x$ 不变、$p_y$ 线性随时间变，可直接尝试
+\begin{equation}\label{eq:hjt-projectile-fast}
+ S=ax+(b-mgt)y-\frac{a^2+b^2}{2m}t
+       +\frac{bg}{2}t^2-\frac{mg^2}{6}t^3.
+\end{equation}
+这里 $(a,b)$ 是独立的初始动量参数。其来源是令 $S=ax+(b-mgt)y+f(t)$ 代入 HJ：$S_t$ 的 $-mgy$ 与势能抵消，剩下 $f'=-[a^2+(b-mgt)^2]/(2m)$，积分便得上式。于是
+\[
+ S_a=x-at/m=\beta_a,\qquad
+ S_b=y-bt/m+gt^2/2=\beta_b.
+\]
+原点初值给 $\beta_a=\beta_b=0$，立即回到式 \eqref{eq:hjt-projectile}。混合 Hessian 对 $(x,y)$ 与 $(a,b)$ 是单位矩阵，故在顶点也不退化；此写法不需要切换根号分支。\textbf{这套 $(a,b)$ 标记中的 $\beta_a$ 与前面 $(E,a)$ 标记中的 $\beta_a$ 不同，不可交叉代用。}
+
+\clearpage
+\subsection{类型三：极坐标分离，先乘掉耦合因子（HW10 第 3 题）}
+\label{sec:hjt-hw10-three}
+\begin{exam}{题目与最关键的一步}
+\[
+ H=\frac1{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}\right)
+    +\frac12m\omega^2r^2+\frac{k}{r^2\sin^2\theta},
+ \qquad r>0,\quad\sin\theta\ne0.
+\]
+原题要求定态 HJ 方程、变量分离、$W_r,W_\theta$ 及完整 $W$。这里 $k$ 仅给定为常数，\textbf{通用答案不能默认 $k>0$，也不能认定 $\theta$ 是循环坐标}。
+\end{exam}
+
+\noindent\textbf{第 1 步：把动量换成正确的极坐标偏导。}
+\begin{equation}\label{eq:hjt-polar-hj}
+ \boxed{\frac1{2m}\left[(W_r')^2+\frac{(W_\theta')^2}{r^2}\right]
+       +\frac12m\omega^2r^2+\frac{k}{r^2\sin^2\theta}=E.}
+\end{equation}
+这里用了题目指定的 $W=W_r(r)+W_\theta(\theta)$。$p_\theta=\partial_\theta W$，不是 $mr\dot\theta$；在此 Hamiltonian 中 $p_\theta=mr^2\dot\theta$。
+
+\noindent\textbf{第 2 步：乘 $2mr^2$，把所有角度项放在同一侧。}
+\[
+ r^2(W_r')^2+(W_\theta')^2+m^2\omega^2r^4
+        +\frac{2mk}{\sin^2\theta}=2mEr^2,
+\]
+\begin{equation}\label{eq:hjt-polar-separate}
+ \underbrace{(W_\theta')^2+\frac{2mk}{\sin^2\theta}}_{\text{只依赖 }\theta}
+ =\underbrace{2mEr^2-r^2(W_r')^2-m^2\omega^2r^4}_{\text{只依赖 }r}
+ =\Lambda.
+\end{equation}
+由于等式在独立的 $(r,\theta)$ 开域成立，两侧等于同一分离常数。$\Lambda$ 的量纲是角动量平方；\textbf{把常数定义成 $\Lambda$，就不要在后面的式子中无故改成 $\Lambda^2$。}
+
+\noindent\textbf{第 3 步：先解两个动量，再各积分一次。}
+\begin{align}
+ p_\theta=W_\theta'&=\sigma_\theta
+          \sqrt{\Lambda-\frac{2mk}{\sin^2\theta}},\label{eq:hjt-polar-angular-p}\\
+ p_r=W_r'&=\sigma_r
+          \sqrt{2mE-m^2\omega^2r^2-\frac{\Lambda}{r^2}},
+ \qquad\sigma_r,\sigma_\theta\in\{+1,-1\}.
+ \label{eq:hjt-polar-radial-p}
+\end{align}
+选在同一局部允许域内、与参数无关的参考点 $r_*,\theta_*$，就有
+\begin{align}
+ W_r(r;E,\Lambda)
+  &=\int_{r_*}^{r}\sigma_r
+       \sqrt{2mE-m^2\omega^2u^2-\Lambda/u^2}\,\dd u,\\
+ W_\theta(\theta;\Lambda)
+  &=\int_{\theta_*}^{\theta}\sigma_\theta
+       \sqrt{\Lambda-2mk/\sin^2v}\,\dd v.
+\end{align}
+
+\begin{result}{第 3 题的通用求积解}
+\begin{align}\label{eq:hjt-polar-W}
+ W(r,\theta;E,\Lambda)
+ &=\int_{r_*}^{r}\sigma_r
+       \sqrt{2mE-m^2\omega^2u^2-\Lambda/u^2}\,\dd u\notag\\
+ &\quad+\int_{\theta_*}^{\theta}\sigma_\theta
+       \sqrt{\Lambda-2mk/\sin^2v}\,\dd v+C(E,\Lambda).
+\end{align}
+两根号须为实数；构造正则局部完全积分时先取严格大于零的域。$E,\Lambda$ 是两个独立参数，$C$ 只改变常数标签。若进一步要主函数，则 $S=W-Et$。
+\end{result}
+这已把两条一阶 ODE 解成明确的定积分，适用于题目的一般 $k$。若要求算成初等函数，可继续用下一小节的换元；不要为了硬套某个实反三角公式而悄悄限制原题的 $k$。
+
+\noindent\textbf{第 4 步：用最省力的方法回代。}无需展开两个积分本身，直接用它们的导数平方：
+\[
+ H=\frac{2mE-m^2\omega^2r^2-\Lambda/r^2}{2m}
+ +\frac{\Lambda-2mk/\sin^2\theta}{2mr^2}
+ +\frac12m\omega^2r^2+\frac{k}{r^2\sin^2\theta}=E.
+\]
+每个额外项都成对抵消，这比对一个很长的原函数反复求导更适合最后检查。
+
+\begin{caution}{角动量不守恒，分离常数却守恒}
+本题 $H$ 含 $\theta$，所以不能直接写 $p_\theta=\ell$。实际有
+\[
+ \dot p_\theta=\frac{2k\cos\theta}{r^2\sin^3\theta},\qquad
+ \Lambda=p_\theta^2+\frac{2mk}{\sin^2\theta}.
+\]
+后一个组合才是分离得到的守恒量；$\pb\Lambda H=0$。$k=0$ 时才退化为 $\Lambda=p_\theta^2$，对应通常的中心力情形。$k<0$ 时 $\Lambda$ 不必为正，因此把它预设为某个实数的平方会漏掉允许情形。
+\end{caution}
+
+\subsubsection*{若考试把第 3 题延伸为求轨道，下一步写什么}
+取 $C=0$，仍固定积分参考点，并设 $p_r,p_\theta$ 如上，则
+\begin{align}
+ \beta_E=S_E&=\int_{r_*}^{r}\frac m{p_r(u)}\,\dd u-t,\\
+ \beta_\Lambda=S_\Lambda
+  &=-\int_{r_*}^{r}\frac{\dd u}{2u^2p_r(u)}
+    +\int_{\theta_*}^{\theta}\frac{\dd v}{2p_\theta(v)}.
+\end{align}
+第一式恢复 $r$ 与 $t$ 的关系；第二式把角运动与径向运动联起来。HW10 原题只要求 $W$，无需为完成原题而额外求这两条轨道。
+\checkpoint{在 $p_rp_\theta\ne0$ 的局部域，$\det[\partial_{(r,\theta)}\partial_{(E,\Lambda)}S]=m/(2p_rp_\theta)\ne0$，两个参数确实独立。}
+
+\clearpage
+\subsection{题 3 若要求显式原函数：两个根号各用什么换元}
+\label{sec:hjt-polar-antiderivatives}
+这部分供题面要求“计算积分”时使用。\textbf{先完成分离和求积解，再算原函数。}下面给出一个常见的实数分支：
+\[
+ m,\omega>0,\quad k>0,\quad \Lambda>2mk,\quad
+ E>\omega\sqrt\Lambda,\quad 0<\theta<\pi.
+\]
+其余参数域仍用式 \eqref{eq:hjt-polar-W}；实原函数的三角／双曲函数形式会随参数域改变。
+
+\noindent\textbf{径向积分：先令 $u=r^2$，不要直接处理 $1/r^2$。}
+\begin{equation}
+ W_r=\frac{\sigma_r}{2}\int
+       \frac{\sqrt{-m^2\omega^2u^2+2mEu-\Lambda}}{u}\,\dd u.
+\end{equation}
+把根号内的二次式配方，定义
+\[
+ u_0=\frac E{m\omega^2},\qquad
+ d=\frac{\sqrt{E^2-\omega^2\Lambda}}{m\omega^2},\qquad
+ u_\pm=u_0\pm d,
+\]
+并令 $u=u_0+d\cos\chi$、$0<\chi<\pi$。此时根号为 $m\omega d\sin\chi$，所以
+\[
+ W_r=-\frac{\sigma_rm\omega}{2}
+       \int\frac{d^2\sin^2\chi}{u_0+d\cos\chi}\,\dd\chi.
+\]
+关键不是死记最后答案，而是做一次分式拆分：
+\[
+ \frac{d^2\sin^2\chi}{u_0+d\cos\chi}
+ =u_0-d\cos\chi-\frac{u_0^2-d^2}{u_0+d\cos\chi}.
+\]
+前两项可直接积分，最后一项用半角代换。一个原函数为
+\begin{equation}\label{eq:hjt-radial-explicit}
+ \boxed{W_r=\sigma_r\left[
+ \frac{m\omega d}{2}\sin\chi-\frac E{2\omega}\chi
+ +\sqrt\Lambda\arctan\!\left(\sqrt{\frac{u_-}{u_+}}\tan\frac\chi2\right)
+ \right]+C_r.}
+\end{equation}
+其中 $\chi=\arccos[(r^2-u_0)/d]$。在所取开区间内连续选取反三角分支；转向点 $r^2=u_\pm$ 处需另作延伸。
+
+\noindent\textbf{角向积分：先令 $z=\cos\theta$，再作正弦代换。}设
+\[
+ c_0=\sqrt{1-\frac{2mk}{\Lambda}},\qquad
+ z=c_0\sin\psi,\qquad -\frac\pi2<\psi<\frac\pi2.
+\]
+则
+\begin{align}
+ W_\theta&=-\sigma_\theta\sqrt\Lambda
+       \int\frac{\sqrt{c_0^2-z^2}}{1-z^2}\,\dd z\notag\\
+ &=-\sigma_\theta\sqrt\Lambda
+       \int\left[1-\frac{1-c_0^2}{1-c_0^2\sin^2\psi}\right]\dd\psi.
+\end{align}
+因 $0<\theta<\pi$，此处 $\sin\theta>0$，所以换元时的绝对值有确定符号。积分得到
+\begin{equation}\label{eq:hjt-angular-explicit}
+ \boxed{W_\theta=\sigma_\theta\left[
+ -\sqrt\Lambda\,\psi
+ +\sqrt{2mk}\arctan\!\left(\sqrt{\frac{2mk}{\Lambda}}\tan\psi\right)
+ \right]+C_\theta,}
+\end{equation}
+其中 $\psi=\arcsin(\cos\theta/c_0)$。相加即得该参数域内的显式 $W$。若 $k=0$，直接用 $W_\theta=\sigma_\theta\sqrt\Lambda\,\theta+C_\theta$，不必硬代上述退化换元。
+
+\clearpage
+\subsection{最后整理：看到什么结构，就用什么操作}
+\begin{result}{两种可反复使用的分离模板}
+\textbf{直角坐标可加型：}
+\[
+ H=\sum_i\left[\frac{p_i^2}{2m_i}+V_i(q_i)\right]
+ \quad\Longrightarrow\quad
+ S=\sum_i\int^{q_i}\sigma_i\sqrt{2m_i[E_i-V_i(u)]}\,\dd u
+     -\left(\sum_iE_i\right)t.
+\]
+用 $n$ 个独立 $E_i$；若总 $E$ 已指定，能量分配只剩 $n-1$ 个独立常数。
+
+\textbf{极坐标“径向势加角向势除以 $r^2$”型：}
+\[
+ H=\frac1{2m}\left(p_r^2+\frac{p_\theta^2}{r^2}\right)
+       +U(r)+\frac{V_\theta(\theta)}{r^2}.
+\]
+乘 $2mr^2$ 后取 $p_\theta^2+2mV_\theta=\Lambda$，于是
+\[
+ W_\theta'=\sigma_\theta\sqrt{\Lambda-2mV_\theta},\qquad
+ W_r'=\sigma_r\sqrt{2m[E-U(r)]-\Lambda/r^2}.
+\]
+HW10.3 就是 $U=m\omega^2r^2/2$、$V_\theta=k/\sin^2\theta$。看见 $1/r^2$ 不等于不可分离，关键是这些项能否归入同一角向组合。
+\end{result}
+
+\begin{caution}{交卷前的六项排错}
+\begin{enumerate}
+\item \textbf{停得太早：}要轨道的题不能停在 $S$；但只要 $W$ 的题不必额外计算全部运动。
+\item \textbf{混用常数：}先写清选的是 $(E,a)$、$(a,b)$ 还是 $(E,\Lambda)$。发射角不是 HJ 的独立能量参数。
+\item \textbf{漏时间项：}$S=W-E(a)t$ 时 $S_{a_j}=W_{a_j}-tE_{a_j}$；$W_a$ 不能直接代替 $S_a$。
+\item \textbf{漏度规因子：}极坐标的 $p_\theta^2/r^2$ 和 $p_\theta=mr^2\dot\theta$ 要同时保留。
+\item \textbf{固定一个正根到最后：}动量方向改变就要换分支；图的奇点与物理轨道的奇点须分开判断。
+\item \textbf{多算一个积分常数：}$C(a)$ 只重定义 $\beta$；完全积分要数有效参数，并在适当局部域检查非退化。
+\end{enumerate}
+\end{caution}
+\noindent\textbf{闭卷练习顺序：}先用流程卡各重做一次三题；第二轮遮住答案，只写出每题的参数选择、分离式和 $S_a=\beta$。能独立走通这三处关键节点，再练积分计算与回代检查。
+% END HJT_EXAM_GUIDE
+
+
+\clearpage
 \section{自测题：先遮住后面的解答}
 建议每题先写出独立变量、适用条件和目标，再做代数。这里的题目不复用原中文复习笔记中的摆、碰撞或四矢量题。
 
@@ -1150,9 +1526,9 @@ $W=\int p\dd q$ 来自 $W_q=p$；$t+\beta_E=\int(m/p)\dd q$ 来自对能量求�
 \item \href{https://github.com/OA3lllhhy/2610Course_Phy5410_CMSR/blob/8fe3303a9da8723e00e18b9c48b02b58e074a193/Exam_Review/PHY5110_A4_Reference_Sheet.tex}{\texttt{Exam\_Review/PHY5110\_A4\_Reference\_Sheet.tex}}：核对现有能量、循环坐标及符号范围，本文不重复制作原参考表。
 \item \href{https://github.com/OA3lllhhy/2610Course_Phy5410_CMSR/blob/8fe3303a9da8723e00e18b9c48b02b58e074a193/Lecture_Notes/chapters/lecture15.tex}{\path{Lecture_Notes/chapters/lecture15.tex}}：第 5 节是本文 Hamilton 形式的衔接起点；其余相图内容不重述。
 \end{enumerate}
-Poisson 括号、正则变换、生成函数、HJ、作用量-角变量与本文例题均作为新的补充展开；它们不被归称为 Lecture 15 原文内容。全文不复制仓库的已有章节，也不修改仓库。
+Poisson 括号、正则变换、生成函数、HJ、作用量-角变量与本文例题均作为新的补充展开；它们不被归称为 Lecture 15 原文内容。初版不复制仓库的已有章节，制作时仅只读访问参考仓库。本次修订直接更新本地 Hamiltonian\_Supplement，并依据用户提供的 \path{Question_sheet/HW-10.pdf} 两页原题增加第~\ref{sec:hjt-exam-workflow}~节。原题 PDF 保持不变；题型流程、逐步解题和核验为本次补充。
 
 \noindent\textbf{编译：}本源文件完全自包含，不依赖原仓库、外部图片或 \texttt{.bib}。需要支持中文的 TeX Live／MacTeX（\texttt{ctex}、Fandol、\texttt{amsmath}、\texttt{tcolorbox}、TikZ 等），使用 XeLaTeX 连续编译三次，或用 \texttt{latexmk -xelatex}。Tectonic 也可编译，首次使用须下载对应 TeX 包。具体命令见随附编译说明。
 
-\noindent\textbf{核验边界：}附带符号核验检查关键例题与恒等式的代数，包括 Legendre 逆变换、正则括号、含时平移、HJ 解及 Kepler 参数式；不能替代对光滑性、局部性、分支和全局拓扑条件的正文论证。
+\noindent\textbf{核验边界：}代数核验不能替代正文对局部性、分支及其他适用条件的论证。
 \end{document}

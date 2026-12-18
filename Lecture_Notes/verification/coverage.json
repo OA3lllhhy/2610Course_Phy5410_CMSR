@@ -1918,5 +1918,113 @@
     "page": 17,
     "topic": "Bohr-Sommerfeld and WKB rules; zero-point energy and quantum scope",
     "location": "24.7"
+  },
+  {
+    "lecture": 25,
+    "page": 1,
+    "topic": "Classical chaos title",
+    "location": "Chapter 25"
+  },
+  {
+    "lecture": 25,
+    "page": 2,
+    "topic": "Regular, chaotic and stochastic motion",
+    "location": "25.1"
+  },
+  {
+    "lecture": 25,
+    "page": 3,
+    "topic": "Comparison of regimes and canonical action--angle pairs",
+    "location": "25.1--25.2"
+  },
+  {
+    "lecture": 25,
+    "page": 4,
+    "topic": "Cycle actions, uniform angles and complete integrability",
+    "location": "25.2"
+  },
+  {
+    "lecture": 25,
+    "page": 5,
+    "topic": "Torus geometry, involution and two oscillator energies",
+    "location": "25.2--25.3"
+  },
+  {
+    "lecture": 25,
+    "page": 6,
+    "topic": "Rescaled circles and their product torus",
+    "location": "25.3"
+  },
+  {
+    "lecture": 25,
+    "page": 7,
+    "topic": "Torus winding and commensurate frequencies",
+    "location": "25.3"
+  },
+  {
+    "lecture": 25,
+    "page": 8,
+    "topic": "Dense quasiperiodic orbit for an irrational ratio",
+    "location": "25.3"
+  },
+  {
+    "lecture": 25,
+    "page": 9,
+    "topic": "Angle-dependent perturbations of an integrable system",
+    "location": "25.4"
+  },
+  {
+    "lecture": 25,
+    "page": 10,
+    "topic": "KAM assumptions, persistence and phase volume",
+    "location": "25.4"
+  },
+  {
+    "lecture": 25,
+    "page": 11,
+    "topic": "Resonances, planetary orbits and storage rings",
+    "location": "25.4--25.5"
+  },
+  {
+    "lecture": 25,
+    "page": 12,
+    "topic": "Thermalization, basins and Liouville volume",
+    "location": "25.5--25.6"
+  },
+  {
+    "lecture": 25,
+    "page": 13,
+    "topic": "Attracting equilibria and the damped oscillator",
+    "location": "25.6"
+  },
+  {
+    "lecture": 25,
+    "page": 14,
+    "topic": "Isolated attracting cycles and conservative periodic orbits",
+    "location": "25.6--25.7"
+  },
+  {
+    "lecture": 25,
+    "page": 15,
+    "topic": "Van der Pol equation, damping and divergence",
+    "location": "25.7"
+  },
+  {
+    "lecture": 25,
+    "page": 16,
+    "topic": "Phase portraits, feedback and the zero-damping lines",
+    "location": "25.7--25.8"
+  },
+  {
+    "lecture": 25,
+    "page": 17,
+    "topic": "Cycle balance, weak and strong damping, applications",
+    "location": "25.7--25.8"
+  },
+  {
+    "lecture": 25,
+    "page": 18,
+    "topic": "Coupled relaxation oscillators as cardiac models",
+    "location": "25.8"
   }
 ]

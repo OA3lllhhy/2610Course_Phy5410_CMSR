@@ -158,7 +158,7 @@ PASS relativistic free Lagrangian gives total energy
 PASS low-speed free Lagrangian expansion
 PASS charged relativistic Euler equations give Lorentz force
 PASS charged-particle gauge change is a total derivative
-PASS all 320 source pages have one distinct coverage record
+PASS all 338 source pages have one distinct coverage record
 
 RESULT: 151 checks passed. No failed assertions.
 
@@ -400,3 +400,49 @@ PASS HJ constant and moving angle are related by omega
 PASS WKB action gives the oscillator zero-point shift
 
 RESULT: 63 checks passed. No failed assertions.
+
+PHY5110 audit: Lecture 25
+Python 3.13.0, SymPy 1.14.0
+
+PASS saddle coordinate equation
+PASS saddle momentum equation
+PASS saddle energy
+PASS saddle area
+PASS rescaled circle
+PASS rescaling bracket
+PASS integrable shear preserves volume
+PASS phase drift uses the action Hessian
+PASS linear oscillator fails twist condition
+PASS two turns of first oscillator
+PASS three turns of second oscillator
+PASS distinct rational section samples
+PASS three-frequency resonance
+PASS Fourier integral derivative
+PASS resonance limit
+PASS conserved momentum combination
+PASS damped divergence
+PASS damped power
+PASS damped root with sign -1
+PASS damped root with sign 1
+PASS van der Pol divergence
+PASS van der Pol power
+PASS dimensionless equation
+PASS Lienard damping primitive
+PASS positive root of primitive
+PASS cycle-averaged power
+PASS averaged nonzero amplitude
+PASS averaged amplitude stability
+PASS fast variable
+PASS slow variable
+PASS mu=0.2 cycle closure
+PASS mu=0.2 period convergence on halving step
+PASS mu=0.2 peak convergence on halving step
+PASS mu=0.2 cycle work by trapezoidal quadrature
+PASS mu=6 cycle closure
+PASS mu=6 period convergence on halving step
+PASS mu=6 peak convergence on halving step
+PASS mu=6 cycle work by trapezoidal quadrature
+PASS printed profiles match integration
+PASS Lecture 25 appendix matches page records
+
+RESULT: 40 checks passed. No failed assertions.

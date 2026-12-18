@@ -1,5 +1,5 @@
 {
-  "total_pages": 320,
+  "total_pages": 338,
   "sources": [
     {
       "lecture": 1,
@@ -138,6 +138,12 @@
       "file": "Lecture24.pdf",
       "pages": 17,
       "sha256": "228732ee84f10ac85dc8ed82b016184c83966135cb877b4e2775fc0051c73cd0"
+    },
+    {
+      "lecture": 25,
+      "file": "Lecture25.pdf",
+      "pages": 18,
+      "sha256": "090e1c0ee475f7d9a501f18ffcca9bd13ea1b5c942acb3ec93dc05f8f63552bf"
     }
   ]
 }

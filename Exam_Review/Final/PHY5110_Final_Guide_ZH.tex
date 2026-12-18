@@ -1,0 +1,766 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=CustomDefault,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=CustomDefault,BoldFont=FandolHei-Bold.otf]
+\usepackage[left=18mm,right=18mm,top=19mm,bottom=19mm,headheight=16pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,array,tabularx,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006F72}
+\definecolor{ochre}{HTML}{914715}
+\definecolor{muted}{HTML}{465E70}
+\usepackage[unicode,colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={PHY5110 期末复习宝典},pdfauthor={PHY5110}]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
+\setlength\jot{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}PHY5110\quad 经典力学与狭义相对论}
+\fancyhead[R]{\small\sffamily\color{sea}\hyperlink{pg2}{作业索引}\quad / \quad\hyperlink{pg19}{限时自测}}
+\fancyfoot[L]{\small\color{muted}期末复习宝典\quad / \quad \hyperlink{pg1}{复习顺序}}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage\quad / \quad 20}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vv}[1]{\bm{#1}}
+\newcommand{\go}[2]{\hyperlink{pg#1}{#2}}
+\newcommand{\lesson}[4]{\clearpage\hypertarget{pg#1}{}\pdfbookmark[1]{#2}{b#1}%
+{\sffamily\bfseries\color{sea}#3\hfill #4\par}\vspace{2pt}
+{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{3pt}{\color{sea}\hrule height 1.1pt}\vspace{5pt}}
+\newcommand{\st}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1\par}\nopagebreak}
+\newcommand{\cue}[1]{{\color{sea}\sffamily\bfseries #1}\quad}
+\newcommand{\trap}[1]{\par {\color{ochre}\sffamily\bfseries 易错点}\quad #1\par}
+\newcommand{\last}[2]{\par\vfill\begin{tcolorbox}[colback=sea!5,colframe=sea,boxrule=0pt,leftrule=2pt,arc=0pt,left=7pt,right=7pt,top=6pt,bottom=6pt,before skip=4pt,after skip=0pt]\cue{#1}#2\end{tcolorbox}}
+\newtcolorbox{focus}{colback=ink!4,colframe=ink,boxrule=0pt,leftrule=2pt,arc=0pt,left=7pt,right=7pt,top=6pt,bottom=6pt,before skip=6pt,after skip=5pt}
+\newcommand{\refrow}[4]{\go{#1}{\textbf{#2}} & #3 & \go{#1}{#4}\tabularnewline}
+\linespread{1.412}
+\begin{document}
+\lesson{1}{期末复习宝典}{FINAL EXAM \quad / \quad 复习顺序}{10 份作业\quad 34 道大题}
+\begin{focus}
+\textbf{先遮住答案写 HW8.2。} 同一个对数变换还出现在 HW9.1 和复习课第 2 页。能在一张白纸上写出全微分、泊松括号和 $F_3$，才算过关。下一题换做 HW6.1，从几何一直写到只含坐标和动量的 $H$。
+\end{focus}
+\st{第一轮\quad 复习课直接写出的题型}
+下表按建议重做顺序排列。R1--R4 指手写 Review Lecture 的 PDF 页。题号与末列均可点击。
+\par\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule
+作业题 & 复习课对应内容与闭卷目标 & 讲解页\\\midrule
+\refrow{3}{HW8.2 / 9.1}{R2 原式重复。用同一对中间变量做三种验证。}{03}
+\refrow{5}{HW6.1}{R1 抛物线悬点摆。保留交叉项，推出两条方程及 $H$。}{05}
+\refrow{4}{HW8.4}{R2 相平面旋转。解释恒等与交换两种极限。}{04}
+\refrow{7}{HW5.2}{R1 行星，R2 隐藏的循环坐标。换势后重判势垒。}{07}
+\refrow{6}{HW4.1}{R1 球摆。先数自由度，再分别用直角坐标和角坐标。}{06}
+\refrow{14}{HW1.1 / 2.1}{R4 从间隔推变换，再由两道波峰求频率比。}{14}
+\refrow{13}{HW2.3}{R4 四维洛伦兹力。R3 另有带电粒子的勒让德变换。}{13}
+\bottomrule
+\end{tabularx}
+\st{两道不能只靠刷原题覆盖的题}
+\cue{R3}证明相流散度为零，再从 $A^2=-\omega^2 I$ 展开简谐振子的 $e^{At}$。\\
+\cue{R4}用嵌套泊松括号算匀加速和简谐振子的 $x(t)$。HW9.3 是相关守恒量题，答它不能代替做级数。两种方法在\go{11}{第 11 页}并排核对。
+\st{第二轮\quad 把一种方法换到另一道题上}
+先做 HW8.1 与 9.5 的正则性证明，再做 9.2、9.3 的括号题。接着做 HW5.1、6.2--3、7.4 的约束与参考系题。最后用 HW8.3、10.1--3 练非线性换元和 HJ 分离。复习课没有直接点名 HJ，仍值得留一轮练习。
+\st{重读手写作业时，先改这三处}
+\cue{\go{13}{PS2 第 5 页}}空间导数升指标要变号。用静止电荷核对，三维静电力必须为 $-e\nabla\Phi$。\\
+\cue{\go{9}{PS7 第 5 页}}悬点按给定圆周运动时，写出 $H=E-m\dot{\vv r}\cdot\dot{\vv R}$。单写“总能量”会漏掉含时坐标的影响。\\
+\cue{\go{15}{PS8 第 4 页}}$x^2=-2\alpha P$ 会约去分母中的一个 $\alpha$。动能是 $-PQ^2/(m\alpha)$，才能与后面的 $\dot P$ 一致。
+\st{用 A4 练一次检索}
+从 R1 找 01--05，从 R2 找 07--09，从 R3 找 01、06、10，从 R4 找 06、10、12。HJ 题看 11。每题先只看对应栏写第一行，再遮住速查表推到结论。
+\last{如何看待优先级}{往届反馈支持用原题练换数值，不能据此算命中率。R4 说明相对论期中已考较多，同时明确保留三项。这里按题型重合度安排练习，不推断分值。若只剩 90 分钟，建议用 25 分钟做对数变换与旋转，25 分钟做摆与中心力，20 分钟做相流和两类级数，20 分钟默写相对论三项。}
+
+\lesson{2}{十份作业逐题索引}{NAVIGATION \quad / \quad 按题号查找}{点击页码跳转}
+\cue{A}复习课直接对应，闭卷重做。\quad\cue{B}相近题型或重要变式，补练。\\
+\cue{C}靠后复习，先能写出起式与检查条件。出现在同一行的题仍分别计数。
+\begingroup\small\renewcommand{\arraystretch}{1.17}
+\par\begin{tabularx}{\linewidth}{@{}l l X r@{}}
+\toprule
+题号 & 顺序 & 最少应独立完成的步骤 & 页\\\midrule
+1.1&A&沿 $x'=0$ 写世界线，三个系数解出 $A,B,\gamma$。&\go{14}{14}\\
+1.2 / 1.3&C&同时性、四位置不变量和四速度归一化。&\go{14}{14}\\
+2.1&A&逆变换代波峰方程，比较经典和相对论数值。&\go{14}{14}\\
+2.2&C&降指标时只改空间符号。&\go{14}{14}\\
+2.3&A&三维力拆分量，选定指标，再合并为四维力。&\go{13}{13}\\
+3.1 / 3.2&C&相对论轨道进动、角动量张量。&\go{17}{17}\\
+3.3 / 3.5&C&绝对刚体、完全非弹性碰撞的系统质量。&\go{17}{17}\\
+3.4&B&恒电场中先积分动量，再恢复速度。&\go{17}{17}\\
+\midrule
+4.1&A&球摆的杆力、极角方程与守恒量。&\go{6}{06}\\
+4.2&B&双摆两根杆都用绝对角，检查两个正弦项。&\go{8}{08}\\
+5.1&B&刀刃约束去重，用乘子写三个方程。&\go{8}{08}\\
+5.2&A&引力势、循环角、离心势和圆轨道稳定性。&\go{7}{07}\\
+6.1&A&滑块与摆的交叉项，质量矩阵求逆。&\go{5}{05}\\
+6.2 / 6.3&B&圆柱自由转动与外加驱动，区分三个能量表达式。&\go{10}{10}\\
+7.1 / 7.2&B&反向勒让德、$L'$ 和 $G$ 的独立变量及符号。&\go{9}{09}\\
+7.3 / 7.4&B&双弹簧平衡点、给定运动的悬点摆。&\go{9}{09}\\
+\midrule
+8.1 / 9.5&B&从括号推局部全微分，再换生成函数类型。&\go{4}{04}\\
+8.2 / 9.1&A&两份题面相同，直接求原函数并验 $F_3$。&\go{3}{03}\\
+8.3&B&用 $p/x$ 变换解振子，说明 $x=0$ 的问题。&\go{15}{15}\\
+8.4&A&旋转矩阵和两种生成函数，处理特殊角。&\go{4}{04}\\
+9.2 / 9.3&B&证明 Jacobi 恒等式，保留显含时偏导。&\go{12}{12}\\
+9.4&C&先用正则动量表示角速度，再与任意 $f$ 求括号。&\go{12}{12}\\
+10.1&B&验证完整积分并由常数反解振子。&\go{15}{15}\\
+10.2 / 10.3&B&抛体初值与分支、极坐标分离和求积。&\go{16}{16}\\
+\bottomrule
+\end{tabularx}\endgroup
+\st{讲义补充与练习}
+\go{11}{11 相流与级数}\quad \go{18}{18 作用量、KAM 与吸引子}\quad \go{19}{19 模拟练习}\quad \go{20}{20 核对答案}
+\last{资料口径}{题号取自 Question\_sheet 的 HW-1 至 HW-10。HW4 按两页顺序编号。PS 目录是个人作答，用于核对记号和易错处。各页的 A4 编号对应独立速查表。}
+
+\lesson{3}{对数变换的三条解法}{HW8.2 \quad HW9.1 \quad / \quad R2}{A4 \quad 07--08}
+\begin{focus}
+给定 $Q=\ln(1+\sqrt q\cos p)$，$P=2(1+\sqrt q\cos p)\sqrt q\sin p$。\\
+HW8 要求直接写全微分。HW9 可另算 $\{Q,P\}$。两份都要得到 $F_3(p,Q)$。
+\end{focus}
+\st{第一步\quad 把根号和三角函数成对换掉}
+设 $u=\sqrt q\cos p,\ v=\sqrt q\sin p$。实数光滑区域要求 $q>0,\ 1+u>0$。有
+\[
+ u_q=\frac{\cos p}{2\sqrt q},\quad u_p=-v,\qquad
+ v_q=\frac{\sin p}{2\sqrt q},\quad v_p=u .
+\]
+所以 $\{u,v\}=u_qv_p-u_pv_q=(\cos^2p+\sin^2p)/2=1/2$。以 $(u,v)$ 为中间变量时，不能把它们误当作一对单位正则变量。
+\[
+ \{Q,P\}_{q,p}=\frac{1}{1+u}\,2(1+u)\{u,v\}_{q,p}=1 .
+\]
+\st{第二步\quad 直接找出边界项}
+$\dd Q=\dd u/(1+u)$ 恰好消掉 $P$ 的前因子。将 $\dd u$ 的两项都写出，
+\begin{align*}
+ P\,\dd Q&=2v\left(\frac{\cos p}{2\sqrt q}\dd q-\sqrt q\sin p\,\dd p\right)
+ =\sin p\cos p\,\dd q-2q\sin^2p\,\dd p,\\
+ p\,\dd q-P\,\dd Q&=(p-\sin p\cos p)\dd q+2q\sin^2p\,\dd p\\
+ &=\dd\!\left[q(p-\sin p\cos p)\right].
+\end{align*}
+最后一步用了 $\partial_p(p-\sin p\cos p)=1-\cos 2p$。沿任意路径除以 $\dd t$，即得题目要求的全时间导数。
+\st{第三步\quad 为什么还要减去 $pq$}
+上式给的是边界项 $F$。用 $\dd(pq)=p\,\dd q+q\,\dd p$ 消掉 $\dd q$，得到
+\[
+ \dd F_3=\dd(F-pq)=-q\,\dd p-P\,\dd Q,\quad
+ F_3=-q\sin p\cos p=-(e^Q-1)^2\tan p .
+\]
+此处 $q=(e^Q-1)^2\sec^2p$，要在 $\cos p\ne0$ 且原式符号一致的区域使用。验算 $-F_{3,p}=q$，$-F_{3,Q}=2e^Q(e^Q-1)\tan p=P$。
+\trap{$\cos p=0$ 时 $Q$ 对 $q$ 不敏感，不能以 $(p,Q)$ 反解 $q$。原变换的括号依旧为 1。}
+\cue{只给 $Q$ 怎么补 $P$}若 $Q=f(u)$，则 $\{Q,P\}=f'(u)(\partial P/\partial v)_u/2$。先对 $v$ 积分得 $P=2v/f'(u)+g(u)$。可任选 $g$，因为只依赖 $u$ 的附加项与 $Q$ 的括号为零。
+\last{换数值也能做}{若改成 $Q=\ln(a+u), P=b(a+u)v$，括号为 $b/2$，所以 $b=2$。此时只需将 $F_3$ 中的 $e^Q-1$ 改为 $e^Q-a$。代回时记得检查 $a+u>0$。}
+
+\lesson{4}{相平面旋转与生成函数的选择}{HW8.1、8.4 \quad HW9.5 \quad / \quad R2}{A4 \quad 07、09}
+\st{验证正则性时，先看题目指定了哪种方法}
+令 $X=(q,p)^T,\ Z=(Q,P)^T,\ M=\partial Z/\partial X$，$J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$。若新坐标基本括号与旧坐标相同，矩阵形式即 $MJM^T=J$。由 $J^{-1}=-J$ 取逆并左右乘回 $M^T,M$，得到 $M^TJM=J$。反过来，$\nabla_X f=M^T\nabla_Z f$ 给出
+\[
+ \{f,g\}_X=(\nabla_Z f)^T M J M^T\nabla_Z g=\{f,g\}_Z .
+\]
+\cue{HW9.5 到 HW8.1}固定时间，令 $\eta=\sum_i(p_i\,\dd q_i-P_i\,\dd Q_i)$。辛条件说明 $\sum_i\dd q_i\wedge\dd p_i=\sum_i\dd Q_i\wedge\dd P_i$。所以 $\dd\eta=0$，在足够小的可缩区域存在 $\eta=\dd F$。沿轨线即 $\dot F=p\cdot\dot q-P\cdot\dot Q$。一维时也可直接算
+$\dd\eta=(Q_qP_p-Q_pP_q-1)\dd q\wedge\dd p$。
+\begin{focus}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+选作独立变量 & 操作 & 固定 $t$ 的微分\\\midrule
+$F_1(q,Q)$ & $F$ & $p\,\dd q-P\,\dd Q$\\
+$F_2(q,P)$ & $F+PQ$ & $p\,\dd q+Q\,\dd P$\\
+$F_3(p,Q)$ & $F-pq$ & $-q\,\dd p-P\,\dd Q$\\
+$F_4(p,P)$ & $F-pq+PQ$ & $-q\,\dd p+Q\,\dd P$
+\end{tabular*}
+\end{focus}
+\st{HW8.4\quad 同一个旋转为什么需要两张公式}
+记 $C=\cos\alpha,\ S=\sin\alpha$。$Q=Cq-Sp,\ P=Sq+Cp$，则
+$M=\left(\begin{smallmatrix}C&-S\\ S&C\end{smallmatrix}\right)$，乘得 $MJM^T=(C^2+S^2)J=J$。只有一对变量时，检验 $\det M=1$ 即可。
+\[
+ S\ne0:\quad p=\frac{Cq-Q}{S},\quad P=\frac{q-CQ}{S}.
+\]
+对 $F_{1,q}=p$ 积分得 $F_1=Cq^2/(2S)-qQ/S+h(Q)$。再由 $F_{1,Q}=-P$ 得 $h'=CQ/S$。相同办法，对 $C\ne0$ 用 $p=(P-Sq)/C$ 积分，得到
+\[
+ \boxed{F_1=\frac{C(q^2+Q^2)-2qQ}{2S}},\qquad
+ \boxed{F_2=\frac{qP-\tfrac12 S(q^2+P^2)}{C}} .
+\]
+\trap{在 $\alpha=0$ 时 $Q=q$，故 $(q,Q)$ 不独立，改用 $F_2=qP$。在 $\pi/2$ 时 $(Q,P)=(-p,q)$，改用 $F_1=-qQ$。这正是 R2 的前两个特例。}
+\cue{若角度依赖时间}此时 $K=H+\partial_tF_j$，偏导时固定该类型的独立变量。比如 $F_2=qP+s(t)P$ 给 $Q=q+s,\ p=P$，故 $K=H(Q-s,P,t)+\dot sP$。检查 $\dot Q=\dot q+\dot s$。
+\last{快速验号}{若换为 $Q=p,\ P=-q$，则 $F_1=qQ$。单独做 $P=-p,\ Q=q$ 会得到 $\{Q,P\}=-1$。旋转式默认为坐标与动量已选取相容的尺度。}
+
+\lesson{5}{抛物线上的滑块与摆}{HW6.1 \quad / \quad R1}{A4 \quad 01--02}
+\begin{minipage}[c]{.65\linewidth}
+\cue{建模}滑块质量 $M$，摆球质量 $m$，取 $z$ 向上，角度从竖直向下量起。保留任意轨道 $z=f(x)$，最后才代 $ax^2$。\\
+$\vv r_M=(x,f),\quad \vv r_m=(x+l\sin\theta,f-l\cos\theta)$。\\
+$\vv v_m=(\dot x+l\cos\theta\dot\theta,\ f'\dot x+l\sin\theta\dot\theta)$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.32\linewidth}\centering
+\begin{tikzpicture}[>=Latex,scale=.95]
+\draw[->,muted] (-1.65,0)--(2.8,0) node[right]{$x$};
+\draw[->,muted] (0,-1.1)--(0,1.65) node[above]{$z$};
+\draw[thick,sea,domain=-1.4:1.8] plot(\x,{.42*\x*\x});
+\draw[ink,dashed](1,.42)--(1,-1.36);
+\draw[very thick,ink](1,.42)--(2.05,-1.08) node[midway,right]{$l$};
+\draw[ochre,->](1,-.34) arc(-90:-55:.76) node[below]{$\theta$};
+\fill[ink](1,.42)circle(2.8pt)node[above left]{$M$};
+\fill[sea](2.05,-1.08)circle(3pt)node[right]{$m$};
+\end{tikzpicture}
+\end{minipage}
+\st{(a) 平方后单独圈出交叉项}
+令 $N=M+m,\ h=f',\ d=f''$。从 $T=(M v_M^2+m v_m^2)/2$ 收集系数，
+\[
+ A=N(1+h^2),\quad B=ml(\cos\theta+h\sin\theta),\quad C=ml^2 ,
+\]
+\[
+ L=\tfrac12 A\dot x^2+B\dot x\dot\theta+\tfrac12 C\dot\theta^2-V,\qquad
+ V=Ngf-mgl\cos\theta .
+\]
+\st{(b) 两次乘积求导，分别消掉一项}
+$p_x=A\dot x+B\dot\theta,\ p_\theta=B\dot x+C\dot\theta$。$B$ 同时依赖两个坐标，
+\begin{align*}
+ \dot p_x&=A\ddot x+B\ddot\theta+A_x\dot x^2+B_x\dot x\dot\theta+B_\theta\dot\theta^2,\\
+ L_x&=\tfrac12 A_x\dot x^2+B_x\dot x\dot\theta-Ngh,\\
+ \dot p_\theta&=B\ddot x+C\ddot\theta+B_x\dot x^2+B_\theta\dot x\dot\theta,\\
+ L_\theta&=B_\theta\dot x\dot\theta-mgl\sin\theta .
+\end{align*}
+每组上下相减，得
+\begin{focus}
+$\displaystyle A\ddot x+B\ddot\theta+Nhd\dot x^2+ml(h\cos\theta-\sin\theta)\dot\theta^2+Ngh=0,$\\[3pt]
+$\displaystyle B\ddot x+C\ddot\theta+ml(d\dot x^2+g)\sin\theta=0.$\\
+原题取 $f=ax^2,\ h=2ax,\ d=2a$。注意 $A_x/2=Nhd$。
+\end{focus}
+\st{(c) 最后一步不能留下速度}
+设 $\Delta=AC-B^2$，把两个动量式联立消元，
+\[
+ \dot x=\frac{Cp_x-Bp_\theta}{\Delta},\quad
+ \dot\theta=\frac{Ap_\theta-Bp_x}{\Delta},\quad
+ \boxed{H=\frac{Cp_x^2-2Bp_xp_\theta+Ap_\theta^2}{2\Delta}+V}.
+\]
+这里 $p\cdot\dot q=2T$。且 $\Delta=ml^2[M(1+h^2)+m(\sin\theta-h\cos\theta)^2]>0$，质量均为正时可以反解。
+\par\cue{与 PS6 第 2 页对照}手写解答用 $C$ 表交叉项、$B$ 表摆的对角项。本页与 A4 统一用 $B$ 表交叉项，行列式相应写成 $AC-B^2$。
+\last{验算与变式}{令 $a=0$ 得水平滑轨，$p_x$ 守恒。若将悬点固定，应只留下 $l\ddot\theta+g\sin\theta=0$。换成 $f=ax^2+bx$ 时 $h=2ax+b$，$d$ 不变，势能也要替换。}
+
+\lesson{6}{球摆的两套坐标与一个守恒量}{HW4.1 \quad / \quad R1}{A4 \quad 01、03}
+\begin{minipage}[c]{.66\linewidth}
+\cue{答题顺序}一个质点在三维空间，杆长固定，故
+\[
+ f=x^2+y^2+z^2-l^2=0 .
+\]
+一个独立、完整、定常的双侧约束，构型自由度 $3-1=2$。可取 $\theta$ 为偏离竖直向下的角，$\phi$ 为方位角。三维可动不等于三个独立自由度。
+\end{minipage}\hfill
+\begin{minipage}[c]{.31\linewidth}\centering
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\draw[->,muted](0,-2.4)--(0,.6)node[above]{$z$};
+\draw[sea,dashed](0,-2)ellipse(1.45 and .38);
+\draw[ink,very thick](0,0)--(1.45,-2)node[midway,right]{$l$};
+\draw[ochre,->](0,-.85)arc(-90:-54:.85)node[midway,below]{$\theta$};
+\fill[ink](0,0)circle(2pt);
+\fill[ink](1.45,-2)circle(3pt);
+\draw[->,ochre,thick](1.45,-2)--(1.45,-2.9)node[right]{$mg$};
+\draw[->,sea,thick](-1.45,-2)arc(180:290:1.45 and .38)node[below]{$\phi$};
+\end{tikzpicture}
+\end{minipage}
+\st{直角坐标\quad 把未知杆力消掉}
+以 $T$ 表示沿杆指向悬点的有符号拉力，$m\ddot{\vv r}=-mg\hat{\vv z}-T\vv r/l$。对 $\vv r^2=l^2$ 连续求导，得 $\vv r\cdot\dot{\vv r}=0$ 和 $\vv r\cdot\ddot{\vv r}=-v^2$。点乘 $\vv r$ 后，
+\[
+ -mv^2=-mgz-Tl \ \Longrightarrow\ T=m(v^2-gz)/l.
+\]
+于是 $x,y$ 各满足 $\ddot x=-(v^2-gz)x/l^2$ 及同式换成 $y$，而
+$\ddot z=-(v^2-gz)z/l^2-g$。最低点静止时 $z=-l$，杆力应为 $mg$。
+\st{广义坐标\quad 只留下切向动力学}
+\[
+ \vv r=l(\sin\theta\cos\phi,\sin\theta\sin\phi,-\cos\theta).
+\]
+$\partial_\theta\vv r$ 和 $\partial_\phi\vv r$ 正交，长度分别为 $l,l\sin\theta$。因此
+\[
+ L=\tfrac12 ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta.
+\]
+由 $\partial_\phi L=0$ 得 $p_\phi=ml^2\sin^2\theta\,\dot\phi$ 为常数。又有
+\[
+ L_{\dot\theta}=ml^2\dot\theta,\qquad
+ L_\theta=ml^2\sin\theta\cos\theta\,\dot\phi^2-mgl\sin\theta .
+\]
+\begin{focus}
+$\displaystyle\ddot\theta=\sin\theta\cos\theta\,\dot\phi^2-\frac gl\sin\theta,\qquad
+\ddot\phi=-2\cot\theta\,\dot\theta\dot\phi\quad(\sin\theta\ne0).$\\
+只要求运动方程时，第二条保留为 $\dot p_\phi=0$ 更稳妥。两极处 $\phi$ 本身没有唯一值。
+\end{focus}
+\st{换问法\quad 匀速圆锥摆}
+取 $\theta=\theta_0$，$\sin\theta_0\ne0$，$\dot\phi=\Omega$。极角方程给
+$\cos\theta_0=g/(l\Omega^2)$。非退化解要求 $\Omega^2>g/l$。由竖直方向平衡 $T\cos\theta_0=mg$，也得 $T=ml\Omega^2$。
+\last{现场检查}{若给 $l=2$ m、$g=10$ m/s$^2$、$\Omega=\sqrt{10}$ rad/s，则 $\cos\theta_0=1/2$，$T=2mg$。若 $p_\phi=0$ 且运动限于一个竖直面，恢复平面单摆。}
+
+\lesson{7}{从万有引力到隐藏的循环坐标}{HW5.2 \quad / \quad R1--R2}{A4 \quad 04}
+\cue{看题眼}若 $x,y$ 只通过 $x^2+y^2$ 进入势，而动能为各向同性的平方和，先做 $x=r\cos\theta,\ y=r\sin\theta$。绕原点旋转不会改变 $L$。
+\st{从力反求势，先把负号定下来}
+令 $k=GMm>0$。$F_r=-k/r^2=-V'(r)$，故 $V'=k/r^2$。取 $V(\infty)=0$ 得 $V=-k/r$。将 $\dot x=\dot r\cos\theta-r\dot\theta\sin\theta$、$\dot y=\dot r\sin\theta+r\dot\theta\cos\theta$ 代入，
+\[
+ L=\tfrac m2(\dot r^2+r^2\dot\theta^2)+\frac{k}{r},\qquad
+ \ell=p_\theta=mr^2\dot\theta,\qquad \dot\ell=0 .
+\]
+径向 E--L 方程中 $\partial_r L$ 在固定 $\dot\theta$ 下求导，随后才消去 $\dot\theta$，
+\[
+ m\ddot r=mr\dot\theta^2-\frac{k}{r^2}
+ =\frac{\ell^2}{mr^3}-\frac{k}{r^2}
+ =-\frac{\dd}{\dd r}\underbrace{\left(\frac{\ell^2}{2mr^2}-\frac{k}{r}\right)}_{V_{\rm eff}}.
+\]
+\begin{minipage}[c]{.54\linewidth}
+\cue{读图}固定 $\ell\ne0$ 时，$r\to0$ 的正 $1/r^2$ 项比负 $1/r$ 增长快，有限能量轨道不能触及原点。若 $\ell=0$，此论证失效。\\
+从 $V'_{\rm eff}=0$ 得 $r_c=\ell^2/(mk)$，再求导有 $V''_{\rm eff}(r_c)=k/r_c^3>0$。小径向振动满足 $\Omega_r^2=k/(mr_c^3)$。
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\centering
+\begin{tikzpicture}[x=1.27cm,y=1.25cm,>=Latex,font=\small]
+\draw[->,muted] (0,-1.35)--(0,1.67)node[above]{$V_{\rm eff}/|V_{\min}|$};
+\draw[->,muted](0,0)--(4.25,0)node[right]{$r/r_c$};
+\draw[sea,very thick,domain=.39:4.1,samples=100]plot(\x,{1/(\x*\x)-2/\x});
+\draw[dashed,muted](1,0)node[above]{$1$}--(1,-1)--(0,-1)node[left]{$-1$};
+\fill[ink](1,-1)circle(2pt);
+\draw[ochre,dashed](0,-.75)--(3.95,-.75)node[right]{$E$};
+\foreach \x in {.66667,2}{\fill[ochre](\x,-.75)circle(2pt);}
+\end{tikzpicture}
+\end{minipage}
+\st{若要求从约化的拉氏量再求方程}
+在原 $L$ 中直接代 $\dot\theta=\ell/(mr^2)$ 再变分，会得到向内的离心项。取
+\[
+ L_{\rm red}=(L-\ell\dot\theta)_{\dot\theta=\ell/(mr^2)}
+ =\tfrac12m\dot r^2-V_{\rm eff}.
+\]
+课程若定义 $R=\ell\dot\theta-L$，则 $R=-L_{\rm red}$。对非循环坐标的齐次 E--L 方程整体换号不改变解。
+\st{R2 的变式\quad 势换成 $-V_0/r^5$}
+角动量仍守恒。此时 $m\ddot r=\ell^2/(mr^3)-5V_0/r^6$。若 $V_0>0$、$\ell\ne0$，圆轨道满足 $r_c^3=5mV_0/\ell^2$，$V''_{\rm eff}(r_c)=-15V_0/r_c^7<0$。它是不稳定的，且 $r\to0$ 时 $V_{\rm eff}\to-\infty$。
+\par\cue{图中的两个点}令 $s=r/r_c$，则 $V_{\rm eff}/|V_{\min}|=1/s^2-2/s$。若 $E=-3|V_{\min}|/4$，转向点满足 $3s^2-8s+4=0$，所以 $s=2/3,2$。径向速度在那里为零，角速度仍不为零。
+\last{换指数的通式}{若 $V=-k/r^n$，则圆轨道上 $\ell^2/m=nk r_c^{2-n}$，$V''_{\rm eff}(r_c)=n(2-n)k/r_c^{n+2}$。$n=2$ 且系数抵消时势是平的，没有回复力。}
+
+\lesson{8}{数约束时看独立性，写动能时看交叉项}{HW5.1 \quad HW4.2 \quad / \quad R1 的变式}{A4 \quad 01、03、05}
+\st{刀刃哑铃\quad 两端的速度条件有几条独立方程}
+令 $\vv r_1=(x,y),\ \vv n=(\cos\theta,\sin\theta)$ 沿杆，$\vv t=(-\sin\theta,\cos\theta)$。杆长约束 $|\vv r_2-\vv r_1|=l$ 已由 $\vv r_2=\vv r_1+l\vv n$ 实现。于是
+\[
+ \vv v_2=\vv v_1+l\dot\theta\vv t,\qquad
+ \vv n\cdot\vv v_2=\vv n\cdot\vv v_1=\dot x\cos\theta+\dot y\sin\theta=0 .
+\]
+原来四个位置分量，杆长是一条完整约束，剩三个构型变量。两刀刃合计只有一条独立速度约束，允许速度空间为二维。令 $\eta=\cos\theta\,\dd x+\sin\theta\,\dd y$，则 $\eta\wedge\dd\eta=-\dd x\wedge\dd y\wedge\dd\theta\ne0$，不能把它积分为一个局部位置约束。
+\[
+ L=T=\tfrac{m_1+m_2}{2}v_1^2+m_2l\dot\theta(-\dot x\sin\theta+\dot y\cos\theta)
+ +\tfrac12 m_2l^2\dot\theta^2 .
+\]
+设 $N=m_1+m_2$。按 $a_i=(\cos\theta,\sin\theta,0)$ 把 $\lambda a_i$ 放在 E--L 右端，
+\begin{align*}
+ N\ddot x-m_2l(\ddot\theta\sin\theta+\dot\theta^2\cos\theta)&=\lambda\cos\theta,\\
+ N\ddot y+m_2l(\ddot\theta\cos\theta-\dot\theta^2\sin\theta)&=\lambda\sin\theta,\\
+ m_2l^2\ddot\theta+m_2l(-\ddot x\sin\theta+\ddot y\cos\theta)&=0 .
+\end{align*}
+最后一式中，用 $\dot{\vv t}=-\dot\theta\vv n$ 产生的项恰与 $L_\theta$ 抵消。再附上速度约束即封闭。理想约束的功率为 $\lambda\vv n\cdot\vv v_1=0$。
+\st{双摆\quad 先统一角度约定}
+在平面中 $|\vv r_1|^2=l_1^2,\ |\vv r_2-\vv r_1|^2=l_2^2$ 给两条定常完整约束，$4-2=2$。两角均从竖直向下量起。令 $\vv e_i=(\sin\theta_i,-\cos\theta_i)$，$\vv r_1=l_1\vv e_1$，$\vv r_2=\vv r_1+l_2\vv e_2$。记 $\Delta=\theta_1-\theta_2,\ b=m_2l_1l_2$，
+\[
+ L=\tfrac12Nl_1^2\dot\theta_1^2+\tfrac12m_2l_2^2\dot\theta_2^2+b\cos\Delta\,\dot\theta_1\dot\theta_2
+ +Ngl_1\cos\theta_1+m_2gl_2\cos\theta_2 .
+\]
+以第一行为例，$\frac{\dd}{\dd t}\cos\Delta=-(\dot\theta_1-\dot\theta_2)\sin\Delta$，与 $L_{\theta_1}$ 相减后只剩 $+b\sin\Delta\,\dot\theta_2^2$。交换求导角时要变号。
+\begin{focus}
+$Nl_1^2\ddot\theta_1+b\cos\Delta\,\ddot\theta_2+b\sin\Delta\,\dot\theta_2^2+Ngl_1\sin\theta_1=0$，\\
+$b\cos\Delta\,\ddot\theta_1+m_2l_2^2\ddot\theta_2-b\sin\Delta\,\dot\theta_1^2+m_2gl_2\sin\theta_2=0$。
+\end{focus}
+\st{若进一步问小振动如何起步}
+保留线性量时 $\cos\Delta\simeq1$，$\sin\Delta\,\dot\theta_i^2$ 属于高阶。设 $\vv\theta=\vv u\cos\Omega t$，则非零解的条件为
+\[
+ (Ngl_1-\Omega^2Nl_1^2)(m_2gl_2-\Omega^2m_2l_2^2)-\Omega^4 b^2=0.
+\]
+两质量均为 $m$、两杆均长 $l$ 时，记 $z=\Omega^2 l/g$，得 $2(1-z)^2-z^2=0$，即 $z=2\pm\sqrt 2$。
+\last{检查}{两角相等时速度平方项为零，加速度耦合仍在。若从水平线量角，应先改写坐标和势能，不能仅把最终方程里的正弦替换为余弦。}
+
+\lesson{9}{勒让德变换与给定运动的悬点}{HW7.1--4 \quad / \quad R3 的变式}{A4 \quad 01、03、05}
+\st{反向变换的诀窍是把要消去的微分抵消}
+沿正则方程 $\dd H=\dot q\cdot\dd p-\dot p\cdot\dd q+H_t\dd t$。点积省略，局部可反解时
+\begin{align*}
+ L=p\dot q-H&\quad\Rightarrow\quad \dd L=p\,\dd\dot q+\dot p\,\dd q-H_t\dd t,\\
+ L'=-q\dot p-H&\quad\Rightarrow\quad \dd L'=-q\,\dd\dot p-\dot q\,\dd p-H_t\dd t .
+\end{align*}
+第一行通过 $\dot q=H_p$ 消去 $p$，读出 $L_{\dot q}=p,\ L_q=\dot p$。第二行通过 $\dot p=-H_q$ 消去 $q$，得 $L'_{\dot p}=-q,\ L'_p=-\dot q$，从而 $\dd L'_{\dot p}/\dd t=L'_p$。
+\begin{focus}
+\cue{HW7.2}从 $L$ 再去掉 $\dd q$，令 $G=L-q\dot p$，用 $\dot p=L_q$ 消去 $q$。\\
+$\dd G=p\,\dd\dot q-q\,\dd\dot p+L_t\dd t$，故 $G_{\dot q}=p,\ G_{\dot p}=-q$。\\
+时间求导后 $\dd G_{\dot q}/\dd t=\dot p,\ \dd G_{\dot p}/\dd t=-\dot q$。这里需要相应的局部逆。若 $q$ 循环，$\dot p=0$ 通常不能用于反解 $q$。
+\end{focus}
+\st{HW7.3\quad 两根原长为零的弹簧}
+$V=[k_1x^2+k_2(a-x)^2]/2$，$L=m\dot x^2/2-V$。$p=m\dot x$，$H=p^2/(2m)+V$，$\dot x=p/m,\ \dot p=-(k_1+k_2)x+k_2a$。围绕 $x_*=k_2a/(k_1+k_2)$ 振动，$\omega^2=(k_1+k_2)/m$。若 $k_2$ 增大，平衡点应向 $a$ 移动。
+\st{HW7.4\quad 支点位置已给定，不能再对它变分}
+取 $\vv R=(X,Z)=a(\cos\Omega t,\sin\Omega t)$，$z$ 向上。摆球 $\vv r=\vv R+l(\sin\theta,-\cos\theta)$，切向 $\vv t=(\cos\theta,\sin\theta)$。记 $b=ml\dot{\vv R}\cdot\vv t=mla\Omega\sin(\theta-\Omega t)$。则
+\[
+ L=\tfrac12ml^2\dot\theta^2+b\dot\theta+\tfrac12m\dot{\vv R}^2-mg(Z-l\cos\theta),\qquad
+ p=ml^2\dot\theta+b ,
+\]
+\[
+ H=\frac{(p-b)^2}{2ml^2}+mg(Z-l\cos\theta)-\tfrac12m\dot{\vv R}^2,\qquad
+ \dot\theta=\frac{p-b}{ml^2},\quad \dot p=\frac{p-b}{ml^2}b_\theta-mgl\sin\theta .
+\]
+用 $\dot b=b_\theta\dot\theta+ml\ddot{\vv R}\cdot\vv t$ 消去 $\dot p$，得到
+$l\ddot\theta+g\sin\theta=-\ddot{\vv R}\cdot\vv t=a\Omega^2\cos(\theta-\Omega t)$。
+\st{把 PS7 第 5 页末句改成可检验的等式}
+在实验室，$E=m\dot{\vv r}^{\,2}/2+mg(Z-l\cos\theta)$。把 $\dot{\vv r}=\dot{\vv R}+l\dot\theta\vv t$ 平方，和 $H$ 比较，得到
+\[
+ E-H=m\dot{\vv R}^{\,2}+b\dot\theta=m\dot{\vv r}\cdot\dot{\vv R}.
+\]
+给定 $\Omega$ 意味着外界维持悬点运动，没有给出驱动器的自由度和能量。不能把 $H$ 解释为摆和驱动器一起的总能量。
+\last{物理解释题}{用实验室动量，$p=[(\vv r-\vv R)\times m\dot{\vv r}]_\perp$ 是关于瞬时支点的角动量，在 $(X,Z)$ 平面取正向。$H=E-m\dot{\vv r}\cdot\dot{\vv R}$ 一般不等于实验室机械能，且显含时间。若改用不同的圆周初相，先替换 $\vv R$。}
+
+\lesson{10}{螺旋槽的自由转动与强制转动}{HW6.2--3 \quad / \quad 循环坐标与含时约束}{A4 \quad 01、05}
+原题以 $c$ 表螺距系数，本页改记 $b$，即下降高度 $b\theta$。$\theta$ 是相对槽的转角，$\phi$ 是圆柱转角。实验室方位角 $\Phi=\theta+\phi$，高度 $z=-b\theta$。令 $I=Ma^2/2,\ D=a^2+b^2$。
+\st{自由圆柱\quad 守恒的是总角动量}
+\[
+ L=\tfrac12 I\dot\phi^2+\tfrac12 ma^2(\dot\theta+\dot\phi)^2+\tfrac12 mb^2\dot\theta^2+mgb\theta.
+\]
+记 $A=mD,\ B=ma^2,\ C=I+ma^2$。得 $p_\theta=A\dot\theta+B\dot\phi,\ p_\phi=B\dot\theta+C\dot\phi$。因 $\phi$ 循环且从静止释放，$p_\phi=0$，故
+\[
+ \dot\phi=-\frac BC\dot\theta,\quad
+ \dot p_\theta=\left(A-\frac{B^2}{C}\right)\ddot\theta=mgb,\quad
+ \ddot\theta=\frac{gb}{b^2+a^2I/(I+ma^2)} .
+\]
+若初始角均为零，$\theta=\ddot\theta\,t^2/2,\ \phi=-B\theta/C$。求完整 $H$ 应保留两个独立动量，最后才代特定初值，
+\[
+ H=\frac{Cp_\theta^2-2Bp_\theta p_\phi+Ap_\phi^2}{2(AC-B^2)}-mgb\theta .
+\]
+\st{匀速驱动\quad $\phi=\Omega t$ 后只剩一个自由度}
+现在求粒子部分。实验室用 $\Phi$，槽系用 $\theta$。先各自写 $L$，不要把同一个角速度同时用于水平和竖直运动。
+\begin{align*}
+ L_{\rm lab}&=\tfrac m2[a^2\dot\Phi^2+b^2(\dot\Phi-\Omega)^2]+mgb(\Phi-\Omega t),\\
+ L_{\rm rot}&=\tfrac m2[a^2(\dot\theta+\Omega)^2+b^2\dot\theta^2]+mgb\theta .
+\end{align*}
+两套动量数值一致，$p=mD\dot\Phi-mb^2\Omega=mD\dot\theta+ma^2\Omega$。分别反解速度即得
+\begin{focus}
+$\displaystyle H_{\rm lab}=\frac{(p+mb^2\Omega)^2}{2mD}-\frac{mb^2\Omega^2}{2}-mgb(\Phi-\Omega t),\qquad
+\dot H_{\rm lab}=mgb\Omega.$\\[4pt]
+$\displaystyle H_{\rm rot}=\frac{(p-ma^2\Omega)^2}{2mD}-\frac{ma^2\Omega^2}{2}-mgb\theta,\qquad
+\dot H_{\rm rot}=0.$
+\end{focus}
+\cue{如何解释}机械角动量 $L_z=ma^2\dot\Phi$。从 $p\dot\Phi-L$ 与 $p\dot\theta-L$ 直接相减，$H_{\rm lab}-H_{\rm rot}=\Omega p$。代回速度可得 $H_{\rm rot}=E-\Omega L_z$，从而 $\dot E=\Omega\dot L_z=mg b\Omega a^2/D$。外驱动可以做功。
+\par\cue{两道题的区别}自由圆柱从静止释放，$\phi$ 必须反向转动来维持 $p_\phi=0$。强制转动的 $\phi$ 已经由外界规定，若再设 $p_\phi=0$ 就多加了一个条件。驱动问题两套坐标都应给出 $\ddot\Phi=\ddot\theta=gb/D$。
+\last{交卷前}{匀速驱动时 $p$ 一般不等于 $L_z$，约束约化后的 $H_{\rm lab}$ 也一般不等于 $E$。令 $\Omega=0$，两式都应还原为静止螺旋槽的 $p^2/(2mD)-mgb\theta$。}
+
+\lesson{11}{相流、矩阵指数与泊松级数}{R3--R4 \quad / \quad 综合笔记第 17、18、22 讲}{A4 \quad 10}
+\begin{focus}
+\cue{复习课原例}要求用矩阵指数时，写明矩阵平方和奇偶幂。要求用泊松括号时，写出从哪一级开始为零或重复。单写牛顿方程的解无法展示这两种方法。
+\end{focus}
+\st{第一问\quad 为什么体积守恒不等于能量守恒}
+正则相空间速度为 $\dot X=(H_p,-H_q)=J\nabla H$。若 $H$ 二阶连续可微，
+\[
+ \nabla_X\cdot\dot X
+ =\sum_i\left[\partial_{q_i}H_{p_i}-\partial_{p_i}H_{q_i}\right]=0 .
+\]
+小时间 $\delta t$ 的体积倍率为 $\det(I+\delta t\,D_X\dot X)=1+\delta t\,\nabla_X\cdot\dot X+O(\delta t^2)$。瞬时变化率为零，沿流体积保持。即使 $H$ 显含 $t$，混合偏导仍抵消，但 $\dot H=H_t$ 可以非零。
+\st{第二问\quad 利用矩阵的偶次幂求振子}
+对 $H=p^2/(2m)+m\omega^2q^2/2$，写
+\[
+ \dot X=AX,\quad A=\begin{pmatrix}0&1/m\\-m\omega^2&0\end{pmatrix},\quad
+ A^2=-\omega^2 I,\quad A^{2n}=(-\omega^2)^n I,\quad A^{2n+1}=(-\omega^2)^n A.
+\]
+将两组幂分别代入 $e^{At}=\sum_{j\ge0}A^jt^j/j!$，偶次给 $I\cos\omega t$，奇次给 $A\sin(\omega t)/\omega$。所以
+\[
+ \binom{q(t)}{p(t)}=
+ \begin{pmatrix}\cos\omega t&\sin(\omega t)/(m\omega)\\-m\omega\sin\omega t&\cos\omega t\end{pmatrix}
+ \binom{q_0}{p_0}.
+\]
+\st{第三问\quad 不解微分方程，连续求括号}
+记 $D f=\{f,H\}$。对于不显含时的 $H,f$，在展开收敛的区间内有
+\[
+ f(t)=f_0+t(Df)_0+\frac{t^2}{2!}(D^2 f)_0+\frac{t^3}{3!}(D^3 f)_0+\cdots .
+\]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+$H$ & $Dx$ & $D^2x$ & $D^3x$ & $D^4x$\\\midrule
+$p^2/(2m)-ma\,x$ & $p/m$ & $a$ & $0$ & $0$\\
+$p^2/(2m)+m\omega^2x^2/2$ & $p/m$ & $-\omega^2x$ & $-\omega^2p/m$ & $\omega^4 x$\\
+\bottomrule
+\end{tabular*}
+\par 第一行给 $x=x_0+p_0t/m+at^2/2$。第二行合并得 $x=x_0\cos\omega t+p_0\sin(\omega t)/(m\omega)$。再用 $p=m\dot x$ 核对上面的矩阵第二行。
+\last{换题判别}{若写成 $H=p^2/(2m)-Fx$，第二级是 $F/m$。若 $F=F(t)$，则三级出现 $\dot F/m$，必须把导数换成 $\partial_t+\{\cdot,H\}$。检查 $t=0$ 的值和一阶导数。}
+
+\lesson{12}{泊松括号的证明题与守恒量}{HW9.2--4 \quad / \quad R4}{A4 \quad 10}
+\st{HW9.2\quad 证明乘法法则与 Jacobi 恒等式}
+按 $\{f,g\}=\sum_i(f_{q_i}g_{p_i}-f_{p_i}g_{q_i})$。把 $\partial_{p_i}(gh)=g_{p_i}h+gh_{p_i}$ 和对应的 $q_i$ 项代入，分别提取 $h$ 与 $g$ 即得
+\[
+ \{f,gh\}=\{f,g\}h+g\{f,h\}.
+\]
+Jacobi 要证 $\{f,\{g,h\}\}+\{g,\{h,f\}\}+\{h,\{f,g\}\}=0$。设 $D_f=J\nabla f$，$B_f$ 是 $f$ 的 Hessian。对内层括号求梯度时要分别作用于两个函数，
+\[
+ \nabla\{g,h\}=B_gJ\nabla h-B_hJ\nabla g,\quad
+ \{f,\{g,h\}\}=-D_f^TB_gD_h+D_f^TB_hD_g .
+\]
+循环写出其余两行
+\[
+ -D_g^TB_hD_f+D_g^TB_fD_h,\qquad
+ -D_h^TB_fD_g+D_h^TB_gD_f .
+\]
+每个 $B$ 都对称，标量转置不变。含 $B_g$ 的两项抵消，另外两对也同样抵消。
+\st{HW9.3\quad 显含时间的函数也能守恒}
+设 $z=p+im\omega q$，$H=p^2/(2m)+m\omega^2q^2/2$。于是
+\[
+ \{z,H\}=im\omega(p/m)-m\omega^2q=i\omega z,\quad
+ \frac{\dd}{\dd t}(\ln z-i\omega t)=\frac{\{z,H\}}{z}-i\omega=0 .
+\]
+\begin{focus}
+写 $z=\sqrt{2mE}\,e^{i(\omega t+\phi_0)}$。实部 $\ln|z|=\tfrac12\ln(2mE)$ 编码能量，虚部给初相 $\phi_0$，模 $2\pi$。若要求对数无量纲，除以固定动量尺度。避开 $z=0$，跨越支割时用连续相位，或直接写 $ze^{-i\omega t}$ 守恒。
+\end{focus}
+\st{HW9.4\quad 角速度一般不是共轭动量}
+对称陀螺取 $I_1=I_2=I,\ I_3=C$。取动能
+$2T=I(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+C(\dot\psi+\dot\phi\cos\theta)^2$。记 $s=\sin\theta,\ c=\cos\theta$。由 $p_\psi=C(\dot\psi+c\dot\phi),\ p_\phi=Is^2\dot\phi+cp_\psi$，得
+$\dot\phi=(p_\phi-cp_\psi)/(Is^2),\ \dot\psi=p_\psi/C-c\dot\phi$。
+对 $f=f(\theta,\phi,\psi)$，只有 $-\sum_i(\partial_{p_i}\dot\phi)f_{q_i}$ 等项留下，故
+\[
+ \{\dot\phi,f\}=\frac{cf_\psi-f_\phi}{Is^2},\qquad
+ \{\dot\psi,f\}=-\frac{f_\psi}{C}-c\,\{\dot\phi,f\}.
+\]
+\par\cue{换一个函数试算}取 $f=\cos\theta+\sin\phi\cos\psi$。因为两个角速度都不依赖 $p_\theta$，第一项对所求括号的贡献为零。其余两项给出
+\[
+ \{\dot\phi,f\}=-\frac{\cos\phi\cos\psi+c\sin\phi\sin\psi}{Is^2}.
+\]
+\last{检查}{令 $f=\phi$，得到 $\{\dot\phi,\phi\}=-1/(Is^2)$。若算成正号，先检查括号顺序。$s=0$ 处这套欧拉角坐标退化。}
+
+\lesson{13}{同一洛伦兹力的三种写法}{HW2.3 \quad / \quad R3、R4 \quad 综合笔记第 6、17 讲}{A4 \quad 06}
+\begin{focus}
+\cue{先分清题目}R3 从非相对论 $L$ 求正则动量与 $H$，R4 从电磁场张量求相对论四维力。两处记电荷为 $e$。三维分量用欧氏下标 $i,j$，四维指标按 $+---$ 升降。
+\end{focus}
+\st{R3\quad 为什么动量平移后还要平方}
+\[
+ L=\tfrac12m v^2-e\Phi+e\vv A\cdot\vv v,\qquad
+ \vv p=m\vv v+e\vv A,\qquad \vv v=\frac{\vv p-e\vv A}{m}.
+\]
+先算 $\vv p\cdot\vv v-L$，线性项抵消，留下 $mv^2/2+e\Phi$。再消去速度，得到
+\[
+ H=\frac{(\vv p-e\vv A)^2}{2m}+e\Phi,\qquad
+ \dot p_i=-\partial_i H=e v_j\partial_i A_j-e\partial_i\Phi .
+\]
+机械动量 $\pi_i=p_i-eA_i$ 的变化还要减去 $e\,\dd A_i/\dd t=e(\partial_t A_i+v_j\partial_j A_i)$。故
+\[
+ f_i=\dot\pi_i=e[-\partial_i\Phi-\partial_t A_i+v_j(\partial_i A_j-\partial_j A_i)] .
+\]
+后两项的差正是 $(\vv v\times\vv B)_i$，其中 $\vv B=\nabla\times\vv A$。
+\st{HW2.3\quad 先把时间项单独拿出来}
+选 $A^\mu=(\Phi/c,\vv A)$，$\partial^\mu=(\partial_t/c,-\nabla)$，
+$U_\nu=\gamma(c,-\vv v)$，$F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$。于是
+\[
+ F^{i0}=-\partial_i\Phi/c-\partial_t A_i/c=E_i/c,\qquad
+ F^{ij}=-\partial_i A_j+\partial_j A_i .
+\]
+\begin{align*}
+ K^i=e F^{i\nu}U_\nu
+ &=e\gamma[cF^{i0}-v_jF^{ij}]\\
+ &=e\gamma[E_i+v_j(\partial_i A_j-\partial_j A_i)]=\gamma f_i,\\
+ K^0=e F^{0j}U_j&=e\gamma\vv E\cdot\vv v/c=\gamma\vv f\cdot\vv v/c.
+\end{align*}
+因为 $\dd/\dd\tau=\gamma\dd/\dd t$，相对论中三维力依旧是 $e(\vv E+\vv v\times\vv B)$，左边应写 $\dd(\gamma m\vv v)/\dd t$。
+\trap{PS2 第 5 页标绿的正号来自把 $\partial^i$ 写成 $\partial_i$。若题面把 $K_i$ 当作三维分量标签，可先声明 $K_{\rm spatial,i}\equiv K^i$。真正的四维协变分量是 $K_i=-K^i$，不可同时套两套记号。}
+\cue{对应 PS2 第 5 页的疑问}按上面约定，原来标绿的第一项应写成
+$\displaystyle (e/\gamma) U_0\,\partial^i A^0=(e/\gamma)(\gamma c)(-\partial_i)(\Phi/c)=-e\,\partial_i\Phi$。这一步的负号来自导数，不需要改变电荷符号。
+\last{两个低成本验号法}{取 $\vv v=0$、$\partial_t\vv A=0$，必须得 $-e\nabla\Phi$。再取 $\vv v=v\hat x,\ \vv B=B\hat z$，正电荷受力指向 $-y$。纯磁场满足 $\vv f\cdot\vv v=0$，只改方向。}
+
+\lesson{14}{洛伦兹变换的系数与多普勒换数值}{HW1.1--3 \quad HW2.1--2 \quad / \quad R4}{A4 \quad 12}
+\st{HW1.1\quad 用间隔不变解出三个未知量}
+$S'$ 沿 $+x$ 以 $V$ 运动，原点在 $t=0$ 重合。由线性及 $x'=0$ 对应 $x=Vt$，写成 $x'=D(x-Vt),\ t'=Ax+Bt$。横向不变。比较 $c^2t'^2-x'^2=c^2t^2-x^2$ 两边，
+\[
+ x^2:\ c^2 A^2-D^2=-1,\quad
+ xt:\ c^2AB+D^2V=0,\quad
+ t^2:\ c^2 B^2-D^2V^2=c^2.
+\]
+消去 $A$ 时，将中式平方并代入其余两式。记 $\beta=V/c$，
+\[
+ (D^2-1)(1+D^2\beta^2)=D^4\beta^2
+ \quad\Rightarrow\quad D^2(1-\beta^2)=1 .
+\]
+与恒等变换连续且时间向前，取 $D=B=\gamma>0$，再回代 $A=-\gamma V/c^2$。
+\begin{focus}
+$\displaystyle x'=\gamma(x-Vt),\quad t'=\gamma(t-Vx/c^2)$。逆变换交换撇号并取 $V\to -V$。\\
+当 $c\to\infty$，$x'=x-Vt,\ t'=t$。若 $\Delta t=0$ 而 $\Delta x\ne0$，一般有 $\Delta t'=-\gamma V\Delta x/c^2\ne0$，这说明同时性依赖参考系。
+\end{focus}
+\st{HW2.1\quad 光源静止，观察者沿传播方向远离}
+波峰编号满足 $t-x/c=nT_0$。按题目要求用逆变换代入，
+\[
+ \gamma(t'+Vx'/c^2)-\gamma(x'+Vt')/c
+ =\gamma(1-\beta)(t'-x'/c)=nT_0 .
+\]
+观察者固定在 $x'=0$，相邻波峰到达时间差为 $T'=T_0/[\gamma(1-\beta)]$。经典代换用 $t=t',\ x=x'+Vt'$，只少了 $\gamma$ 因子。
+\[
+ f'_{\rm rel}=f_0\sqrt{\frac{1-\beta}{1+\beta}},\qquad f'_{\rm Gal}=f_0(1-\beta).
+\]
+\cue{代原题数值}$f_0=6.0\times10^{14}$ Hz、$\beta=0.5$，两者分别为 $3.464\times10^{14}$ Hz 和 $3.0\times10^{14}$ Hz。都红移，相对论值较大。若观察者迎向波，改用负 $\beta$。
+\st{HW1.3 与 HW2.2\quad 两个不变量}
+$X_\mu=(ct,-\vv r)$，故 $X^\mu X_\mu=c^2t^2-r^2$。一般四矢量的前两分量按同一 boost 变换，平方相减时交叉项抵消。$U^\mu=\dd X^\mu/\dd\tau=\gamma_v(c,\vv v)$，因此 $U^\mu U_\mu=\gamma_v^2(c^2-v^2)=c^2$。
+\par\cue{反求速度}远离时若实测 $R=f'/f_0$，相对论给出 $\beta=(1-R^2)/(1+R^2)$，经典模型给 $\beta=1-R$。例如 $R=1/2$ 时分别为 $0.6$ 和 $0.5$。
+\last{注意原题记号}{HW1.3 的四速度定义若在 $\dd X/\dd\tau$ 前再乘 $\gamma_v$，会重复计入时间膨胀。应写 $\dd X/\dd\tau=\gamma_v\,\dd X/\dd t$。注意粒子速度 $v$ 和两系间速度 $V$ 各自对应的因子。}
+
+\lesson{15}{同一振子，正则换元与 HJ 两种解法}{HW8.3 \quad HW10.1 \quad / \quad 综合笔记第 20、23 讲}{A4 \quad 09、11}
+\st{HW8.3\quad 哪两个常数才能让变换正则}
+$Q=\alpha p/x,\ P=\beta x^2$，要求 $x\ne0$。从
+\[
+ \{Q,P\}=Q_xP_p-Q_pP_x=0-\frac{\alpha}{x}(2\beta x)=-2\alpha\beta
+\]
+得 $\beta=-1/(2\alpha)$。由 $p=xQ/\alpha$ 对 $x$ 积分得 $F_1=x^2Q/(2\alpha)+h(Q)$；由 $P=-F_{1,Q}$ 知 $h'=0$。代 $x^2=-2\alpha P$ 进振子 $H$，
+\[
+ K=-P\left(\frac{Q^2}{m\alpha}+m\alpha\omega^2\right),\qquad
+ \dot Q=-\frac{Q^2+(m\alpha\omega)^2}{m\alpha},\quad
+ \dot P=\frac{2PQ}{m\alpha}.
+\]
+写 $Y=Q/(m\alpha\omega)$，则 $\dot Y=-\omega(1+Y^2)$，即 $Y=\cot(\omega t+\delta)$。再由 $\dot P/P=2\omega\cot(\omega t+\delta)$ 积分，
+\[
+ P=P_*\sin^2(\omega t+\delta),\quad x=A\sin(\omega t+\delta),\quad
+ p=m\omega A\cos(\omega t+\delta).
+\]
+取 $A^2=-2\alpha P_*$。穿过 $x=0$ 时原运动光滑，$Q$ 发散，不能机械地将 $x$ 取为始终非负的平方根。
+\begin{focus}
+\cue{单独检查 PS8 第 4 页的约分}
+$\displaystyle \frac{p^2}{2m}=\frac{Q^2x^2}{2m\alpha^2}=\frac{-2\alpha PQ^2}{2m\alpha^2}=-\frac{PQ^2}{m\alpha}$。\\
+若误留 $\alpha^2$，由 $-\partial_Q K$ 算出的 $\dot P$ 也会多一个 $1/\alpha$。选 $\alpha=2$ 比选 $\alpha=1$ 更容易发现这个错误。
+\end{focus}
+\st{HW10.1\quad 题给主函数时，按三个条件检查}
+以下 $\alpha,\beta$ 重新表示 HJ 常数。令 $u=\omega t,\ C=\cot u,\ D=\csc u$。题给
+\[
+ S=\tfrac12m\omega[(q^2+\alpha^2)C-2q\alpha D],\quad
+ S_q=m\omega(qC-\alpha D),\quad
+ S_t=\tfrac12m\omega^2[-(q^2+\alpha^2)D^2+2q\alpha CD] .
+\]
+代回后将等式按 $q^2,q\alpha,\alpha^2$ 分组，利用 $1+C^2=D^2$，
+\[
+ \frac{2(S_t+H(q,S_q))}{m\omega^2}
+ =q^2(1+C^2-D^2)+2q\alpha(CD-CD)+\alpha^2(D^2-D^2)=0 .
+\]
+其次 $S_{q\alpha}=-m\omega D\ne0$，所以在 $\sin u\ne0$ 的区域确为完整积分。最后求另一常数
+\begin{focus}
+$\displaystyle\beta=S_\alpha=m\omega(\alpha C-qD)\quad\Rightarrow\quad
+ q=\alpha\cos u-\frac{\beta}{m\omega}\sin u.$\\
+由 $p=S_q$ 得 $p=-m\omega\alpha\sin u-\beta\cos u$。与题给 $A\cos u+B\sin u$ 对比，$A=\alpha,\ B=-\beta/(m\omega)$。
+\end{focus}
+\last{初值核对}{通过连续极限读出 $q_0=\alpha,\ p_0=-\beta$。不要在含 $\cot u,\csc u$ 的 $S$ 中直接令 $t=0$。将结果与\go{11}{矩阵指数解}比较，二者应完全一致。}
+
+\lesson{16}{由 HJ 分离到初值、轨迹与求积}{HW10.2--3 \quad / \quad 综合笔记第 23--24 讲}{A4 \quad 11}
+\st{抛体\quad 先选独立常数，再代入初始速度}
+对 $H=(p_x^2+p_y^2)/(2m)+mgy$，水平坐标循环。设
+$S=Px+W_y(y;E,P)-Et$。代入 $S_t+H(q,S_q)=0$，
+\[
+ p_y=W'_y=\sigma\sqrt{2m(E-mgy)-P^2},\qquad
+ 2p_y\,\dd p_y=-2m^2g\,\dd y .
+\]
+因此 $\int p_y\,\dd y=-p_y^3/(3m^2g)$，取积分常数为零。利用 $\partial_E p_y=m/p_y$、$\partial_P p_y=-P/p_y$，
+\[
+ \beta_E=-\frac{p_y}{mg}-t,\qquad
+ \beta_P=x+\frac{Pp_y}{m^2g}.
+\]
+在原点出发，$P=mv_0\cos\alpha,\ p_{y0}=mv_0\sin\alpha,\ E=mv_0^2/2$。比较 $t=0$ 与任意 $t$ 的两常数，得到 $p_y=p_{y0}-mgt$ 和 $x=Pt/m$。最后用能量式
+\[
+ y=\frac{p_{y0}^2-p_y^2}{2m^2g}=v_0t\sin\alpha-\tfrac12 gt^2,\qquad
+ y(x)=x\tan\alpha-\frac{gx^2}{2v_0^2\cos^2\alpha}.
+\]
+\trap{求偏导时 $E,P$ 各自独立。上升段 $\sigma=+1$，过顶点后 $\sigma=-1$。竖直发射时 $x=0$，不能除以 $\cos\alpha$。}
+\st{极坐标\quad 先乘 $2mr^2$ 才能看出分离常数}
+取 $S=W_r(r)+W_\theta(\theta)-Et$。原定态方程为
+\[
+ \frac{1}{2m}\left[(W'_r)^2+\frac{(W'_\theta)^2}{r^2}\right]
+ +\frac12m\omega^2r^2+\frac{k}{r^2\sin^2\theta}=E .
+\]
+移项后两边依赖独立变量，故各等于一个常数 $\lambda$，
+\[
+ 2mEr^2-r^2(W'_r)^2-m^2\omega^2r^4=(W'_\theta)^2+2mk\csc^2\theta=\lambda .
+\]
+\begin{focus}
+在 $r>0$、$\sin\theta\ne0$ 且两个根号内均非负的局部区域，完整求积为
+\[
+ W=\int^r\!\sigma_r\sqrt{2mE-m^2\omega^2s^2-\lambda/s^2}\,\dd s
+ +\int^\theta\!\sigma_\theta\sqrt{\lambda-2mk\csc^2 u}\,\dd u+C .
+\]
+两个符号分别由径向和角向动量方向决定。题目问 $W$，不要把 $-Et$ 重复塞进两段积分。
+\end{focus}
+\par\cue{若再问允许区域}对 $k>0$ 必有 $\lambda\ge 2mk$ 且 $\sin^2\theta\ge2mk/\lambda$。令 $s=r^2$，径向允许区满足 $m^2\omega^2s^2-2mEs+\lambda\le0$。当 $\omega>0$、$E>0$ 时，要求 $E^2\ge\omega^2\lambda$，转向点为 $s_\pm=(E\pm\sqrt{E^2-\omega^2\lambda})/(m\omega^2)$。
+\last{验算}{将两项分别求导平方后代回原式，$\lambda/r^2$ 与 $k/(r^2\sin^2\theta)$ 恰好抵消。$k=0$ 时 $\theta$ 才成为循环坐标，此时 $\lambda=p_\theta^2$。}
+
+\lesson{17}{相对论备查题，按题眼找起式}{HW3.1--5 \quad / \quad 先完成 R4 三项再读}{备查 \quad 综合笔记第 5--9 讲}
+\st{3.4\quad 匀电场垂直入射，最接近 R4 的应用}
+令 $F=eE_0$ 带符号，$p_0=\gamma_0mv_0,\ a_0=\gamma_0mc$。初始沿 $+x$，电场沿 $+y$。$p_x=p_0,\ p_y=Ft$。因 $\vv v=c\vv p/\sqrt{m^2c^2+\vv p^2}$，分母为 $\sqrt{a_0^2+F^2t^2}$。从原点积分得
+\[
+ x=\frac{cp_0}{F}\operatorname{arsinh}\frac{Ft}{a_0},\qquad
+ y=\frac{c}{F}\left(\sqrt{a_0^2+F^2t^2}-a_0\right).
+\]
+当 $Fp_0\ne0$，消去时间有
+$y=(ca_0/F)[\cosh(Fx/(cp_0))-1]$。低速下用 $\cosh u\simeq1+u^2/2$ 和 $\gamma_0\to1$，恢复 $y\simeq Fx^2/(2mv_0^2)$。
+\st{3.5\quad 等质量粒子粘合}
+实验室总能为 $(\gamma+1)mc^2$，总动量为 $\gamma mv$。合体的速度由 $V=c^2p_{\rm tot}/E_{\rm tot}$ 得到，质量由系统不变量得到，
+\[
+ V=\frac{\gamma v}{\gamma+1},\qquad
+ M^2c^4=E_{\rm tot}^2-c^2p_{\rm tot}^2=2m^2c^4(1+\gamma).
+\]
+低速 $V\simeq v/2$。只要 $v\ne0$，$M>2m$，因为质心系部分初始能量留作内能。
+\st{3.2 与 3.3\quad 从定义写出张量，区分刚性与信号速度}
+$M^{\mu\nu}=X^\mu P^\nu-X^\nu P^\mu$ 是两个四矢量反对称积。令 $\vv N=ct\,\vv p-(E/c)\vv r$，$\vv L=\vv r\times\vv p$，
+\[
+ M^{\mu\nu}=\begin{pmatrix}0&N_x&N_y&N_z\\-N_x&0&L_z&-L_y\\-N_y&-L_z&0&L_x\\-N_z&L_y&-L_x&0\end{pmatrix}.
+\]
+三维空间块可用伪矢量表示，但 boost 会混合时间和空间分量。绝对刚体要求任意一端受力时结构瞬间协调，违反有限信号速度。特殊受限的刚性运动不等于材料可瞬时传力。
+\st{3.1\quad 相对论动量修正的轨道}
+令 $u=1/r,\ p_r=-\ell u'$，撇号是 $\dd/\dd\phi$。利用总能 $\mathcal E$，
+\[
+ (\mathcal E+ku)^2=m^2c^4+c^2\ell^2[(u')^2+u^2]
+ \ \Rightarrow\ u''+\left(1-\frac{k^2}{c^2\ell^2}\right)u=\frac{k\mathcal E}{c^2\ell^2}.
+\]
+记括号为 $\nu^2>0$，$u=u_c+A\cos[\nu(\phi-\phi_0)]$，$u_c=k\mathcal E/(c^2\ell^2\nu^2)$。相邻近日点相差 $2\pi/\nu$，一般一圈不闭合。
+\last{数量级}{进动 $2\pi(1/\nu-1)\simeq\pi k^2/(c^2\ell^2)$。以 PS3 第 3 页的水星估值，每世纪约 $7.2''$，只占题中待解释的约 $43''$ 的六分之一。此模型仅修正动量。}
+
+\lesson{18}{最后一轮概念自测}{综合笔记第 21--25 讲\quad / \quad 复习课未逐项列出}{A4 \quad 10--11}
+\st{一阶正则与精确正则有什么区别}
+无穷小生成元 $G$ 给 $Q=q+\epsilon G_p,\ P=p-\epsilon G_q$。展开括号得
+\[
+ \{Q,P\}=1+\epsilon(G_{pq}-G_{qp})+O(\epsilon^2)=1+O(\epsilon^2).
+\]
+例如取振子 $G=H$，该截断映射行列式为 $1+\epsilon^2\omega^2$。精确有限演化需用第 11 页的指数矩阵，行列式才严格等于 1。
+\st{作用量、角变量与周期如何区分}
+沿一个完整周期取 $I=(2\pi)^{-1}\oint p\,\dd q$。振子的相椭圆半轴为 $\sqrt{2E/(m\omega^2)}$ 和 $\sqrt{2mE}$，故面积为 $2\pi E/\omega$，即 $I=E/\omega$。
+\[
+ q=\sqrt{\frac{2I}{m\omega}}\sin\phi,\qquad p=\sqrt{2m\omega I}\cos\phi,\qquad
+ H=\omega I,\quad \dot I=0,\quad \dot\phi=\omega .
+\]
+用 $H(q,p(q,E))=E$ 得 $\partial_E p=1/\dot q$，从而对正则闭轨
+$\dd I/\dd E=\oint\dd q/(2\pi\dot q)=T/(2\pi)$。与 HJ 不同，使用 $W(q,I)$ 后角度仍匀速演化。
+\st{不闭合就是混沌吗}
+两个频率比 $\rho=\omega_2/\omega_1$。每当第一个角走一圈，第二个角前进 $2\pi\rho$。若 $\rho=r/s$ 已约分，回归时间是 $2\pi s/\omega_1$。无理比给稠密的准周期运动，仍可积。
+\begin{focus}
+\cue{KAM 的限制}在经典非退化版本中，需要足够小且足够光滑的扰动、非奇异频率导数和定量的非共振条件。许多环面会变形并保留。未受定理保护的区域也可能有规则运动。固定频率振子的 $H_0=\omega\cdot I$ 的 Hessian 为零，不能直接套这个版本。
+\end{focus}
+\st{极限环与保守闭轨怎样区分}
+保守振子有连续的一族能量椭圆。耗散系统的稳定极限环可以吸引附近轨道。对无量纲范德波尔振子 $x''+\mu(x^2-1)x'+x=0$，
+\[
+ \nabla\cdot(x',x'')=\mu(1-x^2),\quad
+ \frac{\dd}{\dd u}\frac{x'^2+x^2}{2}=\mu(1-x^2)x'^2 .
+\]
+$x=\pm1$ 是瞬时阻尼变号线。极限环要求整周期平均功率为零。弱非线性下代入 $x\simeq A\cos u$，平均得到 $\mu A^2(1-A^2/4)/2$，非零平衡振幅约为 2。
+\last{记忆顺序}{先判断是否正则哈密顿流，再看相体积是否守恒，最后看轨道有没有吸引性。只看到一条闭曲线还不能断定它是稳定极限环。}
+
+\lesson{19}{换数值自测卷}{45 分钟 \quad / \quad 自编练习，非历年试题}{只用单面 A4 作答}
+下列时间是练习建议。先在空白纸上作答，每题写出方法和中间式，再核对\go{20}{下一页}。若卡住超过两分钟，在题号旁记下缺少的起式。
+\st{01\quad 对数变换与特殊角 \hfill 8 分钟}
+取 $q>0,\ 2+\sqrt q\cos p>0$。给定
+\[
+ Q=\ln(2+\sqrt q\cos p),\qquad P=b(2+\sqrt q\cos p)\sqrt q\sin p .
+\]
+求 $b$ 使变换正则，写出 $p\,\dd q-P\,\dd Q$ 的原函数和 $F_3$。当 $\cos p=0$ 时，原变换是否仍正则？另写出旋转 $\alpha=-\pi/2$ 的 $F_1$。
+\st{02\quad 悬点摆的瞬时加速度 \hfill 9 分钟}
+用 SI 单位。悬点质量 $M=2$，摆球质量 $m=1$，$l=1,\ g=10$，轨道 $z=x^2/2$。初始 $x=1,\theta=0,\dot x=\dot\theta=0$。写初始质量矩阵、$\ddot x(0),\ddot\theta(0)$，并给出该位置任意动量下的 $H$。说明为什么即使摆线竖直，$\ddot\theta$ 也可非零。
+\st{03\quad 球摆与中心力 \hfill 7 分钟}
+球摆 $l=1.25$ m，$m=2$ kg，$g=10$ m/s$^2$，以 $\dot\phi=4$ rad/s 作非退化圆锥运动。求 $\theta$、杆力和 $p_\phi$。另取 $m=2,\ k=8,\ \ell=8$，$V=-k/r$，求圆轨道半径和小振动角频率。若势改为 $-8/r^5$，圆轨道还稳定吗？
+\st{04\quad 同一个初态，两种相流 \hfill 8 分钟}
+设 $m=2,\ x_0=1,\ p_0=4$。先取 $H=p^2/4-6x$，用嵌套泊松括号求 $x(t)$。再取 $H=p^2/4+9x^2$，用矩阵指数求 $t=\pi/6$ 时的 $(x,p)$。说明两种相流的散度，并用能量检查第二问。
+\st{05\quad 变换、多普勒与四维力 \hfill 8 分钟}
+从 $x'=D(x-Vt),\ t'=Ax+Bt$ 写出三个系数方程。取 $V=0.6c,\ f_0=5\times10^{14}$ Hz，求沿光传播方向远离的观察者测得的相对论频率及经典预测。另有正电荷 $e$ 以 $\vv v=0.6c\,\hat x$ 运动，$\vv E=E_0\hat x,\ \vv B=B_0\hat z$，求 $K^\mu$。
+\st{06\quad HJ 初值题 \hfill 5 分钟}
+从原点以 $(v_{x0},v_{y0})=(6,8)$ m/s 发射，$g=10$ m/s$^2$。写出 $S$ 中 $y$ 部分的积分、两个常数偏导、顶点位置和落回 $y=0$ 时的射程。
+\begin{focus}
+\cue{自评}每题记三项，每项 1 分。选对起式、写出指定方法、用极限或初值验证。若只凭记忆写出末行而不能复现过程，记 0 分。这是练习记录，和考试评分无关。
+\end{focus}
+\last{完成标准}{如果时间紧，先做 01、02、04、05。若结果正确但写不出指定的生成函数、括号或系数比较，请按“方法未完成”再做一次。}
+
+\lesson{20}{自测答案与错题回看}{CHECK \quad / \quad 逐步核对}{\go{19}{返回试题}}
+\st{01\quad 先求 $b$，再换独立变量 \hfill \go{3}{回看 03--04}}
+设 $u=\sqrt q\cos p,\ v=\sqrt q\sin p$。$\{Q,P\}=b\{u,v\}=b/2$，所以 $b=2$。此时 $P\,\dd Q=2v\,\dd u$，$F=q(p-\sin p\cos p)$，$F_3=F-pq=-(e^Q-2)^2\tan p$。$\cos p=0$ 时括号仍是 1，失效的是这组生成函数自变量。$\alpha=-\pi/2$ 给 $Q=p,\ P=-q$，故 $F_1=qQ$。
+\st{02\quad 水平耦合会带动摆角 \hfill \go{5}{回看 05}}
+$h=1,\ d=1,\ f=1/2$，所以 $A=6,\ B=C=1,\ \Delta=5$。初始两式为
+\[
+ \begin{pmatrix}6&1\\1&1\end{pmatrix}\binom{\ddot x}{\ddot\theta}
+ =\binom{-30}{0}\quad\Rightarrow\quad \ddot x=-6,\quad \ddot\theta=6.
+\]
+$\displaystyle H=(p_x^2-2p_xp_\theta+6p_\theta^2)/10+5$。即使重力对悬点的瞬时力矩为零，悬点自身也在水平加速，故摆相对于支点产生角加速度。
+\st{03\quad 先消去循环坐标 \hfill \go{6}{回看 06--07}}
+$\cos\theta=10/(1.25\times16)=1/2$，$\theta=60^\circ$。$T=ml\dot\phi^2=40$ N，
+$p_\phi=ml^2(3/4)\dot\phi=9.375$ kg\,m$^2$/s。中心力题 $r_c=64/(2\times8)=4$，
+$\Omega_r=\sqrt{8/(2\times4^3)}=1/4$。指数改为 5 时，$V''_{\rm eff}(r_c)<0$，不稳定。
+\st{04\quad 先找出势能里的系数 \hfill \go{11}{回看 11}}
+第一问 $Dx=p/2,\ D^2x=3,\ D^3x=0$，故 $x=1+2t+3t^2/2$。第二问 $\omega=3$，$A=\left(\begin{smallmatrix}0&1/2\\-18&0\end{smallmatrix}\right)$，$A^2=-9I$。$t=\pi/6$ 时 $e^{At}=A/3$，作用在 $(1,4)^T$ 得 $(2/3,-6)^T$。能量均为 $13$，两流散度均为零。
+\st{05\quad 三维力乘哪一个因子 \hfill \go{13}{回看 13--14}}
+$c^2A^2-D^2=-1,\ c^2AB+D^2V=0,\ c^2B^2-D^2V^2=c^2$。$\gamma=5/4$，频率比为 $1/2$ 和 $2/5$，故分别为 $2.5\times10^{14}$ 和 $2.0\times10^{14}$ Hz。磁力沿负 $y$，功率为 $0.6ecE_0$，故
+\[
+ K^\mu=\tfrac54 e\,(0.6E_0,\ E_0,\ -0.6cB_0,\ 0).
+\]
+\st{06\quad 在最高点切换动量分支 \hfill \go{16}{回看 16}}
+$P=6m,\ E=50m$（SI），$W_y=\int\pm\sqrt{2mE-P^2-2m^2gy}\,\dd y=-p_y^3/(3m^2g)$。
+$\beta_E=-p_y/(mg)-t=-0.8$ s，$\beta_P=x+Pp_y/(m^2g)=4.8$ m。
+$x=6t,\ y=8t-5t^2$，顶点 $(4.8,3.2)$ m，$t=1.6$ s 时落回，射程 $9.6$ m。
+\last{考前最后一次默写}{不看纸，写出 $F_3$ 的两个负号、$\dot f$ 中的显含时项、$K^i$ 的 $\gamma$，以及 $p_\theta$ 守恒的条件。写错哪一项，就回到对应题完整重做。}
+\end{document}

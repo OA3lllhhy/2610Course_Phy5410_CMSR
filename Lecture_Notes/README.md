@@ -1,6 +1,6 @@
 # PHY5110 - Classical Mechanics and Special Relativity
 
-One continuous English document covering Lectures 1-24, reconstructed from the supplied handwritten PDFs (320 original pages: twelve single-lecture files plus the combined `Lecture13-14.pdf` and `Lecture15.pdf` through `Lecture24.pdf`). The 138-page PDF includes a notation guide, derivations, checked examples, physical explanations, connections between topics, diagrams, a page-by-page source map, and an explicit record of corrections and assumptions. The cover title is simply **Lecture Notes**.
+One continuous English document covering Lectures 1-25, reconstructed from the supplied lecture PDFs (338 original pages: twelve single-lecture files plus the combined `Lecture13-14.pdf` and `Lecture15.pdf` through `Lecture25.pdf`). The 145-page PDF includes a notation guide, derivations, checked examples, physical explanations, connections between topics, diagrams, a page-by-page source map, and an explicit record of corrections and assumptions. The cover title is simply **Lecture Notes**.
 
 ## Files
 
@@ -15,9 +15,11 @@ One continuous English document covering Lectures 1-24, reconstructed from the s
 - `verification/verify_19.py`: separate audit for Lecture 19 (Routhian versus naive substitution, hidden cyclic coordinates, type-1 generating function).
 - `verification/verify_20.py`: separate audit for Lecture 20 (type-2 and four types, oscillator action-angle solution, direct conditions, symplectic condition, swap).
 - `verification/verify_21_24.py`: audit of the new generators, Poisson algebra, finite flows, Hamilton-Jacobi complete integral, separation and action-angle results (63 checks).
+- `verification/verify_25.py` checks action-angle dynamics, resonances, damping, the averaged amplitude and the numerical traces (40 checks).
+- `verification/vdp_profiles.py` regenerates the inline coordinates for Figure 25.4. Run this only when changing the numerical plot, then regenerate the standalone source.
 - `verification/make_standalone.py`: regenerates the standalone source from the modular source.
-- `verification/verification_results.txt`: combined successful audit output (348 checks).
-- `verification/coverage.json`: 320 distinct source-page records.
+- `verification/verification_results.txt`: combined successful audit output (388 checks).
+- `verification/coverage.json`: 338 distinct source-page records.
 - `verification/source_manifest.json`: original source page counts and SHA-256 fingerprints.
 - `verification/quality_report.md`: final validation record.
 
@@ -56,12 +58,15 @@ python3 -m venv .venv
 .venv/bin/python verification/verify_19.py
 .venv/bin/python verification/verify_20.py
 .venv/bin/python verification/verify_21_24.py
+.venv/bin/python -B verification/verify_25.py
 ```
 
-Expected final lines: `RESULT: 151 checks passed. No failed assertions.`, `RESULT: 30 checks passed. No failed assertions.`, `RESULT: 20 checks passed. No failed assertions.`, `RESULT: 22 checks passed. No failed assertions.`, `RESULT: 23 checks passed. No failed assertions.`, `RESULT: 13 checks passed. No failed assertions.`, `RESULT: 26 checks passed. No failed assertions.` and `RESULT: 63 checks passed. No failed assertions.`
+The nine suites report 151, 30, 20, 22, 23, 13, 26, 63 and 40 successful checks respectively.
 
 The checks support the algebra and numerical values under the stated assumptions; the explanatory derivations remain part of the document. The rotational Herglotz-Noether theorem is stated with its scope and a primary reference; its full proof is not reproduced. All original handwritten PDFs are preserved.
 
 Lectures 21-24 add 65 source pages: 14, 19, 15 and 17 pages respectively. Their source-page references, complete-integral hypotheses, branch choices and corrections are recorded in the chapter text and Appendices A-B. The action is written `I` to avoid a clash with the symplectic matrix `J`; Poisson brackets use curly braces. New external convention checks are listed in Appendix C.
+
+Lecture 25 covers all 18 pages of `Lecture25.pdf` on printed pages 111-117 (PDF pages 121-127). The separate review lecture is outside the numbered series. Appendix C gives references for the torus, perturbation and limit-cycle theorems.
 
 `PHY5110_Notes_Source.zip` contains the current standalone and modular sources, the compiled PDF and the current audits; build intermediates and the Python environment are excluded.

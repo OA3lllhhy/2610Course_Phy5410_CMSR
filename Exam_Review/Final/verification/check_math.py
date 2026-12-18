@@ -1,0 +1,126 @@
+"""Independent symbolic checks for the final guide and one-sided sheet."""
+import sympy as s
+
+count = 0
+
+def eq(label, expr, expected=0):
+    global count
+    res = s.trigsimp(s.simplify(expr-expected))
+    assert (res.is_zero_matrix if isinstance(res, s.MatrixBase) else res == 0), (label,res)
+    count += 1
+    print('PASS',label)
+
+q,p,a,b,x,l,t,m,g,M,w,k,r,d,I=s.symbols('q p a b x l t m g M w k r d I',positive=True)
+u=s.sqrt(q)*s.cos(p)
+v=s.sqrt(q)*s.sin(p)
+Q=s.log(a+u)
+P=b*(a+u)*v
+eq('log bracket', Q.diff(q)*P.diff(p)-Q.diff(p)*P.diff(q),b/2)
+F=q*(p-s.sin(p)*s.cos(p))
+eq('boundary q',F.diff(q),p-P.subs(b,2)*Q.diff(q))
+eq('boundary p',F.diff(p),-P.subs(b,2)*Q.diff(p))
+z=s.Symbol('z')
+F3=-(s.exp(z)-a)**2*s.tan(p)
+eq('F3 q',-F3.diff(p).subs(z,Q),q)
+eq('F3 P',-F3.diff(z).subs(z,Q),P.subs(b,2))
+C,S=s.cos(a),s.sin(a)
+F1=(C*(q*q+z*z)-2*q*z)/(2*S)
+F2=(q*z-S*(q*q+z*z)/2)/C
+eq('rotation F1 p',F1.diff(q).subs(z,C*q-S*p),p)
+eq('rotation F1 P',-F1.diff(z).subs(z,C*q-S*p),S*q+C*p)
+eq('rotation F2 p',F2.diff(q).subs(z,S*q+C*p),p)
+eq('rotation F2 Q',F2.diff(z).subs(z,S*q+C*p),C*q-S*p)
+X,T=s.Function('x')(t),s.Function('theta')(t)
+f=s.Function('f')(X)
+vel,rate=X.diff(t),T.diff(t)
+h=f.diff(X)
+A,B,D=(M+m)*(1+h**2),m*l*(s.cos(T)+h*s.sin(T)),m*l*l
+V=(M+m)*g*f-m*g*l*s.cos(T)
+L=M*(1+h*h)*vel**2/2+m*((vel+l*s.cos(T)*rate)**2+(h*vel+l*s.sin(T)*rate)**2)/2 -V
+eq('bead kinetic form',L+V,(A*vel**2+2*B*vel*rate+D*rate**2)/2)
+def el(L,u):
+    return L.diff(u.diff(t)).diff(t)-L.diff(u)
+eq('bead x equation',el(L,X),A*vel.diff(t)+B*rate.diff(t)+A.diff(X)*vel**2/2+B.diff(T)*rate**2+V.diff(X))
+eq('bead angle equation',el(L,T),B*vel.diff(t)+D*rate.diff(t)+B.diff(X)*vel**2+V.diff(T))
+eq('bead determinant',A*D-B**2,m*l*l*(M*(1+h*h)+m*(s.sin(T)-h*s.cos(T))**2))
+A1,B1,C1,px,pt=s.symbols('A B C px pt')
+Pvec=s.Matrix([px,pt])
+mat=s.Matrix([[A1,B1],[B1,C1]])
+eq('quadratic inversion',(Pvec.T*mat.inv()*Pvec)[0],(C1*px**2-2*B1*px*pt+A1*pt**2)/(A1*C1-B1**2))
+phi=s.Function('phi')(t)
+Lsp=m*l**2*(rate**2+s.sin(T)**2*phi.diff(t)**2)/2+m*g*l*s.cos(T)
+eq('sphere theta',el(Lsp,T),m*l*l*(rate.diff(t)-s.sin(T)*s.cos(T)*phi.diff(t)**2+g/l*s.sin(T)))
+eq('sphere azimuth',el(Lsp,phi),(m*l**2*s.sin(T)**2*phi.diff(t)).diff(t))
+n=s.Symbol('n',positive=True)
+veff=l*l/(2*m*r**2)-k/r**n
+eq('central orbit curvature',veff.diff(r,2).subs(l**2,n*k*m*r**(2-n)),n*(2-n)*k/r**(n+2))
+Ldp=(M+m)*l**2*rate**2/2+m*d**2*phi.diff(t)**2/2+m*l*d*s.cos(T-phi)*rate*phi.diff(t)+g*((M+m)*l*s.cos(T)+m*d*s.cos(phi))
+eq('double pendulum 1',el(Ldp,T),(M+m)*l**2*rate.diff(t)+m*l*d*(s.cos(T-phi)*phi.diff(t,2)+s.sin(T-phi)*phi.diff(t)**2)+(M+m)*g*l*s.sin(T))
+eq('double pendulum 2',el(Ldp,phi),m*d**2*phi.diff(t,2)+m*l*d*(s.cos(T-phi)*rate.diff(t)-s.sin(T-phi)*rate**2)+m*g*d*s.sin(phi))
+R=s.Matrix([a*s.cos(w*t),a*s.sin(w*t)])
+pos=R+s.Matrix([l*s.sin(T),-l*s.cos(T)])
+vv=pos.diff(t)
+Lp=m*vv.dot(vv)/2-m*g*pos[1]
+eq('driven pivot',el(Lp,T),m*l*(l*rate.diff(t)+g*s.sin(T)-a*w*w*s.cos(T-w*t)))
+eq('pivot energy correction',Lp.diff(rate)*rate-Lp,m*vv.dot(vv)/2+m*g*pos[1]-m*vv.dot(R.diff(t)))
+D=a*a+b*b
+eq('free helix inertia',m*D-(m*a*a)**2/(I+m*a*a),m*(b*b+a*a*I/(I+m*a*a)))
+Hr=(p-m*a*a*w)**2/(2*m*D)-m*a*a*w*w/2-m*g*b*q
+Hi=(p+m*b*b*w)**2/(2*m*D)-m*b*b*w*w/2-m*g*b*q
+eq('helix frame shift',Hi-Hr,w*p)
+eq('helix Jacobi integral',Hr.subs(p,m*D*x+m*a*a*w),m*(a*a*(x+w)**2+b*b*x*x)/2-m*g*b*q-w*m*a*a*(x+w))
+A=s.Matrix([[0,1/m],[-m*w**2,0]])
+eq('oscillator propagator',(s.eye(2)*s.cos(w*t)+A*s.sin(w*t)/w).det(),1)
+def PB(f,g):
+    return f.diff(q)*g.diff(p)-f.diff(p)*g.diff(q)
+H=p**2/(2*m)+m*w*w*q*q/2
+log=s.log(p+s.I*m*w*q)-s.I*w*t
+eq('oscillator log',PB(log,H)+log.diff(t))
+eq('Lie second derivative',PB(PB(q,H),H),-w**2*q)
+eq('constant acceleration',PB(p/m,p**2/(2*m)-m*a*q),a)
+u1,v1,w1=[s.Function(i)(q,p) for i in 'uvw']
+eq('Jacobi identity',PB(u1,PB(v1,w1))+PB(v1,PB(w1,u1))+PB(w1,PB(u1,v1)))
+eq('product identity',PB(u1,v1*w1)-v1*PB(u1,w1)-w1*PB(u1,v1))
+eq('nonlinear bracket',PB(a*p/q,-q*q/(2*a)),1)
+eq('nonlinear oscillator',q*q*z*z/(2*m*a*a)+m*w*w*q*q/2,q*q/(2*a)*(z*z/(m*a)+m*a*w*w))
+S=m*w*((q*q+a*a)*s.cot(w*t)-2*q*a*s.csc(w*t))/2
+eq('HJ oscillator',S.diff(t)+H.subs(p,S.diff(q)))
+eq('HJ beta',S.diff(a).subs(q,a*s.cos(w*t)-b*s.sin(w*t)/(m*w)),b)
+E,y=s.symbols('E y',positive=True)
+py=s.sqrt(2*m*E-2*m*m*g*y-p*p)
+Wy=-py**3/(3*m*m*g)
+eq('HJ y derivative',Wy.diff(y),py)
+eq('HJ energy derivative',Wy.diff(E),-py/(m*g))
+eq('HJ horizontal derivative',Wy.diff(p),p*py/(m*m*g))
+eq('separated polar HJ',((2*m*E-m*m*w*w*r*r-b/r**2)+(b-2*m*k/s.sin(q)**2)/r**2)/(2*m)+m*w*w*r*r/2+k/(r*s.sin(q))**2,E)
+c,V=s.symbols('c V',positive=True)
+gam=1/s.sqrt(1-V*V/c**2)
+eq('boost interval',c*c*(gam*(t-V*x/c**2))**2-(gam*(x-V*t))**2,c*c*t*t-x*x)
+eq('Doppler ratio squared',(gam*(1-V/c))**2,(1-V/c)/(1+V/c))
+eq('stick collision mass',(gam+1)**2-gam**2*V**2/c**2,2*(1+gam))
+eq('electric orbit', (c*p/a*s.asinh(a*t/b)).diff(t),c*p/s.sqrt(b*b+a*a*t*t))
+eq('electric vertical trajectory',(c/a*(s.sqrt(b*b+a*a*t*t)-b)).diff(t),c*a*t/s.sqrt(b*b+a*a*t*t))
+eq('turning point inner',1/s.Rational(2,3)**2-2/s.Rational(2,3),-s.Rational(3,4))
+eq('turning point outer',s.Rational(1,4)-1,-s.Rational(3,4))
+eq('mock bead accelerations',s.Matrix([[6,1],[1,1]]).inv()*s.Matrix([-30,0]),s.Matrix([-6,6]))
+eq('mock bead potential',s.Rational(3*10,2)-10,5)
+eq('mock cone momentum',2*s.Rational(5,4)**2*s.Rational(3,4)*4,s.Rational(75,8))
+eq('mock radial frequency',s.sqrt(s.Rational(8,2*4**3)),s.Rational(1,4))
+eq('mock oscillator energy',s.Rational(36,4)+9*s.Rational(2,3)**2,13)
+eq('mock Doppler',(gam*(1-V/c)).subs(V,3*c/5),s.Rational(1,2))
+eq('mock projectile range',6*s.Rational(16,10),s.Rational(48,5))
+Ex,Ey,Ez,Bx,By,Bz,vx,vy,vz=s.symbols("Ex Ey Ez Bx By Bz vx vy vz")
+E3=s.Matrix([Ex,Ey,Ez])
+B3=s.Matrix([Bx,By,Bz])
+v3=s.Matrix([vx,vy,vz])
+Fmn=s.Matrix([[0,-Ex/c,-Ey/c,-Ez/c],[Ex/c,0,-Bz,By],[Ey/c,Bz,0,-Bx],[Ez/c,-By,Bx,0]])
+Ffour=Fmn*s.Matrix([c,-vx,-vy,-vz])
+eq("Lorentz force all four components",Ffour,s.Matrix([E3.dot(v3)/c]).col_join(E3+v3.cross(B3)))
+eq("four-force orthogonality",Ffour.dot(s.Matrix([c,-vx,-vy,-vz])))
+eq("numerical mock oscillator",A.subs({m:2,w:3})*s.Matrix([1,4])/3,s.Matrix([s.Rational(2,3),-6]))
+eq("mock centrifugal force",s.Rational(8**2,2*4**3)-s.Rational(8,4**2))
+eq("mock constant acceleration",PB(p/2,p*p/4-6*q),3)
+eq("mock cone tension",2*s.Rational(5,4)*16,40)
+eq("mock apex",8*s.Rational(4,5)-5*s.Rational(4,5)**2,s.Rational(16,5))
+eq('van der Pol average',s.integrate((1-a*a*s.cos(x)**2)*a*a*s.sin(x)**2,(x,0,2*s.pi))/(2*s.pi),a*a*(1-a*a/4)/2)
+print(count,'checks passed')

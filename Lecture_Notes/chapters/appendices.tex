@@ -1,6 +1,6 @@
 \chapter{Source coverage map}
 \label{app:coverage}
-All 320 original PDF pages were inspected as rendered images. The combined file \texttt{Lecture13-14.pdf} is indexed as L13-14, pages 1--6; its pages 1--4 are reconstructed in Chapter~\ref{ch:13} and pages 5--6 in Chapter~\ref{ch:14}. The file \texttt{Lecture17.pdf} has fifteen PDF pages whose printed footers run 1--9 and 12--17; the page index below follows the PDF order. Page numbers below refer to the PDF page index, including title and blank pages. Repeated material is mapped to its consolidated derivation. Section numbers refer to this document.
+All 338 original PDF pages were inspected as rendered images. The combined file \texttt{Lecture13-14.pdf} is indexed as L13-14, pages 1--6; its pages 1--4 are reconstructed in Chapter~\ref{ch:13} and pages 5--6 in Chapter~\ref{ch:14}. The file \texttt{Lecture17.pdf} has fifteen PDF pages whose printed footers run 1--9 and 12--17; the page index below follows the PDF order. Page numbers below refer to the PDF page index, including title and blank pages. Repeated material is mapped to its consolidated derivation. Section numbers refer to this document.
 \small
 \begin{longtable}{@{}p{0.12\textwidth}p{0.50\textwidth}p{0.30\textwidth}@{}}
 \toprule Source page & Content in the original & Location here\\\midrule\endfirsthead
@@ -343,6 +343,25 @@ L24: 14 & Action inversion; oscillator momentum and turning points & 24.5--24.6\
 L24: 15 & Oscillator action integral, H(I) and uniform angle evolution & 24.6\\
 L24: 16 & Angle from W; signed momentum and full oscillator trajectory & 24.6\\
 L24: 17 & Bohr-Sommerfeld and WKB rules; zero-point energy and quantum scope & 24.7\\
+\midrule
+L25: 1 & Classical chaos title & Chapter 25\\
+L25: 2 & Regular, chaotic and stochastic motion & 25.1\\
+L25: 3 & Comparison of regimes and canonical action--angle pairs & 25.1--25.2\\
+L25: 4 & Cycle actions, uniform angles and complete integrability & 25.2\\
+L25: 5 & Torus geometry, involution and two oscillator energies & 25.2--25.3\\
+L25: 6 & Rescaled circles and their product torus & 25.3\\
+L25: 7 & Torus winding and commensurate frequencies & 25.3\\
+L25: 8 & Dense quasiperiodic orbit for an irrational ratio & 25.3\\
+L25: 9 & Angle-dependent perturbations of an integrable system & 25.4\\
+L25: 10 & KAM assumptions, persistence and phase volume & 25.4\\
+L25: 11 & Resonances, planetary orbits and storage rings & 25.4--25.5\\
+L25: 12 & Thermalization, basins and Liouville volume & 25.5--25.6\\
+L25: 13 & Attracting equilibria and the damped oscillator & 25.6\\
+L25: 14 & Isolated attracting cycles and conservative periodic orbits & 25.6--25.7\\
+L25: 15 & Van der Pol equation, damping and divergence & 25.7\\
+L25: 16 & Phase portraits, feedback and the zero-damping lines & 25.7--25.8\\
+L25: 17 & Cycle balance, weak and strong damping, applications & 25.7--25.8\\
+L25: 18 & Coupled relaxation oscillators as cardiac models & 25.8\\
 \end{longtable}
 \normalsize
 \chapter{Corrections, conventions, and verification}
@@ -484,8 +503,18 @@ The reconstruction fixes the following assumptions or conventions explicitly. A 
 \item \textbf{Provenance.} Lectures~21--24 have 14, 19, 15 and 17 PDF pages respectively, with continuous printed page numbering. All 65 added pages have separate coverage records.
 \end{enumerate}
 
+\clearpage
+\section{New material for Lecture 25}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{L25, pp. 1--4.} A nonrepeating orbit may be regular. On nearby invariant tori, unwrapped phase errors can grow linearly while physical separations stay bounded. The saddle example shows how exponential stretching preserves area and why local instability alone cannot diagnose chaos.
+\item \textbf{L25, pp. 3--8.} The Liouville--Arnold statement requires independent commuting integrals and a compact connected regular level component [R5]. Each action integrates the canonical one-form around a basic cycle. A separated coordinate loop is a special case. Rescaling oscillator ellipses into circles illustrates the geometry without assuming a canonical transformation.
+\item \textbf{L25, pp. 9--12.} An angle-dependent perturbation can preserve other integrals. KAM persistence uses a quantitative frequency bound and nondegeneracy [R6]. Fixed-frequency oscillators fail this Hessian test. The theorem leaves room for both regular islands and chaotic layers and gives no general thermalization threshold.
+\item \textbf{L25, pp. 12--14.} Hamiltonian volume preservation precludes collapse of an open basin onto a lower-dimensional smooth compact attractor. A damped oscillator spirals only in the underdamped regime. Attraction to a periodic orbit allows a phase offset.
+\item \textbf{L25, pp. 15--18.} The van der Pol damping changes sign on two vertical lines, $x=\pm1$. Zero net work is a full-cycle condition. The uniqueness argument uses [R7]. The amplitude $2$ comes from weak-damping averaging. Numerical traces and the slow and fast equations supplement the lecture sketches.
+\end{enumerate}
+
 \section{Verification and physical continuity}
-The accompanying scripts check selected exact identities and numerical examples from all twenty-four lectures, including the original checks of the later chapters. The coverage file contains exactly 320 distinct source-page records; \texttt{verify\_13\_15.py}, \texttt{verify\_16.py}, \texttt{verify\_17.py}, \texttt{verify\_18.py}, \texttt{verify\_19.py} and \texttt{verify\_20.py} audit the earlier Hamiltonian chapters separately; \texttt{verify\_21\_24.py} checks the new Poisson, Lie-series, Hamilton--Jacobi, separation and action--angle material. Numerical examples state their unit choices; natural-unit calculations set $c=1$ explicitly. The audit also verifies the field-tensor signs, SI normalization, Born-rigid line element and acceleration, the system-mass and two-body formulas, and the relativistic action supplement.
+The accompanying scripts check selected exact identities and numerical examples from all twenty-five lectures, including the original checks of the later chapters. The coverage file contains exactly 338 distinct source-page records; \texttt{verify\_13\_15.py}, \texttt{verify\_16.py}, \texttt{verify\_17.py}, \texttt{verify\_18.py}, \texttt{verify\_19.py} and \texttt{verify\_20.py} audit the earlier Hamiltonian chapters separately; \texttt{verify\_21\_24.py} checks the Poisson, Lie-series, Hamilton--Jacobi, separation and action--angle material. The file \texttt{verify\_25.py} checks torus dynamics, resonance, damping and the numerical oscillations. Numerical examples state their unit choices; natural-unit calculations set $c=1$ explicitly. The audit also verifies the field-tensor signs, SI normalization, Born-rigid line element and acceleration, the system-mass and two-body formulas, and the relativistic action supplement.
 
 Across the document, $V$ describes a frame speed, $\vect v$ a particle velocity, $m$ invariant mass, $\gamma_V$ a boost factor, and $\gamma_v$ a particle factor. The scattering ratio is $\zeta$, while $\eta_i$ denotes a path-variation direction. The $+---$ metric, Cartesian four-gradient and SI electromagnetic normalization are common to all relativistic chapters. The Newtonian regime is explicitly reintroduced at Lecture~10, and Section~\ref{sec:relativistic-action} closes the connection from stationary action back to relativistic momentum and electromagnetism.
 
@@ -500,3 +529,9 @@ The supplied lecture PDFs remain the primary sources. The following primary-auth
 \textbf{[R3]} David Tong, \emph{Classical Dynamics}, University of Cambridge lecture notes, Sections~4.4--4.5 and 4.7. Used to cross-check Poisson invariance, active/passive canonical flows and the Hamilton--Jacobi connection to action--angle variables. Tong's names and symbols for the principal and characteristic functions differ from the supplied lectures; these notes retain the supplied convention $S=W-Et$. \url{https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S4.html}
 
 \textbf{[R4]} David Tong, \emph{Applications of Quantum Mechanics}, University of Cambridge lecture notes (2017), Sections~6.2.3--6.2.4, printed pp.~163--165. Used to qualify the two-turning-point WKB condition and its exact oscillator special case; no WKB matching derivation is reproduced. \url{https://www.damtp.cam.ac.uk/user/tong/aqm/aqm.pdf}
+
+\textbf{[R5]} University of Cambridge, \emph{Integrable Systems}, Lecture 2, Theorem 3. The compact regular level and local action--angle coordinates in Section~25.2 follow the Arnold--Liouville theorem. \url{https://www.damtp.cam.ac.uk/user/na/PartII/IntegrableSystems/Lect02.pdf}
+
+\textbf{[R6]} J\"urgen P\"oschel, \emph{A lecture on the classical KAM theorem}, Section~1. The analytic theorem specifies the frequency map, Diophantine condition and measure of surviving tori. \url{https://arxiv.org/abs/0908.2234}
+
+\textbf{[R7]} MIT OpenCourseWare, \emph{The Van der Pol Equation}, 18.03SC, Fall 2011. Section~25.7 checks the hypotheses of the Levinson--Smith theorem for a Li\'enard equation. \href{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/8d1d4696db2a6e6ead426774040c9afd_MIT18_03SCF11_s38_4text.pdf}{MIT lecture note (PDF)}.
